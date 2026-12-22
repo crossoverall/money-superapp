@@ -30,7 +30,7 @@
 | **Track 3** | `v2.8.2` | **P1** | Security — Origin-Locked `MoneyApp.EventBus` & `.innerHTML` XSS Sanitization | ✅ Shipped (`v2.8.2`) |
 | **Track 4** | `v2.8.3` | **P2** | Performance — Unified `chart-core.js`, Async Worker Bridge & Windowed Amortization Table | ✅ Shipped (`v2.8.3`) |
 | **Track 5** | `v2.9.0` | **P2** | Financial Features v3.0 — FIRE Engine/UI, Tax Year 2025/2026 Selector & Schema v4 Migration | ✅ Shipped (`v2.9.0`) |
-| **Track 6** | `v2.9.1` | **P3** | Quality — 100% Engine `@typedef` JSDoc Coverage, `CONTRIBUTING.md` & Final Verification | ⏳ Queued |
+| **Track 6** | `v2.9.1` | **P3** | Quality — 100% Engine `@typedef` JSDoc Coverage, `CONTRIBUTING.md` & Final Verification | ✅ Shipped (`v2.9.1`) |
 
 ---
 
@@ -82,9 +82,24 @@
 - [x] Add `tests/fire-calculator.test.mjs` and `tests/track5-features-v3.test.mjs`.
 
 ### Track 6 — Quality, Types, Docs & Final Verification (`v2.9.1`)
-- [ ] Add `@typedef` JSDoc annotations to `js/engines/gdrive-sync.js`, `js/engines/profile-partition.js`, `js/engines/storage-db.js`.
-- [ ] Add `CONTRIBUTING.md`.
-- [ ] Add `tests/track6-quality-types.test.mjs`.
+- [x] Add `@typedef` JSDoc annotations to `js/engines/gdrive-sync.js`, `js/engines/profile-partition.js`, `js/engines/storage-db.js` (100% engine coverage: 29/29 files).
+- [x] Add `CONTRIBUTING.md`.
+- [x] Add `tests/track6-quality-types.test.mjs`.
+
+---
+
+## 6. Final Post-Track-6 Asset Budget Comparison (`v2.7.6` → `v2.9.1`)
+
+| Page | HTML / 150 KB | Raw / 950 KB | Gzip `v2.7.6` → `v2.9.1` | Delta | Engines |
+|---|---:|---:|---:|---:|---:|
+| `dashboard.html` | 138.9 KB | 661.1 KB | 219.6 KB → **153.2 KB** | **−30.2%** | 24 → 12 |
+| `tax-calculator-base.html` | 132.2 KB | 566.2 KB | 192.9 KB → **124.6 KB** | **−35.4%** | 21 → 5 |
+| `remaining-money.html` | 71.2 KB | 506.5 KB | 184.3 KB → **114.6 KB** | **−37.8%** | 21 → 6 |
+| `rebalance.html` | 81.8 KB | 491.0 KB | 183.4 KB → **117.6 KB** | **−35.9%** | 21 → 6 |
+| `index.html` | 94.3 KB | 579.1 KB | 171.7 KB → **135.6 KB** | **−21.0%** | 13 → 7 |
+| `debt-calculator.html` | 59.6 KB | 352.2 KB | 171.8 KB → **83.1 KB** | **−51.6%** | 21 → 2 |
+| `tax-calculator.html` | 62.5 KB | 303.8 KB | 160.3 KB → **70.5 KB** | **−56.0%** | 21 → 3 |
+| `months-slips.html` | 37.9 KB | 256.0 KB | 155.0 KB → **60.6 KB** | **−60.9%** | 21 → 1 |
 
 ---
 

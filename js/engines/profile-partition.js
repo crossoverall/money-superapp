@@ -9,6 +9,26 @@
  */
 
 ((global) => {
+  /**
+   * @typedef {Object} ProfileDescriptor
+   * @property {string} id
+   * @property {string} name
+   * @property {string} nameTh
+   * @property {string} icon
+   * @property {string} type
+   * @property {boolean} isDefault
+   * @property {string} [description]
+   * @property {string} [descriptionTh]
+   * @property {number} createdAt
+   */
+
+  /**
+   * @typedef {Object} ProfileMetrics
+   * @property {number} keyCount
+   * @property {number} sizeBytes
+   * @property {string} formattedSize
+   */
+
   const REGISTRY_KEY = 'moneySuperapp.profiles.list';
   const ACTIVE_PROFILE_KEY = 'moneySuperapp.profiles.active';
   const PARTITION_PREFIX = 'moneySuperapp.partition.';

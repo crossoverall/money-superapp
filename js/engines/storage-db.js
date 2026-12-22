@@ -7,6 +7,23 @@
  */
 
 ((global) => {
+  /**
+   * @typedef {Object} RollingSnapshotRecord
+   * @property {string} id
+   * @property {string} label
+   * @property {number} timestamp
+   * @property {number} keyCount
+   * @property {Record<string, string>} data
+   */
+
+  /**
+   * @typedef {Object} SchemaMigrationReport
+   * @property {number} fromVersion
+   * @property {number} toVersion
+   * @property {string[]} appliedMigrations
+   * @property {number} migratedKeysCount
+   */
+
   const DEFAULT_DB_NAME = 'moneySuperapp_idb';
   const DEFAULT_STORE_NAME = 'keyvalue';
   const DEFAULT_VERSION = 1;

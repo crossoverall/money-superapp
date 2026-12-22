@@ -5,6 +5,22 @@
  */
 
 ((global) => {
+  /**
+   * @typedef {Object} DriveBackupSnapshot
+   * @property {string} version
+   * @property {string} appName
+   * @property {string} exportedAt
+   * @property {Record<string, string>} data
+   */
+
+  /**
+   * @typedef {Object} DriveConflictComparison
+   * @property {boolean} hasConflict
+   * @property {string[]} localOnlyKeys
+   * @property {string[]} remoteOnlyKeys
+   * @property {string[]} differingKeys
+   */
+
   const ALLOWED_PREFIXES = ['moneySuperapp.', 'remainingMoneyCalculator.', 'rebalanceCalculator.'];
 
   /**
