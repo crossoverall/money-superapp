@@ -29,7 +29,7 @@
 | **Track 2** | `v2.8.1` | **P1** | Monolith UI Decomposition (`dashboard-export.js`, `shell-storage-health.js`) & CSS Dedup | ✅ Shipped (`v2.8.1`) |
 | **Track 3** | `v2.8.2` | **P1** | Security — Origin-Locked `MoneyApp.EventBus` & `.innerHTML` XSS Sanitization | ✅ Shipped (`v2.8.2`) |
 | **Track 4** | `v2.8.3` | **P2** | Performance — Unified `chart-core.js`, Async Worker Bridge & Windowed Amortization Table | ✅ Shipped (`v2.8.3`) |
-| **Track 5** | `v2.9.0` | **P2** | Financial Features v3.0 — FIRE Engine/UI, Tax Year 2025/2026 Selector & Schema v4 Migration | ⏳ Queued |
+| **Track 5** | `v2.9.0` | **P2** | Financial Features v3.0 — FIRE Engine/UI, Tax Year 2025/2026 Selector & Schema v4 Migration | ✅ Shipped (`v2.9.0`) |
 | **Track 6** | `v2.9.1` | **P3** | Quality — 100% Engine `@typedef` JSDoc Coverage, `CONTRIBUTING.md` & Final Verification | ⏳ Queued |
 
 ---
@@ -75,11 +75,11 @@
 - [x] Add `tests/track4-perf-chart.test.mjs`.
 
 ### Track 5 — Financial Features v3.0 (`v2.9.0`)
-- [ ] Create `js/engines/fire.js` (`MoneyApp.FIRE.calculateFireMetrics`) with `@typedef`, register in `sw.js`, load in `dashboard.html`.
-- [ ] Add `#panelFireCalculator` (with `#chkFireRealTerms` Real/Nominal toggle) inside `DASHBOARD_VIEWS.simulators` with full TH/EN parity.
-- [ ] Add Tax Year `2025` / `2026` selector syncing SSO ceiling (`750` vs `875`) and persisting `taxYear` in `tax-calculator-base.html` / `js/tax-calculator-base.js`.
-- [ ] Add idempotent schema migration `v3 → v4` in `js/engines/storage-db.js`.
-- [ ] Add `tests/fire-calculator.test.mjs` and `tests/track5-features-v3.test.mjs`.
+- [x] Create `js/engines/fire.js` (`MoneyApp.FIRE.calculateFireMetrics`) with `@typedef`, register in `sw.js`, load in `dashboard.html`.
+- [x] Add `#panelFireCalculator` (with `#chkFireRealTerms` Real/Nominal toggle) inside `DASHBOARD_VIEWS.simulators` with full TH/EN parity.
+- [x] Add Tax Year `2025` / `2026` selector syncing SSO ceiling (`750` vs `875`) and persisting `taxYear` in `tax-calculator-base.html` / `js/tax-calculator-base.js`.
+- [x] Add idempotent schema migration `v3 → v4` in `js/engines/storage-db.js`.
+- [x] Add `tests/fire-calculator.test.mjs` and `tests/track5-features-v3.test.mjs`.
 
 ### Track 6 — Quality, Types, Docs & Final Verification (`v2.9.1`)
 - [ ] Add `@typedef` JSDoc annotations to `js/engines/gdrive-sync.js`, `js/engines/profile-partition.js`, `js/engines/storage-db.js`.

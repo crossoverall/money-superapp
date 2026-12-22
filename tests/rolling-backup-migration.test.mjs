@@ -20,7 +20,7 @@ test('Phase 147: Automated Periodic Rolling Backup Scheduler & Schema Migration 
     assert.ok(SchemaMigration, 'MoneyApp.SchemaMigration must be defined');
     assert.equal(typeof SchemaMigration.getStoredVersion, 'function');
     assert.equal(typeof SchemaMigration.migrate, 'function');
-    assert.equal(SchemaMigration.CURRENT_VERSION, 3);
+    assert.equal(SchemaMigration.CURRENT_VERSION, 4);
   });
 
   await t.test('2. RollingBackup: createSnapshot and 5-snapshot ring buffer pruning', () => {
@@ -98,14 +98,16 @@ test('Phase 147: Automated Periodic Rolling Backup Scheduler & Schema Migration 
 
     assert.equal(SchemaMigration.getStoredVersion(mockStorage), 1);
 
-    const report = SchemaMigration.migrate(mockStorage, 3);
+    const report = SchemaMigration.migrate(mockStorage, 4);
     assert.equal(report.fromVersion, 1);
-    assert.equal(report.toVersion, 3);
+    assert.equal(report.toVersion, 4);
     assert.ok(report.appliedMigrations.includes('v1_to_v2_active_profile'));
     assert.ok(report.appliedMigrations.includes('v2_to_v3_savings_goals_sinking_fund'));
+    assert.ok(report.appliedMigrations.includes('v3_to_v4_fire_planner_defaults'));
 
     assert.equal(mockStorage['moneySuperapp.activeProfile'], 'default');
-    assert.equal(mockStorage['moneySuperapp.schemaVersion'], '3');
+    assert.equal(mockStorage['moneySuperapp.schemaVersion'], '4');
+    assert.ok(JSON.parse(mockStorage['moneySuperapp.fire.v1']).monthlyExpenses > 0);
 
     // Goals were upgraded with sinking fund properties
     const upgradedGoals = JSON.parse(mockStorage['moneySuperapp.financialGoals.v1']);

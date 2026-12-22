@@ -31,6 +31,9 @@ const translations = {
     'lbl-yearly-sso-tag': 'สูงสุด 13,800 บาท',
     'opt-sso-0': '0 บาท (ไม่มี / ฟรีแลนซ์)',
     'lbl-pvdPercent': 'กองทุนสำรองเลี้ยงชีพ (%)',
+    'lbl-tax-year': 'ปีภาษี (Tax Year)',
+    'opt-tax-year-2025': '2568 (2025 — เพดาน ปกส. 750)',
+    'opt-tax-year-2026': '2569 (2026 — เพดาน ปกส. 875)',
     'lbl-sso-ceiling': 'เพดานเงินสมทบประกันสังคม',
     'opt-sso-750': '750 บาท (เพดานค่าจ้างเดิม 15,000)',
     'opt-sso-875': '875 บาท (เพดานใหม่ 17,500)',
@@ -255,6 +258,9 @@ const translations = {
     'lbl-yearly-sso-tag': 'Max 13,800 THB',
     'opt-sso-0': '0 THB (None / Freelance)',
     'lbl-pvdPercent': 'Provident Fund (%)',
+    'lbl-tax-year': 'Tax Year',
+    'opt-tax-year-2025': '2025 (BE 2568 — SSO cap 750)',
+    'opt-tax-year-2026': '2026 (BE 2569 — SSO cap 875)',
     'lbl-sso-ceiling': 'Social Security (SSO) Cap',
     'opt-sso-750': '750 THB (15k wage cap)',
     'opt-sso-875': '875 THB (17.5k new cap)',
@@ -618,6 +624,7 @@ function saveState() {
     yearlyPvd: document.getElementById('yearlyPvd') ? document.getElementById('yearlyPvd').value : '',
     yearlySso: document.getElementById('yearlySso') ? document.getElementById('yearlySso').value : '',
     pvd: document.getElementById('pvd').value,
+    taxYear: document.getElementById('taxYear') ? document.getElementById('taxYear').value : '2026',
     ssoCap: document.getElementById('ssoCap').value,
     fundDeduct: document.getElementById('fundDeduct').value,
     thaiEsgDeduct: document.getElementById('thaiEsgDeduct') ? document.getElementById('thaiEsgDeduct').value : '',
@@ -2750,6 +2757,7 @@ function loadState() {
     if (data.yearlySso && document.getElementById('yearlySso'))
       document.getElementById('yearlySso').value = data.yearlySso;
     if (data.pvd !== undefined && data.pvd !== '') document.getElementById('pvd').value = data.pvd;
+    if (data.taxYear && document.getElementById('taxYear')) document.getElementById('taxYear').value = data.taxYear;
     if (data.ssoCap !== undefined && data.ssoCap !== '') document.getElementById('ssoCap').value = data.ssoCap;
 
     if (Array.isArray(data.monthsBreakdown)) {
@@ -3250,7 +3258,17 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+function onTaxYearChange() {
+  const yearEl = document.getElementById('taxYear');
+  const ssoEl = document.getElementById('ssoCap');
+  if (yearEl && ssoEl) {
+    ssoEl.value = yearEl.value === '2025' ? '750' : '875';
+  }
+  calculateTax();
+}
+
 // Window exports
+window.onTaxYearChange = onTaxYearChange;
 window.generateTaxDossierCSV = generateTaxDossierCSV;
 window.openDriveModal = openDriveModal;
 window.closeDriveModal = closeDriveModal;

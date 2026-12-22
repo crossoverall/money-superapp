@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="2.8.3">
+  <meta name="version" content="2.9.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
   <script>
     try {
@@ -1582,7 +1582,58 @@
     </div>
   </div>
 
-  <p class="version-tag">Money Superapp v2.8.3</p>
+  <!-- Track 5: FIRE & Financial Freedom Calculator -->
+  <div class="panel reorder-card" role="region" aria-label="FIRE &amp; Financial Freedom Calculator" id="panelFireCalculator">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <div class="panel-title" style="margin:0;" id="lbl-fire-title">🔥 คำนวณอิสรภาพทางการเงิน (FIRE)</div>
+      <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-dim); cursor:pointer;">
+        <input type="checkbox" id="chkFireRealTerms" checked onchange="updateFirePlanner()">
+        <span id="lbl-fire-real-terms">คำนวณมูลค่าปัจจุบัน (หักเงินเฟ้อ)</span>
+      </label>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; margin-bottom:12px;">
+      <label style="font-size:11px; color:var(--ink-dim); display:flex; flex-direction:column; gap:3px;">
+        <span id="lbl-fire-expenses">รายจ่ายต่อเดือน</span>
+        <input type="number" id="inpFireExpenses" value="35000" inputmode="decimal" autocomplete="off" oninput="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
+      </label>
+      <label style="font-size:11px; color:var(--ink-dim); display:flex; flex-direction:column; gap:3px;">
+        <span id="lbl-fire-save">เงินออมต่อเดือน</span>
+        <input type="number" id="inpFireMonthlySave" value="15000" inputmode="decimal" autocomplete="off" oninput="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
+      </label>
+      <label style="font-size:11px; color:var(--ink-dim); display:flex; flex-direction:column; gap:3px;">
+        <span id="lbl-fire-return">ผลตอบแทน/ปี (%)</span>
+        <input type="number" id="inpFireReturn" value="7" step="0.5" inputmode="decimal" autocomplete="off" oninput="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
+      </label>
+      <label style="font-size:11px; color:var(--ink-dim); display:flex; flex-direction:column; gap:3px;">
+        <span id="lbl-fire-inflation">เงินเฟ้อ/ปี (%)</span>
+        <input type="number" id="inpFireInflation" value="3" step="0.5" inputmode="decimal" autocomplete="off" oninput="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
+      </label>
+      <label style="font-size:11px; color:var(--ink-dim); display:flex; flex-direction:column; gap:3px;">
+        <span id="lbl-fire-swr">อัตราถอน SWR (%)</span>
+        <input type="number" id="inpFireSwr" value="4" step="0.25" inputmode="decimal" autocomplete="off" oninput="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
+      </label>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:8px;">
+      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
+        <div style="font-size:10px; color:var(--ink-faint);" id="lbl-fire-target">เป้าหมาย FIRE</div>
+        <div style="font-size:15px; font-weight:700; color:var(--core); font-variant-numeric:tabular-nums;" id="valFireNumber">-</div>
+      </div>
+      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
+        <div style="font-size:10px; color:var(--ink-faint);" id="lbl-fire-years">ระยะเวลาถึง FIRE</div>
+        <div style="font-size:15px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums;" id="valFireYears">-</div>
+      </div>
+      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
+        <div style="font-size:10px; color:var(--ink-faint);" id="lbl-fire-progress">ความคืบหน้า</div>
+        <div style="font-size:15px; font-weight:700; color:var(--ok); font-variant-numeric:tabular-nums;" id="valFireProgress">0%</div>
+      </div>
+      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
+        <div style="font-size:10px; color:var(--ink-faint);" id="lbl-fire-lean">Lean / Fat FIRE</div>
+        <div style="font-size:12px; font-weight:700; color:var(--ink-dim); font-variant-numeric:tabular-nums;"><span id="valFireLean">-</span> / <span id="valFireFat">-</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="version-tag">Money Superapp v2.9.0</p>
 
 <script src="js/engines/thai-tax-calendar.js"></script>
 <script src="js/engines/insurance.js"></script>
@@ -1598,6 +1649,7 @@
 <script src="js/shared.js"></script>
 <script src="js/engines/dashboard-viz.js"></script>
 <script src="js/engines/savings-goals.js"></script>
+<script src="js/engines/fire.js"></script>
 <script src="js/ui/dashboard-export.js"></script>
 <script src="js/dashboard.js"></script>
 

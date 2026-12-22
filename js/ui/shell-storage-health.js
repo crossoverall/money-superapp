@@ -23,7 +23,8 @@ const CANONICAL_STORAGE_SCHEMAS = {
   'moneySuperapp.pendingBudget': { label: 'งบประมาณข้ามเครื่องมือ', isJson: false, defaultVal: '0' },
   'moneySuperapp.appLock.v1': { label: 'ระบบล็อกแอป (App Lock)', isJson: true, defaultVal: '{}' },
   'moneySuperapp.rollingSnapshots.v1': { label: 'จุดสำรองประวัติ (Rolling Snapshots)', isJson: true, defaultVal: '[]' },
-  'moneySuperapp.schemaVersion': { label: 'เวอร์ชันโครงสร้างข้อมูล (Schema Version)', isJson: false, defaultVal: '3' },
+  'moneySuperapp.fire.v1': { label: 'แผนอิสรภาพทางการเงิน (FIRE Planner)', isJson: true, defaultVal: '{}' },
+  'moneySuperapp.schemaVersion': { label: 'เวอร์ชันโครงสร้างข้อมูล (Schema Version)', isJson: false, defaultVal: '4' },
 };
 
 function inspectStorageHealth(storageMap, schemas) {

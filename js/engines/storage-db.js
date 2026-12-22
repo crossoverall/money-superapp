@@ -644,7 +644,7 @@
     },
   };
 
-  const CURRENT_SCHEMA_VERSION = 3;
+  const CURRENT_SCHEMA_VERSION = 4;
   const SCHEMA_VERSION_KEY = 'moneySuperapp.schemaVersion';
 
   const SchemaMigration = {
@@ -726,6 +726,36 @@
           } catch (_e) {}
         }
         appliedMigrations.push('v2_to_v3_savings_goals_sinking_fund');
+      }
+
+      // Migration v3 -> v4: Initialize FIRE planner defaults idempotently
+      if (fromVersion < 4 && targetVersion >= 4) {
+        const fireKey = 'moneySuperapp.fire.v1';
+        const fireRaw = typeof storage.getItem === 'function' ? storage.getItem(fireKey) : storage[fireKey];
+        let validFire = false;
+        if (fireRaw) {
+          try {
+            const parsed = JSON.parse(fireRaw);
+            validFire = Boolean(parsed && typeof parsed === 'object');
+          } catch (_e) {}
+        }
+        if (!validFire) {
+          const defaultFire = JSON.stringify({
+            monthlyExpenses: 35000,
+            monthlySavings: 15000,
+            expectedReturnPct: 7,
+            inflationPct: 3,
+            swrPct: 4,
+            useRealTerms: true,
+          });
+          if (typeof storage.setItem === 'function') {
+            storage.setItem(fireKey, defaultFire);
+          } else {
+            storage[fireKey] = defaultFire;
+          }
+          migratedKeysCount++;
+        }
+        appliedMigrations.push('v3_to_v4_fire_planner_defaults');
       }
 
       if (typeof storage.setItem === 'function') {

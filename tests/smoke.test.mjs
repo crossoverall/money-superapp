@@ -3766,7 +3766,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(migration, 'MoneyApp.SchemaMigration must be exported');
       assert.equal(typeof migration.getStoredVersion, 'function');
       assert.equal(typeof migration.migrate, 'function');
-      assert.equal(migration.CURRENT_VERSION, 3);
+      assert.equal(migration.CURRENT_VERSION, 4);
     });
   });
 });

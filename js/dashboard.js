@@ -257,6 +257,20 @@ const translations = {
     goalStatusAchieved: '🎉 สำเร็จแล้ว',
     goalAlertMissingName: 'กรุณาระบุชื่อเป้าหมายและยอดเป้าหมายให้ถูกต้อง',
     goalConfirmDelete: 'คุณแน่ใจหรือไม่ว่าต้องการลบเป้าหมายนี้?',
+    fireTitle: '🔥 คำนวณอิสรภาพทางการเงิน (FIRE)',
+    fireRealTerms: 'คำนวณมูลค่าปัจจุบัน (หักเงินเฟ้อ)',
+    fireExpenses: 'รายจ่ายต่อเดือน',
+    fireSave: 'เงินออมต่อเดือน',
+    fireReturn: 'ผลตอบแทน/ปี (%)',
+    fireInflation: 'เงินเฟ้อ/ปี (%)',
+    fireSwr: 'อัตราถอน SWR (%)',
+    fireTarget: 'เป้าหมาย FIRE',
+    fireYears: 'ระยะเวลาถึง FIRE',
+    fireProgress: 'ความคืบหน้า',
+    fireLean: 'Lean / Fat FIRE',
+    fireReached: 'ถึงเป้าแล้ว!',
+    fireUnreachable: '> 100 ปี',
+    fireYearsUnit: 'ปี',
   },
   en: {
     title: 'Financial Dashboard',
@@ -516,6 +530,20 @@ const translations = {
     goalStatusAchieved: '🎉 Achieved',
     goalAlertMissingName: 'Please enter a valid goal name and target amount',
     goalConfirmDelete: 'Are you sure you want to delete this goal?',
+    fireTitle: '🔥 FIRE & Financial Freedom Calculator',
+    fireRealTerms: 'Real terms (inflation-adjusted)',
+    fireExpenses: 'Monthly Expenses',
+    fireSave: 'Monthly Savings',
+    fireReturn: 'Expected Return (%/yr)',
+    fireInflation: 'Inflation (%/yr)',
+    fireSwr: 'Safe Withdrawal Rate (%)',
+    fireTarget: 'FIRE Number',
+    fireYears: 'Years to FIRE',
+    fireProgress: 'Progress',
+    fireLean: 'Lean / Fat FIRE',
+    fireReached: 'Reached!',
+    fireUnreachable: '> 100 yrs',
+    fireYearsUnit: 'yrs',
   },
 };
 
@@ -739,6 +767,17 @@ function applyLocalization() {
     btnSaveGoalEditor: t.btnSaveGoal,
     btnCloseGoalEditor: t.btnCloseGoalEditor,
     lblGoalEditorTitle: t.lblGoalEditorTitleAdd,
+    'lbl-fire-title': t.fireTitle,
+    'lbl-fire-real-terms': t.fireRealTerms,
+    'lbl-fire-expenses': t.fireExpenses,
+    'lbl-fire-save': t.fireSave,
+    'lbl-fire-return': t.fireReturn,
+    'lbl-fire-inflation': t.fireInflation,
+    'lbl-fire-swr': t.fireSwr,
+    'lbl-fire-target': t.fireTarget,
+    'lbl-fire-years': t.fireYears,
+    'lbl-fire-progress': t.fireProgress,
+    'lbl-fire-lean': t.fireLean,
   };
 
   const selEdu = document.getElementById('selEduTrack');
@@ -4179,7 +4218,7 @@ const DASHBOARD_VIEWS = {
     'panelQuickLinks',
   ],
   goals: ['panelGoals', 'panelInsuranceAdequacy', 'panelChildEducationPlanner'],
-  simulators: ['panelRetirementThreeBuckets', 'panelInflationDeflator'],
+  simulators: ['panelRetirementThreeBuckets', 'panelInflationDeflator', 'panelFireCalculator'],
   history: ['panelGrowthTrends', 'panelHistory'],
   all: null,
 };
@@ -4436,6 +4475,102 @@ function resetDashboardLayout() {
 }
 window.resetDashboardLayout = resetDashboardLayout;
 
+const FIRE_STORAGE_KEY = 'moneySuperapp.fire.v1';
+
+function loadFireState() {
+  const defaults = {
+    monthlyExpenses: 35000,
+    monthlySavings: 15000,
+    expectedReturnPct: 7,
+    inflationPct: 3,
+    swrPct: 4,
+    useRealTerms: true,
+  };
+  try {
+    const raw = localStorage.getItem(FIRE_STORAGE_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? { ...defaults, ...parsed } : defaults;
+  } catch (_e) {
+    return defaults;
+  }
+}
+
+function hydrateFireInputs() {
+  const state = loadFireState();
+  const expEl = document.getElementById('inpFireExpenses');
+  const savEl = document.getElementById('inpFireMonthlySave');
+  const retEl = document.getElementById('inpFireReturn');
+  const infEl = document.getElementById('inpFireInflation');
+  const swrEl = document.getElementById('inpFireSwr');
+  const realEl = document.getElementById('chkFireRealTerms');
+  if (expEl) expEl.value = state.monthlyExpenses;
+  if (savEl) savEl.value = state.monthlySavings;
+  if (retEl) retEl.value = state.expectedReturnPct;
+  if (infEl) infEl.value = state.inflationPct;
+  if (swrEl) swrEl.value = state.swrPct;
+  if (realEl) realEl.checked = state.useRealTerms !== false;
+}
+
+function updateFirePlanner() {
+  const panel = document.getElementById('panelFireCalculator');
+  if (!panel) return null;
+  const fireFn = window.MoneyApp?.FIRE?.calculateFireMetrics;
+  if (typeof fireFn !== 'function') return null;
+
+  const monthlyExpenses = Math.max(0, Number(document.getElementById('inpFireExpenses')?.value) || 0);
+  const monthlySavings = Math.max(0, Number(document.getElementById('inpFireMonthlySave')?.value) || 0);
+  const expectedReturnPct = Number(document.getElementById('inpFireReturn')?.value);
+  const inflationPct = Number(document.getElementById('inpFireInflation')?.value);
+  const swrPct = Number(document.getElementById('inpFireSwr')?.value);
+  const useRealTerms = document.getElementById('chkFireRealTerms')?.checked !== false;
+
+  const state = {
+    monthlyExpenses,
+    monthlySavings,
+    expectedReturnPct: Number.isFinite(expectedReturnPct) ? expectedReturnPct : 7,
+    inflationPct: Number.isFinite(inflationPct) ? inflationPct : 3,
+    swrPct: Number.isFinite(swrPct) ? swrPct : 4,
+    useRealTerms,
+  };
+  try {
+    localStorage.setItem(FIRE_STORAGE_KEY, JSON.stringify(state));
+  } catch (_e) {}
+
+  let currentPortfolio = 0;
+  try {
+    const profile = typeof gatherFinancialProfile === 'function' ? gatherFinancialProfile() : null;
+    currentPortfolio = Math.max(0, (profile?.portfolioVal || 0) + (profile?.goldVal || 0));
+  } catch (_e) {}
+
+  const metrics = fireFn({ currentPortfolio, ...state });
+  const t = translations[LANG] || translations.th;
+  const numEl = document.getElementById('valFireNumber');
+  const yrsEl = document.getElementById('valFireYears');
+  const progEl = document.getElementById('valFireProgress');
+  const leanEl = document.getElementById('valFireLean');
+  const fatEl = document.getElementById('valFireFat');
+
+  if (numEl) numEl.textContent = `${formatMoney(metrics.fireNumber)} ${unit}`;
+  if (yrsEl) {
+    yrsEl.textContent =
+      metrics.yearsToFire === 0
+        ? t.fireReached
+        : metrics.yearsToFire === null
+          ? t.fireUnreachable
+          : `${metrics.yearsToFire} ${t.fireYearsUnit}`;
+  }
+  if (progEl) progEl.textContent = `${metrics.progressPct.toFixed(1)}%`;
+  if (leanEl) leanEl.textContent = formatMoney(metrics.leanFireNumber);
+  if (fatEl) fatEl.textContent = formatMoney(metrics.fatFireNumber);
+  return metrics;
+}
+window.updateFirePlanner = updateFirePlanner;
+
+try {
+  hydrateFireInputs();
+} catch (_e) {}
+
 function refreshDashboard() {
   applyLocalization();
   renderDashboardKPIs();
@@ -4444,6 +4579,7 @@ function refreshDashboard() {
   updateInsuranceAdequacy();
   updateThreeBucketsCalculator();
   updateChildEducationPlanner();
+  updateFirePlanner();
   renderExecutiveDossier();
   renderSnapshotsTable();
   renderChart();
