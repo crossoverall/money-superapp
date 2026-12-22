@@ -175,12 +175,22 @@ describe('Bilingual Parity & Localization Regression Suite', () => {
         cdpWs.addEventListener('error', reject);
       });
 
-      // Pre-seed localStorage moneySuperapp.lang = 'en'
+      // Pre-seed localStorage moneySuperapp.lang = 'en' after origin commits
       await sendCdp('Page.navigate', { url: `http://127.0.0.1:${serverPort}/index.html` });
-      await new Promise((r) => setTimeout(r, 600));
-      await sendCdp('Runtime.evaluate', {
-        expression: `localStorage.setItem('moneySuperapp.lang', 'en');`,
-      });
+      for (let attempt = 0; attempt < 40; attempt++) {
+        try {
+          const ok = await sendCdp('Runtime.evaluate', {
+            returnByValue: true,
+            expression: `(() => {
+              if (!location.href.startsWith('http://127.0.0.1:${serverPort}')) return false;
+              localStorage.setItem('moneySuperapp.lang', 'en');
+              return localStorage.getItem('moneySuperapp.lang') === 'en';
+            })()`,
+          });
+          if (ok?.result?.value === true) break;
+        } catch (_e) {}
+        await new Promise((r) => setTimeout(r, 100));
+      }
     });
 
     after(async () => {
@@ -206,20 +216,34 @@ describe('Bilingual Parity & Localization Regression Suite', () => {
           return;
         }
 
-        // Navigate to the target page
-        await sendCdp('Page.navigate', { url: `http://127.0.0.1:${serverPort}/${page}` });
+        // Navigate to the target page with cache-busting query to force a full document load
+        await sendCdp('Page.navigate', { url: `http://127.0.0.1:${serverPort}/${page}?parity=${Date.now()}` });
         await new Promise((r) => setTimeout(r, 700));
 
-        // Ensure language is set to 'en'
+        // Ensure language is set to 'en' and hydrated in DOM
         await sendCdp('Runtime.evaluate', {
           expression: `
-            if (localStorage.getItem('moneySuperapp.lang') !== 'en') {
+            if (localStorage.getItem('moneySuperapp.lang') !== 'en' || document.documentElement.lang !== 'en') {
               localStorage.setItem('moneySuperapp.lang', 'en');
               location.reload();
             }
           `,
         });
-        await new Promise((r) => setTimeout(r, 500));
+        await new Promise((r) => setTimeout(r, 400));
+        for (let attempt = 0; attempt < 40; attempt++) {
+          try {
+            const ready = await sendCdp('Runtime.evaluate', {
+              returnByValue: true,
+              expression:
+                "document.readyState === 'complete' && document.documentElement.lang === 'en' && Boolean(document.body) && (!document.querySelector('.lang-toggle') || Boolean(document.querySelector('.lang-toggle button[data-lang=\"en\"].active')))",
+            });
+            if (ready.result?.value) break;
+          } catch (_e) {
+            // Transient error while the reloaded page commits its context
+          }
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        await new Promise((r) => setTimeout(r, 200));
 
         // Expand all foldable cards if universal toolbar exists
         await sendCdp('Runtime.evaluate', {

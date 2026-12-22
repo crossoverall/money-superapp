@@ -39,8 +39,65 @@
     }
   }
 
+  /**
+   * Origin-locked cross-frame messaging helper (Track 3 — v2.8.2).
+   * Uses strict `window.location.origin` on http(s): and falls back to '*' only on file:// / null origin.
+   */
+  const EventBus = {
+    getTargetOrigin: () => {
+      if (typeof window !== 'undefined' && window.location) {
+        const proto = window.location.protocol;
+        const origin = window.location.origin;
+        if ((proto === 'http:' || proto === 'https:') && origin && origin !== 'null') {
+          return origin;
+        }
+      }
+      return '*';
+    },
+    isTrustedOrigin: (origin) => {
+      const expected = EventBus.getTargetOrigin();
+      if (expected === '*') return true;
+      return origin === expected;
+    },
+    postToParent: (payload) => {
+      try {
+        if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
+          window.parent.postMessage(payload, EventBus.getTargetOrigin());
+          return true;
+        }
+      } catch (_err) {}
+      return false;
+    },
+    postToFrame: (iframeOrWin, payload) => {
+      try {
+        const targetWin = iframeOrWin?.contentWindow || iframeOrWin;
+        if (targetWin && typeof targetWin.postMessage === 'function') {
+          targetWin.postMessage(payload, EventBus.getTargetOrigin());
+          return true;
+        }
+      } catch (_err) {}
+      return false;
+    },
+    onMessage: (handler) => {
+      if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') {
+        return () => {};
+      }
+      const wrapped = (e) => {
+        if (!EventBus.isTrustedOrigin(e?.origin)) return;
+        handler(e);
+      };
+      window.addEventListener('message', wrapped);
+      return () => {
+        if (typeof window.removeEventListener === 'function') {
+          window.removeEventListener('message', wrapped);
+        }
+      };
+    },
+  };
+
   if (typeof window !== 'undefined') {
     window.addEventListener('message', (e) => {
+      if (!EventBus.isTrustedOrigin(e?.origin)) return;
       if (e.data && e.data.type === 'THEME_CHANGE' && e.data.theme) {
         THEME = e.data.theme;
         try {
@@ -168,9 +225,7 @@
       window.addEventListener('keydown', (e) => {
         if (e.altKey && e.key >= '1' && e.key <= '7') {
           try {
-            if (window.parent && window.parent !== window) {
-              window.parent.postMessage({ action: 'shortcutKey', key: e.key }, '*');
-            }
+            EventBus.postToParent({ action: 'shortcutKey', key: e.key });
           } catch (_err) {}
         }
       });
@@ -337,9 +392,7 @@
         });
         if (swipe) {
           try {
-            if (window.parent && window.parent !== window) {
-              window.parent.postMessage({ action: 'swipeTab', direction: swipe.direction }, '*');
-            }
+            EventBus.postToParent({ action: 'swipeTab', direction: swipe.direction });
           } catch (_err) {}
         }
       },
@@ -1751,19 +1804,11 @@
   initTouchSwipeNavigation();
 
   function requestAppBadgeUpdate(count) {
-    try {
-      if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
-        window.parent.postMessage({ action: 'updateBadge', count: count }, '*');
-      }
-    } catch (_e) {}
+    EventBus.postToParent({ action: 'updateBadge', count: count });
   }
 
   function requestAppBadgeClear() {
-    try {
-      if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
-        window.parent.postMessage({ action: 'clearBadge' }, '*');
-      }
-    } catch (_e) {}
+    EventBus.postToParent({ action: 'clearBadge' });
   }
 
   function announce(message, priority = 'polite') {
@@ -2642,6 +2687,7 @@
     Tooltip: Tooltip,
     initGuidanceAndSkipLink: initGuidanceAndSkipLink,
     loadEngine: loadEngine,
+    EventBus: EventBus,
   });
 
   // Expose on global window object

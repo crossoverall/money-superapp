@@ -1800,11 +1800,10 @@ function bridgeInsurancePremiumToBudget() {
     );
   } catch (_e) {}
 
-  if (window.parent && window.parent !== window) {
-    window.parent.postMessage({ action: 'switchToTab', target: 'remaining-money' }, '*');
-  } else {
-    window.location.href = 'remaining-money.html';
+  if (window.MoneyApp?.EventBus?.postToParent({ action: 'switchToTab', target: 'remaining-money' })) {
+    return;
   }
+  window.location.href = 'remaining-money.html';
 }
 window.bridgeInsurancePremiumToBudget = bridgeInsurancePremiumToBudget;
 
@@ -3668,18 +3667,13 @@ function initSavingsGoalsBridge() {
 }
 
 function jumpToTab(tabId) {
-  try {
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({ action: 'switchToTab', target: tabId }, '*');
-    } else if (typeof window.switchToTab === 'function') {
-      window.switchToTab(tabId);
-    } else {
-      window.location.href = `${tabId}.html`;
-    }
-  } catch (_e) {
-    try {
-      window.parent.postMessage({ action: 'switchToTab', target: tabId }, '*');
-    } catch (_err) {}
+  if (window.MoneyApp?.EventBus?.postToParent({ action: 'switchToTab', target: tabId })) {
+    return;
+  }
+  if (typeof window.switchToTab === 'function') {
+    window.switchToTab(tabId);
+  } else {
+    window.location.href = `${tabId}.html`;
   }
 }
 window.jumpToTab = jumpToTab;
@@ -4013,6 +4007,16 @@ function renderSnapshotsTable() {
   [...snapshots].reverse().forEach((s) => {
     const tr = document.createElement('div');
     tr.className = 'history-row';
+    const safeDeleteTitle =
+      typeof window !== 'undefined' && typeof window.MoneyApp?.escapeHtml === 'function'
+        ? window.MoneyApp.escapeHtml(t.deleteTitle || '')
+        : typeof escapeHtml === 'function'
+          ? escapeHtml(t.deleteTitle || '')
+          : String(t.deleteTitle || '')
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;');
     tr.innerHTML = `
                 <div class="date-badge"></div>
                 <div class="h-stats">
@@ -4024,7 +4028,7 @@ function renderSnapshotsTable() {
                 <div class="h-side">
                     <span style="font-size:14px; font-weight:700; color:var(--ink);">${parseFloat(s.savingsRate) || 0}%</span>
                     <span style="font-size:10px; color:var(--ink-dim); font-weight:400;">${formatMoney(s.savings || 0)}/${LANG === 'en' ? 'mo' : 'ด'}</span>
-                    <button class="h-del" title="${t.deleteTitle}">&times;</button>
+                    <button class="h-del" title="${safeDeleteTitle}">&times;</button>
                 </div>
             `;
     const dateBadge = tr.querySelector('.date-badge');

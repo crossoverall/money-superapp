@@ -699,11 +699,15 @@ function applyLang(lang) {
       frame.contentDocument.documentElement.lang = lang;
     }
   } catch (_e) {}
-  try {
-    if (frame?.contentWindow) {
-      frame.contentWindow.postMessage({ type: 'LANG_CHANGE', lang: lang }, '*');
-    }
-  } catch (_e) {}
+  if (window.MoneyApp?.EventBus) {
+    window.MoneyApp.EventBus.postToFrame(frame, { type: 'LANG_CHANGE', lang: lang });
+  } else {
+    try {
+      if (frame?.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'LANG_CHANGE', lang: lang }, window.location.origin);
+      }
+    } catch (_e) {}
+  }
 }
 
 // --- Google Drive Cloud Sync Integration ---
@@ -1607,16 +1611,27 @@ function updateProfileUI(currentLang) {
     }
 
     // Topbar Dropdown Menu
+    const esc =
+      window.MoneyApp?.escapeHtml ||
+      ((s) =>
+        String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;'));
     const dropdownMenu = document.getElementById('profileDropdownMenu');
     if (dropdownMenu) {
       let html = '';
       for (const p of profiles) {
         const isActive = p.id === activeProfile.id;
-        const displayName = lang === 'th' ? p.nameTh || p.name : p.name;
+        const displayName = esc(lang === 'th' ? p.nameTh || p.name : p.name);
+        const safeId = esc(p.id);
+        const safeIcon = esc(p.icon || '📁');
         html += `
-          <button class="profile-menu-item ${isActive ? 'active' : ''}" onclick="switchAppProfile('${p.id}')" role="menuitem">
+          <button class="profile-menu-item ${isActive ? 'active' : ''}" onclick="switchAppProfile('${safeId}')" role="menuitem">
             <span class="profile-item-meta">
-              <span>${p.icon || '📁'}</span>
+              <span>${safeIcon}</span>
               <span>${displayName}</span>
             </span>
             ${isActive ? '<span style="font-size:12px; font-weight:700;">✓</span>' : ''}
@@ -1683,26 +1698,40 @@ function updateProfileSettingsUI(currentLang) {
   const profiles = partition.listProfiles();
   const activeProfile = partition.getActiveProfile();
 
+  const escProf =
+    window.MoneyApp?.escapeHtml ||
+    ((s) =>
+      String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;'));
+
   let html = '';
   for (const p of profiles) {
     const isActive = p.id === activeProfile.id;
     const displayName = lang === 'th' ? p.nameTh || p.name : p.name;
     const desc = lang === 'th' ? p.descriptionTh || p.description || '' : p.description || '';
     const metrics = partition.getProfileMetrics(p.id);
+    const safeProfId = escProf(p.id);
+    const safeProfIcon = escProf(p.icon || '📁');
+    const safeProfName = escProf(displayName);
+    const safeProfDesc = escProf(desc);
 
     html += `
       <div style="background: var(--bg); border: 1px solid ${isActive ? 'var(--core)' : 'var(--line)'}; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="font-size: 18px; line-height: 1;">${p.icon || '📁'}</span>
+            <span style="font-size: 18px; line-height: 1;">${safeProfIcon}</span>
             <div>
               <div style="font-weight: 700; font-size: 13px; color: var(--ink); display: flex; align-items: center; gap: 6px;">
-                <span>${displayName}</span>
+                <span>${safeProfName}</span>
                 ${p.isDefault ? `<span style="font-size: 10px; padding: 1px 6px; border-radius: 999px; background: var(--panel-2); color: var(--ink-dim);">${t.profileDefaultBadge || 'Default'}</span>` : ''}
                 ${isActive ? `<span style="font-size: 10px; padding: 1px 6px; border-radius: 999px; background: var(--core-dim); color: var(--ok); font-weight: 700;">${t.profileActiveBadge || 'Active'}</span>` : ''}
               </div>
               <div style="font-size: 11px; color: var(--ink-dim); margin-top: 1px;">
-                ${desc ? `<span>${desc} • </span>` : ''}<span>${metrics.keyCount} ${t.profileItemKeys || 'records'} (${metrics.formattedSize})</span>
+                ${safeProfDesc ? `<span>${safeProfDesc} • </span>` : ''}<span>${metrics.keyCount} ${t.profileItemKeys || 'records'} (${metrics.formattedSize})</span>
               </div>
             </div>
           </div>
@@ -1710,19 +1739,19 @@ function updateProfileSettingsUI(currentLang) {
             ${
               !isActive
                 ? `
-              <button onclick="switchAppProfile('${p.id}')" style="background: var(--core); color: #fff; border: none; padding: 4px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer;">
+              <button onclick="switchAppProfile('${safeProfId}')" style="background: var(--core); color: #fff; border: none; padding: 4px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer;">
                 ${t.btnProfileSwitch || 'Switch'}
               </button>
             `
                 : ''
             }
-            <button onclick="cloneAppProfile('${p.id}')" title="${t.btnProfileClone || 'Clone'}" style="background: none; border: 1px solid var(--line); color: var(--ink-dim); padding: 4px 8px; border-radius: 5px; font-size: 11px; cursor: pointer;">
+            <button onclick="cloneAppProfile('${safeProfId}')" title="${t.btnProfileClone || 'Clone'}" style="background: none; border: 1px solid var(--line); color: var(--ink-dim); padding: 4px 8px; border-radius: 5px; font-size: 11px; cursor: pointer;">
               ${t.btnProfileClone || 'Clone'}
             </button>
             ${
               !p.isDefault && !isActive
                 ? `
-              <button onclick="deleteAppProfile('${p.id}')" title="${t.btnProfileDelete || 'Delete'}" style="background: none; border: 1px solid rgba(239, 68, 68, 0.4); color: #ef4444; padding: 4px 7px; border-radius: 5px; font-size: 11px; cursor: pointer;">
+              <button onclick="deleteAppProfile('${safeProfId}')" title="${t.btnProfileDelete || 'Delete'}" style="background: none; border: 1px solid rgba(239, 68, 68, 0.4); color: #ef4444; padding: 4px 7px; border-radius: 5px; font-size: 11px; cursor: pointer;">
                 ${t.btnProfileDelete || 'Delete'}
               </button>
             `
@@ -1910,6 +1939,15 @@ function renderRollingSnapshotsUI() {
   const btnRestoreText = translations[lang]?.btnRestoreSnapshot || 'Restore';
   const btnDeleteText = translations[lang]?.btnDeleteSnapshot || 'Delete';
 
+  const escSnap =
+    window.MoneyApp?.escapeHtml ||
+    ((s) =>
+      String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;'));
   let html = '';
   snapshots.forEach((snap) => {
     const formattedDate = snap.timestamp
@@ -1920,20 +1958,22 @@ function renderRollingSnapshotsUI() {
           minute: '2-digit',
         })
       : snap.id;
-    const label = snap.label || formattedDate;
+    const label = escSnap(snap.label || formattedDate);
+    const safeSnapId = escSnap(snap.id);
+    const safeDate = escSnap(formattedDate);
     const itemsCount = `${snap.keyCount ?? 0} ${lang === 'en' ? 'items' : 'รายการ'}`;
 
     html += `
       <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg); border: 1px solid var(--line); padding: 6px 8px; border-radius: 6px;">
         <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 65%;">
           <div style="font-weight: 600; color: var(--ink); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis;">${label}</div>
-          <div style="color: var(--ink-dim); font-size: 10px;">${formattedDate} • ${itemsCount}</div>
+          <div style="color: var(--ink-dim); font-size: 10px;">${safeDate} • ${itemsCount}</div>
         </div>
         <div style="display: flex; gap: 4px; flex-shrink: 0;">
-          <button onclick="restoreRollingSnapshot('${snap.id}')" style="background: var(--blue-dim); border: 1px solid var(--blue); color: var(--blue); padding: 3px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;">
+          <button onclick="restoreRollingSnapshot('${safeSnapId}')" style="background: var(--blue-dim); border: 1px solid var(--blue); color: var(--blue); padding: 3px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;">
             ${btnRestoreText}
           </button>
-          <button onclick="deleteRollingSnapshot('${snap.id}')" style="background: var(--danger-dim); border: 1px solid var(--danger); color: var(--danger); padding: 3px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;">
+          <button onclick="deleteRollingSnapshot('${safeSnapId}')" style="background: var(--danger-dim); border: 1px solid var(--danger); color: var(--danger); padding: 3px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;">
             ${btnDeleteText}
           </button>
         </div>
@@ -3292,11 +3332,15 @@ function applyTheme(theme) {
       frame.contentDocument.documentElement.dataset.theme = theme;
     }
   } catch (_e) {}
-  try {
-    if (frame?.contentWindow) {
-      frame.contentWindow.postMessage({ type: 'THEME_CHANGE', theme: theme }, '*');
-    }
-  } catch (_e) {}
+  if (window.MoneyApp?.EventBus) {
+    window.MoneyApp.EventBus.postToFrame(frame, { type: 'THEME_CHANGE', theme: theme });
+  } else {
+    try {
+      if (frame?.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'THEME_CHANGE', theme: theme }, window.location.origin);
+      }
+    } catch (_e) {}
+  }
 }
 function reloadFrame() {
   try {
@@ -3344,9 +3388,12 @@ if (frame) {
         frame.contentDocument.documentElement.dataset.theme = curTheme;
         frame.contentDocument.documentElement.lang = curLang;
       }
-      if (frame.contentWindow) {
-        frame.contentWindow.postMessage({ type: 'THEME_CHANGE', theme: curTheme }, '*');
-        frame.contentWindow.postMessage({ type: 'LANG_CHANGE', lang: curLang }, '*');
+      if (window.MoneyApp?.EventBus) {
+        window.MoneyApp.EventBus.postToFrame(frame, { type: 'THEME_CHANGE', theme: curTheme });
+        window.MoneyApp.EventBus.postToFrame(frame, { type: 'LANG_CHANGE', lang: curLang });
+      } else if (frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'THEME_CHANGE', theme: curTheme }, window.location.origin);
+        frame.contentWindow.postMessage({ type: 'LANG_CHANGE', lang: curLang }, window.location.origin);
       }
     } catch (_e) {}
   });
@@ -3436,6 +3483,7 @@ window.switchToTab = (target) => {
 };
 
 window.addEventListener('message', (e) => {
+  if (window.MoneyApp?.EventBus && !window.MoneyApp.EventBus.isTrustedOrigin(e?.origin)) return;
   if (e.source !== frame.contentWindow) return;
   if (e.data && e.data.action === 'switchToTab') {
     if (e.data.target) {
@@ -4505,11 +4553,15 @@ function initPullToRefresh() {
           } catch (_e) {}
         }
 
-        try {
-          if (frame?.contentWindow) {
-            frame.contentWindow.postMessage({ action: 'pullToRefreshSync' }, '*');
-          }
-        } catch (_e) {}
+        if (window.MoneyApp?.EventBus) {
+          window.MoneyApp.EventBus.postToFrame(frame, { action: 'pullToRefreshSync' });
+        } else {
+          try {
+            if (frame?.contentWindow) {
+              frame.contentWindow.postMessage({ action: 'pullToRefreshSync' }, window.location.origin);
+            }
+          } catch (_e) {}
+        }
 
         if (typeof window !== 'undefined') {
           window.dispatchEvent(new CustomEvent('moneySuperapp:refresh'));

@@ -27,7 +27,7 @@
 |---|---|---|---|---|
 | **Track 1** | `v2.8.0` | **P0** | Per-Tool Engine Script Pruning & `MoneyApp.loadEngine()` Lazy Loader | ✅ Shipped (`v2.8.0`) |
 | **Track 2** | `v2.8.1` | **P1** | Monolith UI Decomposition (`dashboard-export.js`, `shell-storage-health.js`) & CSS Dedup | ✅ Shipped (`v2.8.1`) |
-| **Track 3** | `v2.8.2` | **P1** | Security — Origin-Locked `MoneyApp.EventBus` & `.innerHTML` XSS Sanitization | ⏳ Queued |
+| **Track 3** | `v2.8.2` | **P1** | Security — Origin-Locked `MoneyApp.EventBus` & `.innerHTML` XSS Sanitization | ✅ Shipped (`v2.8.2`) |
 | **Track 4** | `v2.8.3` | **P2** | Performance — Unified `chart-core.js`, Async Worker Bridge & Windowed Amortization Table | ⏳ Queued |
 | **Track 5** | `v2.9.0` | **P2** | Financial Features v3.0 — FIRE Engine/UI, Tax Year 2025/2026 Selector & Schema v4 Migration | ⏳ Queued |
 | **Track 6** | `v2.9.1` | **P3** | Quality — 100% Engine `@typedef` JSDoc Coverage, `CONTRIBUTING.md` & Final Verification | ⏳ Queued |
@@ -63,10 +63,10 @@
 - [x] Add `tests/track2-modular-ui.test.mjs`.
 
 ### Track 3 — Security: Origin-Locked EventBus & `.innerHTML` Hardening (`v2.8.2`)
-- [ ] Add `MoneyApp.EventBus` (`getTargetOrigin`, `isTrustedOrigin`, `postToParent`, `postToFrame`, `onMessage`) in `js/shared.js`.
-- [ ] Migrate frame/parent `postMessage(..., '*')` calls in `js/shared.js` and `js/app-shell.js` (excluding ServiceWorker `MessageChannel`/`SKIP_WAITING`).
-- [ ] Escape user-controlled strings with `MoneyApp.escapeHtml` in `.innerHTML` sinks (`js/app-shell.js`, `js/dashboard.js`).
-- [ ] Add `tests/track3-security-eventbus.test.mjs`.
+- [x] Add `MoneyApp.EventBus` (`getTargetOrigin`, `isTrustedOrigin`, `postToParent`, `postToFrame`, `onMessage`) in `js/shared.js`.
+- [x] Migrate frame/parent `postMessage(..., '*')` calls in `js/shared.js`, `js/app-shell.js`, and `js/dashboard.js` (excluding ServiceWorker `MessageChannel`/`SKIP_WAITING` and Web Worker calls).
+- [x] Escape user-controlled strings with `MoneyApp.escapeHtml` in `.innerHTML` sinks (`js/app-shell.js`, `js/dashboard.js`, `js/ui/shell-storage-health.js`).
+- [x] Add `tests/track3-security-eventbus.test.mjs`.
 
 ### Track 4 — Performance: Unified Chart Core, Worker Bridge & Windowed Table (`v2.8.3`)
 - [ ] Create `js/engines/chart-core.js` (`MoneyApp.Chart`) with `@typedef` and register in `sw.js`.
