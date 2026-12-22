@@ -1453,15 +1453,15 @@ function runStorageHealthCheck(shouldNotify = false) {
         row.style.fontSize = '10px';
         row.style.padding = '3px 4px';
         row.style.borderRadius = '4px';
-        row.style.background = item.isCorrupted ? 'rgba(201,125,90,0.15)' : 'rgba(255,255,255,0.02)';
+        row.style.background = item.isCorrupted ? 'var(--danger-dim)' : 'var(--panel-2)';
         row.innerHTML = `
             <div style="display:flex; align-items:center; gap:6px; overflow:hidden;">
               <span>${item.isCorrupted ? '⚠️' : '📄'}</span>
-              <span style="font-family:monospace; color:${item.isCorrupted ? '#C97D5A' : '#EAF2EE'}; font-weight:${item.isCorrupted ? '700' : '400'}; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;" title="${item.key}">${item.key}</span>
+              <span style="font-family:monospace; color:${item.isCorrupted ? 'var(--danger)' : 'var(--ink)'}; font-weight:${item.isCorrupted ? '700' : '400'}; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;" title="${item.key}">${item.key}</span>
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-              <span style="color:#8FA69C;">${(item.sizeBytes / 1024).toFixed(1)} KB</span>
-              <span style="color:${item.isCorrupted ? '#C97D5A' : '#4FA894'}; font-weight:700;">${item.isCorrupted ? (isEN ? 'Corrupted' : 'เสียหาย') : 'OK'}</span>
+              <span style="color:var(--ink-dim);">${(item.sizeBytes / 1024).toFixed(1)} KB</span>
+              <span style="color:${item.isCorrupted ? 'var(--danger)' : 'var(--ok)'}; font-weight:700;">${item.isCorrupted ? (isEN ? 'Corrupted' : 'เสียหาย') : 'OK'}</span>
             </div>
           `;
         listEl.appendChild(row);
@@ -1889,17 +1889,17 @@ function updateProfileSettingsUI(currentLang) {
     const metrics = partition.getProfileMetrics(p.id);
 
     html += `
-      <div style="background: rgba(255,255,255,0.03); border: 1px solid ${isActive ? 'var(--core, #2F8B76)' : '#24352C'}; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;">
+      <div style="background: var(--bg); border: 1px solid ${isActive ? 'var(--core)' : 'var(--line)'}; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="font-size: 18px; line-height: 1;">${p.icon || '📁'}</span>
             <div>
-              <div style="font-weight: 700; font-size: 13px; color: #EAF2EE; display: flex; align-items: center; gap: 6px;">
+              <div style="font-weight: 700; font-size: 13px; color: var(--ink); display: flex; align-items: center; gap: 6px;">
                 <span>${displayName}</span>
-                ${p.isDefault ? `<span style="font-size: 10px; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #8FA69C;">${t.profileDefaultBadge || 'Default'}</span>` : ''}
-                ${isActive ? `<span style="font-size: 10px; padding: 1px 6px; border-radius: 999px; background: rgba(47, 139, 118, 0.25); color: #4FA894; font-weight: 700;">${t.profileActiveBadge || 'Active'}</span>` : ''}
+                ${p.isDefault ? `<span style="font-size: 10px; padding: 1px 6px; border-radius: 999px; background: var(--panel-2); color: var(--ink-dim);">${t.profileDefaultBadge || 'Default'}</span>` : ''}
+                ${isActive ? `<span style="font-size: 10px; padding: 1px 6px; border-radius: 999px; background: var(--core-dim); color: var(--ok); font-weight: 700;">${t.profileActiveBadge || 'Active'}</span>` : ''}
               </div>
-              <div style="font-size: 11px; color: #8FA69C; margin-top: 1px;">
+              <div style="font-size: 11px; color: var(--ink-dim); margin-top: 1px;">
                 ${desc ? `<span>${desc} • </span>` : ''}<span>${metrics.keyCount} ${t.profileItemKeys || 'records'} (${metrics.formattedSize})</span>
               </div>
             </div>
@@ -1908,13 +1908,13 @@ function updateProfileSettingsUI(currentLang) {
             ${
               !isActive
                 ? `
-              <button onclick="switchAppProfile('${p.id}')" style="background: var(--core, #2F8B76); color: #fff; border: none; padding: 4px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer;">
+              <button onclick="switchAppProfile('${p.id}')" style="background: var(--core); color: #fff; border: none; padding: 4px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer;">
                 ${t.btnProfileSwitch || 'Switch'}
               </button>
             `
                 : ''
             }
-            <button onclick="cloneAppProfile('${p.id}')" title="${t.btnProfileClone || 'Clone'}" style="background: none; border: 1px solid #24352C; color: #8FA69C; padding: 4px 8px; border-radius: 5px; font-size: 11px; cursor: pointer;">
+            <button onclick="cloneAppProfile('${p.id}')" title="${t.btnProfileClone || 'Clone'}" style="background: none; border: 1px solid var(--line); color: var(--ink-dim); padding: 4px 8px; border-radius: 5px; font-size: 11px; cursor: pointer;">
               ${t.btnProfileClone || 'Clone'}
             </button>
             ${
@@ -2100,7 +2100,7 @@ function renderRollingSnapshotsUI() {
 
   if (!snapshots || snapshots.length === 0) {
     const emptyMsg = translations[lang]?.noSnapshotsFound || 'No snapshots recorded yet';
-    container.innerHTML = `<div style="color: #8FA69C; font-style: italic; text-align: center; padding: 6px 0;" id="lbl-no-snapshots">${emptyMsg}</div>`;
+    container.innerHTML = `<div style="color: var(--ink-dim); font-style: italic; text-align: center; padding: 6px 0;" id="lbl-no-snapshots">${emptyMsg}</div>`;
     return;
   }
 
@@ -2121,16 +2121,16 @@ function renderRollingSnapshotsUI() {
     const itemsCount = `${snap.keyCount ?? 0} ${lang === 'en' ? 'items' : 'รายการ'}`;
 
     html += `
-      <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); border: 1px solid #24352C; padding: 6px 8px; border-radius: 6px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg); border: 1px solid var(--line); padding: 6px 8px; border-radius: 6px;">
         <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 65%;">
-          <div style="font-weight: 600; color: #EAF2EE; font-size: 11.5px; overflow: hidden; text-overflow: ellipsis;">${label}</div>
-          <div style="color: #8FA69C; font-size: 10px;">${formattedDate} • ${itemsCount}</div>
+          <div style="font-weight: 600; color: var(--ink); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis;">${label}</div>
+          <div style="color: var(--ink-dim); font-size: 10px;">${formattedDate} • ${itemsCount}</div>
         </div>
         <div style="display: flex; gap: 4px; flex-shrink: 0;">
-          <button onclick="restoreRollingSnapshot('${snap.id}')" style="background: rgba(37, 99, 235, 0.2); border: 1px solid #2563eb; color: #93c5fd; padding: 3px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;">
+          <button onclick="restoreRollingSnapshot('${snap.id}')" style="background: var(--blue-dim); border: 1px solid var(--blue); color: var(--blue); padding: 3px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;">
             ${btnRestoreText}
           </button>
-          <button onclick="deleteRollingSnapshot('${snap.id}')" style="background: rgba(201, 125, 90, 0.15); border: 1px solid #C97D5A; color: #E09F7D; padding: 3px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;">
+          <button onclick="deleteRollingSnapshot('${snap.id}')" style="background: var(--danger-dim); border: 1px solid var(--danger); color: var(--danger); padding: 3px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;">
             ${btnDeleteText}
           </button>
         </div>
@@ -2267,13 +2267,13 @@ function selectOnboardingArchetype(type, announce = true) {
     const isSelected = k === archetype;
     btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
     if (isSelected) {
-      btn.style.background = 'rgba(47, 139, 118, 0.15)';
-      btn.style.borderColor = '#2F8B76';
-      if (titleEl) titleEl.style.color = '#4FA894';
+      btn.style.background = 'var(--core-dim)';
+      btn.style.borderColor = 'var(--core)';
+      if (titleEl) titleEl.style.color = 'var(--ok)';
     } else {
-      btn.style.background = '#0E1512';
-      btn.style.borderColor = '#24352C';
-      if (titleEl) titleEl.style.color = '#EAF2EE';
+      btn.style.background = 'var(--panel-2)';
+      btn.style.borderColor = 'var(--line)';
+      if (titleEl) titleEl.style.color = 'var(--ink)';
     }
   });
 
@@ -2289,11 +2289,11 @@ function selectOnboardingArchetype(type, announce = true) {
     const card = document.getElementById(id);
     if (!card) return;
     if (id === activeCfg.stepId) {
-      card.style.background = 'rgba(47, 139, 118, 0.1)';
-      card.style.borderColor = '#2F8B76';
+      card.style.background = 'var(--core-dim)';
+      card.style.borderColor = 'var(--core)';
     } else {
-      card.style.background = '#0E1512';
-      card.style.borderColor = '#24352C';
+      card.style.background = 'var(--panel-2)';
+      card.style.borderColor = 'var(--line)';
     }
   });
 
@@ -2666,8 +2666,8 @@ async function initQrCamera() {
   }
   qrTorchEnabled = false;
   if (btnTorch) {
-    btnTorch.style.background = '#1e293b';
-    btnTorch.style.color = '#e2e8f0';
+    btnTorch.style.background = 'var(--panel-2)';
+    btnTorch.style.color = 'var(--ink)';
   }
 
   if (
@@ -2737,8 +2737,8 @@ function closeQrImportModal() {
   const btnTorch = document.getElementById('btn-qr-torch');
   if (btnTorch) {
     btnTorch.style.display = 'none';
-    btnTorch.style.background = '#1e293b';
-    btnTorch.style.color = '#e2e8f0';
+    btnTorch.style.background = 'var(--panel-2)';
+    btnTorch.style.color = 'var(--ink)';
   }
   const btnSwitch = document.getElementById('btn-qr-switch-camera');
   if (btnSwitch) btnSwitch.style.display = 'none';
@@ -2762,8 +2762,8 @@ async function toggleQrCameraTorch() {
     });
     const btnTorch = document.getElementById('btn-qr-torch');
     if (btnTorch) {
-      btnTorch.style.background = qrTorchEnabled ? '#f59e0b' : '#1e293b';
-      btnTorch.style.color = qrTorchEnabled ? '#000000' : '#e2e8f0';
+      btnTorch.style.background = qrTorchEnabled ? '#f59e0b' : 'var(--panel-2)';
+      btnTorch.style.color = qrTorchEnabled ? '#000000' : 'var(--ink)';
     }
   } catch (_e) {}
 }
@@ -3931,7 +3931,7 @@ function renderCommandPaletteResults() {
 
   if (paletteFilteredItems.length === 0) {
     container.innerHTML = `
-      <div style="padding:24px 16px; text-align:center; color:#94a3b8; font-size:13px;">
+      <div style="padding:24px 16px; text-align:center; color:var(--ink-dim); font-size:13px;">
         ${lang === 'en' ? 'No matching commands or tools found' : 'ไม่พบคำสั่งหรือเครื่องมือที่ตรงกัน'}
       </div>
     `;
@@ -3945,7 +3945,7 @@ function renderCommandPaletteResults() {
     const desc = lang === 'en' ? item.descEn : item.descTh;
     const category = lang === 'en' ? item.categoryEn : item.categoryTh;
     const bgStyle = isSelected
-      ? 'background:rgba(59, 130, 246, 0.18); border-color:#3b82f6;'
+      ? 'background:var(--blue-dim); border-color:var(--blue);'
       : 'background:transparent; border-color:transparent;';
 
     html += `
@@ -3953,14 +3953,14 @@ function renderCommandPaletteResults() {
            style="display:flex; justify-content:space-between; align-items:center; padding:9px 12px; margin-bottom:4px; border-radius:8px; border:1px solid; ${bgStyle} cursor:pointer; transition:all 0.12s ease;"
            onmouseenter="paletteSelectedIndex=${idx}; renderCommandPaletteResults();">
         <div style="display:flex; flex-direction:column; gap:2px; text-align:left; overflow:hidden;">
-          <div style="font-size:13px; font-weight:600; color:${isSelected ? '#60a5fa' : '#f1f5f9'}; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">
+          <div style="font-size:13px; font-weight:600; color:${isSelected ? 'var(--blue)' : 'var(--ink)'}; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">
             ${title}
           </div>
-          <div style="font-size:11px; color:#94a3b8; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">
+          <div style="font-size:11px; color:var(--ink-dim); white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">
             ${desc}
           </div>
         </div>
-        <div style="font-size:10px; color:#cbd5e1; background:rgba(255,255,255,0.08); padding:2px 6px; border-radius:4px; white-space:nowrap; margin-left:8px;">
+        <div style="font-size:10px; color:var(--ink-dim); background:var(--panel-2); padding:2px 6px; border-radius:4px; white-space:nowrap; margin-left:8px;">
           ${category}
         </div>
       </div>

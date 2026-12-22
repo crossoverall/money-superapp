@@ -3465,7 +3465,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.strictEqual(runtime.getTargetTab(), 'months-slips');
       assert.strictEqual(elements['btn-archetype-salaried']['aria-selected'], 'true');
       assert.strictEqual(elements['btn-archetype-freelance']['aria-selected'], 'false');
-      assert.strictEqual(elements['onboarding-step-1'].style.borderColor, '#2F8B76');
+      assert.strictEqual(elements['onboarding-step-1'].style.borderColor, 'var(--core)');
       assert.strictEqual(elements['lbl-btn-get-started'].textContent, '🚀 เริ่มต้นด้วยเส้นทางพนักงานประจำ');
       assert.strictEqual(announcements[announcements.length - 1], 'เลือกแนวทางการเงิน: พนักงานประจำ');
 
@@ -3475,7 +3475,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.strictEqual(runtime.getTargetTab(), 'remaining-money');
       assert.strictEqual(elements['btn-archetype-freelance']['aria-selected'], 'true');
       assert.strictEqual(elements['btn-archetype-salaried']['aria-selected'], 'false');
-      assert.strictEqual(elements['onboarding-step-2'].style.borderColor, '#2F8B76');
+      assert.strictEqual(elements['onboarding-step-2'].style.borderColor, 'var(--core)');
       assert.strictEqual(elements['lbl-btn-get-started'].textContent, '🚀 เริ่มต้นด้วยเส้นทางฟรีแลนซ์ / ธุรกิจ');
       assert.strictEqual(announcements[announcements.length - 1], 'เลือกแนวทางการเงิน: ฟรีแลนซ์ / ธุรกิจ');
 
@@ -3486,7 +3486,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.strictEqual(runtime.getTargetTab(), 'rebalance');
       assert.strictEqual(elements['btn-archetype-investor']['aria-selected'], 'true');
       assert.strictEqual(elements['btn-archetype-freelance']['aria-selected'], 'false');
-      assert.strictEqual(elements['onboarding-step-3'].style.borderColor, '#2F8B76');
+      assert.strictEqual(elements['onboarding-step-3'].style.borderColor, 'var(--core)');
       assert.strictEqual(elements['lbl-btn-get-started'].textContent, '🚀 Start with Investor / Debt-Free');
       assert.strictEqual(announcements[announcements.length - 1], 'Selected focus: Investor / Debt-Free');
 

@@ -34,6 +34,7 @@
   --input-border: #DCE4E0;
 
   /* Semantic Aliases */
+  --paper: var(--panel);
   --surface: var(--panel-2);
   --surface-2: var(--bg);
   --card-bg: var(--panel);
@@ -41,10 +42,17 @@
   --accent-hover: #267261;
   --label: var(--ink-dim);
 
+  /* Overlays & Elevation */
+  --overlay-bg: rgba(14, 21, 18, 0.55);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.08);
+  --shadow-modal: 0 20px 30px -8px rgba(14, 21, 18, 0.25);
+
   /* Geometry */
   --radius-lg: 16px;
   --radius-md: 12px;
   --radius-sm: 8px;
+  --radius-pill: 9999px;
 }
 
 :root[data-theme="dark"] {
@@ -78,12 +86,19 @@
   --input-border: #24352C;
 
   /* Semantic Aliases */
+  --paper: var(--panel);
   --surface: var(--panel-2);
   --surface-2: #1A2821;
   --card-bg: var(--panel);
   --accent: var(--core);
   --accent-hover: #5ec4ad;
   --label: var(--ink-dim);
+
+  /* Overlays & Elevation */
+  --overlay-bg: rgba(0, 0, 0, 0.72);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 20px 30px -8px rgba(0, 0, 0, 0.6);
 }
 
 /* Global resets & typography */
@@ -524,5 +539,204 @@ a:focus-visible,
   clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
+
+/* Wave 1 UX/UI Design System v2: Tabular financial figures */
+.tabular-nums,
+input[type="number"],
+.sc-value,
+.kpi-value,
+.kpi-val,
+td.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wave 1 UX/UI Design System v2: Theme-aware modal primitives */
+.ms-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(3px);
+}
+
+.ms-modal-dialog {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: var(--shadow-modal);
+  -webkit-overflow-scrolling: touch;
+}
+
+.ms-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  background: var(--panel);
+}
+
+.ms-modal-close {
+  background: none;
+  border: none;
+  color: var(--ink-dim);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ms-modal-close:hover {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+.ms-modal-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  color: var(--ink);
+}
+
+.ms-modal-subcard {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--ink);
+}
+
+.ms-modal-input {
+  background: var(--input-bg);
+  color: var(--ink);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-family: inherit;
+}
+
+.ms-modal-btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ms-modal-btn-ghost:hover {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+/* Wave 1 UX/UI Design System v2: Shared Segmented Control & Flat Buttons */
+.md-segmented-group {
+  display: flex;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--panel-2);
+  padding: 3px;
+  margin-bottom: 1.25rem;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.md-segment-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-dim);
+  background: transparent;
+  border: 0 !important;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: none !important;
+  line-height: 1.3;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.md-segment-btn:hover {
+  color: var(--ink);
+  background-color: var(--panel);
+}
+
+.md-segment-btn.active {
+  background-color: var(--ok-dim) !important;
+  color: var(--ok) !important;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+.md-segment-btn .md-check-icon {
+  display: none;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.md-segment-btn.active .md-check-icon {
+  display: inline-block;
+}
+
+.md-btn-flat {
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none;
+  cursor: pointer;
+  background-color: var(--core) !important;
+  color: #ffffff !important;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.md-btn-flat:active {
+  opacity: 0.85;
+}
+
+.md-btn-outlined {
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.md-btn-outlined:hover {
+  background-color: var(--panel-2);
+  border-color: var(--ink-dim) !important;
+  color: var(--ink);
+}
+
+/* Wave 1 UX/UI Design System v2: Reduced Motion Accessibility (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
