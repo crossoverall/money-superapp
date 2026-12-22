@@ -951,7 +951,10 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
         'dashboard.html must bind shareDossierExecutiveSummary',
       );
 
-      const dashJs = fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+      const dashJs =
+        fs.readFileSync(path.join(ROOT_DIR, 'js/ui/dashboard-export.js'), 'utf8') +
+        '\n' +
+        fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
       assert.ok(
         dashJs.includes('shareDossierExecutiveSummary'),
         'dashboard.js must define shareDossierExecutiveSummary',
@@ -1019,7 +1022,10 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
         'dashboard.html must define #btnBridgeInsuranceToBudget',
       );
 
-      const dashJs = fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+      const dashJs =
+        fs.readFileSync(path.join(ROOT_DIR, 'js/ui/dashboard-export.js'), 'utf8') +
+        '\n' +
+        fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
       assert.ok(
         dashJs.includes('bridgeInsurancePremiumToBudget'),
         'dashboard.js must define bridgeInsurancePremiumToBudget',
@@ -1682,7 +1688,10 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
     it('verifies Phase 102 Declarative data-i18n Localization Migration for Dashboard and Debt Tools', () => {
       const dashHtml = fs.readFileSync(path.join(ROOT_DIR, 'dashboard.html'), 'utf8');
       const debtHtml = fs.readFileSync(path.join(ROOT_DIR, 'debt-calculator.html'), 'utf8');
-      const dashJs = fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+      const dashJs =
+        fs.readFileSync(path.join(ROOT_DIR, 'js/ui/dashboard-export.js'), 'utf8') +
+        '\n' +
+        fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
       const debtJs = fs.readFileSync(path.join(ROOT_DIR, 'js/debt-calculator.js'), 'utf8');
 
       assert.ok(dashHtml.includes('data-i18n="eyebrow"'), 'dashboard.html must contain data-i18n="eyebrow"');
@@ -2113,8 +2122,11 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(indexHtml.includes('id="cache-quota-bar"'), 'index.html must have #cache-quota-bar');
       assert.ok(indexHtml.includes('id="lbl-cache-quota-readout"'), 'index.html must have #lbl-cache-quota-readout');
 
-      // Verify App Shell controller exports
-      const appShellJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      // Verify App Shell controller exports (including js/ui/shell-storage-health.js)
+      const appShellJs =
+        fs.readFileSync(path.join(ROOT_DIR, 'js/ui/shell-storage-health.js'), 'utf8') +
+        '\n' +
+        fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
       assert.ok(appShellJs.includes('formatStorageBytes'), 'app-shell.js must define formatStorageBytes');
       assert.ok(appShellJs.includes('updateStorageQuotaDisplay'), 'app-shell.js must define updateStorageQuotaDisplay');
       assert.ok(appShellJs.includes('refreshAppCache'), 'app-shell.js must define refreshAppCache');
@@ -2355,7 +2367,10 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
 
     it('verifies Phase 124 Universal Cloud Export (Dashboard & Tax Dossier to Google Drive) contracts and controls', () => {
       const dashHtml = fs.readFileSync(path.join(ROOT_DIR, 'dashboard.html'), 'utf8');
-      const dashJs = fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+      const dashJs =
+        fs.readFileSync(path.join(ROOT_DIR, 'js/ui/dashboard-export.js'), 'utf8') +
+        '\n' +
+        fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
       const taxHtml = fs.readFileSync(path.join(ROOT_DIR, 'tax-calculator-base.html'), 'utf8');
       const taxJs = fs.readFileSync(path.join(ROOT_DIR, 'js/tax-calculator-base.js'), 'utf8');
 
@@ -3314,7 +3329,10 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
     });
 
     it('verifies selectOnboardingArchetype, startOnboardingWithArchetype, and closeOnboardingModal exports & behavior', () => {
-      const appShellJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      const appShellJs =
+        fs.readFileSync(path.join(ROOT_DIR, 'js/ui/shell-storage-health.js'), 'utf8') +
+        '\n' +
+        fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
 
       assert.ok(appShellJs.includes('function selectOnboardingArchetype'), 'Must define selectOnboardingArchetype');
       assert.ok(
@@ -3552,7 +3570,10 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
     });
 
     it('verifies js/dashboard.js provides savings goals management and symmetrical translations', () => {
-      const dashJs = fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+      const dashJs =
+        fs.readFileSync(path.join(ROOT_DIR, 'js/ui/dashboard-export.js'), 'utf8') +
+        '\n' +
+        fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
 
       assert.ok(dashJs.includes('function renderSavingsGoals'), 'js/dashboard.js must define renderSavingsGoals()');
       assert.ok(

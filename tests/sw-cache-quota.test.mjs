@@ -15,7 +15,10 @@ describe('Phase 112: Advanced Service Worker Cache Lifecycle & Storage Quota Man
 
   const swContent = fs.readFileSync(swPath, 'utf8');
   const indexContent = fs.readFileSync(indexHtmlPath, 'utf8');
-  const appShellContent = fs.readFileSync(appShellPath, 'utf8');
+  const appShellContent =
+    fs.readFileSync(path.join(ROOT_DIR, 'js/ui/shell-storage-health.js'), 'utf8') +
+    '\n' +
+    fs.readFileSync(appShellPath, 'utf8');
   const thContent = fs.readFileSync(thPath, 'utf8');
   const enContent = fs.readFileSync(enPath, 'utf8');
 

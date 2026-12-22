@@ -26,7 +26,7 @@
 | Track | Version | Priority | Focus | Status |
 |---|---|---|---|---|
 | **Track 1** | `v2.8.0` | **P0** | Per-Tool Engine Script Pruning & `MoneyApp.loadEngine()` Lazy Loader | ✅ Shipped (`v2.8.0`) |
-| **Track 2** | `v2.8.1` | **P1** | Monolith UI Decomposition (`dashboard-export.js`, `shell-storage-health.js`) & CSS Dedup | ⏳ Queued |
+| **Track 2** | `v2.8.1` | **P1** | Monolith UI Decomposition (`dashboard-export.js`, `shell-storage-health.js`) & CSS Dedup | ✅ Shipped (`v2.8.1`) |
 | **Track 3** | `v2.8.2` | **P1** | Security — Origin-Locked `MoneyApp.EventBus` & `.innerHTML` XSS Sanitization | ⏳ Queued |
 | **Track 4** | `v2.8.3` | **P2** | Performance — Unified `chart-core.js`, Async Worker Bridge & Windowed Amortization Table | ⏳ Queued |
 | **Track 5** | `v2.9.0` | **P2** | Financial Features v3.0 — FIRE Engine/UI, Tax Year 2025/2026 Selector & Schema v4 Migration | ⏳ Queued |
@@ -57,10 +57,10 @@
 - [x] Add `tests/track1-script-pruning.test.mjs` verifying `loadEngine`, `dashboard.html` gzip `< 180 KB`, and zero console errors across all 8 HTML pages in headless Chrome.
 
 ### Track 2 — Monolith UI Decomposition & CSS Deduplication (`v2.8.1`)
-- [ ] Extract `js/ui/dashboard-export.js` from `js/dashboard.js` and `js/ui/shell-storage-health.js` from `js/app-shell.js`.
-- [ ] Link new modules prior to parent scripts and register both in `sw.js`.
-- [ ] Remove duplicate `.card`/`.panel`/print CSS from `remaining-money.html` covered by `css/theme.css`.
-- [ ] Add `tests/track2-modular-ui.test.mjs`.
+- [x] Extract `js/ui/dashboard-export.js` from `js/dashboard.js` and `js/ui/shell-storage-health.js` from `js/app-shell.js`.
+- [x] Link new modules prior to parent scripts and register both in `sw.js`.
+- [x] Remove duplicate `:root` / `:root[data-theme="dark"]` color token block from `remaining-money.html` covered by `css/theme.css` (also restoring WCAG AA `--ink-faint`).
+- [x] Add `tests/track2-modular-ui.test.mjs`.
 
 ### Track 3 — Security: Origin-Locked EventBus & `.innerHTML` Hardening (`v2.8.2`)
 - [ ] Add `MoneyApp.EventBus` (`getTargetOrigin`, `isTrustedOrigin`, `postToParent`, `postToFrame`, `onMessage`) in `js/shared.js`.
