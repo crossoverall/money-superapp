@@ -9,7 +9,7 @@
 | Wave | Scope | Priority | Complexity | Status |
 |---|---|---|---|---|
 | **Wave 1** | Unified Design System v2 & Light/Dark Modal Parity | Critical | Level 2 | ✅ Shipped (`v2.7.1`) |
-| **Wave 2** | Non-Blocking Feedback System (Replace 99 Native Dialogs) | High | Level 2 | 📋 Queued |
+| **Wave 2** | Non-Blocking Feedback System (Replace 99 Native Dialogs) | High | Level 2 | ✅ Shipped (`v2.7.2`) |
 | **Wave 3** | Information Architecture & Cognitive Load Reduction | High | Level 2–3 | 📋 Queued |
 | **Wave 4** | Mobile-First Navigation & Input Ergonomics | High | Level 2 | 📋 Queued |
 | **Wave 5** | Live Modeling Feedback & Cohesive Cross-Tool Flows | Medium-High | Level 2 | 📋 Queued |

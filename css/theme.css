@@ -740,3 +740,225 @@ td.num {
   }
 }
 
+/* Wave 2 UX/UI Feedback System: Theme-Aware Toasts & Accessible Confirm/Prompt Dialogs */
+.ms-toast-container {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  z-index: 10050;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .ms-toast-container {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+}
+
+@keyframes msToastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ms-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--core);
+  border-radius: 12px;
+  padding: 11px 14px;
+  box-shadow: var(--shadow-modal);
+  font-size: 13px;
+  line-height: 1.45;
+  animation: msToastIn 0.2s ease-out;
+}
+
+.ms-toast-success { border-left-color: var(--ok); }
+.ms-toast-warn { border-left-color: var(--warn); }
+.ms-toast-error { border-left-color: var(--danger); }
+.ms-toast-info { border-left-color: var(--blue); }
+
+.ms-toast-icon {
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.ms-toast-body {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.ms-toast-action {
+  background: var(--core-dim);
+  color: var(--core);
+  border: 1px solid var(--core);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: inherit;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ms-toast-action:hover {
+  background: var(--core);
+  color: #ffffff;
+}
+
+.ms-toast-close {
+  background: none;
+  border: none;
+  color: var(--ink-dim);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.ms-toast-close:hover {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+.ms-toast-leaving {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.ms-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  z-index: 10040;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(3px);
+}
+
+.ms-dialog-box {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  box-shadow: var(--shadow-modal);
+  font-family: inherit;
+}
+
+.ms-dialog-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ms-dialog-message {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.ms-dialog-input {
+  width: 100%;
+  background: var(--input-bg);
+  color: var(--ink);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 14px;
+  margin-bottom: 14px;
+  font-family: inherit;
+}
+
+.ms-dialog-input:focus {
+  border-color: var(--core);
+  box-shadow: 0 0 0 2px var(--core-dim);
+  outline: none;
+}
+
+.ms-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ms-dialog-btn-cancel {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ms-dialog-btn-cancel:hover {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+.ms-dialog-btn-confirm {
+  background: var(--core);
+  border: none;
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: filter 0.15s ease;
+}
+
+.ms-dialog-btn-confirm:hover {
+  filter: brightness(0.95);
+}
+
+.ms-dialog-btn-danger {
+  background: var(--danger);
+  border: none;
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: filter 0.15s ease;
+}
+
+.ms-dialog-btn-danger:hover {
+  filter: brightness(0.95);
+}
+

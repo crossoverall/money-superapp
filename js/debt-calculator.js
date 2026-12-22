@@ -1904,7 +1904,10 @@ function importFromRemainingMoney() {
   try {
     const raw = localStorage.getItem('remainingMoneyCalculator.state.v1');
     if (!raw) {
-      alert(LANG === 'en' ? 'No data found in Remaining Money calculator.' : 'ไม่พบข้อมูลในเครื่องมือคำนวณเงินคงเหลือ');
+      MoneyApp.toast(
+        LANG === 'en' ? 'No data found in Remaining Money calculator.' : 'ไม่พบข้อมูลในเครื่องมือคำนวณเงินคงเหลือ',
+        { type: 'warn' },
+      );
       return;
     }
     const remState = JSON.parse(raw);
@@ -1937,14 +1940,17 @@ function importFromRemainingMoney() {
         banner.style.display = 'none';
       }, 4000);
     } else {
-      alert(
+      MoneyApp.toast(
         LANG === 'en'
           ? 'No monthly savings amount available in Remaining Money calculator.'
           : 'ไม่มียอดเงินออมรายเดือนในหน้าคำนวณเงินคงเหลือ',
+        { type: 'warn' },
       );
     }
   } catch (e) {
-    alert(LANG === 'en' ? 'Could not read data from Remaining Money.' : 'เกิดข้อผิดพลาดในการดึงข้อมูล');
+    MoneyApp.toast(LANG === 'en' ? 'Could not read data from Remaining Money.' : 'เกิดข้อผิดพลาดในการดึงข้อมูล', {
+      type: 'error',
+    });
   }
 }
 
@@ -1972,10 +1978,11 @@ function copyPayoffPlan() {
     .catch(() => {});
 }
 
-function resetDefaults() {
+async function resetDefaults() {
   const confirmMsg =
     LANG === 'en' ? 'Reset all debt accounts to default values?' : 'คุณต้องการรีเซ็ตรายการหนี้สินทั้งหมดกลับเป็นค่าเริ่มต้นหรือไม่?';
-  if (!confirm(confirmMsg)) return;
+  const confirmed = await MoneyApp.confirm({ message: confirmMsg, tone: 'danger' });
+  if (!confirmed) return;
   undoMgr.push(state);
   state = JSON.parse(JSON.stringify(defaultState));
   document.getElementById('txtExtraPayment').value = state.extraPayment;

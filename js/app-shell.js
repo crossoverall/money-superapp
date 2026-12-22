@@ -713,7 +713,7 @@ function saveCustomClientId() {
     } else {
       localStorage.removeItem('moneySuperapp.googleClientId');
     }
-    alert(getLang() === 'en' ? 'Client ID updated.' : 'บันทึก Client ID เรียบร้อย');
+    MoneyApp.toast(getLang() === 'en' ? 'Client ID updated.' : 'บันทึก Client ID เรียบร้อย', { type: 'success' });
     googleTokenClient = null;
     updateGoogleUI();
   } catch (_e) {}
@@ -721,10 +721,11 @@ function saveCustomClientId() {
 
 function initGoogleTokenClient(onSuccessCallback) {
   if (typeof google === 'undefined' || !google.accounts || !google.accounts.oauth2) {
-    alert(
+    MoneyApp.toast(
       getLang() === 'en'
         ? 'Google Identity Services is loading or unavailable. Please check your internet connection.'
         : 'ไม่สามารถโหลดบริการ Google Identity ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต',
+      { type: 'warn' },
     );
     return false;
   }
@@ -736,9 +737,10 @@ function initGoogleTokenClient(onSuccessCallback) {
       callback: async (resp) => {
         if (resp.error !== undefined) {
           console.error('Google Auth Error:', resp);
-          alert(
+          MoneyApp.toast(
             (getLang() === 'en' ? 'Google authentication failed: ' : 'การยืนยันตัวตนกับ Google ล้มเหลว: ') +
               (resp.error_description || resp.error),
+            { type: 'error' },
           );
           updateGoogleUI();
           return;
@@ -759,9 +761,10 @@ function initGoogleTokenClient(onSuccessCallback) {
     return true;
   } catch (err) {
     console.error('initTokenClient error:', err);
-    alert(
+    MoneyApp.toast(
       (getLang() === 'en' ? 'Failed to initialize Google Login: ' : 'ไม่สามารถเริ่มต้นระบบ Google Login ได้: ') +
         err.message,
+      { type: 'error' },
     );
     return false;
   }
@@ -819,7 +822,7 @@ function handleGoogleSignOut() {
     localStorage.removeItem('moneySuperapp.googleUser');
   } catch (_e) {}
   updateGoogleUI();
-  alert(getLang() === 'en' ? 'Signed out of Google.' : 'ออกจากระบบ Google แล้ว');
+  MoneyApp.toast(getLang() === 'en' ? 'Signed out of Google.' : 'ออกจากระบบ Google แล้ว', { type: 'info' });
 }
 
 function getStoredGoogleUser() {
@@ -1069,8 +1072,9 @@ async function resolveGdriveConflict(strategy) {
       );
       updateGoogleUI();
       closeGdriveConflictModal();
-      alert(
+      MoneyApp.toast(
         lang === 'en' ? '✓ Backup restored from Google Drive successfully!' : '✓ กู้คืนข้อมูลจาก Google Drive สำเร็จแล้ว!',
+        { type: 'success' },
       );
       reloadFrame();
       closeSettingsModal();
@@ -1079,10 +1083,11 @@ async function resolveGdriveConflict(strategy) {
       localStorage.setItem('moneySuperapp.lastGoogleSync', state.localSnapshot.exportedAt || new Date().toISOString());
       updateGoogleUI();
       closeGdriveConflictModal();
-      alert(
+      MoneyApp.toast(
         lang === 'en'
           ? '✓ Local backup saved to Google Drive successfully!'
           : '✓ สำรองข้อมูลจากเครื่องขึ้น Google Drive เรียบร้อยแล้ว!',
+        { type: 'success' },
       );
     } else {
       // 'merge'
@@ -1103,13 +1108,16 @@ async function resolveGdriveConflict(strategy) {
       localStorage.setItem('moneySuperapp.lastGoogleSync', mergedSnapshot.exportedAt);
       updateGoogleUI();
       closeGdriveConflictModal();
-      alert(lang === 'en' ? '✓ Successfully merged data with Google Drive!' : '✓ ผสานข้อมูลกับ Google Drive สำเร็จแล้ว!');
+      MoneyApp.toast(
+        lang === 'en' ? '✓ Successfully merged data with Google Drive!' : '✓ ผสานข้อมูลกับ Google Drive สำเร็จแล้ว!',
+        { type: 'success' },
+      );
       reloadFrame();
       closeSettingsModal();
     }
   } catch (err) {
     console.error('Google Drive Conflict Resolution Error:', err);
-    alert((lang === 'en' ? 'Resolution failed: ' : 'จัดการข้อมูลไม่สำเร็จ: ') + err.message);
+    MoneyApp.toast((lang === 'en' ? 'Resolution failed: ' : 'จัดการข้อมูลไม่สำเร็จ: ') + err.message, { type: 'error' });
   }
 }
 
@@ -1149,12 +1157,13 @@ async function saveToGoogleDrive() {
     const nowIso = localSnapshot.exportedAt || new Date().toISOString();
     localStorage.setItem('moneySuperapp.lastGoogleSync', nowIso);
     updateGoogleUI();
-    alert(
+    MoneyApp.toast(
       getLang() === 'en' ? '✓ Backup saved to Google Drive successfully!' : '✓ สำรองข้อมูลขึ้น Google Drive เรียบร้อยแล้ว!',
+      { type: 'success' },
     );
   } catch (err) {
     console.error('Google Drive Backup Error:', err);
-    alert((getLang() === 'en' ? 'Backup failed: ' : 'สำรองข้อมูลไม่สำเร็จ: ') + err.message);
+    MoneyApp.toast((getLang() === 'en' ? 'Backup failed: ' : 'สำรองข้อมูลไม่สำเร็จ: ') + err.message, { type: 'error' });
   } finally {
     if (spinner) spinner.style.display = 'none';
     if (btnUpload) btnUpload.disabled = false;
@@ -1173,17 +1182,21 @@ async function restoreFromGoogleDrive() {
 
     const file = await fetchGoogleDriveBackupFile(token);
     if (!file) {
-      alert(
+      MoneyApp.toast(
         getLang() === 'en'
           ? 'No backup file found in your Google Drive AppData.'
           : 'ไม่พบไฟล์สำรองข้อมูลใน Google Drive AppData ของคุณ',
+        { type: 'warn' },
       );
       return;
     }
 
     const remoteBackup = await downloadGoogleDriveBackup(token, file.id);
     if (!remoteBackup || typeof remoteBackup !== 'object' || !remoteBackup.data) {
-      alert(getLang() === 'en' ? 'Invalid backup data from Google Drive' : 'ข้อมูลสำรองจาก Google Drive ไม่ถูกต้อง');
+      MoneyApp.toast(
+        getLang() === 'en' ? 'Invalid backup data from Google Drive' : 'ข้อมูลสำรองจาก Google Drive ไม่ถูกต้อง',
+        { type: 'error' },
+      );
       return;
     }
 
@@ -1203,10 +1216,11 @@ async function restoreFromGoogleDrive() {
 
     // If identical, inform user
     if (comparison.isIdentical) {
-      alert(
+      MoneyApp.toast(
         getLang() === 'en'
           ? '✓ Local data is already in sync with Google Drive.'
           : '✓ ข้อมูลในเครื่องตรงกับ Google Drive เรียบร้อยแล้ว',
+        { type: 'success' },
       );
       return;
     }
@@ -1221,7 +1235,7 @@ async function restoreFromGoogleDrive() {
     });
   } catch (err) {
     console.error('Google Drive Restore Error:', err);
-    alert((getLang() === 'en' ? 'Restore failed: ' : 'กู้คืนข้อมูลไม่สำเร็จ: ') + err.message);
+    MoneyApp.toast((getLang() === 'en' ? 'Restore failed: ' : 'กู้คืนข้อมูลไม่สำเร็จ: ') + err.message, { type: 'error' });
   } finally {
     if (spinner) spinner.style.display = 'none';
     if (btnDownload) btnDownload.disabled = false;
@@ -1250,11 +1264,13 @@ async function syncWithGoogleDrive() {
         };
 
     if (!file) {
-      const confirmUpload = confirm(
-        getLang() === 'en'
-          ? 'No existing backup found on Google Drive. Would you like to upload your local data now?'
-          : 'ยังไม่มีไฟล์สำรองบน Google Drive ต้องการอัปโหลดข้อมูลในเครื่องนี้ขึ้นทันทีหรือไม่?',
-      );
+      const confirmUpload = await MoneyApp.confirm({
+        message:
+          getLang() === 'en'
+            ? 'No existing backup found on Google Drive. Would you like to upload your local data now?'
+            : 'ยังไม่มีไฟล์สำรองบน Google Drive ต้องการอัปโหลดข้อมูลในเครื่องนี้ขึ้นทันทีหรือไม่?',
+        tone: 'primary',
+      });
       if (confirmUpload) {
         await saveToGoogleDrive();
       }
@@ -1267,10 +1283,11 @@ async function syncWithGoogleDrive() {
       : { isIdentical: false, status: 'conflict' };
 
     if (comparison.isIdentical) {
-      alert(
+      MoneyApp.toast(
         getLang() === 'en'
           ? '✓ Local data is completely in sync with Google Drive.'
           : '✓ ข้อมูลในเครื่องตรงกับ Google Drive เรียบร้อยแล้ว',
+        { type: 'success' },
       );
       return;
     }
@@ -1284,7 +1301,7 @@ async function syncWithGoogleDrive() {
     });
   } catch (err) {
     console.error('Google Drive Sync Error:', err);
-    alert((getLang() === 'en' ? 'Sync failed: ' : 'ซิงค์ข้อมูลไม่สำเร็จ: ') + err.message);
+    MoneyApp.toast((getLang() === 'en' ? 'Sync failed: ' : 'ซิงค์ข้อมูลไม่สำเร็จ: ') + err.message, { type: 'error' });
   } finally {
     if (spinner) spinner.style.display = 'none';
     if (btnSync) btnSync.disabled = false;
@@ -1397,10 +1414,11 @@ function runStorageHealthCheck(shouldNotify = false) {
     }
     if (repairBoxEl) repairBoxEl.style.display = 'none';
     if (shouldNotify)
-      alert(
+      MoneyApp.toast(
         isEN
           ? `✓ Storage health check passed! All ${report.items.length} items are healthy.`
           : `✓ ตรวจเช็คเรียบร้อย! ข้อมูลทั้งหมด ${report.items.length} รายการสมบูรณ์ปกติ`,
+        { type: 'success' },
       );
   } else {
     if (statusTextEl)
@@ -1416,10 +1434,11 @@ function runStorageHealthCheck(shouldNotify = false) {
     const detailsEl = document.getElementById('storage-details-accordion');
     if (detailsEl) detailsEl.open = true;
     if (shouldNotify)
-      alert(
+      MoneyApp.toast(
         isEN
           ? `⚠️ Found ${report.corruptedCount} corrupted item(s). Click 'Repair' to restore safe defaults.`
           : `⚠️ พบข้อมูลเสียหาย ${report.corruptedCount} รายการ สามารถกดปุ่มซ่อมแซมเพื่อคืนค่าปลอดภัยได้`,
+        { type: 'warn' },
       );
   }
 
@@ -1502,10 +1521,11 @@ function repairCorruptedStorage() {
   });
 
   runStorageHealthCheck(false);
-  alert(
+  MoneyApp.toast(
     isEN
       ? `✓ Repaired ${repairedKeys.length} corrupted item(s) successfully!`
       : `✓ ซ่อมแซมข้อมูลที่เสียหายเรียบร้อยแล้ว (${repairedKeys.length} รายการ)!`,
+    { type: 'success' },
   );
   reloadFrame();
 }
@@ -1970,7 +1990,7 @@ function switchAppProfile(profileId) {
       }
     }
   } catch (err) {
-    alert(err.message);
+    MoneyApp.toast(err.message, { type: 'error' });
   }
 }
 
@@ -2012,7 +2032,7 @@ function handleCreateProfileSubmit() {
     toggleNewProfileForm();
     updateProfileUI();
   } catch (err) {
-    alert(err.message);
+    MoneyApp.toast(err.message, { type: 'error' });
   }
 }
 
@@ -2036,11 +2056,11 @@ function cloneAppProfile(sourceProfileId) {
       MoneyApp.announce(msg);
     }
   } catch (err) {
-    alert(err.message);
+    MoneyApp.toast(err.message, { type: 'error' });
   }
 }
 
-function deleteAppProfile(profileId) {
+async function deleteAppProfile(profileId) {
   const partition = getPartitionEngine();
   if (!partition) return;
 
@@ -2052,7 +2072,8 @@ function deleteAppProfile(profileId) {
   const displayName = lang === 'th' ? target.nameTh || target.name : target.name;
   const confirmMsg = (t.profileDeleteConfirm || 'Delete profile {name}?').replace('{name}', displayName);
 
-  if (typeof window !== 'undefined' && window.confirm && !window.confirm(confirmMsg)) {
+  const confirmed = await MoneyApp.confirm({ message: confirmMsg, tone: 'danger' });
+  if (!confirmed) {
     return;
   }
 
@@ -2064,7 +2085,7 @@ function deleteAppProfile(profileId) {
       MoneyApp.announce(msg);
     }
   } catch (err) {
-    alert(err.message);
+    MoneyApp.toast(err.message, { type: 'error' });
   }
 }
 
@@ -2154,14 +2175,11 @@ function createManualRollingSnapshot() {
   if (snap) {
     renderRollingSnapshotsUI();
     const successMsg = translations[lang]?.snapshotCreatedMsg || '✓ Snapshot created successfully!';
-    alert(successMsg);
-    if (window.MoneyApp?.announce) {
-      window.MoneyApp.announce(successMsg);
-    }
+    MoneyApp.toast(successMsg, { type: 'success' });
   }
 }
 
-function restoreRollingSnapshot(id) {
+async function restoreRollingSnapshot(id) {
   const Rolling = window.MoneyApp?.RollingBackup;
   if (!Rolling) return;
 
@@ -2176,23 +2194,25 @@ function restoreRollingSnapshot(id) {
       ? confirmFn(target.label || target.id)
       : `Restore snapshot "${target.label || target.id}"?`;
 
-  if (!confirm(confirmMsg)) return;
+  const confirmed = await MoneyApp.confirm({ message: confirmMsg, tone: 'primary' });
+  if (!confirmed) return;
 
   const success = Rolling.restoreSnapshot(id, localStorage);
   if (success) {
-    alert(translations[lang]?.snapshotRestoredMsg || '✓ Snapshot restored successfully!');
+    MoneyApp.toast(translations[lang]?.snapshotRestoredMsg || '✓ Snapshot restored successfully!', { type: 'success' });
     reloadFrame();
     closeSettingsModal();
   }
 }
 
-function deleteRollingSnapshot(id) {
+async function deleteRollingSnapshot(id) {
   const Rolling = window.MoneyApp?.RollingBackup;
   if (!Rolling) return;
 
   const lang = getLang();
   const confirmMsg = translations[lang]?.confirmDeleteSnapshot || 'Are you sure you want to delete this snapshot?';
-  if (!confirm(confirmMsg)) return;
+  const confirmed = await MoneyApp.confirm({ message: confirmMsg, tone: 'danger' });
+  if (!confirmed) return;
 
   Rolling.deleteSnapshot(id, localStorage);
   renderRollingSnapshotsUI();
@@ -2403,10 +2423,10 @@ async function exportEncryptedVault() {
   const promptMsg = isEn
     ? 'Enter a secure passphrase to encrypt your backup vault (.vault):'
     : 'กรุณากำหนดรหัสผ่านเพื่อเข้ารหัสไฟล์สำรองข้อมูล (.vault):';
-  const passphrase = prompt(promptMsg);
+  const passphrase = await MoneyApp.prompt({ message: promptMsg, inputType: 'password' });
   if (!passphrase || passphrase.trim() === '') {
     if (passphrase !== null) {
-      alert(isEn ? 'Passphrase cannot be empty.' : 'รหัสผ่านต้องไม่เว้นว่าง');
+      MoneyApp.toast(isEn ? 'Passphrase cannot be empty.' : 'รหัสผ่านต้องไม่เว้นว่าง', { type: 'warn' });
     }
     return;
   }
@@ -2438,9 +2458,11 @@ async function exportEncryptedVault() {
     const d = new Date().toISOString().slice(0, 10);
     const fileName = `money-superapp-${d}.superapp.vault`;
     await shareOrDownloadFile(blob, fileName, 'Money Superapp Vault', 'Money Superapp Encrypted Backup Vault');
-    alert(isEn ? '✓ Encrypted vault exported successfully!' : '✓ ส่งออกไฟล์เข้ารหัส (.vault) สำเร็จ!');
+    MoneyApp.toast(isEn ? '✓ Encrypted vault exported successfully!' : '✓ ส่งออกไฟล์เข้ารหัส (.vault) สำเร็จ!', {
+      type: 'success',
+    });
   } catch (err) {
-    alert((isEn ? 'Encryption failed: ' : 'การเข้ารหัสผิดพลาด: ') + err.message);
+    MoneyApp.toast((isEn ? 'Encryption failed: ' : 'การเข้ารหัสผิดพลาด: ') + err.message, { type: 'error' });
   }
 }
 
@@ -2462,7 +2484,10 @@ function handleImportFile(input) {
       } catch (_ignore) {}
 
       if (isVault) {
-        const pass = prompt(isEn ? 'Enter vault passphrase to decrypt:' : 'กรุณากรอกรหัสผ่านเพื่อถอดรหัสไฟล์ Vault:');
+        const pass = await MoneyApp.prompt({
+          message: isEn ? 'Enter vault passphrase to decrypt:' : 'กรุณากรอกรหัสผ่านเพื่อถอดรหัสไฟล์ Vault:',
+          inputType: 'password',
+        });
         if (!pass) {
           input.value = '';
           return;
@@ -2472,10 +2497,11 @@ function handleImportFile(input) {
           if (!decryptFn) throw new Error('Decryption module not loaded');
           contentStr = await decryptFn(contentStr, pass);
         } catch (_decryptErr) {
-          alert(
+          MoneyApp.toast(
             isEn
               ? '❌ Decryption failed: Incorrect passphrase or corrupted vault file.'
               : '❌ ถอดรหัสไม่สำเร็จ: รหัสผ่านไม่ถูกต้อง หรือไฟล์เสียหาย',
+            { type: 'error' },
           );
           input.value = '';
           return;
@@ -2484,7 +2510,7 @@ function handleImportFile(input) {
 
       const backup = JSON.parse(contentStr);
       if (!backup || typeof backup !== 'object' || !backup.data) {
-        alert(isEn ? 'Invalid backup file format' : 'รูปแบบไฟล์สำรองข้อมูลไม่ถูกต้อง');
+        MoneyApp.toast(isEn ? 'Invalid backup file format' : 'รูปแบบไฟล์สำรองข้อมูลไม่ถูกต้อง', { type: 'error' });
         input.value = '';
         return;
       }
@@ -2494,11 +2520,14 @@ function handleImportFile(input) {
           localStorage.setItem(key, backup.data[key]);
         }
       });
-      alert(isEn ? '✓ Backup restored successfully!' : '✓ นำเข้าข้อมูลสำรองเรียบร้อยแล้ว!');
+      MoneyApp.toast(isEn ? '✓ Backup restored successfully!' : '✓ นำเข้าข้อมูลสำรองเรียบร้อยแล้ว!', { type: 'success' });
       reloadFrame();
       closeSettingsModal();
     } catch (err) {
-      alert(isEn ? `Error reading backup file: ${err.message}` : `เกิดข้อผิดพลาดในการอ่านไฟล์สำรอง: ${err.message}`);
+      MoneyApp.toast(
+        isEn ? `Error reading backup file: ${err.message}` : `เกิดข้อผิดพลาดในการอ่านไฟล์สำรอง: ${err.message}`,
+        { type: 'error' },
+      );
     }
   };
   reader.readAsText(file);
@@ -2520,10 +2549,10 @@ async function openQrExportModal() {
   const promptMsg = isEn
     ? 'Enter a secure passphrase to encrypt your QR backup vault:'
     : 'กรุณากำหนดรหัสผ่านเพื่อเข้ารหัสข้อมูลสำรอง QR Code:';
-  const passphrase = prompt(promptMsg);
+  const passphrase = await MoneyApp.prompt({ message: promptMsg, inputType: 'password' });
   if (!passphrase || passphrase.trim() === '') {
     if (passphrase !== null) {
-      alert(isEn ? 'Passphrase cannot be empty.' : 'รหัสผ่านต้องไม่เว้นว่าง');
+      MoneyApp.toast(isEn ? 'Passphrase cannot be empty.' : 'รหัสผ่านต้องไม่เว้นว่าง', { type: 'warn' });
     }
     return;
   }
@@ -2564,7 +2593,9 @@ async function openQrExportModal() {
     const modal = document.getElementById('qrExportModal');
     if (modal) modal.style.display = 'flex';
   } catch (err) {
-    alert((isEn ? 'Failed to prepare QR export: ' : 'เตรียมส่งออก QR ไม่สำเร็จ: ') + err.message);
+    MoneyApp.toast((isEn ? 'Failed to prepare QR export: ' : 'เตรียมส่งออก QR ไม่สำเร็จ: ') + err.message, {
+      type: 'error',
+    });
   }
 }
 
@@ -2640,7 +2671,9 @@ function copyQrCurrentChunk() {
   if (navigator?.clipboard?.writeText) {
     navigator.clipboard.writeText(chunkJson).then(() => {
       const isEn = getLang() === 'en';
-      alert(isEn ? 'Copied QR slice JSON to clipboard!' : 'คัดลอกโค้ดชิ้นส่วนลง Clipboard แล้ว!');
+      MoneyApp.toast(isEn ? 'Copied QR slice JSON to clipboard!' : 'คัดลอกโค้ดชิ้นส่วนลง Clipboard แล้ว!', {
+        type: 'success',
+      });
     });
   }
 }
@@ -2778,7 +2811,10 @@ async function handleQrImageUpload(input) {
       MoneyApp.createBarcodeDetector?.() ||
       (typeof window.BarcodeDetector !== 'undefined' ? new window.BarcodeDetector({ formats: ['qr_code'] }) : null);
     if (!detector) {
-      alert(isEn ? 'BarcodeDetector API is not supported on this browser.' : 'เบราว์เซอร์ไม่รองรับระบบตรวจจับ Barcode / QR');
+      MoneyApp.toast(
+        isEn ? 'BarcodeDetector API is not supported on this browser.' : 'เบราว์เซอร์ไม่รองรับระบบตรวจจับ Barcode / QR',
+        { type: 'warn' },
+      );
       return;
     }
     const bitmap = await createImageBitmap(file);
@@ -2796,16 +2832,19 @@ async function handleQrImageUpload(input) {
           MoneyApp.playScanFeedbackChime({ frequency: 1046, duration: 0.1 });
         }
       } else {
-        alert(
+        MoneyApp.toast(
           isEn ? 'Detected QR code does not contain a valid sync chunk.' : 'ตรวจพบ QR Code แต่ข้อมูลไม่ใช่ชิ้นส่วนซิงค์ของแอป',
+          { type: 'warn' },
         );
       }
     } else {
-      alert(t.qrImageDecodeError || (isEn ? 'No QR code detected in this image.' : 'ไม่พบ QR Code ในรูปภาพนี้'));
+      MoneyApp.toast(t.qrImageDecodeError || (isEn ? 'No QR code detected in this image.' : 'ไม่พบ QR Code ในรูปภาพนี้'), {
+        type: 'warn',
+      });
     }
   } catch (err) {
     console.error('QR image decode failed:', err);
-    alert(isEn ? 'Failed to process image file.' : 'ไม่สามารถอ่านไฟล์รูปภาพได้');
+    MoneyApp.toast(isEn ? 'Failed to process image file.' : 'ไม่สามารถอ่านไฟล์รูปภาพได้', { type: 'error' });
   }
 }
 
@@ -2915,15 +2954,15 @@ function processManualQrChunk() {
   const str = input.value.trim();
   const isEn = getLang() === 'en';
   if (!str) {
-    alert(isEn ? 'Please paste chunk JSON string.' : 'กรุณาวางโค้ด JSON ชิ้นส่วน');
+    MoneyApp.toast(isEn ? 'Please paste chunk JSON string.' : 'กรุณาวางโค้ด JSON ชิ้นส่วน', { type: 'warn' });
     return;
   }
   const ok = handleScannedChunkString(str);
   if (ok) {
     input.value = '';
-    alert(isEn ? '✓ Chunk recorded!' : '✓ บันทึกชิ้นส่วนเรียบร้อย!');
+    MoneyApp.toast(isEn ? '✓ Chunk recorded!' : '✓ บันทึกชิ้นส่วนเรียบร้อย!', { type: 'success' });
   } else {
-    alert(isEn ? 'Invalid chunk JSON format.' : 'รูปแบบโค้ด JSON ชิ้นส่วนไม่ถูกต้อง');
+    MoneyApp.toast(isEn ? 'Invalid chunk JSON format.' : 'รูปแบบโค้ด JSON ชิ้นส่วนไม่ถูกต้อง', { type: 'error' });
   }
 }
 
@@ -2933,9 +2972,11 @@ async function finalizeQrImport(payloadCiphertext) {
   const passPrompt = isEn
     ? 'All slices received! Enter passphrase to decrypt:'
     : 'ได้รับข้อมูลครบทุกชิ้นแล้ว! กรุณากรอกรหัสผ่านเพื่อถอดรหัส:';
-  const passphrase = prompt(passPrompt);
+  const passphrase = await MoneyApp.prompt({ message: passPrompt, inputType: 'password' });
   if (!passphrase) {
-    alert(isEn ? 'Import cancelled: Passphrase required.' : 'ยกเลิกการนำเข้า: จำเป็นต้องระบุรหัสผ่าน');
+    MoneyApp.toast(isEn ? 'Import cancelled: Passphrase required.' : 'ยกเลิกการนำเข้า: จำเป็นต้องระบุรหัสผ่าน', {
+      type: 'warn',
+    });
     return;
   }
 
@@ -2958,18 +2999,20 @@ async function finalizeQrImport(payloadCiphertext) {
       }
     });
 
-    alert(
+    MoneyApp.toast(
       isEn
         ? `✓ Restored ${restoredKeys} items via Offline QR Sync successfully!`
         : `✓ กู้คืนข้อมูลสำเร็จ (${restoredKeys} รายการ) ผ่าน Offline QR Sync เรียบร้อยแล้ว!`,
+      { type: 'success' },
     );
     reloadFrame();
     closeSettingsModal();
   } catch (err) {
-    alert(
+    MoneyApp.toast(
       isEn
         ? `❌ Decryption failed: Incorrect passphrase or corrupted QR data (${err.message})`
         : `❌ ถอดรหัสไม่สำเร็จ: รหัสผ่านไม่ถูกต้อง หรือข้อมูล QR เสียหาย (${err.message})`,
+      { type: 'error' },
     );
   }
 }
@@ -3047,16 +3090,24 @@ function updateAppLockSettingsUI() {
 async function toggleAppLockSetting(enable) {
   const isEn = getLang() === 'en';
   if (enable) {
-    const pin = prompt(isEn ? 'Create a 6-digit PIN to lock your app:' : 'กรุณากำหนดรหัส PIN 6 หลักเพื่อล็อกแอป:');
+    const pin = await MoneyApp.prompt({
+      message: isEn ? 'Create a 6-digit PIN to lock your app:' : 'กรุณากำหนดรหัส PIN 6 หลักเพื่อล็อกแอป:',
+      inputType: 'password',
+      inputMode: 'numeric',
+    });
     if (!pin || pin.trim().length < 4) {
-      alert(isEn ? 'PIN must be at least 4 digits.' : 'รหัส PIN ต้องมีความยาวอย่างน้อย 4 หลัก');
+      MoneyApp.toast(isEn ? 'PIN must be at least 4 digits.' : 'รหัส PIN ต้องมีความยาวอย่างน้อย 4 หลัก', { type: 'warn' });
       const chk = document.getElementById('chkAppLockEnabled');
       if (chk) chk.checked = false;
       return;
     }
-    const confirmPin = prompt(isEn ? 'Confirm your PIN:' : 'ยืนยันรหัส PIN อีกครั้ง:');
+    const confirmPin = await MoneyApp.prompt({
+      message: isEn ? 'Confirm your PIN:' : 'ยืนยันรหัส PIN อีกครั้ง:',
+      inputType: 'password',
+      inputMode: 'numeric',
+    });
     if (pin !== confirmPin) {
-      alert(isEn ? 'PINs do not match.' : 'รหัส PIN ไม่ตรงกัน');
+      MoneyApp.toast(isEn ? 'PINs do not match.' : 'รหัส PIN ไม่ตรงกัน', { type: 'error' });
       const chk = document.getElementById('chkAppLockEnabled');
       if (chk) chk.checked = false;
       return;
@@ -3071,13 +3122,16 @@ async function toggleAppLockSetting(enable) {
     appLockConfig.salt = salt;
     appLockConfig.pinHash = hash;
     saveAppLockConfig();
-    alert(isEn ? '✓ App Lock enabled successfully!' : '✓ เปิดใช้งานการล็อกแอปเรียบร้อยแล้ว!');
+    MoneyApp.toast(isEn ? '✓ App Lock enabled successfully!' : '✓ เปิดใช้งานการล็อกแอปเรียบร้อยแล้ว!', {
+      type: 'success',
+    });
   } else {
-    const isConfirmed = confirm(
-      isEn
+    const isConfirmed = await MoneyApp.confirm({
+      message: isEn
         ? 'Disable App Lock? Anyone with access to this device will be able to view your data.'
         : 'ต้องการปิดการล็อกแอปหรือไม่? ทุกคนที่ใช้อุปกรณ์นี้จะสามารถดูข้อมูลได้',
-    );
+      tone: 'danger',
+    });
     if (!isConfirmed) {
       updateAppLockSettingsUI();
       return;
@@ -3090,24 +3144,36 @@ async function toggleAppLockSetting(enable) {
 
 async function promptChangePin() {
   const isEn = getLang() === 'en';
-  const currentPin = prompt(isEn ? 'Enter current PIN:' : 'กรุณากรอกรหัส PIN ปัจจุบัน:');
+  const currentPin = await MoneyApp.prompt({
+    message: isEn ? 'Enter current PIN:' : 'กรุณากรอกรหัส PIN ปัจจุบัน:',
+    inputType: 'password',
+    inputMode: 'numeric',
+  });
   if (!currentPin) return;
 
   const verifyFn = (typeof MoneyApp !== 'undefined' && MoneyApp.verifyPin) || window.verifyPin;
   const isMatch = verifyFn ? await verifyFn(currentPin, appLockConfig.salt, appLockConfig.pinHash) : false;
   if (!isMatch) {
-    alert(isEn ? 'Incorrect PIN.' : 'รหัส PIN ไม่ถูกต้อง');
+    MoneyApp.toast(isEn ? 'Incorrect PIN.' : 'รหัส PIN ไม่ถูกต้อง', { type: 'error' });
     return;
   }
 
-  const newPin = prompt(isEn ? 'Enter new 6-digit PIN:' : 'กรุณากรอกรหัส PIN 6 หลักใหม่:');
+  const newPin = await MoneyApp.prompt({
+    message: isEn ? 'Enter new 6-digit PIN:' : 'กรุณากรอกรหัส PIN 6 หลักใหม่:',
+    inputType: 'password',
+    inputMode: 'numeric',
+  });
   if (!newPin || newPin.trim().length < 4) {
-    alert(isEn ? 'PIN must be at least 4 digits.' : 'รหัส PIN ต้องมีความยาวอย่างน้อย 4 หลัก');
+    MoneyApp.toast(isEn ? 'PIN must be at least 4 digits.' : 'รหัส PIN ต้องมีความยาวอย่างน้อย 4 หลัก', { type: 'warn' });
     return;
   }
-  const confirmPin = prompt(isEn ? 'Confirm new PIN:' : 'ยืนยันรหัส PIN ใหม่อีกครั้ง:');
+  const confirmPin = await MoneyApp.prompt({
+    message: isEn ? 'Confirm new PIN:' : 'ยืนยันรหัส PIN ใหม่อีกครั้ง:',
+    inputType: 'password',
+    inputMode: 'numeric',
+  });
   if (newPin !== confirmPin) {
-    alert(isEn ? 'PINs do not match.' : 'รหัส PIN ไม่ตรงกัน');
+    MoneyApp.toast(isEn ? 'PINs do not match.' : 'รหัส PIN ไม่ตรงกัน', { type: 'error' });
     return;
   }
 
@@ -3119,7 +3185,7 @@ async function promptChangePin() {
   appLockConfig.salt = salt;
   appLockConfig.pinHash = hash;
   saveAppLockConfig();
-  alert(isEn ? '✓ PIN changed successfully!' : '✓ เปลี่ยนรหัส PIN เรียบร้อยแล้ว!');
+  MoneyApp.toast(isEn ? '✓ PIN changed successfully!' : '✓ เปลี่ยนรหัส PIN เรียบร้อยแล้ว!', { type: 'success' });
 }
 
 function updateAutoLockTimeout(val) {
@@ -3130,7 +3196,10 @@ function updateAutoLockTimeout(val) {
 async function toggleBiometricsEnrollment() {
   const isEn = getLang() === 'en';
   if (!window.PublicKeyCredential) {
-    alert(isEn ? 'Biometrics (WebAuthn) is not supported in this browser.' : 'เบราว์เซอร์นี้ไม่รองรับการสแกนลายนิ้วมือ/ใบหน้า');
+    MoneyApp.toast(
+      isEn ? 'Biometrics (WebAuthn) is not supported in this browser.' : 'เบราว์เซอร์นี้ไม่รองรับการสแกนลายนิ้วมือ/ใบหน้า',
+      { type: 'warn' },
+    );
     return;
   }
 
@@ -3138,7 +3207,7 @@ async function toggleBiometricsEnrollment() {
     appLockConfig.biometricEnabled = false;
     appLockConfig.biometricCredId = null;
     saveAppLockConfig();
-    alert(isEn ? 'Biometrics disabled.' : 'ปิดการใช้งาน Biometrics แล้ว');
+    MoneyApp.toast(isEn ? 'Biometrics disabled.' : 'ปิดการใช้งาน Biometrics แล้ว', { type: 'info' });
     return;
   }
 
@@ -3170,19 +3239,22 @@ async function toggleBiometricsEnrollment() {
       appLockConfig.biometricEnabled = true;
       appLockConfig.biometricCredId = credential.id;
       saveAppLockConfig();
-      alert(isEn ? '✓ Biometrics enrolled successfully!' : '✓ ลงทะเบียน Biometrics เรียบร้อยแล้ว!');
+      MoneyApp.toast(isEn ? '✓ Biometrics enrolled successfully!' : '✓ ลงทะเบียน Biometrics เรียบร้อยแล้ว!', {
+        type: 'success',
+      });
     }
   } catch (err) {
     console.warn('WebAuthn enrollment error:', err);
-    alert(
+    MoneyApp.toast(
       (isEn ? 'Biometrics setup cancelled or failed: ' : 'การลงทะเบียน Biometrics ล้มเหลวหรือถูกยกเลิก: ') + err.message,
+      { type: 'error' },
     );
   }
 }
 
 function lockAppNow() {
   if (!appLockConfig.enabled) {
-    alert(getLang() === 'en' ? 'App Lock is not enabled.' : 'ยังไม่ได้เปิดใช้งานการล็อกแอป');
+    MoneyApp.toast(getLang() === 'en' ? 'App Lock is not enabled.' : 'ยังไม่ได้เปิดใช้งานการล็อกแอป', { type: 'warn' });
     return;
   }
   closeSettingsModal();
@@ -3381,12 +3453,13 @@ window.triggerBiometricUnlock = triggerBiometricUnlock;
 window.initAppLockGuard = initAppLockGuard;
 window.updateAppLockSettingsUI = updateAppLockSettingsUI;
 
-function resetAllData() {
+async function resetAllData() {
   const msg =
     getLang() === 'en'
       ? 'Are you sure you want to reset ALL data across all calculators? This action cannot be undone.'
       : 'คุณแน่ใจหรือไม่ว่าต้องการล้างข้อมูลทั้งหมดในทุกเครื่องมือคำนวณ? การกระทำนี้ไม่สามารถยกเลิกได้';
-  if (!confirm(msg)) return;
+  const confirmed = await MoneyApp.confirm({ message: msg, tone: 'danger' });
+  if (!confirmed) return;
   const keysToRemove = [];
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
@@ -3402,7 +3475,9 @@ function resetAllData() {
   keysToRemove.forEach((k) => {
     localStorage.removeItem(k);
   });
-  alert(getLang() === 'en' ? '✓ All data has been reset to defaults.' : '✓ ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว');
+  MoneyApp.toast(getLang() === 'en' ? '✓ All data has been reset to defaults.' : '✓ ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว', {
+    type: 'success',
+  });
   reloadFrame();
   closeSettingsModal();
 }
@@ -4208,9 +4283,12 @@ async function checkIncomingShareTarget() {
       const confirmMsg = isEn
         ? `📥 Received shared backup file: "${fileName}". Do you want to restore it now?`
         : `📥 ตรวจพบไฟล์สำรองข้อมูลที่แชร์เข้ามา: "${fileName}" ต้องการนำเข้าข้อมูลตอนนี้หรือไม่?`;
-      if (confirm(confirmMsg)) {
+      if (await MoneyApp.confirm({ message: confirmMsg, tone: 'primary' })) {
         if (validation.kind === 'vault') {
-          const pass = prompt(isEn ? 'Enter vault passphrase to decrypt:' : 'กรุณากรอกรหัสผ่านเพื่อถอดรหัสไฟล์ Vault:');
+          const pass = await MoneyApp.prompt({
+            message: isEn ? 'Enter vault passphrase to decrypt:' : 'กรุณากรอกรหัสผ่านเพื่อถอดรหัสไฟล์ Vault:',
+            inputType: 'password',
+          });
           if (pass) {
             try {
               const decryptFn =
@@ -4225,12 +4303,16 @@ async function checkIncomingShareTarget() {
                     localStorage.setItem(k, backupObj.data[k]);
                   }
                 });
-                alert(isEn ? '✓ Vault restored successfully!' : '✓ กู้คืนข้อมูลจาก Vault สำเร็จ!');
+                MoneyApp.toast(isEn ? '✓ Vault restored successfully!' : '✓ กู้คืนข้อมูลจาก Vault สำเร็จ!', {
+                  type: 'success',
+                });
                 if (typeof reloadFrame === 'function') reloadFrame();
                 return;
               }
             } catch (err) {
-              alert((isEn ? '❌ Decryption failed: ' : '❌ ถอดรหัสไม่สำเร็จ: ') + err.message);
+              MoneyApp.toast((isEn ? '❌ Decryption failed: ' : '❌ ถอดรหัสไม่สำเร็จ: ') + err.message, {
+                type: 'error',
+              });
               return;
             }
           }
@@ -4244,12 +4326,14 @@ async function checkIncomingShareTarget() {
                   localStorage.setItem(k, backupObj.data[k]);
                 }
               });
-              alert(isEn ? '✓ Backup restored successfully!' : '✓ นำเข้าข้อมูลสำรองเรียบร้อยแล้ว!');
+              MoneyApp.toast(isEn ? '✓ Backup restored successfully!' : '✓ นำเข้าข้อมูลสำรองเรียบร้อยแล้ว!', {
+                type: 'success',
+              });
               if (typeof reloadFrame === 'function') reloadFrame();
               return;
             }
           } catch (err) {
-            alert((isEn ? 'Invalid backup: ' : 'ข้อมูลสำรองไม่ถูกต้อง: ') + err.message);
+            MoneyApp.toast((isEn ? 'Invalid backup: ' : 'ข้อมูลสำรองไม่ถูกต้อง: ') + err.message, { type: 'error' });
             return;
           }
         }

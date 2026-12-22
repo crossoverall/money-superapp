@@ -906,8 +906,9 @@ function undoRebalanceChange() {
 }
 
 if (resetBtn) {
-  resetBtn.addEventListener('click', () => {
-    if (confirm(t('resetConfirm'))) {
+  resetBtn.addEventListener('click', async () => {
+    const confirmed = await MoneyApp.confirm({ message: t('resetConfirm'), tone: 'danger' });
+    if (confirmed) {
       undoMgr.push(captureSnapshot());
       restoreSnapshot(defaultState);
       saveState();

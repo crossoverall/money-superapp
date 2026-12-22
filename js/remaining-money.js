@@ -1439,8 +1439,12 @@ function checkPendingDcaBudget() {
 window.checkPendingDcaBudget = checkPendingDcaBudget;
 
 if (resetBtn) {
-  resetBtn.addEventListener('click', () => {
-    if (confirm(LANG === 'en' ? EN.resetConfirm : 'ล้างข้อมูลที่บันทึกไว้ในเบราว์เซอร์นี้ และกลับไปใช้ค่าตั้งต้น?')) {
+  resetBtn.addEventListener('click', async () => {
+    const confirmed = await MoneyApp.confirm({
+      message: LANG === 'en' ? EN.resetConfirm : 'ล้างข้อมูลที่บันทึกไว้ในเบราว์เซอร์นี้ และกลับไปใช้ค่าตั้งต้น?',
+      tone: 'danger',
+    });
+    if (confirmed) {
       undoMgr.push(captureSnapshot());
       restoreSnapshot(defaultState);
       saveState();
@@ -3884,7 +3888,7 @@ function saveCurrentBudgetAsTemplate() {
   const inp = document.getElementById('txtNewTemplateName');
   const name = inp ? inp.value.trim() : '';
   if (!name) {
-    alert(LANG === 'en' ? 'Please enter a template name.' : 'กรุณาระบุชื่อแม่แบบ');
+    MoneyApp.toast(LANG === 'en' ? 'Please enter a template name.' : 'กรุณาระบุชื่อแม่แบบ', { type: 'warn' });
     if (inp) inp.focus();
     return;
   }
@@ -3906,12 +3910,35 @@ function saveCurrentBudgetAsTemplate() {
   showBridgeNotification(LANG === 'en' ? `✓ Template "${name}" saved!` : `✓ บันทึกแม่แบบ "${name}" เรียบร้อยแล้ว`);
 }
 
-function deleteCustomTemplate(id) {
+async function deleteCustomTemplate(id) {
   const isEN = LANG === 'en';
-  if (!confirm(isEN ? 'Delete this template?' : 'ต้องการลบแม่แบบนี้หรือไม่?')) return;
-  const templates = getCustomTemplates().filter((t) => t.id !== id);
+  const confirmed = await MoneyApp.confirm({
+    message: isEN ? 'Delete this template?' : 'ต้องการลบแม่แบบนี้หรือไม่?',
+    tone: 'danger',
+  });
+  if (!confirmed) return;
+  const all = getCustomTemplates();
+  const deletedIdx = all.findIndex((t) => t.id === id);
+  const deletedTemplate = deletedIdx !== -1 ? all[deletedIdx] : null;
+  const templates = all.filter((t) => t.id !== id);
   saveCustomTemplates(templates);
   renderTemplatesModal();
+
+  if (deletedTemplate) {
+    MoneyApp.toast(isEN ? `Deleted template "${deletedTemplate.name}"` : `ลบแม่แบบ "${deletedTemplate.name}" แล้ว`, {
+      type: 'info',
+      duration: 5500,
+      actionLabel: isEN ? 'Undo' : 'เลิกทำ',
+      onAction: () => {
+        const cur = getCustomTemplates();
+        if (!cur.some((t) => t.id === deletedTemplate.id)) {
+          cur.splice(Math.min(deletedIdx, cur.length), 0, deletedTemplate);
+          saveCustomTemplates(cur);
+          renderTemplatesModal();
+        }
+      },
+    });
+  }
 }
 
 function applyBudgetTemplate(tmplState, tmplName, tmplId) {

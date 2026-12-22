@@ -2719,9 +2719,10 @@ function undoTaxChange() {
   undoMgr.undo();
 }
 
-function resetTaxForm() {
+async function resetTaxForm() {
   const confirmMsg = LANG === 'en' ? 'Clear form data and reset to defaults?' : 'ล้างข้อมูลที่กรอกทั้งหมดและกลับไปใช้ค่าเริ่มต้น?';
-  if (!confirm(confirmMsg)) return;
+  const confirmed = await MoneyApp.confirm({ message: confirmMsg, tone: 'danger' });
+  if (!confirmed) return;
   undoMgr.push(captureSnapshot());
   restoreSnapshot(defaultTaxState);
   saveState();
@@ -2840,10 +2841,11 @@ function toggleCalendarItem(id, isChecked) {
   renderTaxCalendar();
 }
 
-function resetTaxCalendarChecklist() {
+async function resetTaxCalendarChecklist() {
   const isEn = LANG === 'en';
   const msg = isEn ? 'Reset tax calendar checklist items?' : 'รีเซ็ตรายการเช็คลิสต์ปฏิทินภาษีทั้งหมดหรือไม่?';
-  if (!confirm(msg)) return;
+  const confirmed = await MoneyApp.confirm({ message: msg, tone: 'danger' });
+  if (!confirmed) return;
   saveTaxCalendarState({ checked: {} });
   renderTaxCalendar();
 }

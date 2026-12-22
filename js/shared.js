@@ -1790,6 +1790,393 @@
     return text;
   }
 
+  function getActiveLang() {
+    if (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) {
+      return document.documentElement.lang === 'en' ? 'en' : 'th';
+    }
+    return LANG === 'en' ? 'en' : 'th';
+  }
+
+  function inferToastType(text) {
+    const t = String(text || '').trim();
+    if (/^[✓✅]/.test(t)) return 'success';
+    if (/^❌/.test(t) || /failed|error|invalid|ไม่สำเร็จ|ผิดพลาด|ไม่ถูกต้อง/i.test(t)) return 'error';
+    if (/^⚠/.test(t)) return 'warn';
+    return 'info';
+  }
+
+  function toast(message, options = {}) {
+    const text = message !== undefined && message !== null ? String(message) : '';
+    const opts = options && typeof options === 'object' ? options : {};
+    const type = ['success', 'warn', 'error', 'info'].includes(opts.type) ? opts.type : inferToastType(text);
+    const hasAction = typeof opts.onAction === 'function' && Boolean(opts.actionLabel);
+    const duration = typeof opts.duration === 'number' ? opts.duration : hasAction ? 5500 : 4000;
+
+    announce(text, type === 'error' ? 'assertive' : 'polite');
+
+    if (typeof document === 'undefined' || !document.body) {
+      return { dismiss: () => {}, message: text, type };
+    }
+
+    let container = document.getElementById('msToastContainer');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'msToastContainer';
+      container.className = 'ms-toast-container';
+      container.setAttribute('aria-live', 'polite');
+      container.setAttribute('aria-relevant', 'additions');
+      document.body.appendChild(container);
+    }
+
+    // Keep toast stack compact (max 4 visible)
+    while (container.children && container.children.length >= 4) {
+      const oldest = container.firstElementChild;
+      if (oldest && typeof oldest.remove === 'function') {
+        oldest.remove();
+      } else {
+        break;
+      }
+    }
+
+    const iconMap = {
+      success: '✅',
+      warn: '⚠️',
+      error: '❌',
+      info: 'ℹ️',
+    };
+
+    const el = document.createElement('div');
+    el.className = `ms-toast ms-toast-${type}`;
+    el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+
+    // Only prepend icon if message doesn't already start with one of the common leading emojis
+    if (!/^(?:✓|✅|❌|⚠️|ℹ️|📋|🔄|📤|📥|🔐|🔒)/.test(text.trim())) {
+      const iconEl = document.createElement('span');
+      iconEl.className = 'ms-toast-icon';
+      iconEl.setAttribute('aria-hidden', 'true');
+      iconEl.textContent = iconMap[type] || 'ℹ️';
+      el.appendChild(iconEl);
+    }
+
+    const bodyEl = document.createElement('div');
+    bodyEl.className = 'ms-toast-body';
+    bodyEl.textContent = text;
+    el.appendChild(bodyEl);
+
+    let dismissed = false;
+    let timer = null;
+    let remaining = duration;
+    let startedAt = Date.now();
+
+    const clearTimer = () => {
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    };
+
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      clearTimer();
+      el.classList.add('ms-toast-leaving');
+      setTimeout(() => {
+        if (typeof el.remove === 'function') el.remove();
+      }, 190);
+    };
+
+    const startTimer = (ms) => {
+      if (ms <= 0 || dismissed) return;
+      startedAt = Date.now();
+      clearTimer();
+      timer = setTimeout(dismiss, ms);
+    };
+
+    if (hasAction) {
+      const actionBtn = document.createElement('button');
+      actionBtn.type = 'button';
+      actionBtn.className = 'ms-toast-action';
+      actionBtn.textContent = String(opts.actionLabel);
+      actionBtn.addEventListener('click', () => {
+        try {
+          opts.onAction();
+        } finally {
+          dismiss();
+        }
+      });
+      el.appendChild(actionBtn);
+    }
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'ms-toast-close';
+    closeBtn.setAttribute('aria-label', getActiveLang() === 'en' ? 'Dismiss notification' : 'ปิดการแจ้งเตือน');
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', dismiss);
+    el.appendChild(closeBtn);
+
+    el.addEventListener('mouseenter', () => {
+      if (duration > 0 && timer !== null) {
+        remaining = Math.max(500, remaining - (Date.now() - startedAt));
+        clearTimer();
+      }
+    });
+    el.addEventListener('mouseleave', () => {
+      if (duration > 0 && !dismissed) startTimer(remaining);
+    });
+    el.addEventListener('focusin', () => {
+      if (duration > 0 && timer !== null) {
+        remaining = Math.max(500, remaining - (Date.now() - startedAt));
+        clearTimer();
+      }
+    });
+    el.addEventListener('focusout', () => {
+      if (duration > 0 && !dismissed) startTimer(remaining);
+    });
+
+    container.appendChild(el);
+    if (duration > 0) startTimer(duration);
+
+    return { el, dismiss, message: text, type };
+  }
+
+  function confirmDialog(messageOrOptions) {
+    if (typeof document === 'undefined' || !document.body) {
+      return Promise.resolve(false);
+    }
+
+    const isEn = getActiveLang() === 'en';
+    const opts =
+      typeof messageOrOptions === 'string'
+        ? { message: messageOrOptions }
+        : messageOrOptions && typeof messageOrOptions === 'object'
+          ? messageOrOptions
+          : {};
+    const tone = opts.tone === 'danger' ? 'danger' : 'primary';
+
+    const existing = document.getElementById('msConfirmDialog');
+    if (existing && typeof existing.remove === 'function') existing.remove();
+
+    const prevFocus = document.activeElement;
+
+    return new Promise((resolve) => {
+      let settled = false;
+      const backdrop = document.createElement('div');
+      backdrop.id = 'msConfirmDialog';
+      backdrop.className = 'ms-dialog-backdrop';
+      backdrop.setAttribute('role', 'alertdialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-labelledby', 'msConfirmTitle');
+      backdrop.setAttribute('aria-describedby', 'msConfirmMessage');
+
+      const box = document.createElement('div');
+      box.className = 'ms-dialog-box';
+
+      const titleEl = document.createElement('h3');
+      titleEl.id = 'msConfirmTitle';
+      titleEl.className = 'ms-dialog-title';
+      titleEl.textContent = opts.title || (isEn ? 'Confirm Action' : 'ยืนยันการทำรายการ');
+
+      const msgEl = document.createElement('p');
+      msgEl.id = 'msConfirmMessage';
+      msgEl.className = 'ms-dialog-message';
+      msgEl.textContent = opts.message !== undefined && opts.message !== null ? String(opts.message) : '';
+
+      const actions = document.createElement('div');
+      actions.className = 'ms-dialog-actions';
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.id = 'msConfirmCancel';
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'ms-dialog-btn-cancel';
+      cancelBtn.textContent = opts.cancelText || (isEn ? 'Cancel' : 'ยกเลิก');
+
+      const acceptBtn = document.createElement('button');
+      acceptBtn.id = 'msConfirmAccept';
+      acceptBtn.type = 'button';
+      acceptBtn.className = tone === 'danger' ? 'ms-dialog-btn-danger' : 'ms-dialog-btn-confirm';
+      acceptBtn.textContent = opts.confirmText || (isEn ? 'Confirm' : 'ยืนยัน');
+
+      const onKeyDown = (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          finish(false);
+        } else if (e.key === 'Tab') {
+          const focusables = [cancelBtn, acceptBtn];
+          const idx = focusables.indexOf(document.activeElement);
+          if (e.shiftKey) {
+            if (idx <= 0) {
+              e.preventDefault();
+              focusables[focusables.length - 1].focus();
+            }
+          } else if (idx === focusables.length - 1 || idx === -1) {
+            e.preventDefault();
+            focusables[0].focus();
+          }
+        }
+      };
+
+      const finish = (val) => {
+        if (settled) return;
+        settled = true;
+        document.removeEventListener('keydown', onKeyDown, true);
+        if (typeof backdrop.remove === 'function') backdrop.remove();
+        if (prevFocus && typeof prevFocus.focus === 'function') {
+          try {
+            prevFocus.focus();
+          } catch (_e) {}
+        }
+        resolve(val);
+      };
+
+      cancelBtn.addEventListener('click', () => finish(false));
+      acceptBtn.addEventListener('click', () => finish(true));
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) finish(false);
+      });
+
+      actions.appendChild(cancelBtn);
+      actions.appendChild(acceptBtn);
+      box.appendChild(titleEl);
+      box.appendChild(msgEl);
+      box.appendChild(actions);
+      backdrop.appendChild(box);
+      document.body.appendChild(backdrop);
+
+      document.addEventListener('keydown', onKeyDown, true);
+      if (tone === 'danger') {
+        cancelBtn.focus();
+      } else {
+        acceptBtn.focus();
+      }
+    });
+  }
+
+  function promptDialog(messageOrOptions) {
+    if (typeof document === 'undefined' || !document.body) {
+      return Promise.resolve(null);
+    }
+
+    const isEn = getActiveLang() === 'en';
+    const opts =
+      typeof messageOrOptions === 'string'
+        ? { message: messageOrOptions }
+        : messageOrOptions && typeof messageOrOptions === 'object'
+          ? messageOrOptions
+          : {};
+
+    const existing = document.getElementById('msPromptDialog');
+    if (existing && typeof existing.remove === 'function') existing.remove();
+
+    const prevFocus = document.activeElement;
+
+    return new Promise((resolve) => {
+      let settled = false;
+      const backdrop = document.createElement('div');
+      backdrop.id = 'msPromptDialog';
+      backdrop.className = 'ms-dialog-backdrop';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-labelledby', 'msPromptTitle');
+      backdrop.setAttribute('aria-describedby', 'msPromptMessage');
+
+      const box = document.createElement('div');
+      box.className = 'ms-dialog-box';
+
+      const titleEl = document.createElement('h3');
+      titleEl.id = 'msPromptTitle';
+      titleEl.className = 'ms-dialog-title';
+      titleEl.textContent = opts.title || (isEn ? 'Input Required' : 'กรอกข้อมูล');
+
+      const msgEl = document.createElement('p');
+      msgEl.id = 'msPromptMessage';
+      msgEl.className = 'ms-dialog-message';
+      msgEl.textContent = opts.message !== undefined && opts.message !== null ? String(opts.message) : '';
+
+      const inputEl = document.createElement('input');
+      inputEl.id = 'msPromptInput';
+      inputEl.className = 'ms-dialog-input';
+      inputEl.type = opts.inputType === 'password' ? 'password' : 'text';
+      inputEl.setAttribute('autocomplete', 'off');
+      if (opts.inputMode) inputEl.setAttribute('inputmode', String(opts.inputMode));
+      if (opts.placeholder) inputEl.placeholder = String(opts.placeholder);
+      inputEl.value = opts.defaultValue !== undefined && opts.defaultValue !== null ? String(opts.defaultValue) : '';
+
+      const actions = document.createElement('div');
+      actions.className = 'ms-dialog-actions';
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.id = 'msPromptCancel';
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'ms-dialog-btn-cancel';
+      cancelBtn.textContent = opts.cancelText || (isEn ? 'Cancel' : 'ยกเลิก');
+
+      const acceptBtn = document.createElement('button');
+      acceptBtn.id = 'msPromptAccept';
+      acceptBtn.type = 'button';
+      acceptBtn.className = 'ms-dialog-btn-confirm';
+      acceptBtn.textContent = opts.confirmText || (isEn ? 'OK' : 'ตกลง');
+
+      const onKeyDown = (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          finish(null);
+        } else if (e.key === 'Tab') {
+          const focusables = [inputEl, cancelBtn, acceptBtn];
+          const idx = focusables.indexOf(document.activeElement);
+          if (e.shiftKey) {
+            if (idx <= 0) {
+              e.preventDefault();
+              focusables[focusables.length - 1].focus();
+            }
+          } else if (idx === focusables.length - 1 || idx === -1) {
+            e.preventDefault();
+            focusables[0].focus();
+          }
+        }
+      };
+
+      const finish = (val) => {
+        if (settled) return;
+        settled = true;
+        document.removeEventListener('keydown', onKeyDown, true);
+        if (typeof backdrop.remove === 'function') backdrop.remove();
+        if (prevFocus && typeof prevFocus.focus === 'function') {
+          try {
+            prevFocus.focus();
+          } catch (_e) {}
+        }
+        resolve(val);
+      };
+
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          finish(inputEl.value);
+        }
+      });
+      cancelBtn.addEventListener('click', () => finish(null));
+      acceptBtn.addEventListener('click', () => finish(inputEl.value));
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) finish(null);
+      });
+
+      actions.appendChild(cancelBtn);
+      actions.appendChild(acceptBtn);
+      box.appendChild(titleEl);
+      box.appendChild(msgEl);
+      box.appendChild(inputEl);
+      box.appendChild(actions);
+      backdrop.appendChild(box);
+      document.body.appendChild(backdrop);
+
+      document.addEventListener('keydown', onKeyDown, true);
+      inputEl.focus();
+    });
+  }
+
   var MoneyApp = Object.assign(global.MoneyApp || {}, {
     LANG: LANG,
     THEME: THEME,
@@ -1853,6 +2240,9 @@
     requestAppBadgeUpdate: requestAppBadgeUpdate,
     requestAppBadgeClear: requestAppBadgeClear,
     announce: announce,
+    toast: toast,
+    confirm: confirmDialog,
+    prompt: promptDialog,
   });
 
   // Expose on global window object

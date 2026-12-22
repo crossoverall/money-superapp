@@ -504,12 +504,19 @@ describe('End-to-End Multi-Journey Browser Flow Test Suite', () => {
         assert.equal(backup.data[k], v, `Exported backup must include key ${k}`);
       }
 
-      // 3. Execute Master Reset
-      await cdp.evaluate(`
-        window.confirm = () => true;
-        window.alert = () => {};
-        resetAllData();
-      `);
+      // 3. Execute Master Reset via accessible non-blocking confirm dialog + toast
+      await cdp.evaluate(`resetAllData(); void 0;`);
+      await cdp.waitFor(() => Boolean(document.getElementById('msConfirmAccept')), 5000);
+      await cdp.evaluate(`document.getElementById('msConfirmAccept').click();`);
+      await cdp.waitFor(() => {
+        const remaining = Object.keys(localStorage).filter(
+          (k) =>
+            k.startsWith('moneySuperapp.') ||
+            k.startsWith('remainingMoneyCalculator.') ||
+            k.startsWith('rebalanceCalculator.'),
+        );
+        return remaining.length === 0 && Boolean(document.querySelector('#msToastContainer .ms-toast'));
+      }, 5000);
 
       const remainingKeys = await cdp.evaluate(`
         Object.keys(localStorage).filter((k) =>

@@ -3471,7 +3471,7 @@ function saveGoalFromEditor() {
   const name = inpName ? inpName.value.trim() : '';
   const target = Math.max(0, parseNum(inpTarget?.value || 0));
   if (!name || target <= 0) {
-    alert(t.goalAlertMissingName || 'Please enter valid goal name and target amount');
+    MoneyApp.toast(t.goalAlertMissingName || 'Please enter valid goal name and target amount', { type: 'warn' });
     return;
   }
 
@@ -3520,27 +3520,50 @@ function saveGoalFromEditor() {
   closeGoalEditorModal();
 }
 
-function deleteGoal(goalId) {
-  if (!goalId) return;
+async function deleteGoal(goalId) {
+  if (!goalId) return false;
   const t = translations[LANG] || translations.th;
-  if (!confirm(t.goalConfirmDelete || 'Are you sure you want to delete this goal?')) {
-    return;
+  const confirmed = await MoneyApp.confirm({
+    message: t.goalConfirmDelete || 'Are you sure you want to delete this goal?',
+    tone: 'danger',
+  });
+  if (!confirmed) {
+    return false;
   }
   const SG = window.MoneyApp?.SavingsGoals;
-  if (!SG) return;
+  if (!SG) return false;
 
-  let goals = SG.loadGoals ? SG.loadGoals() : [];
-  goals = goals.filter((g) => g.id !== goalId);
-  SG.saveGoals(null, goals);
+  const goals = SG.loadGoals ? SG.loadGoals() : [];
+  const deletedIdx = goals.findIndex((g) => g.id === goalId);
+  const deletedGoal = deletedIdx !== -1 ? goals[deletedIdx] : null;
+  const remaining = goals.filter((g) => g.id !== goalId);
+  SG.saveGoals(null, remaining);
   renderSavingsGoals();
+
+  if (deletedGoal) {
+    MoneyApp.toast(LANG === 'en' ? `Deleted goal "${deletedGoal.name}"` : `ลบเป้าหมาย "${deletedGoal.name}" แล้ว`, {
+      type: 'info',
+      duration: 5500,
+      actionLabel: LANG === 'en' ? 'Undo' : 'เลิกทำ',
+      onAction: () => {
+        const cur = SG.loadGoals ? SG.loadGoals() : [];
+        if (!cur.some((g) => g.id === deletedGoal.id)) {
+          cur.splice(Math.min(deletedIdx, cur.length), 0, deletedGoal);
+          SG.saveGoals(null, cur);
+          renderSavingsGoals();
+        }
+      },
+    });
+  }
+  return true;
 }
 
-function deleteGoalFromEditor() {
+async function deleteGoalFromEditor() {
   const inpId = document.getElementById('inpGoalEditId');
   const id = inpId ? inpId.value.trim() : '';
   if (id) {
-    deleteGoal(id);
-    closeGoalEditorModal();
+    const deleted = await deleteGoal(id);
+    if (deleted) closeGoalEditorModal();
   }
 }
 
@@ -3737,7 +3760,7 @@ async function archiveOldSnapshots() {
   if (typeof MoneyApp === 'undefined' || !MoneyApp.partitionSnapshots) return;
   const part = MoneyApp.partitionSnapshots(snapshots, 12);
   if (part.toArchive.length === 0) {
-    alert(translations[LANG].archiveEmpty);
+    MoneyApp.toast(translations[LANG].archiveEmpty, { type: 'warn' });
     return;
   }
 
@@ -3775,7 +3798,7 @@ async function archiveOldSnapshots() {
   renderChart();
   updateStorageQuotaDisplay();
 
-  alert(translations[LANG].archiveSuccess(part.toArchive.length));
+  MoneyApp.toast(translations[LANG].archiveSuccess(part.toArchive.length), { type: 'success' });
 }
 
 async function restoreArchivedSnapshots() {
@@ -3816,7 +3839,7 @@ async function restoreArchivedSnapshots() {
   renderChart();
   updateStorageQuotaDisplay();
 
-  alert(translations[LANG].restoreSuccess(archived.length));
+  MoneyApp.toast(translations[LANG].restoreSuccess(archived.length), { type: 'success' });
 }
 
 function takeSnapshot() {
@@ -3871,13 +3894,34 @@ function deleteSnapshot(id) {
   updateStorageQuotaDisplay();
 }
 
-function clearAllSnapshots() {
+async function clearAllSnapshots() {
   const msg = LANG === 'en' ? 'Clear all historical snapshot data?' : 'ต้องการล้างประวัติสแนปช็อตทั้งหมดหรือไม่?';
-  if (!confirm(msg)) return;
+  const confirmed = await MoneyApp.confirm({ message: msg, tone: 'danger' });
+  if (!confirmed) return;
+  const previousSnapshots = getSnapshots().slice();
   saveSnapshots([]);
   renderSnapshotsTable();
   renderChart();
   updateStorageQuotaDisplay();
+
+  if (previousSnapshots.length > 0) {
+    MoneyApp.toast(
+      LANG === 'en'
+        ? `Cleared ${previousSnapshots.length} snapshot(s)`
+        : `ล้างประวัติสแนปช็อต ${previousSnapshots.length} รายการแล้ว`,
+      {
+        type: 'info',
+        duration: 5500,
+        actionLabel: LANG === 'en' ? 'Undo' : 'เลิกทำ',
+        onAction: () => {
+          saveSnapshots(previousSnapshots);
+          renderSnapshotsTable();
+          renderChart();
+          updateStorageQuotaDisplay();
+        },
+      },
+    );
+  }
 }
 
 function setChartMode(mode) {
@@ -4213,15 +4257,16 @@ async function shareDossierExecutiveSummary() {
   if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
     try {
       await navigator.clipboard.writeText(summaryText);
-      alert(
+      MoneyApp.toast(
         t.dossierShareCopied ||
           (isEn ? '✓ Executive Dossier summary copied to clipboard!' : '✓ คัดลอกแฟ้มสรุปฉบับผู้บริหารลง Clipboard แล้ว!'),
+        { type: 'success' },
       );
       return;
     } catch (_clipErr) {}
   }
 
-  alert(summaryText);
+  MoneyApp.toast(summaryText, { type: 'info', duration: 6000 });
 }
 window.shareDossierExecutiveSummary = shareDossierExecutiveSummary;
 
