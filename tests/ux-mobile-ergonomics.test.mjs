@@ -194,19 +194,18 @@ describe('UX/UI Wave 4 — Mobile-First Navigation & Input Ergonomics', () => {
           mobile: true,
         });
         await send('Page.navigate', { url: `http://127.0.0.1:${port}/index.html` });
-        await evalJs(`new Promise((resolve) => {
-          const check = () => {
-            if (
-              document.readyState === 'complete' &&
-              document.querySelector('.lang-toggle button.active') &&
-              document.querySelector('.theme-toggle button.active')
-            ) {
-              return resolve(true);
-            }
-            setTimeout(check, 50);
-          };
-          check();
-        })`);
+        await new Promise((r) => setTimeout(r, 250));
+        for (let attempt = 0; attempt < 30; attempt++) {
+          try {
+            const ready = await evalJs(
+              `document.readyState === 'complete' && Boolean(document.querySelector('.lang-toggle button.active')) && Boolean(document.querySelector('.theme-toggle button.active'))`,
+            );
+            if (ready) break;
+          } catch (_e) {
+            // Transient error while the navigated document commits its execution context
+          }
+          await new Promise((r) => setTimeout(r, 100));
+        }
 
         const res = await evalJs(`(() => {
           const visible = (el) => {

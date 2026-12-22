@@ -1398,17 +1398,8 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(!vizContent.includes('eval('), 'cashflow-viz.js must never invoke eval()');
       assert.ok(!vizContent.includes('document.write'), 'cashflow-viz.js must never invoke document.write()');
 
-      // Verify all 8 core HTML files register cashflow-viz.js
-      const htmlFiles = [
-        'dashboard.html',
-        'debt-calculator.html',
-        'index.html',
-        'months-slips.html',
-        'rebalance.html',
-        'remaining-money.html',
-        'tax-calculator-base.html',
-        'tax-calculator.html',
-      ];
+      // Verify owner HTML file(s) register cashflow-viz.js (pruned from unrelated pages in Track 1)
+      const htmlFiles = ['remaining-money.html'];
       for (const file of htmlFiles) {
         const content = fs.readFileSync(path.join(ROOT_DIR, file), 'utf8');
         assert.ok(
@@ -1448,17 +1439,8 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(!impContent.includes('eval('), 'budget-import.js must never invoke eval()');
       assert.ok(!impContent.includes('document.write'), 'budget-import.js must never invoke document.write()');
 
-      // Verify all 8 core HTML files register budget-import.js
-      const htmlFiles = [
-        'dashboard.html',
-        'debt-calculator.html',
-        'index.html',
-        'months-slips.html',
-        'rebalance.html',
-        'remaining-money.html',
-        'tax-calculator-base.html',
-        'tax-calculator.html',
-      ];
+      // Verify owner HTML file(s) register budget-import.js (pruned from unrelated pages in Track 1)
+      const htmlFiles = ['remaining-money.html'];
       for (const file of htmlFiles) {
         const content = fs.readFileSync(path.join(ROOT_DIR, file), 'utf8');
         assert.ok(
@@ -1502,17 +1484,8 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(!fhContent.includes('eval('), 'financial-health.js must never invoke eval()');
       assert.ok(!fhContent.includes('document.write'), 'financial-health.js must never invoke document.write()');
 
-      // Verify all 8 core HTML files register financial-health.js
-      const htmlFiles = [
-        'dashboard.html',
-        'debt-calculator.html',
-        'index.html',
-        'months-slips.html',
-        'rebalance.html',
-        'remaining-money.html',
-        'tax-calculator-base.html',
-        'tax-calculator.html',
-      ];
+      // Verify owner HTML file(s) register financial-health.js (pruned from unrelated pages in Track 1)
+      const htmlFiles = ['dashboard.html'];
       for (const file of htmlFiles) {
         const content = fs.readFileSync(path.join(ROOT_DIR, file), 'utf8');
         assert.ok(
@@ -1559,17 +1532,8 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(!subContent.includes('eval('), 'rebalance-subtools.js must never invoke eval()');
       assert.ok(!subContent.includes('document.write'), 'rebalance-subtools.js must never invoke document.write()');
 
-      // Verify all 8 core HTML files register rebalance-subtools.js
-      const htmlFiles = [
-        'dashboard.html',
-        'debt-calculator.html',
-        'index.html',
-        'months-slips.html',
-        'rebalance.html',
-        'remaining-money.html',
-        'tax-calculator-base.html',
-        'tax-calculator.html',
-      ];
+      // Verify owner HTML file(s) register rebalance-subtools.js (pruned from unrelated pages in Track 1)
+      const htmlFiles = ['rebalance.html'];
       for (const file of htmlFiles) {
         const content = fs.readFileSync(path.join(ROOT_DIR, file), 'utf8');
         assert.ok(
@@ -1607,17 +1571,8 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(!wsContent.includes('eval('), 'tax-worksheet.js must never invoke eval()');
       assert.ok(!wsContent.includes('document.write'), 'tax-worksheet.js must never invoke document.write()');
 
-      // Verify all 8 core HTML files register tax-worksheet.js
-      const htmlFiles = [
-        'dashboard.html',
-        'debt-calculator.html',
-        'index.html',
-        'months-slips.html',
-        'rebalance.html',
-        'remaining-money.html',
-        'tax-calculator-base.html',
-        'tax-calculator.html',
-      ];
+      // Verify owner HTML file(s) register tax-worksheet.js (pruned from unrelated pages in Track 1)
+      const htmlFiles = ['tax-calculator-base.html'];
       for (const file of htmlFiles) {
         const content = fs.readFileSync(path.join(ROOT_DIR, file), 'utf8');
         assert.ok(

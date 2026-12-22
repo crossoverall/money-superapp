@@ -1,4 +1,4 @@
-# Money Superapp (v2.7.6)
+# Money Superapp (v2.8.0)
 
 A lightweight, offline-first personal finance toolkit for Thailand — seven tools in one unified PWA, no build step, no server, 100% client-side privacy.
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'money-superapp-v2.7.6';
+const CACHE_NAME = 'money-superapp-v2.8.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

@@ -2517,6 +2517,55 @@
     return true;
   }
 
+  const _loadedEnginePromises = new Map();
+
+  /**
+   * Lazily load an optional engine module from `./js/engines/<name>.js`.
+   * Deduplicates concurrent/repeat requests and works on both `http(s):` and `file://`.
+   * Returns `Promise<boolean>` (`false` in non-DOM environments or invalid names).
+   */
+  function loadEngine(engineName) {
+    if (typeof engineName !== 'string' || !/^[a-z0-9-]+$/i.test(engineName)) {
+      return Promise.reject(new Error('Invalid engine name'));
+    }
+    const cleanName = engineName.toLowerCase();
+    const src = `./js/engines/${cleanName}.js`;
+    const doc = global?.document || null;
+    if (!doc || typeof doc.createElement !== 'function' || !doc.head) {
+      return Promise.resolve(false);
+    }
+    if (_loadedEnginePromises.has(cleanName)) {
+      return _loadedEnginePromises.get(cleanName);
+    }
+    // Check if script tag is already present in the document
+    const existing =
+      typeof doc.querySelectorAll === 'function'
+        ? Array.from(doc.querySelectorAll('script[src]')).find((el) => {
+            const s = String(el.getAttribute('src') || '');
+            return s === `js/engines/${cleanName}.js` || s === src || s.endsWith(`/js/engines/${cleanName}.js`);
+          })
+        : null;
+    if (existing) {
+      const resolved = Promise.resolve(true);
+      _loadedEnginePromises.set(cleanName, resolved);
+      return resolved;
+    }
+    const promise = new Promise((resolve, reject) => {
+      const script = doc.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.dataset.lazyEngine = cleanName;
+      script.onload = () => resolve(true);
+      script.onerror = () => {
+        _loadedEnginePromises.delete(cleanName);
+        reject(new Error(`Failed to load engine: ${cleanName}`));
+      };
+      doc.head.appendChild(script);
+    });
+    _loadedEnginePromises.set(cleanName, promise);
+    return promise;
+  }
+
   initNumericInputErgonomics();
   initGuidanceAndSkipLink();
 
@@ -2592,6 +2641,7 @@
     GLOSSARY: GLOSSARY,
     Tooltip: Tooltip,
     initGuidanceAndSkipLink: initGuidanceAndSkipLink,
+    loadEngine: loadEngine,
   });
 
   // Expose on global window object
