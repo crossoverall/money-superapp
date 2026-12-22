@@ -1,4 +1,4 @@
-const CACHE_NAME = 'money-superapp-v2.8.2';
+const CACHE_NAME = 'money-superapp-v2.8.3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -37,6 +37,7 @@ const ASSETS_TO_CACHE = [
   './js/engines/dashboard-viz.js',
   './js/engines/savings-goals.js',
   './js/engines/gdrive-sync.js',
+  './js/engines/chart-core.js',
   './js/i18n/th.js',
   './js/i18n/en.js',
   './js/ui/dashboard-export.js',

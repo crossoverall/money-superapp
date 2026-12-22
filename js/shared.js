@@ -2611,6 +2611,68 @@
     return promise;
   }
 
+  let _simWorker = null;
+  let _simSeq = 1;
+  const _simPending = new Map();
+
+  /**
+   * Run a heavy simulation off the main thread via `./js/workers/simulation-worker.js` on http(s):
+   * Falls back cleanly to `fallbackFn(payload)` on file://, Node VM tests, worker errors, or timeouts.
+   */
+  function runSimulationAsync(task, payload, fallbackFn) {
+    const runFallback = () => {
+      try {
+        return Promise.resolve(typeof fallbackFn === 'function' ? fallbackFn(payload) : null);
+      } catch (err) {
+        return Promise.reject(err);
+      }
+    };
+    const proto = typeof window !== 'undefined' && window.location ? window.location.protocol : '';
+    const isHttp = proto === 'http:' || proto === 'https:';
+    if (!isHttp || typeof Worker !== 'function') {
+      return runFallback();
+    }
+    try {
+      if (!_simWorker) {
+        _simWorker = new Worker('./js/workers/simulation-worker.js');
+        _simWorker.onmessage = (e) => {
+          const data = e?.data || {};
+          const entry = _simPending.get(data.id);
+          if (!entry) return;
+          _simPending.delete(data.id);
+          clearTimeout(entry.timer);
+          if (data.success) {
+            entry.resolve(data.result !== undefined ? data.result : data.payload);
+          } else {
+            entry.fallback();
+          }
+        };
+        _simWorker.onerror = () => {
+          for (const [, entry] of _simPending) {
+            clearTimeout(entry.timer);
+            entry.fallback();
+          }
+          _simPending.clear();
+          _simWorker = null;
+        };
+      }
+      const id = _simSeq++;
+      return new Promise((resolve, reject) => {
+        const settleFallback = () => {
+          runFallback().then(resolve, reject);
+        };
+        const timer = setTimeout(() => {
+          _simPending.delete(id);
+          settleFallback();
+        }, 4000);
+        _simPending.set(id, { resolve, fallback: settleFallback, timer });
+        _simWorker.postMessage({ id, type: task, payload });
+      });
+    } catch (_err) {
+      return runFallback();
+    }
+  }
+
   initNumericInputErgonomics();
   initGuidanceAndSkipLink();
 
@@ -2688,6 +2750,7 @@
     initGuidanceAndSkipLink: initGuidanceAndSkipLink,
     loadEngine: loadEngine,
     EventBus: EventBus,
+    runSimulationAsync: runSimulationAsync,
   });
 
   // Expose on global window object

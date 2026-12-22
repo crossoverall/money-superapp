@@ -185,34 +185,46 @@ describe('Track 3 — Security: Origin-Locked EventBus & innerHTML Sanitization'
       await send('Page.navigate', { url: `http://127.0.0.1:${port}/index.html` });
       await new Promise((r) => setTimeout(r, 400));
 
-      for (let attempt = 0; attempt < 25; attempt++) {
-        const ready = await send('Runtime.evaluate', {
-          expression:
-            'document.readyState === "complete" && Boolean(document.querySelector("iframe")?.contentDocument?.documentElement)',
-          returnByValue: true,
-        });
-        if (ready.result?.value) break;
+      for (let attempt = 0; attempt < 30; attempt++) {
+        try {
+          const ready = await send('Runtime.evaluate', {
+            expression:
+              'location.href.includes("/index.html") && document.readyState === "complete" && Boolean(document.querySelector("iframe")?.contentDocument?.readyState === "complete") && Boolean(document.querySelector("iframe")?.contentWindow?.location?.pathname?.endsWith(".html"))',
+            returnByValue: true,
+          });
+          if (ready.result?.value) break;
+        } catch (_e) {
+          // Transient error while document commits
+        }
         await new Promise((r) => setTimeout(r, 120));
       }
 
-      const syncRes = await send('Runtime.evaluate', {
-        expression: `(async () => {
-          const darkBtn = document.querySelector('#btn-theme-dark, .theme-toggle button[data-theme-btn="dark"]');
-          const enBtn = document.querySelector('.lang-toggle button[data-lang="en"]');
-          if (darkBtn) darkBtn.click();
-          if (enBtn) enBtn.click();
-          await new Promise(r => setTimeout(r, 250));
-          const frame = document.querySelector('iframe');
-          return {
-            origin: window.MoneyApp.EventBus.getTargetOrigin(),
-            rejectEvil: window.MoneyApp.EventBus.isTrustedOrigin('https://evil.example') === false,
-            frameTheme: frame?.contentDocument?.documentElement?.dataset?.theme,
-            frameLang: frame?.contentDocument?.documentElement?.lang,
-          };
-        })()`,
-        awaitPromise: true,
-        returnByValue: true,
-      });
+      let syncRes;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          syncRes = await send('Runtime.evaluate', {
+            expression: `(async () => {
+              const darkBtn = document.querySelector('#btn-theme-dark, .theme-toggle button[data-theme-btn="dark"]');
+              const enBtn = document.querySelector('.lang-toggle button[data-lang="en"]');
+              if (darkBtn) darkBtn.click();
+              if (enBtn) enBtn.click();
+              await new Promise(r => setTimeout(r, 250));
+              const frame = document.querySelector('iframe');
+              return {
+                origin: window.MoneyApp.EventBus.getTargetOrigin(),
+                rejectEvil: window.MoneyApp.EventBus.isTrustedOrigin('https://evil.example') === false,
+                frameTheme: frame?.contentDocument?.documentElement?.dataset?.theme,
+                frameLang: frame?.contentDocument?.documentElement?.lang,
+              };
+            })()`,
+            awaitPromise: true,
+            returnByValue: true,
+          });
+          break;
+        } catch (_e) {
+          await new Promise((r) => setTimeout(r, 200));
+        }
+      }
 
       assert.deepEqual(errors, [], `Errors on index.html: ${errors.join('; ')}`);
       assert.equal(syncRes.result?.value?.origin, `http://127.0.0.1:${port}`);

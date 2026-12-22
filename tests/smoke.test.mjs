@@ -3246,7 +3246,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(pkgJson.scripts['test:coverage'], 'package.json must declare test:coverage script');
       assert.strictEqual(
         pkgJson.scripts['test:coverage'],
-        'node --test --experimental-test-coverage tests/**/*.test.mjs',
+        'node --test --test-concurrency=4 --experimental-test-coverage tests/**/*.test.mjs',
         'test:coverage script must invoke node --test with native --experimental-test-coverage',
       );
     });

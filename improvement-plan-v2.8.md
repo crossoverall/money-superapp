@@ -28,7 +28,7 @@
 | **Track 1** | `v2.8.0` | **P0** | Per-Tool Engine Script Pruning & `MoneyApp.loadEngine()` Lazy Loader | ✅ Shipped (`v2.8.0`) |
 | **Track 2** | `v2.8.1` | **P1** | Monolith UI Decomposition (`dashboard-export.js`, `shell-storage-health.js`) & CSS Dedup | ✅ Shipped (`v2.8.1`) |
 | **Track 3** | `v2.8.2` | **P1** | Security — Origin-Locked `MoneyApp.EventBus` & `.innerHTML` XSS Sanitization | ✅ Shipped (`v2.8.2`) |
-| **Track 4** | `v2.8.3` | **P2** | Performance — Unified `chart-core.js`, Async Worker Bridge & Windowed Amortization Table | ⏳ Queued |
+| **Track 4** | `v2.8.3` | **P2** | Performance — Unified `chart-core.js`, Async Worker Bridge & Windowed Amortization Table | ✅ Shipped (`v2.8.3`) |
 | **Track 5** | `v2.9.0` | **P2** | Financial Features v3.0 — FIRE Engine/UI, Tax Year 2025/2026 Selector & Schema v4 Migration | ⏳ Queued |
 | **Track 6** | `v2.9.1` | **P3** | Quality — 100% Engine `@typedef` JSDoc Coverage, `CONTRIBUTING.md` & Final Verification | ⏳ Queued |
 
@@ -69,10 +69,10 @@
 - [x] Add `tests/track3-security-eventbus.test.mjs`.
 
 ### Track 4 — Performance: Unified Chart Core, Worker Bridge & Windowed Table (`v2.8.3`)
-- [ ] Create `js/engines/chart-core.js` (`MoneyApp.Chart`) with `@typedef` and register in `sw.js`.
-- [ ] Add `MoneyApp.runSimulationAsync(task, payload, fallbackFn)` in `js/shared.js`.
-- [ ] Add windowed rendering (default 24 rows + bilingual expand/collapse toggle) for the amortization table in `js/debt-calculator.js`.
-- [ ] Add `tests/track4-perf-chart.test.mjs`.
+- [x] Create `js/engines/chart-core.js` (`MoneyApp.Chart`) with `@typedef` and register in `sw.js`.
+- [x] Add `MoneyApp.runSimulationAsync(task, payload, fallbackFn)` in `js/shared.js`.
+- [x] Add windowed rendering (default 24 rows + bilingual expand/collapse toggle) for the amortization table in `js/debt-calculator.js`.
+- [x] Add `tests/track4-perf-chart.test.mjs`.
 
 ### Track 5 — Financial Features v3.0 (`v2.9.0`)
 - [ ] Create `js/engines/fire.js` (`MoneyApp.FIRE.calculateFireMetrics`) with `@typedef`, register in `sw.js`, load in `dashboard.html`.

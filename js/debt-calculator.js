@@ -631,6 +631,9 @@ function onDebtChange(id, field, value) {
   saveState();
 }
 
+const SCHEDULE_WINDOW_SIZE = 24;
+let showFullSchedule = false;
+
 function renderTable() {
   const tbody = document.getElementById('debtTableBody');
   tbody.innerHTML = '';
@@ -1043,10 +1046,13 @@ function computePayoff() {
     milestonesEl.innerHTML = '';
   }
 
-  // Schedule table
+  // Schedule table (windowed to first 24 rows by default for smooth mobile rendering)
   const schedBody = document.getElementById('scheduleTableBody');
-
-  schedBody.innerHTML = simCurrent.schedule
+  const fullSchedule = Array.isArray(simCurrent.schedule) ? simCurrent.schedule : [];
+  const totalRows = fullSchedule.length;
+  const visibleRows =
+    !showFullSchedule && totalRows > SCHEDULE_WINDOW_SIZE ? fullSchedule.slice(0, SCHEDULE_WINDOW_SIZE) : fullSchedule;
+  let schedHtml = visibleRows
     .map(
       (s) => `
             <tr>
@@ -1059,6 +1065,24 @@ function computePayoff() {
         `,
     )
     .join('');
+
+  if (totalRows > SCHEDULE_WINDOW_SIZE) {
+    const toggleLabel = showFullSchedule
+      ? isEn
+        ? `Show first ${SCHEDULE_WINDOW_SIZE} months ▲`
+        : `ย่อเหลือ ${SCHEDULE_WINDOW_SIZE} เดือนแรก ▲`
+      : isEn
+        ? `Show all ${totalRows} months ▼`
+        : `แสดงทั้งหมด ${totalRows} เดือน ▼`;
+    schedHtml += `
+            <tr class="schedule-toggle-row">
+                <td colspan="5" style="text-align:center; padding:8px;">
+                    <button type="button" id="btnToggleFullSchedule" onclick="toggleFullSchedule()" style="background:var(--panel-2); color:var(--core); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:12px; font-weight:700; cursor:pointer;">${toggleLabel}</button>
+                </td>
+            </tr>
+        `;
+  }
+  schedBody.innerHTML = schedHtml;
 
   updateOrderBadges();
   renderPayoffChart(simCurrent, simMinOnly, totalDebt, simAvalanche, simSnowball, windfall, simBaseline);
@@ -2617,7 +2641,13 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+function toggleFullSchedule() {
+  showFullSchedule = !showFullSchedule;
+  if (typeof computePayoff === 'function') computePayoff();
+}
+
 // Window exports
+window.toggleFullSchedule = toggleFullSchedule;
 window.generateDebtAmortizationCSV = generateDebtAmortizationCSV;
 window.openDriveModal = openDriveModal;
 window.closeDriveModal = closeDriveModal;

@@ -140,43 +140,50 @@ describe('Bilingual Parity & Localization Regression Suite', () => {
         });
       });
 
-      // 3. Launch headless Chrome on an isolated remote debugging port
-      const cdpPort = 9200 + Math.floor(Math.random() * 500);
-      const userDataDir = path.join('/tmp', `chrome-parity-${Date.now()}`);
-      chromeProcess = spawn('google-chrome', [
-        '--headless=new',
-        '--no-sandbox',
-        '--disable-gpu',
-        '--disable-dev-shm-usage',
-        `--remote-debugging-port=${cdpPort}`,
-        `--user-data-dir=${userDataDir}`,
-        'about:blank',
-      ]);
+      // 3. Launch headless Chrome on an ephemeral remote debugging port (zero collision risk)
+      const userDataDir = path.join('/tmp', `chrome-parity-${Date.now()}-${Math.floor(Math.random() * 10000)}`);
+      chromeProcess = spawn(
+        'google-chrome',
+        [
+          '--headless=new',
+          '--no-sandbox',
+          '--disable-gpu',
+          '--disable-dev-shm-usage',
+          '--remote-debugging-port=0',
+          `--user-data-dir=${userDataDir}`,
+          'about:blank',
+        ],
+        { stdio: ['ignore', 'pipe', 'pipe'] },
+      );
 
-      // 4. Wait for Chrome CDP port to become ready
-      let wsUrl = null;
-      for (let i = 0; i < 30; i++) {
-        await new Promise((r) => setTimeout(r, 150));
-        try {
-          const res = await fetch(`http://127.0.0.1:${cdpPort}/json/list`);
-          const targets = await res.json();
-          const pageTarget = targets.find((t) => t.type === 'page' && !t.url.startsWith('chrome-extension:'));
-          if (pageTarget?.webSocketDebuggerUrl) {
-            wsUrl = pageTarget.webSocketDebuggerUrl;
-            break;
+      // 4. Wait for Chrome CDP WebSocket URL from stderr/stdout
+      const wsUrl = await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('Chrome WS timeout')), 10000);
+        let buf = '';
+        const onData = (chunk) => {
+          buf += chunk.toString();
+          const m = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+          if (m) {
+            clearTimeout(timer);
+            resolve(m[1]);
           }
-        } catch (_e) {}
-      }
+        };
+        chromeProcess.stderr.on('data', onData);
+        chromeProcess.stdout.on('data', onData);
+      });
 
-      assert.ok(wsUrl, 'Headless Chrome failed to return CDP WebSocket URL');
-      cdpWs = new WebSocket(wsUrl);
+      const dbgPort = new URL(wsUrl).port;
+      const targets = await (await fetch(`http://127.0.0.1:${dbgPort}/json/list`)).json();
+      const pageTarget = targets.find((t) => t.type === 'page' && !t.url.startsWith('chrome-extension:')) || targets[0];
+      assert.ok(pageTarget?.webSocketDebuggerUrl, 'Headless Chrome failed to return CDP WebSocket URL');
+      cdpWs = new WebSocket(pageTarget.webSocketDebuggerUrl);
       await new Promise((resolve, reject) => {
         cdpWs.addEventListener('open', resolve);
         cdpWs.addEventListener('error', reject);
       });
 
-      // Pre-seed localStorage moneySuperapp.lang = 'en' after origin commits
-      await sendCdp('Page.navigate', { url: `http://127.0.0.1:${serverPort}/index.html` });
+      // Pre-seed localStorage moneySuperapp.lang = 'en' on lightweight same-origin resource
+      await sendCdp('Page.navigate', { url: `http://127.0.0.1:${serverPort}/manifest.json` });
       for (let attempt = 0; attempt < 40; attempt++) {
         try {
           const ok = await sendCdp('Runtime.evaluate', {
@@ -216,30 +223,33 @@ describe('Bilingual Parity & Localization Regression Suite', () => {
           return;
         }
 
-        // Navigate to the target page with cache-busting query to force a full document load
-        await sendCdp('Page.navigate', { url: `http://127.0.0.1:${serverPort}/${page}?parity=${Date.now()}` });
-        await new Promise((r) => setTimeout(r, 700));
+        // Navigate to the target page with unique nonce to force a fresh full document load
+        const nonce = String(Date.now());
+        await sendCdp('Page.navigate', { url: `http://127.0.0.1:${serverPort}/${page}?parity=${nonce}` });
+        await new Promise((r) => setTimeout(r, 350));
 
-        // Ensure language is set to 'en' and hydrated in DOM
-        await sendCdp('Runtime.evaluate', {
-          expression: `
-            if (localStorage.getItem('moneySuperapp.lang') !== 'en' || document.documentElement.lang !== 'en') {
-              localStorage.setItem('moneySuperapp.lang', 'en');
-              location.reload();
-            }
-          `,
-        });
-        await new Promise((r) => setTimeout(r, 400));
-        for (let attempt = 0; attempt < 40; attempt++) {
+        // Poll until the navigated document (with nonce) finishes hydrating EN mode
+        const needsActiveCheck = page === 'index.html';
+        for (let attempt = 0; attempt < 50; attempt++) {
           try {
             const ready = await sendCdp('Runtime.evaluate', {
               returnByValue: true,
-              expression:
-                "document.readyState === 'complete' && document.documentElement.lang === 'en' && Boolean(document.body) && (!document.querySelector('.lang-toggle') || Boolean(document.querySelector('.lang-toggle button[data-lang=\"en\"].active')))",
+              expression: `(() => {
+                if (!location.search.includes('${nonce}')) return false;
+                if (localStorage.getItem('moneySuperapp.lang') !== 'en') {
+                  localStorage.setItem('moneySuperapp.lang', 'en');
+                  location.reload();
+                  return false;
+                }
+                if (document.readyState !== 'complete') return false;
+                if (document.documentElement.lang !== 'en') return false;
+                ${needsActiveCheck ? 'if (!document.querySelector(\'.lang-toggle button[data-lang="en"].active\')) return false;' : ''}
+                return true;
+              })()`,
             });
-            if (ready.result?.value) break;
+            if (ready?.result?.value === true) break;
           } catch (_e) {
-            // Transient error while the reloaded page commits its context
+            // Transient error while the navigated page commits its context
           }
           await new Promise((r) => setTimeout(r, 100));
         }
