@@ -13,7 +13,7 @@
 | **Wave 3** | Information Architecture & Cognitive Load Reduction | High | Level 2–3 | ✅ Shipped (`v2.7.3`) |
 | **Wave 4** | Mobile-First Navigation & Input Ergonomics | High | Level 2 | ✅ Shipped (`v2.7.4`) |
 | **Wave 5** | Live Modeling Feedback & Cohesive Cross-Tool Flows | Medium-High | Level 2 | ✅ Shipped (`v2.7.5`) |
-| **Wave 6** | Contextual Guidance, Unified Chart Interactivity & A11y Polish | Medium | Level 2 | 📋 Queued |
+| **Wave 6** | Contextual Guidance, Unified Chart Interactivity & A11y Polish | Medium | Level 2 | ✅ Shipped (`v2.7.6`) |
 
 ---
 

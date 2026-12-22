@@ -2351,7 +2351,174 @@
     return { el: banner, dismiss };
   }
 
+  const GLOSSARY = {
+    section485: {
+      titleTh: 'ภาษีเงินก้อน ม.48(5)',
+      titleEn: 'Section 48(5) Lump-Sum Tax',
+      bodyTh:
+        'เงินชดเชยเลิกจ้างหรือ PVD ที่ทำงานครบ 5 ปีขึ้นไป สามารถเลือกแยกคำนวณภาษีตามเกณฑ์อายุงาน ลดหย่อนได้ 7,000 บาท × จำนวนปี และหักอีก 50% ของส่วนที่เหลือ',
+      bodyEn:
+        'Severance or PVD payouts with 5+ years of service may be taxed separately: deduct 7,000 THB × years of service, then 50% of the remainder, using progressive PIT rates.',
+    },
+    thaiEsgCap: {
+      titleTh: 'เพดาน ThaiESG vs SSF/RMF/PVD',
+      titleEn: 'ThaiESG vs Retirement Fund Caps',
+      bodyTh:
+        'กลุ่มเกษียณ (PVD + RMF + SSF + ประกันบำนาญ) รวมกันไม่เกิน 500,000 บาท/ปี ส่วน ThaiESG มีวงเงินแยกต่างหากสูงสุด 30% ของรายได้ ไม่เกิน 300,000 บาท/ปี',
+      bodyEn:
+        'Retirement funds (PVD + RMF + SSF + pension insurance) share a combined 500,000 THB/year cap. ThaiESG has a separate cap of 30% of income up to 300,000 THB/year.',
+    },
+    ssoCeiling: {
+      titleTh: 'เพดานค่าจ้างประกันสังคม (SSO)',
+      titleEn: 'Social Security (SSO) Wage Ceiling',
+      bodyTh: 'สมทบ 5% ของค่าจ้างตามเพดานที่กำหนด (750 / 875 / 1,000 / 1,150 บาทต่อเดือน) ใช้ลดหย่อนภาษีตามที่จ่ายจริงทั้งปี',
+      bodyEn:
+        'Employees contribute 5% capped by the statutory wage ceiling (750 / 875 / 1,000 / 1,150 THB/mo). Actual annual contributions are tax-deductible.',
+    },
+    avalancheVsSnowball: {
+      titleTh: 'Avalanche vs Snowball',
+      titleEn: 'Avalanche vs Snowball Strategy',
+      bodyTh:
+        'Avalanche โปะหนี้ดอกเบี้ยสูงสุดก่อนเพื่อประหยัดดอกเบี้ยรวมมากที่สุด ส่วน Snowball โปะยอดหนี้เล็กสุดก่อนเพื่อสร้างกำลังใจและปลดบัญชีเร็วขึ้น',
+      bodyEn:
+        'Avalanche targets the highest-interest debt first to minimize total interest paid. Snowball pays off the smallest balance first for faster momentum and quick wins.',
+    },
+    sequenceRisk: {
+      titleTh: 'ความเสี่ยงลำดับผลตอบแทน (SRR)',
+      titleEn: 'Sequence of Returns Risk (SRR)',
+      bodyTh: 'หากตลาดตกแรงในช่วงต้นของการเกษียณ เงินต้นจะลดลงเร็วกว่าปกติ การแบ่งเงินเป็น 3 ถังช่วยลดความจำเป็นในการขายหุ้นตอนราคาตก',
+      bodyEn:
+        'Sharp market drawdowns early in retirement erode portfolios faster. A 3-bucket cash buffer avoids selling equities during downturns.',
+    },
+  };
+
+  let activeTooltipEl = null;
+  let activeTooltipTrigger = null;
+
+  function hideTooltip() {
+    if (activeTooltipEl && typeof activeTooltipEl.remove === 'function') {
+      activeTooltipEl.remove();
+    }
+    if (activeTooltipTrigger && typeof activeTooltipTrigger.setAttribute === 'function') {
+      activeTooltipTrigger.setAttribute('aria-expanded', 'false');
+    }
+    activeTooltipEl = null;
+    activeTooltipTrigger = null;
+  }
+
+  function showTooltip(triggerEl, title, body) {
+    if (typeof document === 'undefined' || !document.body || !triggerEl) return null;
+    if (activeTooltipTrigger === triggerEl && activeTooltipEl) {
+      hideTooltip();
+      return null;
+    }
+    hideTooltip();
+
+    const pop = document.createElement('div');
+    pop.id = 'msTooltipPopover';
+    pop.className = 'ms-tooltip-popover';
+    pop.setAttribute('role', 'tooltip');
+
+    if (title) {
+      const tEl = document.createElement('div');
+      tEl.className = 'ms-tooltip-title';
+      tEl.textContent = String(title);
+      pop.appendChild(tEl);
+    }
+    const bEl = document.createElement('div');
+    bEl.textContent = String(body || '');
+    pop.appendChild(bEl);
+
+    document.body.appendChild(pop);
+    triggerEl.setAttribute('aria-expanded', 'true');
+
+    // Clamp strictly within viewport bounds so tooltips never clip on mobile
+    const tr = triggerEl.getBoundingClientRect();
+    const pr = pop.getBoundingClientRect();
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 375;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 667;
+    const margin = 12;
+    let left = tr.left + tr.width / 2 - pr.width / 2;
+    left = Math.max(margin, Math.min(vw - pr.width - margin, left));
+    let top = tr.bottom + 8;
+    if (top + pr.height > vh - margin) {
+      top = Math.max(margin, tr.top - pr.height - 8);
+    }
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+
+    activeTooltipEl = pop;
+    activeTooltipTrigger = triggerEl;
+    announce(title ? `${title}: ${body}` : String(body || ''), 'polite');
+    return pop;
+  }
+
+  const Tooltip = {
+    show: showTooltip,
+    hide: hideTooltip,
+    glossary: GLOSSARY,
+  };
+
+  function initGuidanceAndSkipLink() {
+    if (typeof document === 'undefined' || !document.body || typeof document.addEventListener !== 'function') {
+      return false;
+    }
+    if (initGuidanceAndSkipLink._initialized) return true;
+    initGuidanceAndSkipLink._initialized = true;
+
+    // Auto-inject accessible skip-link on standalone tool pages (index.html already has one)
+    if (!document.querySelector('.skip-link') && !document.querySelector('.ms-skip-link')) {
+      const target = document.querySelector('main, h1, .panel, .card');
+      if (target) {
+        if (!target.id) target.id = 'msMainContent';
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        const link = document.createElement('a');
+        link.className = 'ms-skip-link no-print';
+        link.href = `#${target.id}`;
+        link.textContent = getActiveLang() === 'en' ? 'Skip to content' : 'ข้ามไปยังเนื้อหาหลัก';
+        document.body.insertBefore(link, document.body.firstChild);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const trigger = e?.target?.closest?.('[data-ms-glossary], [data-ms-tooltip]');
+      if (trigger) {
+        e.preventDefault();
+        e.stopPropagation();
+        const gKey = trigger.getAttribute('data-ms-glossary');
+        if (gKey && GLOSSARY[gKey]) {
+          const entry = GLOSSARY[gKey];
+          const isEn = getActiveLang() === 'en';
+          showTooltip(trigger, isEn ? entry.titleEn : entry.titleTh, isEn ? entry.bodyEn : entry.bodyTh);
+        } else {
+          const msg = trigger.getAttribute('data-ms-tooltip') || '';
+          const title = trigger.getAttribute('data-ms-tooltip-title') || '';
+          showTooltip(trigger, title, msg);
+        }
+        return;
+      }
+      if (activeTooltipEl && !activeTooltipEl.contains(e?.target)) {
+        hideTooltip();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeTooltipEl) {
+        const prev = activeTooltipTrigger;
+        hideTooltip();
+        if (prev && typeof prev.focus === 'function') {
+          try {
+            prev.focus();
+          } catch (_err) {}
+        }
+      }
+    });
+
+    return true;
+  }
+
   initNumericInputErgonomics();
+  initGuidanceAndSkipLink();
 
   var MoneyApp = Object.assign(global.MoneyApp || {}, {
     LANG: LANG,
@@ -2422,6 +2589,9 @@
     initNumericInputErgonomics: initNumericInputErgonomics,
     initStickySummaryBar: initStickySummaryBar,
     showBridgeBanner: showBridgeBanner,
+    GLOSSARY: GLOSSARY,
+    Tooltip: Tooltip,
+    initGuidanceAndSkipLink: initGuidanceAndSkipLink,
   });
 
   // Expose on global window object

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="version" content="2.7.5">
+    <meta name="version" content="2.7.6">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
     <script>
       try {
@@ -240,7 +240,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-1">
                             <label class="block text-xs font-medium text-gray-600" id="lbl-fund-deduct" data-i18n="lbl-fund-deduct">กองทุนเกษียณ SSF / RMF (รวม PVD สูงสุด 500,000 บาท/ปี)</label>
-                            <span class="text-xs text-gray-400 cursor-help" title="เพดานกลุ่มเกษียณ: SSF + RMF + PVD รวมกันไม่เกิน 500,000 บาทต่อปี" id="tip-fund">ℹ️</span>
+                            <button type="button" class="ms-help-btn" id="tip-fund" data-ms-glossary="thaiEsgCap" aria-label="ThaiESG and Retirement Fund Caps" aria-expanded="false">?</button>
                         </div>
                         <input type="number" id="fundDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="calculateTax()" aria-label="กองทุนเกษียณ SSF / RMF" inputmode="decimal" autocomplete="off">
                         <div id="warn-fund" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
@@ -1085,7 +1085,7 @@
                     <span id="lbl-reset-tax" data-i18n="lbl-reset-tax">ล้างข้อมูล</span>
                 </button>
             </div>
-            <p class="text-xs text-gray-400">v2.7.5</p>
+            <p class="text-xs text-gray-400">v2.7.6</p>
         </div>
     </div>
 
