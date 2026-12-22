@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="version" content="2.7.3">
+  <meta name="version" content="2.7.4">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
   <script>
     try {
@@ -421,7 +421,7 @@
             🧮 ช่วยคำนวณตามอายุงาน
           </button>
         </div>
-        <input type="number" id="severanceLegal" placeholder="300000" min="0" step="0.01" />
+        <input type="number" id="severanceLegal" placeholder="300000" min="0" step="0.01" inputmode="decimal" autocomplete="off" />
 
         <!-- Severance Auto-Calculator Panel -->
         <div id="severance-calc-panel" style="display: none; margin-top: 8px; padding: 12px; background: var(--surface-2); border: 1px dashed var(--line); border-radius: 8px;">
@@ -431,7 +431,7 @@
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
             <div>
               <label style="font-size: 0.72rem; color: var(--ink-dim); margin-bottom: 2px;" id="lbl-last-wage" data-i18n="lbl-last-wage">เงินเดือนงวดสุดท้าย (บาท)</label>
-              <input type="number" id="lastMonthlyWage" placeholder="50000" min="0" step="0.01" style="font-size: 0.82rem; padding: 6px 8px;" oninput="updateSeveranceCalc()" />
+              <input type="number" id="lastMonthlyWage" placeholder="50000" min="0" step="0.01" style="font-size: 0.82rem; padding: 6px 8px;" oninput="updateSeveranceCalc()" inputmode="decimal" autocomplete="off" />
             </div>
             <div>
               <label style="font-size: 0.72rem; color: var(--ink-dim); margin-bottom: 2px;" id="lbl-tenure-bracket" data-i18n="lbl-tenure-bracket">เกณฑ์อายุงาน</label>
@@ -460,7 +460,7 @@
           <span id="lbl-severanceExtra" data-i18n="lbl-severanceExtra">เงินชดเชยพิเศษ (นอกเหนือกฎหมาย)</span>
           <span class="badge-taxable" id="badge-severanceExtra" data-i18n="badge-severanceExtra">ต้องเสียภาษีทั้งหมด</span>
         </label>
-        <input type="number" id="severanceExtra" placeholder="0" min="0" step="0.01" />
+        <input type="number" id="severanceExtra" placeholder="0" min="0" step="0.01" inputmode="decimal" autocomplete="off" />
       </div>
     </div>
 
@@ -472,35 +472,35 @@
           <span id="lbl-pvdEmpContrib" data-i18n="lbl-pvdEmpContrib">เงินสะสม (ส่วนลูกจ้าง)</span>
           <span class="badge-exempt" id="badge-pvdEmpContrib" data-i18n="badge-pvdEmpContrib">ยกเว้นภาษี</span>
         </label>
-        <input type="number" id="pvdEmpContrib" placeholder="0" min="0" step="0.01" />
+        <input type="number" id="pvdEmpContrib" placeholder="0" min="0" step="0.01" inputmode="decimal" autocomplete="off" />
       </div>
       <div class="field">
         <label>
           <span id="lbl-pvdEmpReturn" data-i18n="lbl-pvdEmpReturn">ผลประโยชน์เงินสะสม</span>
           <span class="badge-taxable" id="badge2">ต้องเสียภาษี</span>
         </label>
-        <input type="number" id="pvdEmpReturn" placeholder="0" min="0" step="0.01" />
+        <input type="number" id="pvdEmpReturn" placeholder="0" min="0" step="0.01" inputmode="decimal" autocomplete="off" />
       </div>
       <div class="field">
         <label>
           <span id="lbl-pvdEmrContrib" data-i18n="lbl-pvdEmrContrib">เงินสมทบ (ส่วนนายจ้าง)</span>
           <span class="badge-taxable" id="badge3">ต้องเสียภาษี</span>
         </label>
-        <input type="number" id="pvdEmrContrib" placeholder="0" min="0" step="0.01" />
+        <input type="number" id="pvdEmrContrib" placeholder="0" min="0" step="0.01" inputmode="decimal" autocomplete="off" />
       </div>
       <div class="field">
         <label>
           <span id="lbl-pvdEmrReturn" data-i18n="lbl-pvdEmrReturn">ผลประโยชน์เงินสมทบ</span>
           <span class="badge-taxable" id="badge4">ต้องเสียภาษี</span>
         </label>
-        <input type="number" id="pvdEmrReturn" placeholder="0" min="0" step="0.01" />
+        <input type="number" id="pvdEmrReturn" placeholder="0" min="0" step="0.01" inputmode="decimal" autocomplete="off" />
       </div>
     </div>
 
     <!-- Years -->
     <div class="field">
       <label><span id="lbl-years" data-i18n="lbl-years">จำนวนปีที่ทำงาน</span> <span class="label-en">Years of Service</span></label>
-      <input type="number" id="years" placeholder="10" min="1" step="1" />
+      <input type="number" id="years" placeholder="10" min="1" step="1" inputmode="numeric" autocomplete="off" />
     </div>
 
     <button class="calc-btn" onclick="calculate()" id="btn-calc" data-i18n="btn-calc">คำนวณภาษี</button>
@@ -647,11 +647,11 @@
             </div>
             <div id="ssoWageGroup">
               <label for="txtSsoWage" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lbl-sso-wage" data-i18n="lbl-sso-wage">เงินเดือนเฉลี่ย 60 เดือนสุดท้าย</label>
-              <input type="number" id="txtSsoWage" value="15000" min="1650" max="100000" step="500" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="calculateSsoBenefits()" />
+              <input type="number" id="txtSsoWage" value="15000" min="1650" max="100000" step="500" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="calculateSsoBenefits()" inputmode="decimal" autocomplete="off" />
             </div>
             <div>
               <label for="txtSsoYears" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lbl-sso-years" data-i18n="lbl-sso-years">ระยะเวลาส่งเงินสมทบ (ปี)</label>
-              <input type="number" id="txtSsoYears" value="20" min="1" max="50" step="1" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="calculateSsoBenefits()" />
+              <input type="number" id="txtSsoYears" value="20" min="1" max="50" step="1" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="calculateSsoBenefits()" inputmode="numeric" autocomplete="off" />
             </div>
           </div>
 
@@ -708,7 +708,7 @@
               <label for="txtEstateValue" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lblEstateValue" data-i18n="lblEstateValue">
                 มูลค่าทรัพย์สินมรดกสุทธิ (Total Estate Value)
               </label>
-              <input type="number" id="txtEstateValue" value="160000000" min="0" step="1000000" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="updateInheritanceTaxUI()" />
+              <input type="number" id="txtEstateValue" value="160000000" min="0" step="1000000" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="updateInheritanceTaxUI()" inputmode="decimal" autocomplete="off" />
               <div style="display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap;">
                 <button type="button" class="tab" onclick="setEstatePreset(50000000)" style="width: auto; padding: 2px 8px; font-size: 0.68rem; background: var(--card-bg); border: 1px solid var(--line);">50M</button>
                 <button type="button" class="tab" onclick="setEstatePreset(100000000)" style="width: auto; padding: 2px 8px; font-size: 0.68rem; background: var(--card-bg); border: 1px solid var(--line);">100M</button>
@@ -733,7 +733,7 @@
                 <label for="txtHeirCount" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lblHeirCount" data-i18n="lblHeirCount">
                   จำนวนผู้รับมรดก (แบ่งเท่ากัน)
                 </label>
-                <input type="number" id="txtHeirCount" value="1" min="1" max="20" step="1" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="updateInheritanceTaxUI()" />
+                <input type="number" id="txtHeirCount" value="1" min="1" max="20" step="1" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="updateInheritanceTaxUI()" inputmode="numeric" autocomplete="off" />
               </div>
             </div>
 
@@ -768,7 +768,7 @@
               <label for="txtAnnualGiftValue" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lblAnnualGiftValue" data-i18n="lblAnnualGiftValue">
                 มูลค่าทรัพย์สินที่ให้ในรอบปีภาษี (Annual Gift Value)
               </label>
-              <input type="number" id="txtAnnualGiftValue" value="25000000" min="0" step="500000" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="updateInheritanceTaxUI()" />
+              <input type="number" id="txtAnnualGiftValue" value="25000000" min="0" step="500000" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="updateInheritanceTaxUI()" inputmode="decimal" autocomplete="off" />
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
@@ -791,7 +791,7 @@
               <label for="txtStrategyYears" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lblStrategyYears" data-i18n="lblStrategyYears">
                 ระยะเวลาวางแผนทยอยให้ก่อนเสียชีวิต (ปี)
               </label>
-              <input type="number" id="txtStrategyYears" value="3" min="1" max="20" step="1" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="updateInheritanceTaxUI()" />
+              <input type="number" id="txtStrategyYears" value="3" min="1" max="20" step="1" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="updateInheritanceTaxUI()" inputmode="numeric" autocomplete="off" />
             </div>
 
             <!-- Strategy Comparison Grid -->
@@ -872,7 +872,7 @@
                 ยกเว้น 50,000,000 บาท
               </span>
             </div>
-            <input type="number" id="txtLandAppraisalValue" value="5000000" min="0" step="500000" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="updateLandTaxUI()" />
+            <input type="number" id="txtLandAppraisalValue" value="5000000" min="0" step="500000" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="updateLandTaxUI()" inputmode="decimal" autocomplete="off" />
 
             <!-- Quick Presets -->
             <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px;">
@@ -894,7 +894,7 @@
                 อัตราปกติ
               </span>
             </div>
-            <input type="number" id="txtVacantYears" value="0" min="0" max="30" step="1" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="updateLandTaxUI()" />
+            <input type="number" id="txtVacantYears" value="0" min="0" max="30" step="1" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" oninput="updateLandTaxUI()" inputmode="numeric" autocomplete="off" />
             <div style="font-size: 0.68rem; color: var(--ink-dim); margin-top: 4px;" id="txtVacantRule" data-i18n="txtVacantRule">
               * กฎหมายกำหนดหากทิ้งไว้ว่างเปล่าติดต่อกันตั้งแต่ 3 ปีขึ้นไป จะเสียภาษีเพิ่มขึ้น +0.3% ทุกๆ 3 ปี สูงสุดไม่เกิน 3.0%
             </div>
@@ -945,7 +945,7 @@
         </div>
       </div>
     </div> <!-- end #taxPanelsContainer -->
-    <p style="text-align:center;font-size:0.72rem;color:#94a3b8;margin-top:16px;">v2.7.3</p>
+    <p style="text-align:center;font-size:0.72rem;color:#94a3b8;margin-top:16px;">v2.7.4</p>
   </div>
 
   <script src="js/engines/thai-pit.js"></script>

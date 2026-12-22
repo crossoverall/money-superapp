@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="version" content="2.7.3">
+    <meta name="version" content="2.7.4">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
     <script>
       try {
@@ -140,15 +140,15 @@
             <div id="section-monthly" class="space-y-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1" id="lbl-salary" data-i18n="lbl-salary">เงินเดือน (บาท/เดือน)</label>
-                    <input type="number" id="salary" placeholder="เช่น 50000" inputmode="decimal" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()">
+                    <input type="number" id="salary" placeholder="เช่น 50000" inputmode="decimal" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()" autocomplete="off">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1" id="lbl-bonus" data-i18n="lbl-bonus">โบนัส (บาท/ปี)</label>
-                    <input type="number" id="bonus" placeholder="เช่น 100000" inputmode="decimal" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()">
+                    <input type="number" id="bonus" placeholder="เช่น 100000" inputmode="decimal" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()" autocomplete="off">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1" id="lbl-pvdPercent" data-i18n="lbl-pvdPercent">กองทุนสำรองเลี้ยงชีพ (%)</label>
-                    <input type="number" id="pvd" placeholder="เช่น 5" inputmode="decimal" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()">
+                    <input type="number" id="pvd" placeholder="เช่น 5" inputmode="decimal" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()" autocomplete="off">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1" id="lbl-sso-ceiling" data-i18n="lbl-sso-ceiling">เพดานประกันสังคม</label>
@@ -169,12 +169,12 @@
                         <label class="block text-sm font-medium text-gray-700" id="lbl-yearly-income" data-i18n="lbl-yearly-income">รายได้รวมทั้งปี (บาท/ปี)</label>
                         <span class="text-[11px] text-gray-400" id="lbl-yearly-income-tag" data-i18n="lbl-yearly-income-tag">เงินได้ 40(1), 40(2)</span>
                     </div>
-                    <input type="number" id="yearlyIncome" placeholder="เช่น 600000" inputmode="decimal" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()">
+                    <input type="number" id="yearlyIncome" placeholder="เช่น 600000" inputmode="decimal" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()" autocomplete="off">
                     <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1" id="lbl-yearly-hint" data-i18n="lbl-yearly-hint">สำหรับฟรีแลนซ์ ค้าขาย คอมมิชชั่น หรือรายได้แต่ละเดือนไม่แน่นอน</p>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1" id="lbl-yearly-bonus" data-i18n="lbl-yearly-bonus">โบนัส / รายได้พิเศษอื่นๆ ทั้งปี (บาท/ปี)</label>
-                    <input type="number" id="yearlyBonus" placeholder="เช่น 50000" inputmode="decimal" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()">
+                    <input type="number" id="yearlyBonus" placeholder="เช่น 50000" inputmode="decimal" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()" autocomplete="off">
                 </div>
 
                 <!-- 12-Month Inconsistent Income Breakdown Helper -->
@@ -183,18 +183,18 @@
                     <div class="mt-2 pt-2 border-t" style="border-top-color:var(--line);">
                         <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-2" id="lbl-months-subhint" data-i18n="lbl-months-subhint">กรอกรายได้ในแต่ละเดือน ระบบจะคำนวณยอดรวมทั้งปีให้อัตโนมัติ</p>
                         <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-1" data-i18n="lbl-m-1">ม.ค.</label><input type="number" id="m-income-1" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()"></div>
-                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-2" data-i18n="lbl-m-2">ก.พ.</label><input type="number" id="m-income-2" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()"></div>
-                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-3" data-i18n="lbl-m-3">มี.ค.</label><input type="number" id="m-income-3" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()"></div>
-                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-4" data-i18n="lbl-m-4">เม.ย.</label><input type="number" id="m-income-4" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()"></div>
-                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-5" data-i18n="lbl-m-5">พ.ค.</label><input type="number" id="m-income-5" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()"></div>
-                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-6" data-i18n="lbl-m-6">มิ.ย.</label><input type="number" id="m-income-6" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()"></div>
-                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-7" data-i18n="lbl-m-7">ก.ค.</label><input type="number" id="m-income-7" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()"></div>
-                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-8" data-i18n="lbl-m-8">ส.ค.</label><input type="number" id="m-income-8" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()"></div>
-                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-9" data-i18n="lbl-m-9">ก.ย.</label><input type="number" id="m-income-9" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()"></div>
-                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-10" data-i18n="lbl-m-10">ต.ค.</label><input type="number" id="m-income-10" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()"></div>
-                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-11" data-i18n="lbl-m-11">พ.ย.</label><input type="number" id="m-income-11" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()"></div>
-                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-12" data-i18n="lbl-m-12">ธ.ค.</label><input type="number" id="m-income-12" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()"></div>
+                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-1" data-i18n="lbl-m-1">ม.ค.</label><input type="number" id="m-income-1" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()" inputmode="decimal" autocomplete="off"></div>
+                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-2" data-i18n="lbl-m-2">ก.พ.</label><input type="number" id="m-income-2" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()" inputmode="decimal" autocomplete="off"></div>
+                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-3" data-i18n="lbl-m-3">มี.ค.</label><input type="number" id="m-income-3" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()" inputmode="decimal" autocomplete="off"></div>
+                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-4" data-i18n="lbl-m-4">เม.ย.</label><input type="number" id="m-income-4" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()" inputmode="decimal" autocomplete="off"></div>
+                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-5" data-i18n="lbl-m-5">พ.ค.</label><input type="number" id="m-income-5" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()" inputmode="decimal" autocomplete="off"></div>
+                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-6" data-i18n="lbl-m-6">มิ.ย.</label><input type="number" id="m-income-6" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()" inputmode="decimal" autocomplete="off"></div>
+                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-7" data-i18n="lbl-m-7">ก.ค.</label><input type="number" id="m-income-7" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()" inputmode="decimal" autocomplete="off"></div>
+                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-8" data-i18n="lbl-m-8">ส.ค.</label><input type="number" id="m-income-8" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()" inputmode="decimal" autocomplete="off"></div>
+                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-9" data-i18n="lbl-m-9">ก.ย.</label><input type="number" id="m-income-9" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()" inputmode="decimal" autocomplete="off"></div>
+                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-10" data-i18n="lbl-m-10">ต.ค.</label><input type="number" id="m-income-10" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()" inputmode="decimal" autocomplete="off"></div>
+                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-11" data-i18n="lbl-m-11">พ.ย.</label><input type="number" id="m-income-11" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()" inputmode="decimal" autocomplete="off"></div>
+                            <div><label class="block text-[10px] text-gray-500 mb-0.5" id="lbl-m-12" data-i18n="lbl-m-12">ธ.ค.</label><input type="number" id="m-income-12" placeholder="0" class="w-full px-2 py-1 text-xs border rounded focus:outline-none" oninput="calcMonthlyBreakdown()" inputmode="decimal" autocomplete="off"></div>
                         </div>
                         <div class="flex justify-between items-center mt-2.5 pt-1.5 border-t" style="border-top-color:var(--line);">
                             <span class="font-medium text-gray-600 dark:text-gray-300" id="lbl-months-total" data-i18n="lbl-months-total">รวม 12 เดือน:</span>
@@ -208,7 +208,7 @@
                         <label class="block text-sm font-medium text-gray-700" id="lbl-yearly-pvd" data-i18n="lbl-yearly-pvd">กองทุนสำรองเลี้ยงชีพ (PVD) ทั้งปี (บาท/ปี)</label>
                         <span class="text-[11px] text-gray-400" id="lbl-yearly-pvd-tag" data-i18n="lbl-yearly-pvd-tag">ไม่เกิน 15% ของเงินได้</span>
                     </div>
-                    <input type="number" id="yearlyPvd" placeholder="เช่น 30000 (หากไม่มีใส่ 0)" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()">
+                    <input type="number" id="yearlyPvd" placeholder="เช่น 30000 (หากไม่มีใส่ 0)" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()" inputmode="decimal" autocomplete="off">
                     <div id="warn-yearly-pvd" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
                 </div>
 
@@ -217,7 +217,7 @@
                         <label class="block text-sm font-medium text-gray-700" id="lbl-yearly-sso" data-i18n="lbl-yearly-sso">เงินสมทบประกันสังคมทั้งปี (บาท/ปี)</label>
                         <span class="text-[11px] text-gray-400" id="lbl-yearly-sso-tag" data-i18n="lbl-yearly-sso-tag">สูงสุด 13,800 บาท</span>
                     </div>
-                    <input type="number" id="yearlySso" placeholder="เช่น 9000 (ฟรีแลนซ์/ไม่ได้ส่งใส่ 0)" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()">
+                    <input type="number" id="yearlySso" placeholder="เช่น 9000 (ฟรีแลนซ์/ไม่ได้ส่งใส่ 0)" class="w-full px-4 py-2 border rounded-lg focus:outline-none" oninput="calculateTax()" inputmode="decimal" autocomplete="off">
                     <div id="warn-yearly-sso" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
                 </div>
             </div>
@@ -242,7 +242,7 @@
                             <label class="block text-xs font-medium text-gray-600" id="lbl-fund-deduct" data-i18n="lbl-fund-deduct">กองทุนเกษียณ SSF / RMF (รวม PVD สูงสุด 500,000 บาท/ปี)</label>
                             <span class="text-xs text-gray-400 cursor-help" title="เพดานกลุ่มเกษียณ: SSF + RMF + PVD รวมกันไม่เกิน 500,000 บาทต่อปี" id="tip-fund">ℹ️</span>
                         </div>
-                        <input type="number" id="fundDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="calculateTax()" aria-label="กองทุนเกษียณ SSF / RMF">
+                        <input type="number" id="fundDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="calculateTax()" aria-label="กองทุนเกษียณ SSF / RMF" inputmode="decimal" autocomplete="off">
                         <div id="warn-fund" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
                     </div>
                     <div>
@@ -250,7 +250,7 @@
                             <label class="block text-xs font-medium text-gray-600" id="lbl-thaiesg-deduct" data-i18n="lbl-thaiesg-deduct">กองทุน ThaiESG (สูงสุด 300,000 บาท/ปี)</label>
                             <span class="text-xs text-gray-400 cursor-help" title="Thai ESG: ลดหย่อนได้ไม่เกิน 30% ของเงินได้ และสูงสุดไม่เกิน 300,000 บาท (ถือครอง 5 ปี แยกต่างหากจากเพดานเกษียณ 500,000 บาท)" id="tip-thaiesg">ℹ️</span>
                         </div>
-                        <input type="number" id="thaiEsgDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="calculateTax()" aria-label="กองทุน ThaiESG">
+                        <input type="number" id="thaiEsgDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="calculateTax()" aria-label="กองทุน ThaiESG" inputmode="decimal" autocomplete="off">
                         <div id="warn-thaiesg" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
                     </div>
                     <div class="rounded-lg p-2.5 border" style="background:var(--panel); border-color:var(--line);">
@@ -258,7 +258,7 @@
                             <label class="block text-xs font-medium text-gray-600" id="lbl-easyreceipt-deduct" data-i18n="lbl-easyreceipt-deduct">มาตรการ Easy E-Receipt (สูงสุด 50,000 บาท/ปี)</label>
                             <span class="text-xs text-gray-400 cursor-help" title="Easy E-Receipt: ค่าซื้อสินค้าหรือบริการที่มีใบกำกับภาษีอิเล็กทรอนิกส์ (e-Tax Invoice & e-Receipt) สูงสุด 50,000 บาท" id="tip-easyreceipt">ℹ️</span>
                         </div>
-                        <input type="number" id="easyReceiptDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="handleEasyReceiptMainInput()" aria-label="มาตรการ Easy E-Receipt">
+                        <input type="number" id="easyReceiptDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="handleEasyReceiptMainInput()" aria-label="มาตรการ Easy E-Receipt" inputmode="decimal" autocomplete="off">
                         <div id="warn-easyreceipt" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
 
                         <!-- Easy E-Receipt Quota Meter -->
@@ -282,11 +282,11 @@
                             <div class="space-y-2 mt-2 pt-2 border-t border-dashed" style="border-top-color:var(--line);">
                                 <div>
                                     <label class="block text-[11px] text-gray-500 mb-0.5" id="lbl-easyreceipt-vat" data-i18n="lbl-easyreceipt-vat">1. ร้านค้าจด VAT (e-Tax Invoice สูงสุด 50,000 บาท)</label>
-                                    <input type="number" id="easyReceiptVat" placeholder="0" class="w-full px-2.5 py-1 border rounded text-xs focus:outline-none" oninput="handleEasyReceiptSubInput()" aria-label="e-Tax Invoice ร้านจด VAT">
+                                    <input type="number" id="easyReceiptVat" placeholder="0" class="w-full px-2.5 py-1 border rounded text-xs focus:outline-none" oninput="handleEasyReceiptSubInput()" aria-label="e-Tax Invoice ร้านจด VAT" inputmode="decimal" autocomplete="off">
                                 </div>
                                 <div>
                                     <label class="block text-[11px] text-gray-500 mb-0.5" id="lbl-easyreceipt-nonvat" data-i18n="lbl-easyreceipt-nonvat">2. ร้านไม่จด VAT: หนังสือ/OTOP (e-Receipt สูงสุด 20,000 บาท)</label>
-                                    <input type="number" id="easyReceiptNonVat" placeholder="0" class="w-full px-2.5 py-1 border rounded text-xs focus:outline-none" oninput="handleEasyReceiptSubInput()" aria-label="e-Receipt ร้านไม่จด VAT">
+                                    <input type="number" id="easyReceiptNonVat" placeholder="0" class="w-full px-2.5 py-1 border rounded text-xs focus:outline-none" oninput="handleEasyReceiptSubInput()" aria-label="e-Receipt ร้านไม่จด VAT" inputmode="decimal" autocomplete="off">
                                     <div id="warn-easyreceipt-nonvat" style="display:none; color:#d97706; font-size:10px; margin-top:2px;"></div>
                                 </div>
                             </div>
@@ -294,17 +294,17 @@
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-gray-600 mb-1" id="lbl-ins-deduct" data-i18n="lbl-ins-deduct">เบี้ยประกันชีวิต + สุขภาพ (สูงสุด 100,000 บาท/ปี)</label>
-                        <input type="number" id="insuranceDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="calculateTax()" aria-label="เบี้ยประกันชีวิตและสุขภาพ">
+                        <input type="number" id="insuranceDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="calculateTax()" aria-label="เบี้ยประกันชีวิตและสุขภาพ" inputmode="decimal" autocomplete="off">
                         <div id="warn-insurance" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-gray-600 mb-1" id="lbl-mortgage-deduct" data-i18n="lbl-mortgage-deduct">ดอกเบี้ยเงินกู้ยืมเพื่อที่อยู่อาศัย (สูงสุด 100,000 บาท/ปี)</label>
-                        <input type="number" id="mortgageDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="calculateTax()" aria-label="ดอกเบี้ยเงินกู้ยืมเพื่อที่อยู่อาศัย">
+                        <input type="number" id="mortgageDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="calculateTax()" aria-label="ดอกเบี้ยเงินกู้ยืมเพื่อที่อยู่อาศัย" inputmode="decimal" autocomplete="off">
                         <div id="warn-mortgage" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-gray-600 mb-1" id="lbl-other-deduct" data-i18n="lbl-other-deduct">ลดหย่อนอื่นๆ เช่น บิดามารดา บุตร เงินบริจาค (บาท/ปี)</label>
-                        <input type="number" id="otherDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="calculateTax()" aria-label="ลดหย่อนอื่นๆ">
+                        <input type="number" id="otherDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" oninput="calculateTax()" aria-label="ลดหย่อนอื่นๆ" inputmode="decimal" autocomplete="off">
                     </div>
                 </div>
             </details>
@@ -321,7 +321,7 @@
                     </button>
                 </div>
                 <div class="relative">
-                    <input type="number" id="withheldTax" placeholder="0" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold pr-12" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" oninput="calculateTax()" aria-label="ภาษีหัก ณ ที่จ่ายสะสมทั้งปี (ใบ 50 ทวิ)">
+                    <input type="number" id="withheldTax" placeholder="0" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold pr-12" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" oninput="calculateTax()" aria-label="ภาษีหัก ณ ที่จ่ายสะสมทั้งปี (ใบ 50 ทวิ)" autocomplete="off">
                     <span class="absolute right-3 top-2 text-xs font-medium" style="color:var(--ink-faint);" id="lbl-withheld-unit" data-i18n="lbl-withheld-unit">บาท</span>
                 </div>
                 <p class="text-[11px] leading-normal" style="color:var(--ink-dim);" id="lbl-withheld-hint" data-i18n="lbl-withheld-hint">
@@ -351,7 +351,7 @@
                             <label class="block text-xs font-medium" style="color:var(--ink);" id="lbl-div-amount" for="inpDividendAmount" data-i18n="lbl-div-amount">เงินปันผลรับรวมทั้งปี (บาท)</label>
                             <span class="text-[10px]" style="color:var(--ink-faint);" id="lbl-div-amount-sub" data-i18n="lbl-div-amount-sub">ก่อนหัก ณ ที่จ่าย 10%</span>
                         </div>
-                        <input type="number" id="inpDividendAmount" placeholder="0" min="0" step="1000" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" oninput="updateDividendTaxCreditUI()">
+                        <input type="number" id="inpDividendAmount" placeholder="0" min="0" step="1000" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" oninput="updateDividendTaxCreditUI()" autocomplete="off">
                         
                         <!-- Quick Presets -->
                         <div class="flex gap-1.5 mt-2 flex-wrap">
@@ -448,7 +448,7 @@
                                 <label class="block text-xs font-medium" style="color:var(--ink);" id="lbl-spouse-income" for="inpSpouseAnnualIncome" data-i18n="lbl-spouse-income">เงินได้ทั้งปีของคู่สมรส (บาท)</label>
                                 <span class="text-[10px]" style="color:var(--ink-faint);" id="lbl-spouse-income-hint" data-i18n="lbl-spouse-income-hint">เงินเดือน + โบนัส + รายได้อื่น</span>
                             </div>
-                            <input type="number" id="inpSpouseAnnualIncome" placeholder="0" min="0" step="5000" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" oninput="updateSpousalTaxOptimizerUI()">
+                            <input type="number" id="inpSpouseAnnualIncome" placeholder="0" min="0" step="5000" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" oninput="updateSpousalTaxOptimizerUI()" autocomplete="off">
                         </div>
 
                         <!-- Spouse Deductions -->
@@ -457,7 +457,7 @@
                                 <label class="block text-xs font-medium" style="color:var(--ink);" id="lbl-spouse-deductions" for="inpSpouseDeductions" data-i18n="lbl-spouse-deductions">ค่าลดหย่อนอื่นๆ ของคู่สมรส (บาท)</label>
                                 <span class="text-[10px]" style="color:var(--ink-faint);" id="lbl-spouse-deductions-hint" data-i18n="lbl-spouse-deductions-hint">ประกัน/PVD/กองทุน/เลี้ยงดูบิดามารดา (ไม่รวม 60,000 ส่วนตัว)</span>
                             </div>
-                            <input type="number" id="inpSpouseDeductions" placeholder="0" min="0" step="1000" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" oninput="updateSpousalTaxOptimizerUI()">
+                            <input type="number" id="inpSpouseDeductions" placeholder="0" min="0" step="1000" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" oninput="updateSpousalTaxOptimizerUI()" autocomplete="off">
                         </div>
 
                         <!-- Side-by-Side Comparison Grid -->
@@ -1000,15 +1000,15 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
                                 <label class="block font-medium mb-1" style="color:var(--ink-dim);" id="lbl-scen-income" data-i18n="lbl-scen-income">รายได้รวม B (บาท/ปี):</label>
-                                <input type="number" id="scenIncome" class="w-full p-2 rounded-lg text-xs" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" placeholder="เช่น 600000" oninput="runTaxScenarioComparison()">
+                                <input type="number" id="scenIncome" class="w-full p-2 rounded-lg text-xs" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" placeholder="เช่น 600000" oninput="runTaxScenarioComparison()" inputmode="decimal" autocomplete="off">
                             </div>
                             <div>
                                 <label class="block font-medium mb-1" style="color:var(--ink-dim);" id="lbl-scen-ded" data-i18n="lbl-scen-ded">ลดหย่อนอื่นๆ B (บาท/ปี):</label>
-                                <input type="number" id="scenDeductions" class="w-full p-2 rounded-lg text-xs" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" placeholder="เช่น 100000" oninput="runTaxScenarioComparison()">
+                                <input type="number" id="scenDeductions" class="w-full p-2 rounded-lg text-xs" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" placeholder="เช่น 100000" oninput="runTaxScenarioComparison()" inputmode="decimal" autocomplete="off">
                             </div>
                             <div>
                                 <label class="block font-medium mb-1" style="color:var(--ink-dim);" id="lbl-scen-infl" data-i18n="lbl-scen-infl">อัตราเงินเฟ้อ / Inflation (%):</label>
-                                <input type="number" id="scenInflation" class="w-full p-2 rounded-lg text-xs" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" placeholder="เช่น 4" value="0" oninput="runTaxScenarioComparison()">
+                                <input type="number" id="scenInflation" class="w-full p-2 rounded-lg text-xs" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" placeholder="เช่น 4" value="0" oninput="runTaxScenarioComparison()" inputmode="decimal" autocomplete="off">
                             </div>
                         </div>
 
@@ -1085,7 +1085,7 @@
                     <span id="lbl-reset-tax" data-i18n="lbl-reset-tax">ล้างข้อมูล</span>
                 </button>
             </div>
-            <p class="text-xs text-gray-400">v2.7.3</p>
+            <p class="text-xs text-gray-400">v2.7.4</p>
         </div>
     </div>
 

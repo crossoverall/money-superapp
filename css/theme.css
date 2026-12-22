@@ -1029,3 +1029,29 @@ td.num {
   white-space: nowrap;
 }
 
+/* Wave 4 UX/UI Mobile Ergonomics: Touch Targets & Validation Highlight */
+.ms-input-invalid {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 2px var(--danger-dim) !important;
+}
+
+@media (pointer: coarse) {
+  .btn-card-ctrl {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+
+  .btn-card-toolbar {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .ms-view-tab {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
+}
+

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="2.7.3">
+<meta name="version" content="2.7.4">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
 <script>
   try {
@@ -438,7 +438,7 @@
     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); font-size:12px;">
       <div style="display:flex; align-items:center; gap:8px;">
         <label for="minTradeThreshold" style="color:var(--ink-dim); font-weight:600;" id="lblMinTrade" data-i18n="lblMinTrade">ยอดซื้อขั้นต่ำ (Min Trade):</label>
-        <input type="number" id="minTradeThreshold" value="0" min="0" step="100" style="width:100px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--panel-2); color:var(--ink); font-size:12px; font-family:inherit;" oninput="compute()" placeholder="0">
+        <input type="number" id="minTradeThreshold" value="0" min="0" step="100" style="width:100px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--panel-2); color:var(--ink); font-size:12px; font-family:inherit;" oninput="compute()" placeholder="0" inputmode="decimal" autocomplete="off">
         <span style="color:var(--ink-faint); font-size:11px;" id="lblMinTradeDesc" data-i18n="lblMinTradeDesc">บาท (เตือนหากคำนวณได้ต่ำกว่านี้)</span>
       </div>
     </div>
@@ -568,14 +568,14 @@
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpGlideCurrentAge" data-i18n="lblInpGlideCurrentAge">
             อายุปัจจุบัน (ปี)
           </label>
-          <input type="number" id="inpGlideCurrentAge" value="30" min="18" max="90" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGlidepathUI()">
+          <input type="number" id="inpGlideCurrentAge" value="30" min="18" max="90" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGlidepathUI()" inputmode="numeric" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpGlideRetireAge" data-i18n="lblInpGlideRetireAge">
             อายุเป้าหมายเกษียณ (ปี)
           </label>
-          <input type="number" id="inpGlideRetireAge" value="60" min="40" max="90" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGlidepathUI()">
+          <input type="number" id="inpGlideRetireAge" value="60" min="40" max="90" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGlidepathUI()" inputmode="numeric" autocomplete="off">
         </div>
 
         <div>
@@ -706,7 +706,7 @@
                 </select>
               </div>
             </div>
-            <input type="number" id="inpGoldWeight" min="0" step="0.25" value="1" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGoldCalculator()">
+            <input type="number" id="inpGoldWeight" min="0" step="0.25" value="1" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGoldCalculator()" autocomplete="off">
             <div style="display:flex; gap:4px; margin-top:6px; flex-wrap:wrap;">
               <button type="button" class="gold-pill" onclick="setGoldWeightPreset(0.25, 'baht')" id="btnGoldSalung1">1 สลึง</button>
               <button type="button" class="gold-pill" onclick="setGoldWeightPreset(0.5, 'baht')" id="btnGoldSalung2">2 สลึง</button>
@@ -723,7 +723,7 @@
               <label for="inpGoldCost" style="font-weight:600; color:var(--ink);" id="lblGoldCost" data-i18n="lblGoldCost">ราคาต้นทุนที่ซื้อ (Cost/Baht):</label>
               <span style="font-size:9.5px; color:var(--ink-faint);" id="lblGoldCostSub" data-i18n="lblGoldCostSub">บาทละ</span>
             </div>
-            <input type="number" id="inpGoldCost" min="0" step="100" placeholder="40000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGoldCalculator()">
+            <input type="number" id="inpGoldCost" min="0" step="100" placeholder="40000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGoldCalculator()" autocomplete="off">
           </div>
 
           <!-- Block Fee / Craft Fee -->
@@ -732,7 +732,7 @@
               <label for="inpGoldFee" style="font-weight:600; color:var(--ink);" id="lblGoldFee" data-i18n="lblGoldFee">ค่าบล็อก / ค่ากำเหน็จ (Fee):</label>
               <span style="font-size:9.5px; color:var(--ink-faint);" id="lblGoldFeeSub" data-i18n="lblGoldFeeSub">ต่อชิ้น/รวม</span>
             </div>
-            <input type="number" id="inpGoldFee" min="0" step="50" placeholder="150" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGoldCalculator()">
+            <input type="number" id="inpGoldFee" min="0" step="50" placeholder="150" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGoldCalculator()" autocomplete="off">
           </div>
 
           <!-- Current Market Selling Price -->
@@ -743,7 +743,7 @@
                 🔄 <span id="lblSyncGoldPrice" data-i18n="lblSyncGoldPrice">ดึงราคาสดสมาคม</span>
               </button>
             </div>
-            <input type="number" id="inpGoldMarketPrice" min="0" step="50" placeholder="42000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGoldCalculator()">
+            <input type="number" id="inpGoldMarketPrice" min="0" step="50" placeholder="42000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGoldCalculator()" autocomplete="off">
           </div>
         </div>
       </div>
@@ -839,42 +839,42 @@
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpRemitAmt" data-i18n="lblInpRemitAmt">
             ยอดเงินที่นำกลับเข้าไทยในปีภาษี (บาท)
           </label>
-          <input type="number" id="inpRemittanceAmount" value="500000" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()">
+          <input type="number" id="inpRemittanceAmount" value="500000" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpPre2024Amt" data-i18n="lblInpPre2024Amt">
             ส่วนที่เป็นเงินได้ก่อนปี 2567 (ป.162 ยกเว้น 100%)
           </label>
-          <input type="number" id="inpPre2024Amount" value="0" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()">
+          <input type="number" id="inpPre2024Amount" value="0" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpPrincipalAmt" data-i18n="lblInpPrincipalAmt">
             ส่วนที่เป็นเงินต้นลงทุนเดิม (ไม่ใช่กำไร - ไม่เสียภาษี)
           </label>
-          <input type="number" id="inpPrincipalAmount" value="0" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()">
+          <input type="number" id="inpPrincipalAmount" value="0" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpDaysInThai" data-i18n="lblInpDaysInThai">
             จำนวนวันพักอาศัยในไทยในปีภาษี (วัน)
           </label>
-          <input type="number" id="inpDaysInThailand" value="200" min="0" max="366" step="1" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()">
+          <input type="number" id="inpDaysInThailand" value="200" min="0" max="366" step="1" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()" inputmode="numeric" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpForeignTaxPaid" data-i18n="lblInpForeignTaxPaid">
             ภาษีที่ถูกหักไว้ ณ ต่างประเทศ (บาท) - เครดิต DTA
           </label>
-          <input type="number" id="inpForeignTaxPaid" value="0" min="0" step="1000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()">
+          <input type="number" id="inpForeignTaxPaid" value="0" min="0" step="1000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpOtherDomesticNet" data-i18n="lblInpOtherDomesticNet">
             เงินได้สุทธิในไทยก่อนรวมเงินนอก (บาท)
           </label>
-          <input type="number" id="inpOtherDomesticNet" value="500000" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()">
+          <input type="number" id="inpOtherDomesticNet" value="500000" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
       </div>
 
@@ -937,7 +937,7 @@
       <button class="reset-btn" id="resetBtn" data-i18n="resetBtn">ล้างข้อมูลที่บันทึกไว้</button>
     </div>
   </div>
-  <p class="version-tag">v2.7.3</p>
+  <p class="version-tag">v2.7.4</p>
 
   <!-- API Settings Modal -->
   <div id="apiSettingsModal" role="dialog" aria-modal="true" aria-labelledby="lblModalTitle" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center; backdrop-filter:blur(2px);">

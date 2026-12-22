@@ -2177,6 +2177,32 @@
     });
   }
 
+  function initNumericInputErgonomics() {
+    if (typeof document === 'undefined' || typeof document.addEventListener !== 'function') {
+      return false;
+    }
+    if (initNumericInputErgonomics._initialized) return true;
+    initNumericInputErgonomics._initialized = true;
+
+    document.addEventListener('focusin', (e) => {
+      const el = e?.target;
+      if (el?.tagName !== 'INPUT') return;
+      const mode = el.getAttribute ? el.getAttribute('inputmode') : null;
+      const isNumeric = el.type === 'number' || mode === 'decimal' || mode === 'numeric';
+      if (!isNumeric) return;
+      if (!el.hasAttribute('inputmode')) el.setAttribute('inputmode', 'decimal');
+      if (!el.hasAttribute('autocomplete')) el.setAttribute('autocomplete', 'off');
+      if (el.value === '0' || el.value === '0.00') {
+        try {
+          el.select();
+        } catch (_err) {}
+      }
+    });
+    return true;
+  }
+
+  initNumericInputErgonomics();
+
   var MoneyApp = Object.assign(global.MoneyApp || {}, {
     LANG: LANG,
     THEME: THEME,
@@ -2243,6 +2269,7 @@
     toast: toast,
     confirm: confirmDialog,
     prompt: promptDialog,
+    initNumericInputErgonomics: initNumericInputErgonomics,
   });
 
   // Expose on global window object

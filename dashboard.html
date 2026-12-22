@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="2.7.3">
+  <meta name="version" content="2.7.4">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
   <script>
     try {
@@ -687,7 +687,7 @@
             <label for="inpGoalsSurplus" style="display:block; font-size:10.5px; font-weight:600; color:var(--ink-faint); margin-bottom:4px;" id="lbl-goals-surplus-inp">
               เงินคงเหลือรายเดือนที่นำมาจัดสรร (บาท):
             </label>
-            <input type="number" id="inpGoalsSurplus" min="0" step="500" placeholder="0" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:13px; font-weight:600; color:var(--ink); outline:none;">
+            <input type="number" id="inpGoalsSurplus" min="0" step="500" placeholder="0" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
           </div>
 
           <div>
@@ -747,7 +747,7 @@
             <label for="inpInsDebt" style="font-weight:600; color:var(--ink);" id="lbl-ins-debt">ภาระหนี้สินที่ต้องปิด (Debt):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-ins-debt-sub">บ้าน/รถ/บัตร</span>
           </div>
-          <input type="number" id="inpInsDebt" min="0" step="10000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()">
+          <input type="number" id="inpInsDebt" min="0" step="10000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()" autocomplete="off">
         </div>
 
         <!-- Annual Living Expenses -->
@@ -756,7 +756,7 @@
             <label for="inpInsExpenses" style="font-weight:600; color:var(--ink);" id="lbl-ins-expenses">ค่าใช้จ่ายครอบครัวต่อปี (Expenses/yr):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-ins-expenses-sub">รายเดือน x 12</span>
           </div>
-          <input type="number" id="inpInsExpenses" min="0" step="10000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()">
+          <input type="number" id="inpInsExpenses" min="0" step="10000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()" autocomplete="off">
         </div>
 
         <!-- Support Horizon Years -->
@@ -781,7 +781,7 @@
             <label for="inpInsChild" style="font-weight:600; color:var(--ink);" id="lbl-ins-child">กองทุนการศึกษาบุตร (Child Fund):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-ins-child-sub">ค่าเล่าเรียน/เป้าหมาย</span>
           </div>
-          <input type="number" id="inpInsChild" min="0" step="50000" placeholder="0" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()">
+          <input type="number" id="inpInsChild" min="0" step="50000" placeholder="0" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()" autocomplete="off">
         </div>
 
         <!-- Emergency Cushion & Final Expenses -->
@@ -790,7 +790,7 @@
             <label for="inpInsEmergency" style="font-weight:600; color:var(--ink);" id="lbl-ins-emergency">เงินสำรองฉุกเฉิน/จัดการศพ (Final Expenses):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-ins-emergency-sub">ค่าใช้จ่ายช่วงเปลี่ยนผ่าน</span>
           </div>
-          <input type="number" id="inpInsEmergency" min="0" step="50000" placeholder="200000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()">
+          <input type="number" id="inpInsEmergency" min="0" step="50000" placeholder="200000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()" autocomplete="off">
         </div>
 
         <!-- Current Liquid Assets -->
@@ -799,7 +799,7 @@
             <label for="inpInsLiquid" style="font-weight:600; color:var(--ink);" id="lbl-ins-liquid">สินทรัพย์สภาพคล่องที่มี (Liquid Assets):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-ins-liquid-sub">เงินสด + พอร์ต</span>
           </div>
-          <input type="number" id="inpInsLiquid" min="0" step="10000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()">
+          <input type="number" id="inpInsLiquid" min="0" step="10000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()" autocomplete="off">
         </div>
 
         <!-- Existing Life Insurance Coverage -->
@@ -808,7 +808,7 @@
             <label for="inpInsExisting" style="font-weight:600; color:var(--ink);" id="lbl-ins-existing">ทุนประกันชีวิตเดิมที่มี (Existing Coverage):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-ins-existing-sub">กรมธรรม์เดิมรวม</span>
           </div>
-          <input type="number" id="inpInsExisting" min="0" step="50000" placeholder="0" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()">
+          <input type="number" id="inpInsExisting" min="0" step="50000" placeholder="0" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()" autocomplete="off">
         </div>
       </div>
     </div>
@@ -920,7 +920,7 @@
             <label for="inpBucketExpense" style="font-weight:600; color:var(--ink);" id="lbl-bucket-expense">ค่าใช้จ่ายยังชีพต่อปี (Living Expense/yr):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-bucket-expense-sub">รายเดือน x 12</span>
           </div>
-          <input type="number" id="inpBucketExpense" min="0" step="10000" value="360000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateThreeBucketsCalculator()">
+          <input type="number" id="inpBucketExpense" min="0" step="10000" value="360000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateThreeBucketsCalculator()" autocomplete="off">
         </div>
 
         <!-- Monthly SSO Pension -->
@@ -929,7 +929,7 @@
             <label for="inpBucketSsoPension" style="font-weight:600; color:var(--ink);" id="lbl-bucket-sso">บำนาญประกันสังคมต่อเดือน (SSO Pension):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-bucket-sso-sub">ม.33/39</span>
           </div>
-          <input type="number" id="inpBucketSsoPension" min="0" step="500" value="4125" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateThreeBucketsCalculator()">
+          <input type="number" id="inpBucketSsoPension" min="0" step="500" value="4125" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateThreeBucketsCalculator()" autocomplete="off">
         </div>
 
         <!-- Monthly Elderly Allowance -->
@@ -938,7 +938,7 @@
             <label for="inpBucketElderly" style="font-weight:600; color:var(--ink);" id="lbl-bucket-elderly">เบี้ยผู้สูงอายุต่อเดือน (Elderly Allowance):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-bucket-elderly-sub">600–1,000 บ.</span>
           </div>
-          <input type="number" id="inpBucketElderly" min="0" step="100" value="600" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateThreeBucketsCalculator()">
+          <input type="number" id="inpBucketElderly" min="0" step="100" value="600" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateThreeBucketsCalculator()" autocomplete="off">
         </div>
 
         <!-- Total Accumulated Retirement Assets -->
@@ -947,7 +947,7 @@
             <label for="inpBucketTotalAssets" style="font-weight:600; color:var(--ink);" id="lbl-bucket-assets">มูลค่าพอร์ตเกษียณรวม (Total Assets):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-bucket-assets-sub">สินทรัพย์ทั้งหมด</span>
           </div>
-          <input type="number" id="inpBucketTotalAssets" min="0" step="100000" value="6000000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateThreeBucketsCalculator()">
+          <input type="number" id="inpBucketTotalAssets" min="0" step="100000" value="6000000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateThreeBucketsCalculator()" autocomplete="off">
         </div>
 
         <!-- Bucket 1 Coverage Horizon -->
@@ -1038,7 +1038,7 @@
             </label>
             <input type="number" id="inpEduChildAge" min="0" max="25" step="1" value="3"
                    style="width:100%; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:12px; font-weight:700;"
-                   oninput="onChildEducationParamChange()">
+                   oninput="onChildEducationParamChange()" inputmode="numeric" autocomplete="off">
           </div>
 
           <!-- Target University Start Age -->
@@ -1048,7 +1048,7 @@
             </label>
             <input type="number" id="inpEduTargetAge" min="15" max="30" step="1" value="18"
                    style="width:100%; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:12px; font-weight:700;"
-                   oninput="onChildEducationParamChange()">
+                   oninput="onChildEducationParamChange()" inputmode="numeric" autocomplete="off">
           </div>
 
           <!-- Education Track -->
@@ -1074,7 +1074,7 @@
             </label>
             <input type="number" id="inpEduExistingSavings" min="0" step="10000" value="0"
                    style="width:100%; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:12px; font-weight:700;"
-                   oninput="onChildEducationParamChange()">
+                   oninput="onChildEducationParamChange()" inputmode="decimal" autocomplete="off">
           </div>
 
           <!-- Tuition Inflation Rate -->
@@ -1084,7 +1084,7 @@
             </label>
             <input type="number" id="inpEduInflation" min="0" max="15" step="0.5" value="5.0"
                    style="width:100%; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:12px; font-weight:700;"
-                   oninput="onChildEducationParamChange()">
+                   oninput="onChildEducationParamChange()" inputmode="decimal" autocomplete="off">
           </div>
 
           <!-- Expected Investment Return -->
@@ -1094,7 +1094,7 @@
             </label>
             <input type="number" id="inpEduReturn" min="0" max="20" step="0.5" value="6.0"
                    style="width:100%; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:12px; font-weight:700;"
-                   oninput="onChildEducationParamChange()">
+                   oninput="onChildEducationParamChange()" inputmode="decimal" autocomplete="off">
           </div>
         </div>
       </div>
@@ -1411,7 +1411,7 @@
       <div style="margin-bottom:16px;">
         <label for="inpGoalEmergencyMonths" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;" id="lblModalEmergency">🛡️ เป้าหมายเงินสำรองฉุกเฉิน (เดือนของค่าใช้จ่าย)</label>
         <div style="display:flex; gap:8px; margin-bottom:8px;">
-          <input type="number" id="inpGoalEmergencyMonths" min="1" max="60" step="1" inputmode="decimal" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--ink); outline:none;">
+          <input type="number" id="inpGoalEmergencyMonths" min="1" max="60" step="1" inputmode="decimal" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
         </div>
         <div style="display:flex; gap:6px;">
           <button type="button" onclick="setGoalEmergencyPreset(3)" class="action-btn" style="padding:4px 10px; font-size:11px;">3 <span class="lbl-months-unit">เดือน</span></button>
@@ -1423,7 +1423,7 @@
       <div style="margin-bottom:20px;">
         <label for="inpGoalNetWorth" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;" id="lblModalNetWorth">💎 เป้าหมายความมั่งคั่งสุทธิ (บาท)</label>
         <div style="display:flex; gap:8px; margin-bottom:8px;">
-          <input type="number" id="inpGoalNetWorth" min="10000" step="50000" inputmode="decimal" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--ink); outline:none;">
+          <input type="number" id="inpGoalNetWorth" min="10000" step="50000" inputmode="decimal" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" onclick="setGoalNetWorthPreset(100000)" class="action-btn" style="padding:4px 8px; font-size:11px;">100K</button>
@@ -1437,7 +1437,7 @@
       <div style="margin-bottom:20px;">
         <label for="inpGoalReturnRate" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;" id="lblModalReturnRate">📈 ผลตอบแทนคาดหวังต่อปีสำหรับเป้าหมายความมั่งคั่ง (%)</label>
         <div style="display:flex; gap:8px; margin-bottom:8px;">
-          <input type="number" id="inpGoalReturnRate" min="0" max="25" step="0.5" inputmode="decimal" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--ink); outline:none;">
+          <input type="number" id="inpGoalReturnRate" min="0" max="25" step="0.5" inputmode="decimal" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" onclick="setGoalReturnRatePreset(0)" class="action-btn" style="padding:4px 8px; font-size:11px;">0% (Cash)</button>
@@ -1450,7 +1450,7 @@
       <div style="margin-bottom:20px;">
         <label for="inpGoalAnnualExpenses" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;" id="lblModalAnnualExpenses">🔥 ค่าใช้จ่ายรายปีสำหรับคำนวณ FIRE (บาท/ปี, 0 = ดึงอัตโนมัติ)</label>
         <div style="display:flex; gap:8px; margin-bottom:8px;">
-          <input type="number" id="inpGoalAnnualExpenses" min="0" step="50000" inputmode="decimal" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--ink); outline:none;">
+          <input type="number" id="inpGoalAnnualExpenses" min="0" step="50000" inputmode="decimal" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" onclick="setGoalAnnualExpensesPreset(0)" class="action-btn" style="padding:4px 8px; font-size:11px;" id="btnAutoExpenses">ดึงอัตโนมัติ (Auto)</button>
@@ -1491,22 +1491,22 @@
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
         <div>
           <label for="inpGoalEditTarget" style="display:block; font-size:11px; font-weight:700; margin-bottom:4px;" id="lblModalGoalTarget">เป้าหมาย (บาท)</label>
-          <input type="number" id="inpGoalEditTarget" min="0" step="1000" placeholder="100000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; font-weight:600; color:var(--ink); outline:none;">
+          <input type="number" id="inpGoalEditTarget" min="0" step="1000" placeholder="100000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
         </div>
         <div>
           <label for="inpGoalEditCurrent" style="display:block; font-size:11px; font-weight:700; margin-bottom:4px;" id="lblModalGoalCurrent">สะสมแล้ว (บาท)</label>
-          <input type="number" id="inpGoalEditCurrent" min="0" step="500" placeholder="0" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; font-weight:600; color:var(--ink); outline:none;">
+          <input type="number" id="inpGoalEditCurrent" min="0" step="500" placeholder="0" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
         </div>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
         <div>
           <label for="inpGoalEditMonths" style="display:block; font-size:11px; font-weight:700; margin-bottom:4px;" id="lblModalGoalMonths">ระยะเวลา (เดือน)</label>
-          <input type="number" id="inpGoalEditMonths" min="1" max="360" step="1" placeholder="12" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; font-weight:600; color:var(--ink); outline:none;">
+          <input type="number" id="inpGoalEditMonths" min="1" max="360" step="1" placeholder="12" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
         </div>
         <div>
           <label for="inpGoalEditRate" style="display:block; font-size:11px; font-weight:700; margin-bottom:4px;" id="lblModalGoalRate">ผลตอบแทนคาดหวัง (%/ปี)</label>
-          <input type="number" id="inpGoalEditRate" min="0" max="25" step="0.1" placeholder="1.5" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; font-weight:600; color:var(--ink); outline:none;">
+          <input type="number" id="inpGoalEditRate" min="0" max="25" step="0.1" placeholder="1.5" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
         </div>
       </div>
 
@@ -1582,7 +1582,7 @@
     </div>
   </div>
 
-  <p class="version-tag">Money Superapp v2.7.3</p>
+  <p class="version-tag">Money Superapp v2.7.4</p>
 
 <script src="js/engines/thai-pit.js"></script>
 <script src="js/engines/thai-tax-calendar.js"></script>
