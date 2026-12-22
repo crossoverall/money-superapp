@@ -1929,16 +1929,32 @@ function importFromRemainingMoney() {
       computePayoff();
       saveState();
       updateUndoUI();
-      const banner = document.getElementById('bridgeAlertBanner');
-      if (document.getElementById('bridgeAlertText'))
-        document.getElementById('bridgeAlertText').textContent =
+      if (window.MoneyApp?.showBridgeBanner) {
+        window.MoneyApp.showBridgeBanner(
           LANG === 'en'
-            ? `✓ Successfully imported ${formatMoney(monthlySaving)} THB monthly savings from Remaining Money calculator!`
-            : `✓ ดึงเงินออมจำนวน ${formatMoney(monthlySaving)} บาท/เดือน จากหน้าคำนวณเงินคงเหลือสำเร็จ!`;
-      banner.style.display = 'flex';
-      setTimeout(() => {
-        banner.style.display = 'none';
-      }, 4000);
+            ? `✓ Applied ${formatMoney(monthlySaving)} THB monthly savings from Remaining Money`
+            : `✓ นำเข้าเงินออม ${formatMoney(monthlySaving)} บาท/เดือน จากหน้าคำนวณเงินคงเหลือแล้ว`,
+          {
+            anchorSelector: '#bridgeAlertBanner',
+            onUndo: () => {
+              undoDebtChange();
+            },
+          },
+        );
+      } else {
+        const banner = document.getElementById('bridgeAlertBanner');
+        if (document.getElementById('bridgeAlertText'))
+          document.getElementById('bridgeAlertText').textContent =
+            LANG === 'en'
+              ? `✓ Successfully imported ${formatMoney(monthlySaving)} THB monthly savings from Remaining Money calculator!`
+              : `✓ ดึงเงินออมจำนวน ${formatMoney(monthlySaving)} บาท/เดือน จากหน้าคำนวณเงินคงเหลือสำเร็จ!`;
+        if (banner) {
+          banner.style.display = 'flex';
+          setTimeout(() => {
+            banner.style.display = 'none';
+          }, 4000);
+        }
+      }
     } else {
       MoneyApp.toast(
         LANG === 'en'
@@ -2606,3 +2622,20 @@ window.generateDebtAmortizationCSV = generateDebtAmortizationCSV;
 window.openDriveModal = openDriveModal;
 window.closeDriveModal = closeDriveModal;
 window.saveToGoogleDrive = saveToGoogleDrive;
+
+if (typeof MoneyApp !== 'undefined' && typeof MoneyApp.initStickySummaryBar === 'function') {
+  MoneyApp.initStickySummaryBar({
+    id: 'debtStickySummary',
+    targetSelector: '#kpi-total-debt',
+    items: [
+      {
+        getLabel: () => (LANG === 'en' ? 'Debt-Free' : 'ปลดหนี้'),
+        getValue: () => document.getElementById('kpi-debtfree-date')?.textContent?.trim() || '-',
+      },
+      {
+        getLabel: () => (LANG === 'en' ? 'Saved' : 'ประหยัดดอกเบี้ย'),
+        getValue: () => document.getElementById('kpi-interest-saved')?.textContent?.trim() || '0',
+      },
+    ],
+  });
+}

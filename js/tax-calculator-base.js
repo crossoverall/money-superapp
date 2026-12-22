@@ -3257,3 +3257,20 @@ window.closeDriveModal = closeDriveModal;
 window.saveToGoogleDrive = saveToGoogleDrive;
 window.handleEasyReceiptMainInput = handleEasyReceiptMainInput;
 window.handleEasyReceiptSubInput = handleEasyReceiptSubInput;
+
+if (typeof MoneyApp !== 'undefined' && typeof MoneyApp.initStickySummaryBar === 'function') {
+  MoneyApp.initStickySummaryBar({
+    id: 'taxStickySummary',
+    targetSelector: '#cardNetPayable',
+    items: [
+      {
+        getLabel: () => (LANG === 'en' ? 'Net Tax' : 'ภาษีสุทธิ'),
+        getValue: () => document.getElementById('taxAmount')?.textContent?.trim() || '0',
+      },
+      {
+        getLabel: () => (LANG === 'en' ? 'Bracket' : 'ฐานภาษี'),
+        getValue: () => document.getElementById('badge-marginal-rate')?.textContent?.trim() || '-',
+      },
+    ],
+  });
+}

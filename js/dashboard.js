@@ -25,6 +25,7 @@ const translations = {
     historyTitle: 'ประวัติที่บันทึกไว้ (History)',
     btnClearHistory: 'ลบประวัติทั้งหมด',
     emptyHistory: 'ยังไม่มีประวัติที่บันทึกไว้',
+    btnRecordFirstSnapshot: '➕ บันทึกจุดแรกเลย',
     quickLinksTitle: 'ไปหน้าเครื่องมือ (Tools)',
     qcRemTitle: '💰 คำนวณเงินคงเหลือ (Remaining)',
     qcRebalTitle: '📊 Rebalance พอร์ต',
@@ -245,6 +246,7 @@ const translations = {
     btnSaveGoal: 'บันทึก',
     btnCloseGoalEditor: 'ยกเลิก',
     emptySavingsGoals: 'ยังไม่มีเป้าหมายการออม — กดปุ่ม + เพื่อเริ่มต้นสร้างเป้าหมาย',
+    btnAddFirstGoal: '➕ เพิ่มเป้าหมายแรก',
     goalItemCurrent: 'สะสมแล้ว: ',
     goalItemTarget: 'เป้าหมาย: ',
     goalItemMonths: 'ระยะเวลา: ',
@@ -282,6 +284,7 @@ const translations = {
     historyTitle: 'Saved History',
     btnClearHistory: 'Clear All History',
     emptyHistory: 'No snapshot history found',
+    btnRecordFirstSnapshot: '➕ Record First Snapshot',
     quickLinksTitle: 'Tools & Calculators',
     qcRemTitle: '💰 Remaining Money & Budget',
     qcRebalTitle: '📊 Rebalance Portfolio',
@@ -502,6 +505,7 @@ const translations = {
     btnSaveGoal: 'Save Goal',
     btnCloseGoalEditor: 'Cancel',
     emptySavingsGoals: 'No savings goals configured — click + to create one',
+    btnAddFirstGoal: '➕ Add First Goal',
     goalItemCurrent: 'Current: ',
     goalItemTarget: 'Target: ',
     goalItemMonths: 'Horizon: ',
@@ -3294,8 +3298,10 @@ function renderSavingsGoals() {
 
   if (!goals || goals.length === 0) {
     listEl.innerHTML = `
-      <div style="background:var(--panel-2); border:1px dashed var(--line); border-radius:10px; padding:16px; text-align:center; color:var(--ink-faint); font-size:11px;">
-        ${safeEscape(t.emptySavingsGoals || 'No savings goals')}
+      <div class="ms-empty-state">
+        <div class="ms-empty-icon" aria-hidden="true">🎯</div>
+        <div class="ms-empty-text">${safeEscape(t.emptySavingsGoals || 'No savings goals')}</div>
+        <button type="button" class="ms-empty-cta" onclick="openGoalEditorModal()">${safeEscape(t.btnAddFirstGoal || '➕ Add First Goal')}</button>
       </div>
     `;
     return;
@@ -3601,8 +3607,24 @@ function initSavingsGoalsBridge() {
       }
       const inp = document.getElementById('inpGoalsSurplus');
       if (inp) {
+        const prevVal = inp.value;
         inp.value = amount;
         simulateGoalAllocation();
+        if (window.MoneyApp?.showBridgeBanner) {
+          const isEn = LANG === 'en';
+          window.MoneyApp.showBridgeBanner(
+            isEn
+              ? `✓ Applied ${formatMoney(amount)} THB monthly surplus from Remaining Money`
+              : `✓ นำเข้าเงินออมส่วนเกิน ${formatMoney(amount)} บาท/เดือน จากหน้าเงินคงเหลือแล้ว`,
+            {
+              anchorSelector: '#savingsGoalsSection',
+              onUndo: () => {
+                inp.value = prevVal;
+                simulateGoalAllocation();
+              },
+            },
+          );
+        }
       }
     }
   };
@@ -3979,7 +4001,12 @@ function renderSnapshotsTable() {
   const t = translations[LANG] || translations.th;
 
   if (snapshots.length === 0) {
-    tbody.innerHTML = `<div style="text-align:center; padding:16px; color:var(--ink-faint); font-size:12px;">${t.emptyHistory || (LANG === 'en' ? 'No snapshot history found' : 'ยังไม่มีประวัติที่บันทึกไว้')}</div>`;
+    tbody.innerHTML = `
+      <div class="ms-empty-state">
+        <div class="ms-empty-icon" aria-hidden="true">📈</div>
+        <div class="ms-empty-text">${t.emptyHistory || (LANG === 'en' ? 'No snapshot history found' : 'ยังไม่มีประวัติที่บันทึกไว้')}</div>
+        <button type="button" class="ms-empty-cta" onclick="takeSnapshot()">${t.btnRecordFirstSnapshot || (LANG === 'en' ? '➕ Record First Snapshot' : '➕ บันทึกจุดแรกเลย')}</button>
+      </div>`;
     return;
   }
 

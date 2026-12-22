@@ -2201,6 +2201,156 @@
     return true;
   }
 
+  function initStickySummaryBar(options = {}) {
+    if (typeof document === 'undefined' || !document.body) {
+      return { el: null, update: () => {}, destroy: () => {} };
+    }
+    const opts = options && typeof options === 'object' ? options : {};
+    const target = opts.targetSelector ? document.querySelector(opts.targetSelector) : null;
+    const items = Array.isArray(opts.items) ? opts.items : [];
+    if (!target || items.length === 0) {
+      return { el: null, update: () => {}, destroy: () => {} };
+    }
+
+    const barId = opts.id || 'msStickySummaryBar';
+    const existing = document.getElementById(barId);
+    if (existing && typeof existing.remove === 'function') existing.remove();
+
+    const bar = document.createElement('div');
+    bar.id = barId;
+    bar.className = 'ms-sticky-summary no-print';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', getActiveLang() === 'en' ? 'Live Summary' : 'สรุปผลลัพธ์แบบเรียลไทม์');
+
+    const valueEls = items.map((item) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'ms-sticky-item';
+      const lbl = document.createElement('span');
+      lbl.className = 'ms-sticky-label';
+      lbl.textContent = String(item.label || '');
+      const val = document.createElement('span');
+      val.className = 'ms-sticky-value';
+      val.textContent = '-';
+      wrap.appendChild(lbl);
+      wrap.appendChild(val);
+      bar.appendChild(wrap);
+      return { val, lbl, item };
+    });
+
+    const update = () => {
+      valueEls.forEach(({ val, lbl, item }) => {
+        if (typeof item.getLabel === 'function') lbl.textContent = String(item.getLabel() || '');
+        const v = typeof item.getValue === 'function' ? item.getValue() : '';
+        val.textContent = v !== undefined && v !== null && String(v).trim() !== '' ? String(v) : '-';
+      });
+    };
+
+    bar.addEventListener('click', () => {
+      if (typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    document.body.appendChild(bar);
+    update();
+
+    let observer = null;
+    if (typeof IntersectionObserver === 'function') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          const outOfView = entry && !entry.isIntersecting;
+          if (outOfView) update();
+          bar.classList.toggle('visible', Boolean(outOfView));
+        },
+        { threshold: 0.1 },
+      );
+      observer.observe(target);
+    }
+
+    const onInput = () => {
+      if (bar.classList.contains('visible')) update();
+    };
+    document.addEventListener('input', onInput);
+    document.addEventListener('change', onInput);
+
+    return {
+      el: bar,
+      update,
+      destroy: () => {
+        if (observer) observer.disconnect();
+        document.removeEventListener('input', onInput);
+        document.removeEventListener('change', onInput);
+        if (typeof bar.remove === 'function') bar.remove();
+      },
+    };
+  }
+
+  function showBridgeBanner(message, options = {}) {
+    const text = message !== undefined && message !== null ? String(message) : '';
+    announce(text, 'polite');
+    if (typeof document === 'undefined' || !document.body) {
+      return { el: null, dismiss: () => {} };
+    }
+    const opts = options && typeof options === 'object' ? options : {};
+    const id = opts.id || 'msBridgeArrivalBanner';
+    const existing = document.getElementById(id);
+    if (existing && typeof existing.remove === 'function') existing.remove();
+
+    const banner = document.createElement('div');
+    banner.id = id;
+    banner.className = 'ms-bridge-banner no-print';
+    banner.setAttribute('role', 'status');
+    banner.setAttribute('aria-live', 'polite');
+
+    const msgEl = document.createElement('span');
+    msgEl.textContent = text;
+    banner.appendChild(msgEl);
+
+    const actions = document.createElement('div');
+    actions.className = 'ms-bridge-banner-actions';
+
+    const dismiss = () => {
+      if (typeof banner.remove === 'function') banner.remove();
+    };
+
+    if (typeof opts.onUndo === 'function') {
+      const undoBtn = document.createElement('button');
+      undoBtn.type = 'button';
+      undoBtn.className = 'ms-toast-action';
+      undoBtn.textContent = opts.undoLabel || (getActiveLang() === 'en' ? 'Undo' : 'เลิกทำ');
+      undoBtn.addEventListener('click', () => {
+        try {
+          opts.onUndo();
+        } finally {
+          dismiss();
+        }
+      });
+      actions.appendChild(undoBtn);
+    }
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'ms-toast-close';
+    closeBtn.setAttribute('aria-label', opts.dismissLabel || (getActiveLang() === 'en' ? 'Dismiss' : 'ปิด'));
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', dismiss);
+    actions.appendChild(closeBtn);
+    banner.appendChild(actions);
+
+    const anchor = opts.anchorSelector ? document.querySelector(opts.anchorSelector) : null;
+    if (anchor?.parentNode) {
+      anchor.parentNode.insertBefore(banner, anchor);
+    } else {
+      document.body.insertBefore(banner, document.body.firstChild);
+    }
+
+    const duration = typeof opts.duration === 'number' ? opts.duration : 9000;
+    if (duration > 0) setTimeout(dismiss, duration);
+
+    return { el: banner, dismiss };
+  }
+
   initNumericInputErgonomics();
 
   var MoneyApp = Object.assign(global.MoneyApp || {}, {
@@ -2270,6 +2420,8 @@
     confirm: confirmDialog,
     prompt: promptDialog,
     initNumericInputErgonomics: initNumericInputErgonomics,
+    initStickySummaryBar: initStickySummaryBar,
+    showBridgeBanner: showBridgeBanner,
   });
 
   // Expose on global window object

@@ -4153,3 +4153,23 @@ window.addEventListener('message', (e) => {
     checkPendingDcaBudget();
   }
 });
+
+if (typeof MoneyApp !== 'undefined' && typeof MoneyApp.initStickySummaryBar === 'function') {
+  MoneyApp.initStickySummaryBar({
+    id: 'remainingStickySummary',
+    targetSelector: '#remainingBox',
+    items: [
+      {
+        getLabel: () => (LANG === 'en' ? 'Remaining' : 'คงเหลือ'),
+        getValue: () => document.getElementById('remainingValue')?.textContent?.trim() || '0',
+      },
+      {
+        getLabel: () => (LANG === 'en' ? 'Runway' : 'เงินสำรอง'),
+        getValue: () => {
+          const m = document.getElementById('runwayMonths')?.textContent?.trim();
+          return m && m !== '—' ? `${m} ${LANG === 'en' ? 'mo' : 'ด.'}` : '-';
+        },
+      },
+    ],
+  });
+}
