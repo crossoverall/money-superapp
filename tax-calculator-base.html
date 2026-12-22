@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="version" content="2.7.2">
+    <meta name="version" content="2.7.3">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
     <script>
       try {
@@ -232,7 +232,10 @@
         </div>
         <div id="panelTaxDeductionsBody" class="space-y-4">
             <details class="border rounded-lg p-3 text-sm" style="background:var(--panel-2); border-color:var(--line);">
-                <summary class="font-medium text-gray-700 cursor-pointer select-none" id="lbl-more-deduct" data-i18n="lbl-more-deduct">+ ค่าลดหย่อนเพิ่มเติม (SSF, RMF, ThaiESG, ประกัน, ดอกเบี้ยบ้าน, Easy E-Receipt)</summary>
+                <summary class="font-medium text-gray-700 cursor-pointer select-none flex items-center justify-between gap-2 flex-wrap">
+                    <span id="lbl-more-deduct" data-i18n="lbl-more-deduct">+ ค่าลดหย่อนเพิ่มเติม (SSF, RMF, ThaiESG, ประกัน, ดอกเบี้ยบ้าน, Easy E-Receipt)</span>
+                    <span id="badge-more-deduct-total" class="ms-pill-badge">0</span>
+                </summary>
                 <div class="space-y-3 mt-3 pt-3 border-t" style="border-top-color:var(--line);">
                     <div>
                         <div class="flex items-center justify-between mb-1">
@@ -1082,7 +1085,7 @@
                     <span id="lbl-reset-tax" data-i18n="lbl-reset-tax">ล้างข้อมูล</span>
                 </button>
             </div>
-            <p class="text-xs text-gray-400">v2.7.2</p>
+            <p class="text-xs text-gray-400">v2.7.3</p>
         </div>
     </div>
 

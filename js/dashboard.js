@@ -53,6 +53,12 @@ const translations = {
     btnSaveGoalsText: 'บันทึก',
     monthsUnit: 'เดือน',
     btnPrint: 'พิมพ์',
+    btnRefresh: 'รีเฟรช',
+    dviewOverview: 'ภาพรวม',
+    dviewGoals: 'เป้าหมาย & ประกัน',
+    dviewSimulators: 'จำลองอนาคต',
+    dviewHistory: 'ประวัติ',
+    dviewAll: 'ทั้งหมด (12)',
     printTitle: 'พิมพ์รายงานภาพรวมการเงิน',
     printDocTitle: 'Money Superapp — Financial Overview Report',
     printDocSub: 'รายงานสรุปภาพรวมสถานะการเงินและความมั่งคั่งสุทธิ',
@@ -304,6 +310,12 @@ const translations = {
     btnSaveGoalsText: 'Save Goals',
     monthsUnit: 'mos',
     btnPrint: 'Print',
+    btnRefresh: 'Refresh',
+    dviewOverview: 'Overview',
+    dviewGoals: 'Goals & Protection',
+    dviewSimulators: 'Simulators',
+    dviewHistory: 'History',
+    dviewAll: 'All (12)',
     printTitle: 'Print Financial Summary Report',
     printDocTitle: 'Money Superapp — Financial Overview Report',
     printDocSub: 'Comprehensive Financial Health & Net Worth Summary',
@@ -574,6 +586,12 @@ function applyLocalization() {
     btnCloseGoalsModal: t.btnCloseGoalsModal,
     btnSaveGoalsText: t.btnSaveGoalsText,
     'lbl-btn-print': t.btnPrint,
+    'lbl-btn-refresh': t.btnRefresh,
+    'lbl-dview-overview': t.dviewOverview,
+    'lbl-dview-goals': t.dviewGoals,
+    'lbl-dview-simulators': t.dviewSimulators,
+    'lbl-dview-history': t.dviewHistory,
+    'lbl-dview-all': t.dviewAll,
     'lbl-print-doc-title': t.printDocTitle,
     'lbl-print-doc-sub': t.printDocSub,
     lblArchiveSnapshots: t.lblArchiveSnapshots,
@@ -3578,6 +3596,9 @@ function initSavingsGoalsBridge() {
       amount = Number(val.amount || val.budget || val.surplus) || 0;
     }
     if (amount > 0) {
+      if (typeof setDashboardView === 'function') {
+        setDashboardView('goals', false);
+      }
       const inp = document.getElementById('inpGoalsSurplus');
       if (inp) {
         inp.value = amount;
@@ -4115,6 +4136,56 @@ renderChart();
 updateStorageQuotaDisplay();
 let dashboardLayoutManager = null;
 initDashboardLayout();
+
+const DASHBOARD_VIEW_KEY = 'moneySuperapp.dashboardView';
+const DASHBOARD_VIEWS = {
+  overview: [
+    'panelExecutiveDossier',
+    'panelKPIs',
+    'panelFinancialHealthScore',
+    'panelComposition',
+    'panelGrowthTrends',
+    'panelQuickLinks',
+  ],
+  goals: ['panelGoals', 'panelInsuranceAdequacy', 'panelChildEducationPlanner'],
+  simulators: ['panelRetirementThreeBuckets', 'panelInflationDeflator'],
+  history: ['panelGrowthTrends', 'panelHistory'],
+  all: null,
+};
+
+function setDashboardView(view, persist = true) {
+  const validView = Object.hasOwn(DASHBOARD_VIEWS, view) ? view : 'overview';
+  const panelList = DASHBOARD_VIEWS[validView];
+  const allowedSet = Array.isArray(panelList) ? new Set(panelList) : null;
+
+  document.querySelectorAll('#dashboardViewTabs [data-dash-view]').forEach((btn) => {
+    const active = btn.dataset.dashView === validView;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+
+  document.querySelectorAll('.panel.reorder-card').forEach((card) => {
+    const visible = allowedSet === null || allowedSet.has(card.id);
+    card.classList.toggle('ms-view-hidden', !visible);
+  });
+
+  if (persist) {
+    try {
+      localStorage.setItem(DASHBOARD_VIEW_KEY, validView);
+    } catch (_e) {}
+  }
+
+  if (typeof renderChart === 'function' && (!allowedSet || allowedSet.has('panelGrowthTrends'))) {
+    renderChart();
+  }
+}
+window.setDashboardView = setDashboardView;
+
+try {
+  setDashboardView(localStorage.getItem(DASHBOARD_VIEW_KEY) || 'overview', false);
+} catch (_e) {
+  setDashboardView('overview', false);
+}
 
 const PRIVACY_KEY = 'moneySuperapp.privacyMask.v1';
 

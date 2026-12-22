@@ -57,6 +57,11 @@ const translations = {
     snapshotCreatedMsg: '✓ สร้างจุดสำรองข้อมูลประวัติเรียบร้อยแล้ว!',
     confirmRestoreSnapshot: (label) => `ต้องการกู้คืนข้อมูลจาก "${label}" หรือไม่? ข้อมูลปัจจุบันในเครื่องจะถูกแทนที่`,
     confirmDeleteSnapshot: 'ต้องการลบจุดสำรองข้อมูลนี้หรือไม่?',
+    stabAll: 'ทั้งหมด',
+    stabProfiles: 'โปรไฟล์',
+    stabSync: 'ซิงค์ & สำรอง',
+    stabSecurity: 'ความปลอดภัย',
+    stabSystem: 'ระบบ',
     gdriveAdvanced: '⚙️ การตั้งค่าขั้นสูง (Client ID)',
     btnSaveClientId: 'บันทึก',
     gdriveClientIdNote: 'ค่าเริ่มต้น: ผูกกับ https://crossoverall.github.io',
@@ -224,6 +229,11 @@ const translations = {
     snapshotCreatedMsg: '✓ Snapshot created successfully!',
     confirmRestoreSnapshot: (label) => `Restore snapshot from "${label}"? Current calculator data will be replaced.`,
     confirmDeleteSnapshot: 'Are you sure you want to delete this snapshot?',
+    stabAll: 'All',
+    stabProfiles: 'Profiles',
+    stabSync: 'Sync & Backup',
+    stabSecurity: 'Security',
+    stabSystem: 'System',
     gdriveAdvanced: '⚙️ Advanced Settings (Client ID)',
     btnSaveClientId: 'Save',
     gdriveClientIdNote: 'Default: Configured for https://crossoverall.github.io',
@@ -511,6 +521,13 @@ function applyLang(lang) {
     document.getElementById('lbl-rolling-backup-desc').textContent = t.rollingBackupDesc;
   if (document.getElementById('lbl-btn-create-snapshot'))
     document.getElementById('lbl-btn-create-snapshot').textContent = t.btnCreateSnapshot;
+  if (document.getElementById('lbl-stab-all')) document.getElementById('lbl-stab-all').textContent = t.stabAll;
+  if (document.getElementById('lbl-stab-profiles'))
+    document.getElementById('lbl-stab-profiles').textContent = t.stabProfiles;
+  if (document.getElementById('lbl-stab-sync')) document.getElementById('lbl-stab-sync').textContent = t.stabSync;
+  if (document.getElementById('lbl-stab-security'))
+    document.getElementById('lbl-stab-security').textContent = t.stabSecurity;
+  if (document.getElementById('lbl-stab-system')) document.getElementById('lbl-stab-system').textContent = t.stabSystem;
 
   if (document.getElementById('btn-help-modal')) {
     document.getElementById('btn-help-modal').title = t.helpBtn;
@@ -2218,7 +2235,26 @@ async function deleteRollingSnapshot(id) {
   renderRollingSnapshotsUI();
 }
 
+function selectSettingsTab(category) {
+  const valid = ['all', 'profiles', 'sync', 'security', 'system'].includes(category) ? category : 'all';
+  const modal = document.getElementById('settingsModal');
+  if (!modal) return;
+  modal.querySelectorAll('[data-settings-tab]').forEach((btn) => {
+    const active = btn.dataset.settingsTab === valid;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  modal.querySelectorAll('[data-settings-cat]').forEach((card) => {
+    const show = valid === 'all' || card.dataset.settingsCat === valid;
+    card.classList.toggle('ms-view-hidden', !show);
+  });
+  const dialog = modal.querySelector('.ms-modal-dialog');
+  if (dialog) dialog.scrollTop = 0;
+}
+window.selectSettingsTab = selectSettingsTab;
+
 function openSettingsModal() {
+  selectSettingsTab('all');
   updateGoogleUI();
   if (typeof updateAppLockSettingsUI === 'function') updateAppLockSettingsUI();
   if (typeof updateProfileSettingsUI === 'function') updateProfileSettingsUI();

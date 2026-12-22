@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="2.7.2">
+  <meta name="version" content="2.7.3">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
   <script>
     try {
@@ -254,10 +254,27 @@
     <div style="display:flex; gap:6px; align-items:center;" class="no-print">
       <button onclick="resetDashboardLayout()" class="action-btn" style="padding:6px 10px; margin:0; border-radius:12px; font-size:12px;" id="btnResetDashboardLayout" title="คืนค่าลำดับกล่องเริ่มต้น / Reset Card Layout" aria-label="Reset Card Layout">🔄 <span id="lblResetDashboardLayout" data-i18n="resetLayout">จัดลำดับเดิม</span></button>
       <button onclick="printDashboardReport()" class="action-btn" style="padding:6px 10px; margin:0; border-radius:12px; font-size:12px;" id="btn-print" title="พิมพ์รายงานภาพรวมการเงิน" aria-label="Print Financial Summary Report">🖨️ <span id="lbl-btn-print" data-i18n="btnPrint">พิมพ์</span></button>
-      <button onclick="refreshDashboard()" class="action-btn" style="padding:6px; margin:0; border-radius:12px;" id="btn-refresh" title="รีเฟรชข้อมูล" aria-label="Refresh financial data">🔄</button>
+      <button onclick="refreshDashboard()" class="action-btn" style="padding:6px 10px; margin:0; border-radius:12px; font-size:12px;" id="btn-refresh" title="รีเฟรชข้อมูล" aria-label="Refresh financial data">🔄 <span id="lbl-btn-refresh" data-i18n="btnRefresh">รีเฟรช</span></button>
     </div>
   </h1>
   <div class="sub" id="lbl-subtitle" data-i18n="subtitle">สรุปความมั่งคั่งและประวัติการเติบโต</div>
+  <div id="dashboardViewTabs" class="ms-view-tabs no-print" role="tablist" aria-label="Dashboard Workspace Views">
+    <button type="button" class="ms-view-tab active" role="tab" aria-selected="true" data-dash-view="overview" onclick="setDashboardView('overview')">
+      <span>✨</span><span id="lbl-dview-overview" data-i18n="dviewOverview">ภาพรวม</span>
+    </button>
+    <button type="button" class="ms-view-tab" role="tab" aria-selected="false" data-dash-view="goals" onclick="setDashboardView('goals')">
+      <span>🎯</span><span id="lbl-dview-goals" data-i18n="dviewGoals">เป้าหมาย &amp; ประกัน</span>
+    </button>
+    <button type="button" class="ms-view-tab" role="tab" aria-selected="false" data-dash-view="simulators" onclick="setDashboardView('simulators')">
+      <span>🔮</span><span id="lbl-dview-simulators" data-i18n="dviewSimulators">จำลองอนาคต</span>
+    </button>
+    <button type="button" class="ms-view-tab" role="tab" aria-selected="false" data-dash-view="history" onclick="setDashboardView('history')">
+      <span>📈</span><span id="lbl-dview-history" data-i18n="dviewHistory">ประวัติ</span>
+    </button>
+    <button type="button" class="ms-view-tab" role="tab" aria-selected="false" data-dash-view="all" onclick="setDashboardView('all')">
+      <span>📋</span><span id="lbl-dview-all" data-i18n="dviewAll">ทั้งหมด (12)</span>
+    </button>
+  </div>
   <div id="cardLayoutToolbar" class="card-layout-toolbar no-print"></div>
 
   <!-- Phase 65: Unified One-Page Financial Dossier & Executive PDF Report -->
@@ -1565,7 +1582,7 @@
     </div>
   </div>
 
-  <p class="version-tag">Money Superapp v2.7.2</p>
+  <p class="version-tag">Money Superapp v2.7.3</p>
 
 <script src="js/engines/thai-pit.js"></script>
 <script src="js/engines/thai-tax-calendar.js"></script>

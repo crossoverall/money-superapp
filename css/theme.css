@@ -962,3 +962,70 @@ td.num {
   filter: brightness(0.95);
 }
 
+/* Wave 3 UX/UI Information Architecture: Shared View Tabs & Live Subtotal Pills */
+.ms-view-hidden {
+  display: none !important;
+}
+
+.ms-view-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+}
+
+.ms-view-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ms-view-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  min-height: 34px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-dim);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ms-view-tab:hover {
+  color: var(--ink);
+  background: var(--panel);
+}
+
+.ms-view-tab.active {
+  background: var(--panel);
+  color: var(--core);
+  border-color: var(--core);
+  box-shadow: var(--shadow-sm);
+}
+
+.ms-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--core-dim);
+  color: var(--core);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+

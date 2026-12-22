@@ -1729,6 +1729,11 @@ function calculateTax() {
     moreRow.style.display = 'none';
   }
 
+  const moreBadge = document.getElementById('badge-more-deduct-total');
+  if (moreBadge) {
+    moreBadge.textContent = `${formatMoney(additionalDeductions)} ${unit}`;
+  }
+
   document.getElementById('netIncome').innerText = `${formatMoney(netIncome)} ${unit}`;
   document.getElementById('taxAmount').innerText = formatMoney(tax);
 

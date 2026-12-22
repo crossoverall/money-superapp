@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="2.7.2">
+  <meta name="version" content="2.7.3">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
   <script>
     try {
@@ -222,8 +222,8 @@
     <span id="txt-title" data-i18n="title">วางแผนปลดหนี้</span>
     <div style="display:flex; gap:6px;">
       <button onclick="undoDebtChange()" class="action-btn no-print" style="padding:4px 8px; margin:0; display:none;" id="btn-undo-debt" title="เลิกทำ / Undo (Ctrl+Z)" aria-label="Undo last change">↩</button>
-      <button onclick="printDebtPlan()" class="action-btn no-print" style="padding:4px 8px; margin:0;" id="lbl-print-plan" data-i18n="printPlan">🖨️</button>
-      <button onclick="copyPayoffPlan()" class="action-btn no-print" style="padding:4px 8px; margin:0;" id="lbl-copy-plan" data-i18n="copyPlan">📋</button>
+      <button onclick="printDebtPlan()" class="action-btn no-print" style="padding:4px 8px; margin:0;" id="lbl-print-plan" data-i18n="printPlan">🖨️ พิมพ์</button>
+      <button onclick="copyPayoffPlan()" class="action-btn no-print" style="padding:4px 8px; margin:0;" id="lbl-copy-plan" data-i18n="copyPlan">📋 คัดลอกแผน</button>
     </div>
   </h1>
   <div class="sub" id="lbl-subtitle" data-i18n="subtitle">เปรียบเทียบ Snowball และ Avalanche</div>
@@ -710,7 +710,7 @@
     <button class="reset-btn" id="btnResetDebtLayout" onclick="resetDebtLayout()">🔄 <span id="lblResetDebtLayout" data-i18n="resetLayout">จัดลำดับเดิม</span></button>
     <button class="reset-btn" id="btn-reset-debts" onclick="resetDefaults()" data-i18n="btnResetDebts">รีเซ็ตค่าเริ่มต้น</button>
   </div>
-  <p class="version-tag">v2.7.2</p>
+  <p class="version-tag">v2.7.3</p>
 
   <!-- Google Drive Export Modal -->
   <div id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" onclick="if(event.target===this)closeDriveModal()">
