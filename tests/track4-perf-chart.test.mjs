@@ -227,7 +227,10 @@ describe('Track 4 — Unified Chart Core, Worker Bridge & Windowed Amortization 
 
   it('activates MoneyApp.loadEngine(), MoneyApp.Chart, and unified runSimulationAsync in production', () => {
     const dashHtml = fs.readFileSync(path.join(ROOT_DIR, 'dashboard.html'), 'utf8');
-    const dashJs = fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+    const dashJs =
+      fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8') +
+      '\n' +
+      fs.readFileSync(path.join(ROOT_DIR, 'js/ui/dashboard-snapshots.js'), 'utf8');
     const dashViz = fs.readFileSync(path.join(ROOT_DIR, 'js/engines/dashboard-viz.js'), 'utf8');
     const cashViz = fs.readFileSync(path.join(ROOT_DIR, 'js/engines/cashflow-viz.js'), 'utf8');
     const workerJs = fs.readFileSync(path.join(ROOT_DIR, 'js/workers/simulation-worker.js'), 'utf8');

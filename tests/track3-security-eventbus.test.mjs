@@ -67,7 +67,10 @@ describe('Track 3 — Security: Origin-Locked EventBus & innerHTML Sanitization'
       assert.deepEqual(wildcardCalls, [], `${file} must not contain wildcard postMessage(..., '*') calls`);
     }
 
-    const appShell = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+    const appShell =
+      fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8') +
+      '\n' +
+      fs.readFileSync(path.join(ROOT_DIR, 'js/ui/shell-profiles-snapshots.js'), 'utf8');
     assert.ok(appShell.includes('EventBus.isTrustedOrigin'), 'app-shell.js must guard incoming message origin');
     assert.ok(appShell.includes('const safeSnapId = escSnap(snap.id)'), 'app-shell.js must escape snapshot IDs');
     assert.ok(appShell.includes('const safeProfName = escProf(displayName)'), 'app-shell.js must escape profile names');

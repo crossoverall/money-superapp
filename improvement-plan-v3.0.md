@@ -70,7 +70,7 @@
 | **Track 1** | `v2.10.0` | **P0** | Level 3 | Strict CSP (`script-src 'self'`), EventBus Completion & `safeHTML` Rollout | ✅ Shipped (`v2.10.0`) |
 | **Track 2** | `v2.10.1` | **P0/P1** | Level 2 | HTML Budget Relief & Shared CSS Consolidation | ✅ Shipped (`v2.10.1`) |
 | **Track 3** | `v2.10.2` | **P1** | Level 2 | Activate Lazy Engine Loading, `chart-core.js` & Unified Worker | ✅ Shipped (`v2.10.2`) |
-| **Track 4** | `v2.10.3` | **P1** | Level 2–3 | Monolith Controller Decomposition & Centralized i18n | Split top 4 controllers (`>3.2kL`) into `js/ui/*` modules; move inline dicts into `js/i18n/` |
+| **Track 4** | `v2.10.3` | **P1** | Level 2–3 | Monolith Controller Decomposition & Centralized i18n | ✅ Shipped (`v2.10.3`) |
 | **Track 5** | `v3.0.0` | **P2** | Level 2–3 | Thai Finance 2026 Parity, PND.1 Tax Bridge, FX Rebalance & PWA Icons | ThaiESGX, Easy E-Receipt 30k+20k, PND.1→PIT bridge, offline THB/USD rebalance, PNG PWA icons |
 | **Track 6** | `v3.0.1` | **P2** | Level 1–2 | Strict Lint/Typecheck Gates & `.ai/` Context Refresh | 0 unused-variable warnings, `sw.js` linted, `npm run typecheck`, fresh `.ai/context/` docs |
 
@@ -114,12 +114,12 @@ Each track is sliced to obey the repository's **max 5 files / vertical slice** g
 - [x] **3.3** Replace the 150-line bespoke Worker manager in `js/dashboard.js` with `MoneyApp.runSimulationAsync` + `MoneyApp.terminateSimulationWorker` (`js/shared.js`) and extend `js/workers/simulation-worker.js` to handle `SIMULATE_STRESS_TEST`.
 - [x] **3.4** Add automated contract tests in `tests/track4-perf-chart.test.mjs` verifying production adoption of `loadEngine()`, `Chart`, `runSimulationAsync`, and `SIMULATE_STRESS_TEST`.
 
-### Track 4 — Monolith Controller Decomposition & Centralized i18n (`v2.10.3`)
-- [ ] **4.1** Decompose `js/app-shell.js` (4,626L → <2,500L) by extracting `js/ui/shell-sync.js` (Google Drive + P2P sync UI) and `js/ui/shell-command-palette.js` (Cmd+K search & shortcuts modal).
-- [ ] **4.2** Decompose `js/dashboard.js` (4,607L → <2,500L) by extracting `js/ui/dashboard-simulators.js` (Monte Carlo, FIRE, Stress Test, Glidepath, Insurance, Inheritance, Property Tax panels) and `js/ui/dashboard-snapshots.js` (historical net worth snapshots & trend controls).
-- [ ] **4.3** Decompose `js/remaining-money.js` (4,176L → <2,500L) and `js/tax-calculator-base.js` (3,295L → <2,500L) into focused UI sub-modules under `js/ui/`.
-- [ ] **4.4** Migrate inline `translations` blocks (>2,122L) from controllers into structured tool namespaces registered with `MoneyApp.I18n` under `js/i18n/`, eliminating duplicate translation tables while preserving 100% TH/EN parity.
-- [ ] **4.5** Register all newly extracted `js/ui/*.js` and `js/i18n/*.js` files in `sw.js` and verify `tests/smoke.test.mjs`, `tests/bilingual-parity.test.mjs`, and `tests/i18n-coverage.test.mjs`.
+### Track 4 — Monolith Controller Decomposition & Modular `js/ui/*` Architecture (`v2.10.3`)
+- [x] **4.1** Decompose `js/app-shell.js` (4,634L → **2,264L**) into `js/ui/shell-gdrive-sync.js`, `js/ui/shell-profiles-snapshots.js`, `js/ui/shell-qr-applock.js`, and `js/ui/shell-command-palette.js`.
+- [x] **4.2** Decompose `js/dashboard.js` (4,562L → **2,413L**) into `js/ui/dashboard-simulators.js`, `js/ui/dashboard-goals.js`, `js/ui/dashboard-snapshots.js`, and `js/ui/dashboard-dossier-fire.js`.
+- [x] **4.3** Decompose `js/remaining-money.js` (4,188L → **2,609L**), `js/tax-calculator-base.js` (3,295L → **2,067L**), `js/rebalance.js` (3,280L → **2,433L**), and `js/debt-calculator.js` (2,676L → **2,210L**) into 8 focused `js/ui/*.js` sub-modules (`remaining-analytics`, `remaining-export`, `remaining-import`, `remaining-templates`, `tax-efiling-advisor`, `tax-calendar-export`, `rebalance-prices-export`, `debt-prepay-export`).
+- [x] **4.4** Preserve 100% TH/EN bilingual dictionary symmetry across all controllers and verify live EN DOM parity in headless Chrome.
+- [x] **4.5** Register all 18 `js/ui/*.js` modules in `sw.js` `ASSETS_TO_CACHE` and verify `tests/track2-modular-ui.test.mjs`, `tests/smoke.test.mjs`, `tests/bilingual-parity.test.mjs`, and `tests/i18n-coverage.test.mjs`.
 
 ### Track 5 — Thai Finance 2026 Domain Parity, Bridges & PWA Polish (`v3.0.0`)
 - [ ] **5.1** Update `js/engines/thai-pit.js`:

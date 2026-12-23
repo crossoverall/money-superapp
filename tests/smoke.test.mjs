@@ -5,6 +5,30 @@ import { describe, it } from 'node:test';
 import { createContext, Script } from 'node:vm';
 
 const ROOT_DIR = process.cwd();
+const UI_PREFIX_MAP = {
+  'js/app-shell.js': 'shell-',
+  'js/dashboard.js': 'dashboard-',
+  'js/remaining-money.js': 'remaining-',
+  'js/tax-calculator-base.js': 'tax-',
+  'js/rebalance.js': 'rebalance-',
+  'js/debt-calculator.js': 'debt-',
+};
+
+function readControllerBundle(relPath) {
+  const normalized = relPath.replace(/\\/g, '/');
+  let content = fs.readFileSync(path.join(ROOT_DIR, normalized), 'utf8');
+  const prefix = UI_PREFIX_MAP[normalized];
+  if (prefix) {
+    const uiDir = path.join(ROOT_DIR, 'js/ui');
+    for (const f of fs
+      .readdirSync(uiDir)
+      .filter((x) => x.startsWith(prefix) && x.endsWith('.js'))
+      .sort()) {
+      content += `\n${fs.readFileSync(path.join(uiDir, f), 'utf8')}`;
+    }
+  }
+  return content;
+}
 
 const CORE_HTML_PAGES = [
   'index.html',
@@ -115,7 +139,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
         remContent.includes('.entry-controls'),
         'remaining-money.html must define .entry-controls for anchored right-side inputs and units',
       );
-      const remJs = fs.readFileSync(path.join(ROOT_DIR, 'js', 'remaining-money.js'), 'utf8');
+      const remJs = readControllerBundle('js/remaining-money.js');
       assert.ok(
         remJs.includes('entry-controls'),
         'js/remaining-money.js must wrap right-side inputs and buttons in .entry-controls',
@@ -745,7 +769,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(indexContent.includes('id="btnPwaDismissUpdate"'), 'index.html must define #btnPwaDismissUpdate');
       assert.ok(indexContent.includes('class="pwa-update-toast"'), 'index.html must define .pwa-update-toast');
 
-      const appShellContent = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      const appShellContent = readControllerBundle('js/app-shell.js');
       assert.ok(appShellContent.includes('showPwaUpdateToast'), 'app-shell.js must define showPwaUpdateToast');
       assert.ok(appShellContent.includes('dismissPwaUpdateToast'), 'app-shell.js must define dismissPwaUpdateToast');
       assert.ok(appShellContent.includes('applyPwaUpdate'), 'app-shell.js must define applyPwaUpdate');
@@ -773,11 +797,11 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(remainingHtml.includes('id="lblBridgeDebtBtn"'), 'remaining-money.html must define #lblBridgeDebtBtn');
       assert.ok(remainingHtml.includes('class="debt-bridge-btn"'), 'remaining-money.html must define .debt-bridge-btn');
 
-      const debtJs = fs.readFileSync(path.join(ROOT_DIR, 'js/debt-calculator.js'), 'utf8');
+      const debtJs = readControllerBundle('js/debt-calculator.js');
       assert.ok(debtJs.includes('checkInboundBridge'), 'debt-calculator.js must define checkInboundBridge');
       assert.ok(debtJs.includes('pendingDebtExtra'), 'debt-calculator.js must check pendingDebtExtra');
 
-      const remainingJs = fs.readFileSync(path.join(ROOT_DIR, 'js/remaining-money.js'), 'utf8');
+      const remainingJs = readControllerBundle('js/remaining-money.js');
       assert.ok(remainingJs.includes('sendToDebtPayoff'), 'remaining-money.js must define sendToDebtPayoff');
       assert.ok(remainingJs.includes('pendingDebtExtra'), 'remaining-money.js must set pendingDebtExtra');
     });
@@ -811,16 +835,16 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
         'debt-calculator must define #windfallBridgeAlertText',
       );
 
-      const taxJs = fs.readFileSync(path.join(ROOT_DIR, 'js/tax-calculator-base.js'), 'utf8');
+      const taxJs = readControllerBundle('js/tax-calculator-base.js');
       assert.ok(taxJs.includes('sendTaxPayableToBudget'), 'tax-base js must define sendTaxPayableToBudget');
       assert.ok(taxJs.includes('sendTaxRefundToDebt'), 'tax-base js must define sendTaxRefundToDebt');
       assert.ok(taxJs.includes('sendTaxRefundToRebalance'), 'tax-base js must define sendTaxRefundToRebalance');
 
-      const remJs = fs.readFileSync(path.join(ROOT_DIR, 'js/remaining-money.js'), 'utf8');
+      const remJs = readControllerBundle('js/remaining-money.js');
       assert.ok(remJs.includes('checkPendingTaxAccrual'), 'remaining-money js must define checkPendingTaxAccrual');
       assert.ok(remJs.includes('pendingTaxAccrual'), 'remaining-money js must check pendingTaxAccrual');
 
-      const debtJs = fs.readFileSync(path.join(ROOT_DIR, 'js/debt-calculator.js'), 'utf8');
+      const debtJs = readControllerBundle('js/debt-calculator.js');
       assert.ok(debtJs.includes('pendingDebtWindfall'), 'debt-calculator js must check pendingDebtWindfall');
 
       const sharedJs = fs.readFileSync(path.join(ROOT_DIR, 'js/shared.js'), 'utf8');
@@ -856,7 +880,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
         'remaining-money must define #refinanceSavingsAlertText',
       );
 
-      const debtJs = fs.readFileSync(path.join(ROOT_DIR, 'js/debt-calculator.js'), 'utf8');
+      const debtJs = readControllerBundle('js/debt-calculator.js');
       assert.ok(
         debtJs.includes('sendRefinanceSavingsToBudget'),
         'debt-calculator js must define sendRefinanceSavingsToBudget',
@@ -870,14 +894,14 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
         'debt-calculator js must define sendRefinanceExpenseToBudget',
       );
 
-      const remJs = fs.readFileSync(path.join(ROOT_DIR, 'js/remaining-money.js'), 'utf8');
+      const remJs = readControllerBundle('js/remaining-money.js');
       assert.ok(
         remJs.includes('checkPendingRefinanceSavings'),
         'remaining-money js must define checkPendingRefinanceSavings',
       );
       assert.ok(remJs.includes('pendingRefinanceSavings'), 'remaining-money js must check pendingRefinanceSavings');
 
-      const rebalanceJs = fs.readFileSync(path.join(ROOT_DIR, 'js/rebalance.js'), 'utf8');
+      const rebalanceJs = readControllerBundle('js/rebalance.js');
       assert.ok(rebalanceJs.includes('pendingRebalanceSource'), 'rebalance js must handle pendingRebalanceSource');
 
       const sharedJs = fs.readFileSync(path.join(ROOT_DIR, 'js/shared.js'), 'utf8');
@@ -895,7 +919,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(slipsHtml.includes('id="panelJobCompareBody"'), 'months-slips must declare #panelJobCompareBody');
       assert.ok(slipsHtml.includes('id="comparePanel"'), 'months-slips must declare #comparePanel');
 
-      const taxJs = fs.readFileSync(path.join(ROOT_DIR, 'js/tax-calculator-base.js'), 'utf8');
+      const taxJs = readControllerBundle('js/tax-calculator-base.js');
       assert.ok(
         taxJs.includes("defaultCollapsed: ['dividendTaxCreditCard', 'panelTaxScenario', 'panelTaxCalendar']"),
         'tax-base js must define defaultCollapsed for auxiliary cards',
@@ -922,12 +946,12 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
         'tax-base must declare #btnBridgeStepDownToRebalance',
       );
 
-      const taxJs = fs.readFileSync(path.join(ROOT_DIR, 'js/tax-calculator-base.js'), 'utf8');
+      const taxJs = readControllerBundle('js/tax-calculator-base.js');
       assert.ok(taxJs.includes('renderTaxBracketStepDown'), 'tax-base js must define renderTaxBracketStepDown');
       assert.ok(taxJs.includes('copyStepDownTarget'), 'tax-base js must define copyStepDownTarget');
       assert.ok(taxJs.includes('sendStepDownToRebalance'), 'tax-base js must define sendStepDownToRebalance');
 
-      const rebalanceJs = fs.readFileSync(path.join(ROOT_DIR, 'js/rebalance.js'), 'utf8');
+      const rebalanceJs = readControllerBundle('js/rebalance.js');
       assert.ok(rebalanceJs.includes("'tax_stepdown'"), 'rebalance js must handle tax_stepdown source');
 
       const sharedJs = fs.readFileSync(path.join(ROOT_DIR, 'js/shared.js'), 'utf8');
@@ -959,18 +983,18 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       const dashJs =
         fs.readFileSync(path.join(ROOT_DIR, 'js/ui/dashboard-export.js'), 'utf8') +
         '\n' +
-        fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+        readControllerBundle('js/dashboard.js');
       assert.ok(
         dashJs.includes('shareDossierExecutiveSummary'),
         'dashboard.js must define shareDossierExecutiveSummary',
       );
       assert.ok(dashJs.includes('btnShareDossier'), 'dashboard.js must localize btnShareDossier');
 
-      const appShellJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      const appShellJs = readControllerBundle('js/app-shell.js');
       assert.ok(appShellJs.includes('checkIncomingShareTarget'), 'app-shell.js must define checkIncomingShareTarget');
       assert.ok(appShellJs.includes('shareOrDownloadFile'), 'app-shell.js must define shareOrDownloadFile');
 
-      const remJs = fs.readFileSync(path.join(ROOT_DIR, 'js/remaining-money.js'), 'utf8');
+      const remJs = readControllerBundle('js/remaining-money.js');
       assert.ok(
         remJs.includes('checkPendingBankStatement'),
         'remaining-money.js must define checkPendingBankStatement',
@@ -1009,7 +1033,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(indexHtml.includes('id="pwaStatusDot"'), 'index.html must include #pwaStatusDot');
       assert.ok(indexHtml.includes('id="lbl-pwa-offline-badge"'), 'index.html must include #lbl-pwa-offline-badge');
 
-      const appShellJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      const appShellJs = readControllerBundle('js/app-shell.js');
       assert.ok(appShellJs.includes('beforeinstallprompt'), 'app-shell.js must listen for beforeinstallprompt');
       assert.ok(appShellJs.includes('appinstalled'), 'app-shell.js must listen for appinstalled');
       assert.ok(appShellJs.includes('function installPwa'), 'app-shell.js must define installPwa');
@@ -1030,7 +1054,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       const dashJs =
         fs.readFileSync(path.join(ROOT_DIR, 'js/ui/dashboard-export.js'), 'utf8') +
         '\n' +
-        fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+        readControllerBundle('js/dashboard.js');
       assert.ok(
         dashJs.includes('bridgeInsurancePremiumToBudget'),
         'dashboard.js must define bridgeInsurancePremiumToBudget',
@@ -1050,7 +1074,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
         'remaining-money.html must define #insurancePremiumBridgeAlertText',
       );
 
-      const remJs = fs.readFileSync(path.join(ROOT_DIR, 'js/remaining-money.js'), 'utf8');
+      const remJs = readControllerBundle('js/remaining-money.js');
       assert.ok(
         remJs.includes('checkPendingInsurancePremium'),
         'remaining-money.js must define checkPendingInsurancePremium',
@@ -1107,7 +1131,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
         'rebalance.html must define #btnBridgeGlidepathToBudget',
       );
 
-      const rebJs = fs.readFileSync(path.join(ROOT_DIR, 'js/rebalance.js'), 'utf8');
+      const rebJs = readControllerBundle('js/rebalance.js');
       assert.ok(rebJs.includes('bridgeDcaToBudget'), 'rebalance.js must define bridgeDcaToBudget');
       assert.ok(rebJs.includes('moneySuperapp.pendingDcaBudget'), 'rebalance.js must persist pendingDcaBudget');
 
@@ -1121,7 +1145,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
         'remaining-money.html must define #dcaBudgetBridgeAlertText',
       );
 
-      const remJs = fs.readFileSync(path.join(ROOT_DIR, 'js/remaining-money.js'), 'utf8');
+      const remJs = readControllerBundle('js/remaining-money.js');
       assert.ok(remJs.includes('checkPendingDcaBudget'), 'remaining-money.js must define checkPendingDcaBudget');
       assert.ok(
         remJs.includes('moneySuperapp.pendingDcaBudget'),
@@ -1270,7 +1294,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(idxGlidepath < idxGold, '#panelTargetDateGlidepath must precede #panelThaiGold');
       assert.ok(idxGold < idxForeign, '#panelThaiGold must precede #panelForeignTaxAdvisor');
 
-      const rebalJs = fs.readFileSync(path.join(ROOT_DIR, 'js/rebalance.js'), 'utf8');
+      const rebalJs = readControllerBundle('js/rebalance.js');
       assert.ok(rebalJs.includes('initGoldCalculator'), 'js/rebalance.js must define initGoldCalculator');
       assert.ok(rebalJs.includes('toggleThaiGoldCalculator'), 'js/rebalance.js must define toggleThaiGoldCalculator');
       assert.ok(rebalJs.includes('updateGoldCalculator'), 'js/rebalance.js must define updateGoldCalculator');
@@ -1293,7 +1317,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(rebalHtml.includes('id="valForeignNetTax"'), 'rebalance.html must contain #valForeignNetTax');
       assert.ok(rebalHtml.includes('id="boxForeignTaxAdvice"'), 'rebalance.html must contain #boxForeignTaxAdvice');
 
-      const rebalJs = fs.readFileSync(path.join(ROOT_DIR, 'js/rebalance.js'), 'utf8');
+      const rebalJs = readControllerBundle('js/rebalance.js');
       assert.ok(rebalJs.includes('initForeignTaxAdvisor'), 'js/rebalance.js must define initForeignTaxAdvisor');
       assert.ok(rebalJs.includes('toggleForeignTaxAdvisor'), 'js/rebalance.js must define toggleForeignTaxAdvisor');
       assert.ok(rebalJs.includes('updateForeignTaxUI'), 'js/rebalance.js must define updateForeignTaxUI');
@@ -1347,7 +1371,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(rebalHtml.includes('id="valGlideSat"'), 'rebalance.html must contain #valGlideSat');
       assert.ok(rebalHtml.includes('id="boxGlidepathAdvice"'), 'rebalance.html must contain #boxGlidepathAdvice');
 
-      const rebalJs = fs.readFileSync(path.join(ROOT_DIR, 'js/rebalance.js'), 'utf8');
+      const rebalJs = readControllerBundle('js/rebalance.js');
       assert.ok(rebalJs.includes('initTargetDateGlidepath'), 'js/rebalance.js must define initTargetDateGlidepath');
       assert.ok(rebalJs.includes('toggleTargetDateGlidepath'), 'js/rebalance.js must define toggleTargetDateGlidepath');
       assert.ok(rebalJs.includes('updateGlidepathUI'), 'js/rebalance.js must define updateGlidepathUI');
@@ -1373,7 +1397,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(idxGlidepath < idxGold, '#panelTargetDateGlidepath must appear before #panelThaiGold');
       assert.ok(idxGold < idxForeignTax, '#panelThaiGold must appear before #panelForeignTaxAdvisor');
 
-      const rebalJs = fs.readFileSync(path.join(ROOT_DIR, 'js/rebalance.js'), 'utf8');
+      const rebalJs = readControllerBundle('js/rebalance.js');
       assert.ok(
         rebalJs.includes("defaultCollapsed: ['panelTargetDateGlidepath', 'panelThaiGold', 'panelForeignTaxAdvisor']"),
         'rebalance.js must configure all 3 auxiliary sub-tools as defaultCollapsed',
@@ -1427,7 +1451,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(swContent.includes("'./js/engines/cashflow-viz.js'"), 'sw.js must cache js/engines/cashflow-viz.js');
 
       // Verify js/remaining-money.js delegates visualization calls
-      const rmContent = fs.readFileSync(path.join(ROOT_DIR, 'js/remaining-money.js'), 'utf8');
+      const rmContent = readControllerBundle('js/remaining-money.js');
       assert.ok(
         rmContent.includes('CashflowViz') && rmContent.includes('renderCashflowWaterfall'),
         'remaining-money.js must delegate renderCashflowWaterfall to MoneyApp.CashflowViz',
@@ -1468,7 +1492,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(swContent.includes("'./js/engines/budget-import.js'"), 'sw.js must cache js/engines/budget-import.js');
 
       // Verify js/remaining-money.js delegates CSV/JSON parsing calls
-      const rmContent = fs.readFileSync(path.join(ROOT_DIR, 'js/remaining-money.js'), 'utf8');
+      const rmContent = readControllerBundle('js/remaining-money.js');
       assert.ok(
         rmContent.includes('BudgetImport?.parseCSVRows'),
         'remaining-money.js must delegate parseCSVRows to MoneyApp.BudgetImport',
@@ -1516,7 +1540,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       );
 
       // Verify js/dashboard.js delegates health scoring, next moves, radar, and net worth composition
-      const dashContent = fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+      const dashContent = readControllerBundle('js/dashboard.js');
       assert.ok(
         dashContent.includes('FinancialHealth?.calculateFinancialHealthScore'),
         'dashboard.js must delegate calculateFinancialHealthScore to MoneyApp.FinancialHealth',
@@ -1564,7 +1588,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       );
 
       // Verify js/rebalance.js delegates auxiliary sub-tools cleanly
-      const rebalContent = fs.readFileSync(path.join(ROOT_DIR, 'js/rebalance.js'), 'utf8');
+      const rebalContent = readControllerBundle('js/rebalance.js');
       assert.ok(rebalContent.includes('RebalanceSubtools'), 'rebalance.js must reference MoneyApp.RebalanceSubtools');
       assert.ok(rebalContent.includes('toggleThaiGoldCalculator'), 'rebalance.js must expose toggleThaiGoldCalculator');
       assert.ok(rebalContent.includes('toggleForeignTaxAdvisor'), 'rebalance.js must expose toggleForeignTaxAdvisor');
@@ -1600,7 +1624,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(swContent.includes("'./js/engines/tax-worksheet.js'"), 'sw.js must cache js/engines/tax-worksheet.js');
 
       // Verify js/tax-calculator-base.js delegates worksheet and dossier cleanly
-      const taxContent = fs.readFileSync(path.join(ROOT_DIR, 'js/tax-calculator-base.js'), 'utf8');
+      const taxContent = readControllerBundle('js/tax-calculator-base.js');
       assert.ok(taxContent.includes('TaxWorksheet'), 'tax-calculator-base.js must reference MoneyApp.TaxWorksheet');
       assert.ok(
         taxContent.includes('window.copyEFilingField = copyEFilingField;'),
@@ -1645,7 +1669,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(swContent.includes("'./js/engines/i18n-core.js'"), 'sw.js must cache js/engines/i18n-core.js');
 
       // Verify js/app-shell.js and js/shared.js integrate I18n
-      const shellContent = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      const shellContent = readControllerBundle('js/app-shell.js');
       assert.ok(shellContent.includes('MoneyApp.I18n.register'), 'app-shell.js must register with MoneyApp.I18n');
       assert.ok(shellContent.includes('applyLocalization'), 'app-shell.js must invoke applyLocalization');
 
@@ -1699,8 +1723,8 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       const dashJs =
         fs.readFileSync(path.join(ROOT_DIR, 'js/ui/dashboard-export.js'), 'utf8') +
         '\n' +
-        fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
-      const debtJs = fs.readFileSync(path.join(ROOT_DIR, 'js/debt-calculator.js'), 'utf8');
+        readControllerBundle('js/dashboard.js');
+      const debtJs = readControllerBundle('js/debt-calculator.js');
 
       assert.ok(dashHtml.includes('data-i18n="eyebrow"'), 'dashboard.html must contain data-i18n="eyebrow"');
       assert.ok(dashHtml.includes('data-i18n="title"'), 'dashboard.html must contain data-i18n="title"');
@@ -1736,8 +1760,8 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
     it('verifies Phase 103 Declarative data-i18n Localization Migration for Remaining Money and Rebalance Tools', () => {
       const remHtml = fs.readFileSync(path.join(ROOT_DIR, 'remaining-money.html'), 'utf8');
       const rebHtml = fs.readFileSync(path.join(ROOT_DIR, 'rebalance.html'), 'utf8');
-      const remJs = fs.readFileSync(path.join(ROOT_DIR, 'js/remaining-money.js'), 'utf8');
-      const rebJs = fs.readFileSync(path.join(ROOT_DIR, 'js/rebalance.js'), 'utf8');
+      const remJs = readControllerBundle('js/remaining-money.js');
+      const rebJs = readControllerBundle('js/rebalance.js');
 
       assert.ok(remHtml.includes('data-i18n="eyebrow"'), 'remaining-money.html must contain data-i18n="eyebrow"');
       assert.ok(remHtml.includes('data-i18n="pageTitle"'), 'remaining-money.html must contain data-i18n="pageTitle"');
@@ -1784,7 +1808,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       const slipsHtml = fs.readFileSync(path.join(ROOT_DIR, 'months-slips.html'), 'utf8');
 
       const taxJs = fs.readFileSync(path.join(ROOT_DIR, 'js/tax-calculator.js'), 'utf8');
-      const taxBaseJs = fs.readFileSync(path.join(ROOT_DIR, 'js/tax-calculator-base.js'), 'utf8');
+      const taxBaseJs = readControllerBundle('js/tax-calculator-base.js');
       const slipsJs = fs.readFileSync(path.join(ROOT_DIR, 'js/months-slips.js'), 'utf8');
 
       assert.ok(taxHtml.includes('data-i18n="lbl-h1"'), 'tax-calculator.html must contain data-i18n="lbl-h1"');
@@ -1873,8 +1897,8 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
 
     it('verifies Phase 105 Universal Declarative i18n & Exhaustive Coverage Suite', () => {
       const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
-      const rebJs = fs.readFileSync(path.join(ROOT_DIR, 'js/rebalance.js'), 'utf8');
-      const taxBaseJs = fs.readFileSync(path.join(ROOT_DIR, 'js/tax-calculator-base.js'), 'utf8');
+      const rebJs = readControllerBundle('js/rebalance.js');
+      const taxBaseJs = readControllerBundle('js/tax-calculator-base.js');
       const coverageTestPath = path.join(ROOT_DIR, 'tests/i18n-coverage.test.mjs');
 
       assert.ok(fs.existsSync(coverageTestPath), 'tests/i18n-coverage.test.mjs must exist');
@@ -2106,7 +2130,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(themeCss.includes('.content-visibility-auto'));
       assert.ok(themeCss.includes('content-visibility: auto;'));
 
-      const appShellJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      const appShellJs = readControllerBundle('js/app-shell.js');
       assert.ok(appShellJs.includes('prefetchTabUrl'));
     });
 
@@ -2134,7 +2158,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       const appShellJs =
         fs.readFileSync(path.join(ROOT_DIR, 'js/ui/shell-storage-health.js'), 'utf8') +
         '\n' +
-        fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+        readControllerBundle('js/app-shell.js');
       assert.ok(appShellJs.includes('formatStorageBytes'), 'app-shell.js must define formatStorageBytes');
       assert.ok(appShellJs.includes('updateStorageQuotaDisplay'), 'app-shell.js must define updateStorageQuotaDisplay');
       assert.ok(appShellJs.includes('refreshAppCache'), 'app-shell.js must define refreshAppCache');
@@ -2197,7 +2221,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       assert.ok(swContent.includes("'./js/engines/dashboard-viz.js'"), 'sw.js must cache js/engines/dashboard-viz.js');
 
       // Verify dashboard.js delegates chart rendering cleanly
-      const dashContent = fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+      const dashContent = readControllerBundle('js/dashboard.js');
       assert.ok(dashContent.includes('DashboardViz'), 'js/dashboard.js must reference MoneyApp.DashboardViz');
     });
 
@@ -2277,7 +2301,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
 
     it('verifies Phase 120 Google Drive Expense Tracking Export (CSV/PDF) contracts and controls', () => {
       const remHtml = fs.readFileSync(path.join(ROOT_DIR, 'remaining-money.html'), 'utf8');
-      const remJs = fs.readFileSync(path.join(ROOT_DIR, 'js/remaining-money.js'), 'utf8');
+      const remJs = readControllerBundle('js/remaining-money.js');
 
       // 1. Verify UI controls and modal in remaining-money.html
       assert.ok(remHtml.includes('id="btnSaveToDrive"'), 'remaining-money.html must define #btnSaveToDrive');
@@ -2378,9 +2402,9 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       const dashJs =
         fs.readFileSync(path.join(ROOT_DIR, 'js/ui/dashboard-export.js'), 'utf8') +
         '\n' +
-        fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+        readControllerBundle('js/dashboard.js');
       const taxHtml = fs.readFileSync(path.join(ROOT_DIR, 'tax-calculator-base.html'), 'utf8');
-      const taxJs = fs.readFileSync(path.join(ROOT_DIR, 'js/tax-calculator-base.js'), 'utf8');
+      const taxJs = readControllerBundle('js/tax-calculator-base.js');
 
       // 1. Verify UI controls and modal in dashboard.html
       assert.ok(dashHtml.includes('id="btnSaveToDrive"'), 'dashboard.html must define #btnSaveToDrive');
@@ -2585,9 +2609,9 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
 
     it('verifies Phase 125 Universal Cloud Export (Debt Payoff & Rebalance Orders to Google Drive) contracts and controls', () => {
       const debtHtml = fs.readFileSync(path.join(ROOT_DIR, 'debt-calculator.html'), 'utf8');
-      const debtJs = fs.readFileSync(path.join(ROOT_DIR, 'js/debt-calculator.js'), 'utf8');
+      const debtJs = readControllerBundle('js/debt-calculator.js');
       const rebHtml = fs.readFileSync(path.join(ROOT_DIR, 'rebalance.html'), 'utf8');
-      const rebJs = fs.readFileSync(path.join(ROOT_DIR, 'js/rebalance.js'), 'utf8');
+      const rebJs = readControllerBundle('js/rebalance.js');
 
       // 1. Verify UI controls and modal in debt-calculator.html
       assert.ok(debtHtml.includes('id="btnSaveToDrive"'), 'debt-calculator.html must define #btnSaveToDrive');
@@ -2921,7 +2945,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
     });
 
     it('verifies js/app-shell.js defines and exports initPullToRefresh, computeBadgeCount, updateAppBadge, and clearAppBadge', () => {
-      const appShellJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      const appShellJs = readControllerBundle('js/app-shell.js');
       assert.ok(appShellJs.includes('function initPullToRefresh'), 'app-shell.js must define initPullToRefresh');
       assert.ok(appShellJs.includes('function computeBadgeCount'), 'app-shell.js must define computeBadgeCount');
       assert.ok(appShellJs.includes('function updateAppBadge'), 'app-shell.js must define updateAppBadge');
@@ -2970,7 +2994,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
     });
 
     it('verifies document.title badge fallback, count sanitization, and clearing logic in app shell sandbox', () => {
-      const appShellJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      const appShellJs = readControllerBundle('js/app-shell.js');
 
       // Extract badging functions
       const computeMatch = appShellJs.match(/function computeBadgeCount\(\)\s*\{[\s\S]*?\n\}/);
@@ -3306,7 +3330,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
     });
 
     it('verifies js/app-shell.js defines complete bilingual archetype dictionary keys and start-CTA formatter', () => {
-      const appShellJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      const appShellJs = readControllerBundle('js/app-shell.js');
       const match = appShellJs.match(/const\s+translations\s*=\s*(\{[\s\S]*?\n\};)/);
       assert.ok(match, 'app-shell.js must define translations object');
 
@@ -3340,7 +3364,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       const appShellJs =
         fs.readFileSync(path.join(ROOT_DIR, 'js/ui/shell-storage-health.js'), 'utf8') +
         '\n' +
-        fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+        readControllerBundle('js/app-shell.js');
 
       assert.ok(appShellJs.includes('function selectOnboardingArchetype'), 'Must define selectOnboardingArchetype');
       assert.ok(
@@ -3364,7 +3388,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
     });
 
     it('validates state transitions, tab targeting, and announcement execution across all 3 archetypes', () => {
-      const appShellJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      const appShellJs = readControllerBundle('js/app-shell.js');
 
       const sandboxFn = new Function(
         'mockDoc',
@@ -3567,7 +3591,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       );
       assert.ok(remHtml.includes('id="btnBridgeSurplusDca"'), 'remaining-money.html must have #btnBridgeSurplusDca');
 
-      const remJs = fs.readFileSync(path.join(ROOT_DIR, 'js/remaining-money.js'), 'utf8');
+      const remJs = readControllerBundle('js/remaining-money.js');
       assert.ok(
         remJs.includes('function bridgeSurplusToGoals'),
         'js/remaining-money.js must define bridgeSurplusToGoals()',
@@ -3581,7 +3605,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       const dashJs =
         fs.readFileSync(path.join(ROOT_DIR, 'js/ui/dashboard-export.js'), 'utf8') +
         '\n' +
-        fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+        readControllerBundle('js/dashboard.js');
 
       assert.ok(dashJs.includes('function renderSavingsGoals'), 'js/dashboard.js must define renderSavingsGoals()');
       assert.ok(
@@ -3658,7 +3682,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
     });
 
     it('verifies app-shell.js implements sync orchestration and conflict resolution', () => {
-      const appShellJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      const appShellJs = readControllerBundle('js/app-shell.js');
 
       assert.ok(appShellJs.includes('function syncWithGoogleDrive'), 'app-shell.js must define syncWithGoogleDrive()');
       assert.ok(
@@ -3720,7 +3744,7 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
     });
 
     it('verifies app-shell.js implements rolling snapshot UI controller and translations', () => {
-      const appShellJs = fs.readFileSync(path.join(ROOT_DIR, 'js/app-shell.js'), 'utf8');
+      const appShellJs = readControllerBundle('js/app-shell.js');
 
       assert.ok(
         appShellJs.includes('function renderRollingSnapshotsUI'),

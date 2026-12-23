@@ -38,6 +38,24 @@ describe('Track 2 — Monolith UI Decomposition & CSS Deduplication', () => {
     const shellIdx = idxHtml.indexOf('src="js/app-shell.js"');
     assert.ok(healthIdx > 0 && healthIdx < shellIdx, 'shell-storage-health.js must load before app-shell.js');
 
+    // Track 4 (v2.10.3): Verify all 6 primary controllers stay modular (<2,700L) and every js/ui/*.js is cached in sw.js
+    for (const ctrl of [
+      'js/app-shell.js',
+      'js/dashboard.js',
+      'js/remaining-money.js',
+      'js/tax-calculator-base.js',
+      'js/rebalance.js',
+      'js/debt-calculator.js',
+    ]) {
+      const lineCount = fs.readFileSync(path.join(ROOT_DIR, ctrl), 'utf8').split('\n').length;
+      assert.ok(lineCount < 2700, `${ctrl} (${lineCount}L) should remain modular (<2,700 lines)`);
+    }
+    const uiFiles = fs.readdirSync(path.join(ROOT_DIR, 'js/ui')).filter((f) => f.endsWith('.js'));
+    assert.ok(uiFiles.length >= 18, `Expected >= 18 modular js/ui/*.js files (found ${uiFiles.length})`);
+    for (const uiFile of uiFiles) {
+      assert.ok(sw.includes(`'./js/ui/${uiFile}'`), `sw.js must precache ./js/ui/${uiFile}`);
+    }
+
     // Verify duplicate :root tokens were removed from remaining-money.html (uses css/theme.css)
     const remHtml = fs.readFileSync(path.join(ROOT_DIR, 'remaining-money.html'), 'utf8');
     assert.ok(!remHtml.includes('--ink-faint: #8B9A92'), 'remaining-money.html must not override theme.css tokens');

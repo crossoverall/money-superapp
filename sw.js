@@ -1,4 +1,4 @@
-const CACHE_NAME = 'money-superapp-v2.10.2';
+const CACHE_NAME = 'money-superapp-v2.10.3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -44,6 +44,22 @@ const ASSETS_TO_CACHE = [
   './js/i18n/en.js',
   './js/ui/dashboard-export.js',
   './js/ui/shell-storage-health.js',
+  './js/ui/dashboard-dossier-fire.js',
+  './js/ui/dashboard-goals.js',
+  './js/ui/dashboard-simulators.js',
+  './js/ui/dashboard-snapshots.js',
+  './js/ui/debt-prepay-export.js',
+  './js/ui/rebalance-prices-export.js',
+  './js/ui/remaining-analytics.js',
+  './js/ui/remaining-export.js',
+  './js/ui/remaining-import.js',
+  './js/ui/remaining-templates.js',
+  './js/ui/shell-command-palette.js',
+  './js/ui/shell-gdrive-sync.js',
+  './js/ui/shell-profiles-snapshots.js',
+  './js/ui/shell-qr-applock.js',
+  './js/ui/tax-calendar-export.js',
+  './js/ui/tax-efiling-advisor.js',
   './js/app-shell.js',
   './js/dashboard.js',
   './js/remaining-money.js',
