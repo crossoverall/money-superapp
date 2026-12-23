@@ -2673,8 +2673,156 @@
     }
   }
 
+  // ─── Track 1 (v2.10.0): Strict-CSP Declarative Event Delegator & Safe UI Primitives ───
+  const FORBIDDEN_CALL_PROPS = new Set(['__proto__', 'constructor', 'prototype', 'eval', 'Function']);
+
+  function splitRespectingQuotes(str, delimiter) {
+    const parts = [];
+    let cur = '';
+    let quote = null;
+    let depth = 0;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (quote) {
+        cur += ch;
+        if (ch === '\\' && i + 1 < str.length) {
+          cur += str[++i];
+        } else if (ch === quote) {
+          quote = null;
+        }
+      } else if (ch === "'" || ch === '"') {
+        quote = ch;
+        cur += ch;
+      } else if (ch === '(' || ch === '[' || ch === '{') {
+        depth++;
+        cur += ch;
+      } else if (ch === ')' || ch === ']' || ch === '}') {
+        depth = Math.max(0, depth - 1);
+        cur += ch;
+      } else if (ch === delimiter && depth === 0) {
+        parts.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim()) parts.push(cur.trim());
+    return parts;
+  }
+
+  function parseDeclarativeArg(raw, el, event) {
+    const tok = raw.trim();
+    if (!tok) return undefined;
+    if (tok === 'event') return event;
+    if (tok === 'this') return el;
+    if (tok === 'this.value') return el ? el.value : '';
+    if (tok === 'this.checked') return el ? Boolean(el.checked) : false;
+    if (tok === 'true') return true;
+    if (tok === 'false') return false;
+    if (tok === 'null') return null;
+    if (tok === 'undefined') return undefined;
+    if (/^-?\d+(?:\.\d+)?$/.test(tok)) return Number(tok);
+    if ((tok.startsWith("'") && tok.endsWith("'")) || (tok.startsWith('"') && tok.endsWith('"'))) {
+      return tok.slice(1, -1).replace(/\\(['"\\])/g, '$1');
+    }
+    return tok;
+  }
+
+  function resolveCallablePath(pathStr) {
+    if (!/^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$/.test(pathStr)) return null;
+    const segments = pathStr.split('.');
+    let ctx = global;
+    let startIdx = 0;
+    if (segments[0] === 'window' || segments[0] === 'globalThis') {
+      startIdx = 1;
+    }
+    for (let i = startIdx; i < segments.length - 1; i++) {
+      const seg = segments[i];
+      if (FORBIDDEN_CALL_PROPS.has(seg) || ctx == null) return null;
+      ctx = ctx[seg];
+    }
+    const fnName = segments[segments.length - 1];
+    if (FORBIDDEN_CALL_PROPS.has(fnName) || ctx == null) return null;
+    const fn = ctx[fnName];
+    return typeof fn === 'function' ? { fn, ctx } : null;
+  }
+
+  function invokeDeclarativeExpr(expr, el, event) {
+    if (!expr || typeof expr !== 'string') return;
+    const statements = splitRespectingQuotes(expr, ';');
+    for (const stmt of statements) {
+      const m = stmt.match(/^([A-Za-z_$][\w$.]*)\s*\(([\s\S]*)\)$/);
+      if (!m) continue;
+      const resolved = resolveCallablePath(m[1]);
+      if (!resolved) continue;
+      const rawArgs = m[2].trim();
+      const args = rawArgs ? splitRespectingQuotes(rawArgs, ',').map((a) => parseDeclarativeArg(a, el, event)) : [];
+      resolved.fn.apply(resolved.ctx, args);
+    }
+  }
+
+  function switchTab(target) {
+    if (!target) return;
+    EventBus.postToParent({ action: 'switchToTab', target: String(target) });
+  }
+
+  function hideEl(id) {
+    if (typeof document === 'undefined' || !id) return;
+    const el = document.getElementById(String(id));
+    if (el) el.style.display = 'none';
+  }
+
+  function hideParent(el) {
+    if (el?.parentElement) el.parentElement.style.display = 'none';
+  }
+
+  function clickEl(id) {
+    if (typeof document === 'undefined' || !id) return;
+    const el = document.getElementById(String(id));
+    if (el && typeof el.click === 'function') el.click();
+  }
+
+  function printPage() {
+    if (typeof global.print === 'function') global.print();
+  }
+
+  let _declarativeEventsBound = false;
+  function initDeclarativeEvents() {
+    if (_declarativeEventsBound) return;
+    if (typeof document === 'undefined' || typeof document.addEventListener !== 'function') return;
+    _declarativeEventsBound = true;
+
+    document.addEventListener('click', (event) => {
+      const t = event.target;
+      if (t && typeof t.hasAttribute === 'function' && t.hasAttribute('data-on-backdrop-click')) {
+        invokeDeclarativeExpr(t.getAttribute('data-on-backdrop-click'), t, event);
+        return;
+      }
+      const el = t && typeof t.closest === 'function' ? t.closest('[data-on-click]') : null;
+      if (el) {
+        invokeDeclarativeExpr(el.getAttribute('data-on-click'), el, event);
+      }
+    });
+
+    for (const [evtName, attrName] of [
+      ['change', 'data-on-change'],
+      ['input', 'data-on-input'],
+      ['keydown', 'data-on-keydown'],
+      ['submit', 'data-on-submit'],
+    ]) {
+      document.addEventListener(evtName, (event) => {
+        const t = event.target;
+        const el = t && typeof t.closest === 'function' ? t.closest(`[${attrName}]`) : null;
+        if (el) {
+          invokeDeclarativeExpr(el.getAttribute(attrName), el, event);
+        }
+      });
+    }
+  }
+
   initNumericInputErgonomics();
   initGuidanceAndSkipLink();
+  initDeclarativeEvents();
 
   var MoneyApp = Object.assign(global.MoneyApp || {}, {
     LANG: LANG,
@@ -2751,6 +2899,13 @@
     loadEngine: loadEngine,
     EventBus: EventBus,
     runSimulationAsync: runSimulationAsync,
+    initDeclarativeEvents: initDeclarativeEvents,
+    invokeDeclarativeExpr: invokeDeclarativeExpr,
+    switchTab: switchTab,
+    hideEl: hideEl,
+    hideParent: hideParent,
+    clickEl: clickEl,
+    printPage: printPage,
   });
 
   // Expose on global window object

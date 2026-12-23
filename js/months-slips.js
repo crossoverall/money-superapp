@@ -391,8 +391,8 @@ function exportSlipToRemaining() {
   } catch (_e) {}
   if (window.parent && typeof window.parent.switchToTab === 'function') {
     window.parent.switchToTab('remaining-money');
-  } else {
-    window.parent.postMessage({ action: 'switchToTab', target: 'remaining-money' }, '*');
+  } else if (window.MoneyApp?.EventBus?.postToParent) {
+    window.MoneyApp.EventBus.postToParent({ action: 'switchToTab', target: 'remaining-money' });
   }
 }
 

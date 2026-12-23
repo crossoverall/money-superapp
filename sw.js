@@ -1,4 +1,4 @@
-const CACHE_NAME = 'money-superapp-v2.9.1';
+const CACHE_NAME = 'money-superapp-v2.10.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS_TO_CACHE = [
   './tax-calculator.html',
   './remaining-money.html',
   './debt-calculator.html',
+  './js/boot-theme.js',
   './js/shared.js',
   './js/engines/thai-pit.js',
   './js/engines/thai-tax-calendar.js',

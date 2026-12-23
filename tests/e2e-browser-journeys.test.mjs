@@ -617,6 +617,7 @@ describe('End-to-End Multi-Journey Browser Flow Test Suite', () => {
       // 4. Close settings modal
       await cdp.evaluate(`
         const closeBtn =
+          document.querySelector('#settingsModal button[data-on-click*="closeSettingsModal"]') ||
           document.querySelector('#settingsModal button[onclick*="closeSettingsModal"]') ||
           document.getElementById('btn-close-settings');
         if (closeBtn) closeBtn.click();

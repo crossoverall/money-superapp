@@ -1136,7 +1136,7 @@ function importWithholdingFromPayslip() {
         feedbackEl.style.display = 'flex';
         feedbackEl.className =
           'p-2 rounded bg-amber-100 text-[11px] text-amber-900 font-medium flex items-center justify-between';
-        feedbackEl.innerHTML = `<span>⚠️ ${isEn ? 'No payslip data found. Please calculate in Payslip tab first.' : 'ยังไม่พบข้อมูลสลิปเงินเดือน กรุณาเข้าใช้งานแท็บจำลองสลิปเงินเดือนก่อน'}</span><button type="button" onclick="this.parentElement.style.display='none'" class="text-amber-700 font-bold ml-2">✕</button>`;
+        feedbackEl.innerHTML = MoneyApp.safeHTML`<span>⚠️ ${isEn ? 'No payslip data found. Please calculate in Payslip tab first.' : 'ยังไม่พบข้อมูลสลิปเงินเดือน กรุณาเข้าใช้งานแท็บจำลองสลิปเงินเดือนก่อน'}</span><button type="button" data-on-click="MoneyApp.hideParent(this)" class="text-amber-700 font-bold ml-2">✕</button>`;
       }
       return;
     }
@@ -1169,7 +1169,7 @@ function importWithholdingFromPayslip() {
         feedbackEl.style.background = 'var(--panel-2)';
         feedbackEl.style.border = '1px solid var(--core)';
         feedbackEl.style.color = 'var(--ink)';
-        feedbackEl.innerHTML = `<span>✓ ${isEn ? `Imported ${formatMoney(withheld)} THB withholding from payslips` : `ดึงภาษีหัก ณ ที่จ่ายสำเร็จ: ${formatMoney(withheld)} บาท`}</span><button type="button" onclick="this.parentElement.style.display='none'" style="color:var(--core); font-weight:700; margin-left:8px; background:none; border:none; cursor:pointer;">✕</button>`;
+        feedbackEl.innerHTML = MoneyApp.safeHTML`<span>✓ ${isEn ? `Imported ${formatMoney(withheld)} THB withholding from payslips` : `ดึงภาษีหัก ณ ที่จ่ายสำเร็จ: ${formatMoney(withheld)} บาท`}</span><button type="button" data-on-click="MoneyApp.hideParent(this)" style="color:var(--core); font-weight:700; margin-left:8px; background:none; border:none; cursor:pointer;">✕</button>`;
       }
     }
   } catch (e) {
@@ -2932,7 +2932,7 @@ function renderTaxCalendar() {
 
     html += `
       <div style="padding:10px 12px; border-radius:8px; display:flex; gap:10px; align-items:flex-start; transition:all 0.15s ease; ${itemStyle}">
-        <input type="checkbox" id="chk-cal-${MoneyApp.escapeAttr(item.id)}" ${isChecked ? 'checked' : ''} onchange="toggleCalendarItem('${MoneyApp.escapeAttr(item.id)}', this.checked)" style="margin-top:3px; cursor:pointer;" aria-label="${MoneyApp.escapeAttr(name)}">
+        <input type="checkbox" id="chk-cal-${MoneyApp.escapeAttr(item.id)}" ${isChecked ? 'checked' : ''} data-on-change="toggleCalendarItem('${MoneyApp.escapeAttr(item.id)}', this.checked)" style="margin-top:3px; cursor:pointer;" aria-label="${MoneyApp.escapeAttr(name)}">
         <div style="flex:1;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
             <div style="font-weight:700; color:var(--ink); ${textStyle}">${MoneyApp.escapeHtml(name)}</div>

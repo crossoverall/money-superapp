@@ -144,7 +144,7 @@ describe('Phase 110: Web App Manifest & Lighthouse PWA 100 Audit Suite', () => {
     // Install button in topbar
     assert.ok(html.includes('id="btn-pwa-install"'), 'index.html must define #btn-pwa-install');
     assert.ok(html.includes('id="lbl-pwa-install"'), 'index.html must define #lbl-pwa-install');
-    assert.ok(html.includes('onclick="installPwa()"'), 'install button must trigger installPwa()');
+    assert.ok(html.includes('data-on-click="installPwa()"'), 'install button must trigger installPwa()');
     assert.ok(html.includes('class="btn-pwa-install"'), 'install button must have .btn-pwa-install class');
 
     // Offline badge in privacy footer

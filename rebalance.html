@@ -3,16 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="2.9.1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
-<script>
-  try {
-    var t = localStorage.getItem('moneySuperapp.theme');
-    if (t) document.documentElement.dataset.theme = t;
-    var l = localStorage.getItem('moneySuperapp.lang');
-    if (l) document.documentElement.lang = l;
-  } catch (_e) {}
-</script>
+<meta name="version" content="2.10.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
+<script src="js/boot-theme.js"></script>
 <title>คำนวณการเติมเงินรายเดือน</title>
 <link rel="stylesheet" href="css/theme.css">
 <style>
@@ -353,14 +346,14 @@
   <div class="eyebrow" id="eyebrow" data-i18n="eyebrow">เครื่องมือ DCA</div>
   <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
     <h1 id="pageTitle" style="margin:0;" data-i18n="pageTitle">คำนวณการเติมเงินรายเดือน</h1>
-    <button type="button" class="undo-btn no-print" id="btnUndoTop" onclick="undoRebalanceChange()" style="display:none;" title="เลิกทำ / Undo (Ctrl+Z)" aria-label="Undo last change">↩ <span id="lblUndo" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
+    <button type="button" class="undo-btn no-print" id="btnUndoTop" data-on-click="undoRebalanceChange()" style="display:none;" title="เลิกทำ / Undo (Ctrl+Z)" aria-label="Undo last change">↩ <span id="lblUndo" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
   </div>
   <div class="sub" id="subtitle" data-i18n="subtitle">แบ่งงบเดือนนี้ตาม Core / Ballast / Satellite แล้วคำนวณว่าแต่ละสินทรัพย์ในแต่ละกลุ่มควรเติมเท่าไหร่ ให้สัดส่วนเข้าใกล้เป้าหมายที่สุด โดยไม่ต้องขายอะไรเลย</div>
 
   <!-- Live Price Control Bar -->
   <div class="price-bar-panel" id="priceBarPanel" role="region" aria-label="Live Market Price Bar">
     <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <button id="btnRefreshPrices" onclick="fetchAllPrices()" class="refresh-price-btn" title="ดึงราคาล่าสุดสำหรับทุกสินทรัพย์ที่มี Ticker" aria-label="ดึงราคาล่าสุด / Refresh live prices">
+      <button id="btnRefreshPrices" data-on-click="fetchAllPrices()" class="refresh-price-btn" title="ดึงราคาล่าสุดสำหรับทุกสินทรัพย์ที่มี Ticker" aria-label="ดึงราคาล่าสุด / Refresh live prices">
         <span class="refresh-icon">🔄</span>
         <span id="lblRefreshPrices" data-i18n="lblRefreshPrices">ดึงราคาล่าสุด</span>
       </button>
@@ -371,10 +364,10 @@
     </div>
     <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
       <label style="display:inline-flex; align-items:center; gap:6px; font-size:11px; color:var(--ink-dim); cursor:pointer;">
-        <input type="checkbox" id="chkAutoRefresh" onchange="toggleAutoRefresh(this.checked)" checked style="accent-color:var(--core);" aria-label="Auto-refresh prices every 10 minutes">
+        <input type="checkbox" id="chkAutoRefresh" data-on-change="toggleAutoRefresh(this.checked)" checked style="accent-color:var(--core);" aria-label="Auto-refresh prices every 10 minutes">
         <span id="lblAutoRefresh" data-i18n="lblAutoRefresh">อัปเดตทุก 10 นาที</span>
       </label>
-      <button onclick="openApiSettingsModal()" class="settings-btn" title="ตั้งค่า API ราคาหุ้น" id="btnSettingsOpen" aria-label="ตั้งค่า API / Configure stock price API">
+      <button data-on-click="openApiSettingsModal()" class="settings-btn" title="ตั้งค่า API ราคาหุ้น" id="btnSettingsOpen" aria-label="ตั้งค่า API / Configure stock price API">
         ⚙️ <span id="lblSettingsBtn" data-i18n="lblSettingsBtn">ตั้งค่า API</span>
       </button>
     </div>
@@ -385,7 +378,7 @@
   <div class="panel reorder-card" id="panelBudget" role="region" aria-labelledby="budgetPanelTitle">
     <div id="pendingBudgetAlert" role="alert" aria-live="polite" style="display:none;background:var(--core-dim);border:1px solid var(--core);color:var(--core);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:14px;align-items:center;justify-content:space-between;">
       <span id="pendingBudgetText"></span>
-      <button onclick="dismissPendingBudget()" style="background:none;border:none;cursor:pointer;font-size:16px;color:inherit;padding:0 4px;" aria-label="Dismiss budget alert">&times;</button>
+      <button data-on-click="dismissPendingBudget()" style="background:none;border:none;cursor:pointer;font-size:16px;color:inherit;padding:0 4px;" aria-label="Dismiss budget alert">&times;</button>
     </div>
     <div class="panel-title" id="budgetPanelTitle" style="display:flex; justify-content:space-between; align-items:center;">
       <span id="lblBudgetHeading" data-i18n="lblBudgetHeading">งบที่จะลงทุนเดือนนี้</span>
@@ -394,7 +387,7 @@
       <div class="budget-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <label id="budgetUnit" data-i18n="budgetUnit">บาท</label>
         <input type="text" inputmode="decimal" id="totalBudget" value="200000" aria-labelledby="budgetPanelTitle" aria-describedby="budgetUnit" style="flex:1; min-width:120px;">
-        <button type="button" id="btnBridgeDcaToBudget" onclick="bridgeDcaToBudget('rebalance_budget')" class="action-btn" style="white-space:nowrap; padding:6px 12px; font-size:11.5px; font-weight:600; background:var(--ok-dim); border:1px solid var(--ok); color:var(--ok); border-radius:8px; cursor:pointer;" title="ส่งยอดลงทุน DCA รายเดือนนี้ไปบันทึกในงบประมาณ / Bridge to Monthly Budget">
+        <button type="button" id="btnBridgeDcaToBudget" data-on-click="bridgeDcaToBudget('rebalance_budget')" class="action-btn" style="white-space:nowrap; padding:6px 12px; font-size:11.5px; font-weight:600; background:var(--ok-dim); border:1px solid var(--ok); color:var(--ok); border-radius:8px; cursor:pointer;" title="ส่งยอดลงทุน DCA รายเดือนนี้ไปบันทึกในงบประมาณ / Bridge to Monthly Budget">
           📤 <span id="lblBridgeDcaToBudget" data-i18n="lblBridgeDcaToBudget">ส่งงบ DCA ไปหน้างบประมาณ</span>
         </button>
       </div>
@@ -438,7 +431,7 @@
     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); font-size:12px;">
       <div style="display:flex; align-items:center; gap:8px;">
         <label for="minTradeThreshold" style="color:var(--ink-dim); font-weight:600;" id="lblMinTrade" data-i18n="lblMinTrade">ยอดซื้อขั้นต่ำ (Min Trade):</label>
-        <input type="number" id="minTradeThreshold" value="0" min="0" step="100" style="width:100px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--panel-2); color:var(--ink); font-size:12px; font-family:inherit;" oninput="compute()" placeholder="0" inputmode="decimal" autocomplete="off">
+        <input type="number" id="minTradeThreshold" value="0" min="0" step="100" style="width:100px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--panel-2); color:var(--ink); font-size:12px; font-family:inherit;" data-on-input="compute()" placeholder="0" inputmode="decimal" autocomplete="off">
         <span style="color:var(--ink-faint); font-size:11px;" id="lblMinTradeDesc" data-i18n="lblMinTradeDesc">บาท (เตือนหากคำนวณได้ต่ำกว่านี้)</span>
       </div>
     </div>
@@ -568,21 +561,21 @@
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpGlideCurrentAge" data-i18n="lblInpGlideCurrentAge">
             อายุปัจจุบัน (ปี)
           </label>
-          <input type="number" id="inpGlideCurrentAge" value="30" min="18" max="90" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGlidepathUI()" inputmode="numeric" autocomplete="off">
+          <input type="number" id="inpGlideCurrentAge" value="30" min="18" max="90" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateGlidepathUI()" inputmode="numeric" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpGlideRetireAge" data-i18n="lblInpGlideRetireAge">
             อายุเป้าหมายเกษียณ (ปี)
           </label>
-          <input type="number" id="inpGlideRetireAge" value="60" min="40" max="90" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGlidepathUI()" inputmode="numeric" autocomplete="off">
+          <input type="number" id="inpGlideRetireAge" value="60" min="40" max="90" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateGlidepathUI()" inputmode="numeric" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpGlideRisk" data-i18n="lblInpGlideRisk">
             ระดับความเสี่ยงที่ยอมรับได้
           </label>
-          <select id="selGlideRisk" onchange="updateGlidepathUI()" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:12px; font-weight:600; color:var(--ink); outline:none;">
+          <select id="selGlideRisk" data-on-change="updateGlidepathUI()" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:12px; font-weight:600; color:var(--ink); outline:none;">
             <option value="moderate" id="optRiskModerate" data-i18n="optRiskModerate">ปานกลาง (สมดุลตามอายุ - แนะนำ)</option>
             <option value="aggressive" id="optRiskAggressive" data-i18n="optRiskAggressive">เชิงรุก (เน้นการเติบโตสูง)</option>
             <option value="conservative" id="optRiskConservative" data-i18n="optRiskConservative">อนุรักษนิยม (เน้นความมั่นคง)</option>
@@ -593,12 +586,12 @@
       <!-- Cohort Year Preset Buttons -->
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:12px;">
         <span style="font-size:11px; color:var(--ink-faint); font-weight:600;" id="lblCohortPresets" data-i18n="lblCohortPresets">🎯 เลือกรุ่นปีเกษียณ (Target Year Cohorts):</span>
-        <button type="button" class="tab" onclick="setGlidepathCohortPreset(2035)" style="font-size:10.5px; padding:3px 8px; width:auto;">2035 (พ.ศ. 2578)</button>
-        <button type="button" class="tab" onclick="setGlidepathCohortPreset(2040)" style="font-size:10.5px; padding:3px 8px; width:auto;">2040 (พ.ศ. 2583)</button>
-        <button type="button" class="tab" onclick="setGlidepathCohortPreset(2045)" style="font-size:10.5px; padding:3px 8px; width:auto;">2045 (พ.ศ. 2588)</button>
-        <button type="button" class="tab" onclick="setGlidepathCohortPreset(2050)" style="font-size:10.5px; padding:3px 8px; width:auto;">2050 (พ.ศ. 2593)</button>
-        <button type="button" class="tab" onclick="setGlidepathCohortPreset(2055)" style="font-size:10.5px; padding:3px 8px; width:auto;">2055 (พ.ศ. 2598)</button>
-        <button type="button" class="tab" onclick="setGlidepathCohortPreset(2060)" style="font-size:10.5px; padding:3px 8px; width:auto;">2060 (พ.ศ. 2603)</button>
+        <button type="button" class="tab" data-on-click="setGlidepathCohortPreset(2035)" style="font-size:10.5px; padding:3px 8px; width:auto;">2035 (พ.ศ. 2578)</button>
+        <button type="button" class="tab" data-on-click="setGlidepathCohortPreset(2040)" style="font-size:10.5px; padding:3px 8px; width:auto;">2040 (พ.ศ. 2583)</button>
+        <button type="button" class="tab" data-on-click="setGlidepathCohortPreset(2045)" style="font-size:10.5px; padding:3px 8px; width:auto;">2045 (พ.ศ. 2588)</button>
+        <button type="button" class="tab" data-on-click="setGlidepathCohortPreset(2050)" style="font-size:10.5px; padding:3px 8px; width:auto;">2050 (พ.ศ. 2593)</button>
+        <button type="button" class="tab" data-on-click="setGlidepathCohortPreset(2055)" style="font-size:10.5px; padding:3px 8px; width:auto;">2055 (พ.ศ. 2598)</button>
+        <button type="button" class="tab" data-on-click="setGlidepathCohortPreset(2060)" style="font-size:10.5px; padding:3px 8px; width:auto;">2060 (พ.ศ. 2603)</button>
       </div>
 
       <!-- Dynamic Visual Glidepath Allocation Bar -->
@@ -649,10 +642,10 @@
       <!-- Action Button: Apply to Portfolio Split -->
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="min-budget-apply-btn" onclick="applyGlidepathSplitToPortfolio()" style="padding:7px 14px; font-size:11.5px; font-weight:700;">
+          <button type="button" class="min-budget-apply-btn" data-on-click="applyGlidepathSplitToPortfolio()" style="padding:7px 14px; font-size:11.5px; font-weight:700;">
             📥 <span id="lblApplyGlidepath" data-i18n="lblApplyGlidepath">นำสัดส่วนนี้ไปใช้กับพอร์ต (Apply to Portfolio)</span>
           </button>
-          <button type="button" id="btnBridgeGlidepathToBudget" onclick="bridgeDcaToBudget('glidepath')" class="action-btn" style="padding:7px 14px; font-size:11.5px; font-weight:700; background:var(--ok-dim); border:1px solid var(--ok); color:var(--ok); border-radius:8px; cursor:pointer;" title="ส่งแผนเงินออมเกษียณไปหน้างบประมาณ / Bridge to Monthly Budget">
+          <button type="button" id="btnBridgeGlidepathToBudget" data-on-click="bridgeDcaToBudget('glidepath')" class="action-btn" style="padding:7px 14px; font-size:11.5px; font-weight:700; background:var(--ok-dim); border:1px solid var(--ok); color:var(--ok); border-radius:8px; cursor:pointer;" title="ส่งแผนเงินออมเกษียณไปหน้างบประมาณ / Bridge to Monthly Budget">
             📤 <span id="lblBridgeGlidepathToBudget" data-i18n="lblBridgeGlidepathToBudget">ส่งงบ DCA เกษียณไปงบประมาณ</span>
           </button>
         </div>
@@ -688,7 +681,7 @@
             <label for="selGoldType" style="display:block; font-weight:600; color:var(--ink); margin-bottom:4px;" id="lblGoldType" data-i18n="lblGoldType">
               ประเภททองคำ (Product Type):
             </label>
-            <select id="selGoldType" onchange="updateGoldCalculator()" style="width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); font-size:12px; font-weight:600; outline:none;">
+            <select id="selGoldType" data-on-change="updateGoldCalculator()" style="width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); font-size:12px; font-weight:600; outline:none;">
               <option value="bar">ทองคำแท่ง 96.5% (15.244 กรัม/บาท)</option>
               <option value="jewelry">ทองคำรูปพรรณ 96.5% (15.16 กรัม/บาท)</option>
             </select>
@@ -699,21 +692,21 @@
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
               <label for="inpGoldWeight" style="font-weight:600; color:var(--ink);" id="lblGoldWeight" data-i18n="lblGoldWeight">น้ำหนัก (Weight):</label>
               <div style="display:flex; gap:4px;">
-                <select id="selGoldUnit" onchange="updateGoldCalculator()" style="padding:2px 6px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font-size:10px; font-weight:600; outline:none;">
+                <select id="selGoldUnit" data-on-change="updateGoldCalculator()" style="padding:2px 6px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font-size:10px; font-weight:600; outline:none;">
                   <option value="baht">บาททองคำ (Baht)</option>
                   <option value="salung">สลึง (Salung)</option>
                   <option value="gram">กรัม (Grams)</option>
                 </select>
               </div>
             </div>
-            <input type="number" id="inpGoldWeight" min="0" step="0.25" value="1" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGoldCalculator()" autocomplete="off">
+            <input type="number" id="inpGoldWeight" min="0" step="0.25" value="1" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateGoldCalculator()" autocomplete="off">
             <div style="display:flex; gap:4px; margin-top:6px; flex-wrap:wrap;">
-              <button type="button" class="gold-pill" onclick="setGoldWeightPreset(0.25, 'baht')" id="btnGoldSalung1">1 สลึง</button>
-              <button type="button" class="gold-pill" onclick="setGoldWeightPreset(0.5, 'baht')" id="btnGoldSalung2">2 สลึง</button>
-              <button type="button" class="gold-pill active" onclick="setGoldWeightPreset(1, 'baht')" id="btnGoldBaht1">1 บาท</button>
-              <button type="button" class="gold-pill" onclick="setGoldWeightPreset(2, 'baht')" id="btnGoldBaht2">2 บาท</button>
-              <button type="button" class="gold-pill" onclick="setGoldWeightPreset(5, 'baht')" id="btnGoldBaht5">5 บาท</button>
-              <button type="button" class="gold-pill" onclick="setGoldWeightPreset(10, 'baht')" id="btnGoldBaht10">10 บาท</button>
+              <button type="button" class="gold-pill" data-on-click="setGoldWeightPreset(0.25, 'baht')" id="btnGoldSalung1">1 สลึง</button>
+              <button type="button" class="gold-pill" data-on-click="setGoldWeightPreset(0.5, 'baht')" id="btnGoldSalung2">2 สลึง</button>
+              <button type="button" class="gold-pill active" data-on-click="setGoldWeightPreset(1, 'baht')" id="btnGoldBaht1">1 บาท</button>
+              <button type="button" class="gold-pill" data-on-click="setGoldWeightPreset(2, 'baht')" id="btnGoldBaht2">2 บาท</button>
+              <button type="button" class="gold-pill" data-on-click="setGoldWeightPreset(5, 'baht')" id="btnGoldBaht5">5 บาท</button>
+              <button type="button" class="gold-pill" data-on-click="setGoldWeightPreset(10, 'baht')" id="btnGoldBaht10">10 บาท</button>
             </div>
           </div>
 
@@ -723,7 +716,7 @@
               <label for="inpGoldCost" style="font-weight:600; color:var(--ink);" id="lblGoldCost" data-i18n="lblGoldCost">ราคาต้นทุนที่ซื้อ (Cost/Baht):</label>
               <span style="font-size:9.5px; color:var(--ink-faint);" id="lblGoldCostSub" data-i18n="lblGoldCostSub">บาทละ</span>
             </div>
-            <input type="number" id="inpGoldCost" min="0" step="100" placeholder="40000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGoldCalculator()" autocomplete="off">
+            <input type="number" id="inpGoldCost" min="0" step="100" placeholder="40000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateGoldCalculator()" autocomplete="off">
           </div>
 
           <!-- Block Fee / Craft Fee -->
@@ -732,18 +725,18 @@
               <label for="inpGoldFee" style="font-weight:600; color:var(--ink);" id="lblGoldFee" data-i18n="lblGoldFee">ค่าบล็อก / ค่ากำเหน็จ (Fee):</label>
               <span style="font-size:9.5px; color:var(--ink-faint);" id="lblGoldFeeSub" data-i18n="lblGoldFeeSub">ต่อชิ้น/รวม</span>
             </div>
-            <input type="number" id="inpGoldFee" min="0" step="50" placeholder="150" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGoldCalculator()" autocomplete="off">
+            <input type="number" id="inpGoldFee" min="0" step="50" placeholder="150" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateGoldCalculator()" autocomplete="off">
           </div>
 
           <!-- Current Market Selling Price -->
           <div style="grid-column: 1 / -1;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
               <label for="inpGoldMarketPrice" style="font-weight:600; color:var(--ink);" id="lblGoldMarketPrice" data-i18n="lblGoldMarketPrice">ราคาขายออกสมาคมค้าทองคำปัจจุบัน (Market Sell):</label>
-              <button type="button" class="min-budget-apply-btn" onclick="syncGoldMarketPrice()" id="btnSyncGoldPrice" style="padding:2px 8px; font-size:10px;">
+              <button type="button" class="min-budget-apply-btn" data-on-click="syncGoldMarketPrice()" id="btnSyncGoldPrice" style="padding:2px 8px; font-size:10px;">
                 🔄 <span id="lblSyncGoldPrice" data-i18n="lblSyncGoldPrice">ดึงราคาสดสมาคม</span>
               </button>
             </div>
-            <input type="number" id="inpGoldMarketPrice" min="0" step="50" placeholder="42000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateGoldCalculator()" autocomplete="off">
+            <input type="number" id="inpGoldMarketPrice" min="0" step="50" placeholder="42000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateGoldCalculator()" autocomplete="off">
           </div>
         </div>
       </div>
@@ -780,10 +773,10 @@
 
       <!-- Actions & Inter-Tool Bridges -->
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-        <button type="button" class="min-budget-apply-btn" onclick="addGoldLotToHistory()" style="padding:6px 12px; font-size:11px; font-weight:700;">
+        <button type="button" class="min-budget-apply-btn" data-on-click="addGoldLotToHistory()" style="padding:6px 12px; font-size:11px; font-weight:700;">
           + <span id="lblAddGoldLot" data-i18n="lblAddGoldLot">บันทึกเข้างวดสะสม (Add DCA Lot)</span>
         </button>
-        <button type="button" class="min-budget-apply-btn" onclick="exportGoldToPortfolio()" style="background:var(--core-dim); color:var(--core); border-color:var(--core); padding:6px 12px; font-size:11px; font-weight:700;">
+        <button type="button" class="min-budget-apply-btn" data-on-click="exportGoldToPortfolio()" style="background:var(--core-dim); color:var(--core); border-color:var(--core); padding:6px 12px; font-size:11px; font-weight:700;">
           📥 <span id="lblExportGoldToPortfolio" data-i18n="lblExportGoldToPortfolio">ส่งมูลค่าทองไปยังพอร์ต Rebalance</span>
         </button>
       </div>
@@ -792,7 +785,7 @@
       <div id="goldLotsContainer" style="display:none; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px; margin-bottom:12px; overflow-x:auto;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:11px;">
           <span style="font-weight:700; color:var(--ink);" id="lblGoldLotsTitle" data-i18n="lblGoldLotsTitle">📜 ประวัติการสะสมทองคำ (DCA Lot History)</span>
-          <button type="button" onclick="clearGoldLots()" style="background:none; border:none; color:var(--warn); font-size:10.5px; cursor:pointer; text-decoration:underline;">
+          <button type="button" data-on-click="clearGoldLots()" style="background:none; border:none; color:var(--warn); font-size:10.5px; cursor:pointer; text-decoration:underline;">
             <span id="lblClearGoldLots" data-i18n="lblClearGoldLots">ล้างประวัติ</span>
           </button>
         </div>
@@ -839,52 +832,52 @@
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpRemitAmt" data-i18n="lblInpRemitAmt">
             ยอดเงินที่นำกลับเข้าไทยในปีภาษี (บาท)
           </label>
-          <input type="number" id="inpRemittanceAmount" value="500000" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
+          <input type="number" id="inpRemittanceAmount" value="500000" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpPre2024Amt" data-i18n="lblInpPre2024Amt">
             ส่วนที่เป็นเงินได้ก่อนปี 2567 (ป.162 ยกเว้น 100%)
           </label>
-          <input type="number" id="inpPre2024Amount" value="0" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
+          <input type="number" id="inpPre2024Amount" value="0" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpPrincipalAmt" data-i18n="lblInpPrincipalAmt">
             ส่วนที่เป็นเงินต้นลงทุนเดิม (ไม่ใช่กำไร - ไม่เสียภาษี)
           </label>
-          <input type="number" id="inpPrincipalAmount" value="0" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
+          <input type="number" id="inpPrincipalAmount" value="0" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpDaysInThai" data-i18n="lblInpDaysInThai">
             จำนวนวันพักอาศัยในไทยในปีภาษี (วัน)
           </label>
-          <input type="number" id="inpDaysInThailand" value="200" min="0" max="366" step="1" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()" inputmode="numeric" autocomplete="off">
+          <input type="number" id="inpDaysInThailand" value="200" min="0" max="366" step="1" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateForeignTaxUI()" inputmode="numeric" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpForeignTaxPaid" data-i18n="lblInpForeignTaxPaid">
             ภาษีที่ถูกหักไว้ ณ ต่างประเทศ (บาท) - เครดิต DTA
           </label>
-          <input type="number" id="inpForeignTaxPaid" value="0" min="0" step="1000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
+          <input type="number" id="inpForeignTaxPaid" value="0" min="0" step="1000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
 
         <div>
           <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpOtherDomesticNet" data-i18n="lblInpOtherDomesticNet">
             เงินได้สุทธิในไทยก่อนรวมเงินนอก (บาท)
           </label>
-          <input type="number" id="inpOtherDomesticNet" value="500000" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
+          <input type="number" id="inpOtherDomesticNet" value="500000" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
       </div>
 
       <!-- Quick Preset Buttons -->
       <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:12px;">
-        <button type="button" class="tab" onclick="setRemittancePreset(100000)" style="font-size:10.5px; padding:3px 8px; width:auto;">100k</button>
-        <button type="button" class="tab" onclick="setRemittancePreset(500000)" style="font-size:10.5px; padding:3px 8px; width:auto;">500k</button>
-        <button type="button" class="tab" onclick="setRemittancePreset(1000000)" style="font-size:10.5px; padding:3px 8px; width:auto;">1M</button>
-        <button type="button" class="tab" onclick="setRemittancePreset(3000000)" style="font-size:10.5px; padding:3px 8px; width:auto;">3M</button>
-        <button type="button" class="tab" onclick="setRemittancePre2024Full()" style="font-size:10.5px; padding:3px 8px; width:auto; border-color:var(--ok); color:var(--ok);" id="btnPre2024Preset" data-i18n="btnPre2024Preset">
+        <button type="button" class="tab" data-on-click="setRemittancePreset(100000)" style="font-size:10.5px; padding:3px 8px; width:auto;">100k</button>
+        <button type="button" class="tab" data-on-click="setRemittancePreset(500000)" style="font-size:10.5px; padding:3px 8px; width:auto;">500k</button>
+        <button type="button" class="tab" data-on-click="setRemittancePreset(1000000)" style="font-size:10.5px; padding:3px 8px; width:auto;">1M</button>
+        <button type="button" class="tab" data-on-click="setRemittancePreset(3000000)" style="font-size:10.5px; padding:3px 8px; width:auto;">3M</button>
+        <button type="button" class="tab" data-on-click="setRemittancePre2024Full()" style="font-size:10.5px; padding:3px 8px; width:auto; border-color:var(--ok); color:var(--ok);" id="btnPre2024Preset" data-i18n="btnPre2024Preset">
           🛡️ ยกเว้นเงินได้ก่อนปี 2567 ทั้งหมด
         </button>
       </div>
@@ -927,24 +920,24 @@
   <div class="save-status">
     <span id="saveStatus" role="status" aria-live="polite">&nbsp;</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="reset-btn" id="copyPortfolioBtn" onclick="copyPortfolioSummary()">📋 <span id="lblCopyPortfolio" data-i18n="lblCopyPortfolio">คัดลอกสรุป</span></button>
-      <button class="reset-btn" id="copyTradeBtn" onclick="copyTradeOrders()">📋 <span id="lblCopyTrade" data-i18n="lblCopyTrade">คัดลอกรายการสั่งซื้อ</span></button>
-      <button class="reset-btn" id="exportCsvBtn" onclick="exportCSV()">📥 <span id="lblExportCsv" data-i18n="lblExportCsv">ดาวน์โหลด CSV</span></button>
-      <button class="reset-btn" id="btnSaveToDrive" onclick="openDriveModal()" style="color:var(--core, #059669); font-weight:700;">📁 <span id="lblSaveToDrive" data-i18n="btnSaveToDrive">บันทึกไปยัง Google Drive</span></button>
-      <button class="reset-btn" id="printRebalanceBtn" onclick="window.print()">🖨️ <span id="lblPrintRebalance" data-i18n="lblPrintRebalance">พิมพ์ / บันทึก PDF</span></button>
-      <button class="reset-btn" id="btnUndoBottom" onclick="undoRebalanceChange()" style="display:none; color:var(--core); font-weight:700;">↩ <span id="lblUndoBottom" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
-      <button class="reset-btn" id="btnResetLayout" onclick="resetRebalanceLayout()" title="รีเซ็ตลำดับการแสดงผล / Reset Card Order">↺ <span id="lblResetLayout" data-i18n="lblResetLayout">รีเซ็ตลำดับ</span></button>
+      <button class="reset-btn" id="copyPortfolioBtn" data-on-click="copyPortfolioSummary()">📋 <span id="lblCopyPortfolio" data-i18n="lblCopyPortfolio">คัดลอกสรุป</span></button>
+      <button class="reset-btn" id="copyTradeBtn" data-on-click="copyTradeOrders()">📋 <span id="lblCopyTrade" data-i18n="lblCopyTrade">คัดลอกรายการสั่งซื้อ</span></button>
+      <button class="reset-btn" id="exportCsvBtn" data-on-click="exportCSV()">📥 <span id="lblExportCsv" data-i18n="lblExportCsv">ดาวน์โหลด CSV</span></button>
+      <button class="reset-btn" id="btnSaveToDrive" data-on-click="openDriveModal()" style="color:var(--core, #059669); font-weight:700;">📁 <span id="lblSaveToDrive" data-i18n="btnSaveToDrive">บันทึกไปยัง Google Drive</span></button>
+      <button class="reset-btn" id="printRebalanceBtn" data-on-click="window.print()">🖨️ <span id="lblPrintRebalance" data-i18n="lblPrintRebalance">พิมพ์ / บันทึก PDF</span></button>
+      <button class="reset-btn" id="btnUndoBottom" data-on-click="undoRebalanceChange()" style="display:none; color:var(--core); font-weight:700;">↩ <span id="lblUndoBottom" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
+      <button class="reset-btn" id="btnResetLayout" data-on-click="resetRebalanceLayout()" title="รีเซ็ตลำดับการแสดงผล / Reset Card Order">↺ <span id="lblResetLayout" data-i18n="lblResetLayout">รีเซ็ตลำดับ</span></button>
       <button class="reset-btn" id="resetBtn" data-i18n="resetBtn">ล้างข้อมูลที่บันทึกไว้</button>
     </div>
   </div>
-  <p class="version-tag">v2.9.1</p>
+  <p class="version-tag">v2.10.0</p>
 
   <!-- API Settings Modal -->
   <div id="apiSettingsModal" role="dialog" aria-modal="true" aria-labelledby="lblModalTitle" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center; backdrop-filter:blur(2px);">
     <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:480px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit;">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
         <h3 style="margin:0; font-size:16px; font-weight:700;" id="lblModalTitle" data-i18n="lblModalTitle">ตั้งค่า API ดึงราคาหุ้น / ETF</h3>
-        <button onclick="closeApiSettingsModal()" style="background:none; border:none; color:var(--ink-dim); font-size:20px; cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+        <button data-on-click="closeApiSettingsModal()" style="background:none; border:none; color:var(--ink-dim); font-size:20px; cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
       </div>
       
       <div style="font-size:12px; color:var(--ink-dim); line-height:1.5; margin-bottom:14px;" id="lblModalDesc">
@@ -975,14 +968,14 @@
         <div id="apiTestStatus" style="display:none; padding:8px 10px; border-radius:8px; font-size:11px; font-weight:600;"></div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-          <button onclick="testApiKeys()" style="background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:6px 12px; border-radius:8px; font-size:12px; cursor:pointer; font-weight:600;" id="btnTestApi" data-i18n="btnTestApi">
+          <button data-on-click="testApiKeys()" style="background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:6px 12px; border-radius:8px; font-size:12px; cursor:pointer; font-weight:600;" id="btnTestApi" data-i18n="btnTestApi">
             🧪 ทดสอบการเชื่อมต่อ
           </button>
           <div style="display:flex; gap:8px;">
-            <button onclick="closeApiSettingsModal()" style="background:none; border:1px solid var(--line); color:var(--ink-dim); padding:6px 12px; border-radius:8px; font-size:12px; cursor:pointer;" id="btnCancelModal" data-i18n="btnCancelModal">
+            <button data-on-click="closeApiSettingsModal()" style="background:none; border:1px solid var(--line); color:var(--ink-dim); padding:6px 12px; border-radius:8px; font-size:12px; cursor:pointer;" id="btnCancelModal" data-i18n="btnCancelModal">
               ยกเลิก
             </button>
-            <button onclick="saveApiSettings()" style="background:var(--core); border:none; color:#fff; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer;" id="btnSaveModal" data-i18n="btnSaveModal">
+            <button data-on-click="saveApiSettings()" style="background:var(--core); border:none; color:#fff; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer;" id="btnSaveModal" data-i18n="btnSaveModal">
               บันทึก
             </button>
           </div>
@@ -992,7 +985,7 @@
   </div>
 
   <!-- Google Drive Export Modal -->
-  <div id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" onclick="if(event.target===this)closeDriveModal()">
+  <div id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" data-on-backdrop-click="closeDriveModal()">
     <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:500px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit; max-height:90vh; overflow-y:auto;">
       <!-- Header -->
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; border-bottom:1px solid var(--line); padding-bottom:12px;">
@@ -1000,7 +993,7 @@
           <h3 id="driveModalTitle" data-i18n="driveModalTitle" style="margin:0; font-size:16px; font-weight:700;">บันทึกข้อมูลไปยัง Google Drive</h3>
           <div style="font-size:12px; color:var(--ink-dim); margin-top:2px;" id="driveModalSub" data-i18n="driveModalSub">ส่งออกข้อมูลไปยัง Google Drive เพื่อเปิดใน Google Sheets หรือเก็บบันทึกประวัติ</div>
         </div>
-        <button type="button" onclick="closeDriveModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+        <button type="button" data-on-click="closeDriveModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
       </div>
 
       <!-- Format Selector -->
@@ -1025,7 +1018,7 @@
 
       <!-- Action Button Row -->
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;">
-        <button class="reset-btn" id="btnDriveShareOrSave" onclick="saveToGoogleDrive()" style="background:var(--brand, #059669); color:#fff; font-weight:700; padding:8px 16px; border-radius:8px; border:none; font-size:13px; cursor:pointer;">📤 <span id="lblDriveAction" data-i18n="btnDriveShareOrSave">แชร์ / บันทึกไฟล์</span></button>
+        <button class="reset-btn" id="btnDriveShareOrSave" data-on-click="saveToGoogleDrive()" style="background:var(--brand, #059669); color:#fff; font-weight:700; padding:8px 16px; border-radius:8px; border:none; font-size:13px; cursor:pointer;">📤 <span id="lblDriveAction" data-i18n="btnDriveShareOrSave">แชร์ / บันทึกไฟล์</span></button>
         <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="reset-btn" id="btnOpenDrive" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📂 <span data-i18n="btnOpenDrive">เปิด Google Drive</span></a>
         <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="reset-btn" id="btnOpenSheets" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📊 <span data-i18n="btnOpenSheets">เปิด Google Sheets</span></a>
       </div>

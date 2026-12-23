@@ -70,12 +70,17 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
     }
 
     it('verifies all 8 core HTML pages declare synchronous head theme initialization script', () => {
+      const bootTheme = fs.readFileSync(path.join(ROOT_DIR, 'js/boot-theme.js'), 'utf8');
+      assert.ok(
+        bootTheme.includes("localStorage.getItem('moneySuperapp.theme')"),
+        'js/boot-theme.js must read moneySuperapp.theme from localStorage',
+      );
       for (const page of CORE_HTML_PAGES) {
         const filePath = path.join(ROOT_DIR, page);
         const content = fs.readFileSync(filePath, 'utf8');
         assert.ok(
-          content.includes("localStorage.getItem('moneySuperapp.theme')"),
-          `${page} must include early head theme initialization script`,
+          content.includes('<script src="js/boot-theme.js"></script>'),
+          `${page} must include synchronous head <script src="js/boot-theme.js"></script>`,
         );
       }
     });

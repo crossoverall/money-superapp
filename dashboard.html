@@ -3,16 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="2.9.1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
-  <script>
-    try {
-      var t = localStorage.getItem('moneySuperapp.theme');
-      if (t) document.documentElement.dataset.theme = t;
-      var l = localStorage.getItem('moneySuperapp.lang');
-      if (l) document.documentElement.lang = l;
-    } catch (_e) {}
-  </script>
+  <meta name="version" content="2.10.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
+  <script src="js/boot-theme.js"></script>
   <title>ภาพรวมการเงิน</title>
   <link rel="stylesheet" href="css/theme.css">
   <style>
@@ -252,26 +245,26 @@
   <h1>
     <span id="txt-title" data-i18n="title">ภาพรวมการเงิน</span>
     <div style="display:flex; gap:6px; align-items:center;" class="no-print">
-      <button onclick="resetDashboardLayout()" class="action-btn" style="padding:6px 10px; margin:0; border-radius:12px; font-size:12px;" id="btnResetDashboardLayout" title="คืนค่าลำดับกล่องเริ่มต้น / Reset Card Layout" aria-label="Reset Card Layout">🔄 <span id="lblResetDashboardLayout" data-i18n="resetLayout">จัดลำดับเดิม</span></button>
-      <button onclick="printDashboardReport()" class="action-btn" style="padding:6px 10px; margin:0; border-radius:12px; font-size:12px;" id="btn-print" title="พิมพ์รายงานภาพรวมการเงิน" aria-label="Print Financial Summary Report">🖨️ <span id="lbl-btn-print" data-i18n="btnPrint">พิมพ์</span></button>
-      <button onclick="refreshDashboard()" class="action-btn" style="padding:6px 10px; margin:0; border-radius:12px; font-size:12px;" id="btn-refresh" title="รีเฟรชข้อมูล" aria-label="Refresh financial data">🔄 <span id="lbl-btn-refresh" data-i18n="btnRefresh">รีเฟรช</span></button>
+      <button data-on-click="resetDashboardLayout()" class="action-btn" style="padding:6px 10px; margin:0; border-radius:12px; font-size:12px;" id="btnResetDashboardLayout" title="คืนค่าลำดับกล่องเริ่มต้น / Reset Card Layout" aria-label="Reset Card Layout">🔄 <span id="lblResetDashboardLayout" data-i18n="resetLayout">จัดลำดับเดิม</span></button>
+      <button data-on-click="printDashboardReport()" class="action-btn" style="padding:6px 10px; margin:0; border-radius:12px; font-size:12px;" id="btn-print" title="พิมพ์รายงานภาพรวมการเงิน" aria-label="Print Financial Summary Report">🖨️ <span id="lbl-btn-print" data-i18n="btnPrint">พิมพ์</span></button>
+      <button data-on-click="refreshDashboard()" class="action-btn" style="padding:6px 10px; margin:0; border-radius:12px; font-size:12px;" id="btn-refresh" title="รีเฟรชข้อมูล" aria-label="Refresh financial data">🔄 <span id="lbl-btn-refresh" data-i18n="btnRefresh">รีเฟรช</span></button>
     </div>
   </h1>
   <div class="sub" id="lbl-subtitle" data-i18n="subtitle">สรุปความมั่งคั่งและประวัติการเติบโต</div>
   <div id="dashboardViewTabs" class="ms-view-tabs no-print" role="tablist" aria-label="Dashboard Workspace Views">
-    <button type="button" class="ms-view-tab active" role="tab" aria-selected="true" data-dash-view="overview" onclick="setDashboardView('overview')">
+    <button type="button" class="ms-view-tab active" role="tab" aria-selected="true" data-dash-view="overview" data-on-click="setDashboardView('overview')">
       <span>✨</span><span id="lbl-dview-overview" data-i18n="dviewOverview">ภาพรวม</span>
     </button>
-    <button type="button" class="ms-view-tab" role="tab" aria-selected="false" data-dash-view="goals" onclick="setDashboardView('goals')">
+    <button type="button" class="ms-view-tab" role="tab" aria-selected="false" data-dash-view="goals" data-on-click="setDashboardView('goals')">
       <span>🎯</span><span id="lbl-dview-goals" data-i18n="dviewGoals">เป้าหมาย &amp; ประกัน</span>
     </button>
-    <button type="button" class="ms-view-tab" role="tab" aria-selected="false" data-dash-view="simulators" onclick="setDashboardView('simulators')">
+    <button type="button" class="ms-view-tab" role="tab" aria-selected="false" data-dash-view="simulators" data-on-click="setDashboardView('simulators')">
       <span>🔮</span><span id="lbl-dview-simulators" data-i18n="dviewSimulators">จำลองอนาคต</span>
     </button>
-    <button type="button" class="ms-view-tab" role="tab" aria-selected="false" data-dash-view="history" onclick="setDashboardView('history')">
+    <button type="button" class="ms-view-tab" role="tab" aria-selected="false" data-dash-view="history" data-on-click="setDashboardView('history')">
       <span>📈</span><span id="lbl-dview-history" data-i18n="dviewHistory">ประวัติ</span>
     </button>
-    <button type="button" class="ms-view-tab" role="tab" aria-selected="false" data-dash-view="all" onclick="setDashboardView('all')">
+    <button type="button" class="ms-view-tab" role="tab" aria-selected="false" data-dash-view="all" data-on-click="setDashboardView('all')">
       <span>📋</span><span id="lbl-dview-all" data-i18n="dviewAll">ทั้งหมด (12)</span>
     </button>
   </div>
@@ -285,10 +278,10 @@
         <span id="badge-dossier-sync" style="font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--panel-2); color:var(--ink-dim); border:1px solid var(--line);">7/7 Tools Synced</span>
       </div>
       <div class="dossier-action-group no-print" style="display:flex; gap:6px; align-items:center;">
-        <button type="button" onclick="toggleDossierPrivacyMask()" class="action-btn" style="margin:0; border-radius:8px;" id="btnTogglePrivacyMask" title="ซ่อน/แสดงจำนวนเงิน / Mask Amounts" aria-label="Toggle Privacy Mask">👁️ <span id="lblBtnPrivacyMask">ซ่อนตัวเลข</span></button>
-        <button type="button" onclick="openDriveModal()" class="action-btn" style="margin:0; border-radius:8px; background:rgba(5, 150, 105, 0.12); border-color:var(--brand, #059669); color:var(--brand, #059669);" id="btnSaveToDrive" title="บันทึกไปยัง Google Drive / Save to Google Drive" aria-label="Save to Google Drive">📁 <span id="lblSaveToDrive" data-i18n="btnSaveToDrive">บันทึกไปยัง Google Drive</span></button>
-        <button type="button" onclick="printDossierExecutiveReport()" class="action-btn" style="margin:0; border-radius:8px; background:var(--ok-dim); border-color:var(--ok); color:var(--ok);" id="btnPrintDossier" title="พิมพ์แฟ้มสรุปฉบับผู้บริหาร / Print Dossier PDF" aria-label="Print Executive Dossier PDF">🖨️ <span id="lblBtnPrintDossier" data-i18n="btnPrintDossier">พิมพ์แฟ้มสรุป</span></button>
-        <button type="button" onclick="shareDossierExecutiveSummary()" class="action-btn" style="margin:0; border-radius:8px; background:var(--blue-dim, rgba(59,130,246,0.1)); border-color:var(--blue, #3b82f6); color:var(--blue, #3b82f6);" id="btnShareDossier" title="แชร์แฟ้มสรุปฉบับผู้บริหาร / Share Dossier Summary" aria-label="Share Executive Dossier">📤 <span id="lblBtnShareDossier" data-i18n="btnShareDossier">แชร์แฟ้มสรุป</span></button>
+        <button type="button" data-on-click="toggleDossierPrivacyMask()" class="action-btn" style="margin:0; border-radius:8px;" id="btnTogglePrivacyMask" title="ซ่อน/แสดงจำนวนเงิน / Mask Amounts" aria-label="Toggle Privacy Mask">👁️ <span id="lblBtnPrivacyMask">ซ่อนตัวเลข</span></button>
+        <button type="button" data-on-click="openDriveModal()" class="action-btn" style="margin:0; border-radius:8px; background:rgba(5, 150, 105, 0.12); border-color:var(--brand, #059669); color:var(--brand, #059669);" id="btnSaveToDrive" title="บันทึกไปยัง Google Drive / Save to Google Drive" aria-label="Save to Google Drive">📁 <span id="lblSaveToDrive" data-i18n="btnSaveToDrive">บันทึกไปยัง Google Drive</span></button>
+        <button type="button" data-on-click="printDossierExecutiveReport()" class="action-btn" style="margin:0; border-radius:8px; background:var(--ok-dim); border-color:var(--ok); color:var(--ok);" id="btnPrintDossier" title="พิมพ์แฟ้มสรุปฉบับผู้บริหาร / Print Dossier PDF" aria-label="Print Executive Dossier PDF">🖨️ <span id="lblBtnPrintDossier" data-i18n="btnPrintDossier">พิมพ์แฟ้มสรุป</span></button>
+        <button type="button" data-on-click="shareDossierExecutiveSummary()" class="action-btn" style="margin:0; border-radius:8px; background:var(--blue-dim, rgba(59,130,246,0.1)); border-color:var(--blue, #3b82f6); color:var(--blue, #3b82f6);" id="btnShareDossier" title="แชร์แฟ้มสรุปฉบับผู้บริหาร / Share Dossier Summary" aria-label="Share Executive Dossier">📤 <span id="lblBtnShareDossier" data-i18n="btnShareDossier">แชร์แฟ้มสรุป</span></button>
       </div>
     </div>
     <div id="panelExecutiveDossierBody">
@@ -520,7 +513,7 @@
   <div class="panel reorder-card" id="panelGoals" role="region" aria-label="Financial Goals & Milestones">
     <div class="panel-title" id="lbl-goals-panel-title">
       <span id="lbl-goals-title">🎯 เป้าหมายทางการเงิน (Goals & Milestones)</span>
-      <button onclick="openGoalsModal()" class="action-btn" style="padding:4px 8px; font-size:10px;" aria-label="Configure financial goals"><span id="lbl-btn-edit-goals">⚙️ ตั้งค่าเป้าหมาย</span></button>
+      <button data-on-click="openGoalsModal()" class="action-btn" style="padding:4px 8px; font-size:10px;" aria-label="Configure financial goals"><span id="lbl-btn-edit-goals">⚙️ ตั้งค่าเป้าหมาย</span></button>
     </div>
     <div id="panelGoalsBody">
 
@@ -560,10 +553,10 @@
         <div style="display:flex; gap:4px; align-items:center;">
           <span style="font-size:10px; color:var(--ink-faint);" id="lbl-scenario-title">ผลตอบแทน:</span>
           <div style="display:inline-flex; gap:3px;" role="group" aria-label="Return rate scenario">
-            <button type="button" class="scenario-pill" data-rate="0" onclick="setGoalScenarioRate(0)">0%</button>
-            <button type="button" class="scenario-pill" data-rate="0.03" onclick="setGoalScenarioRate(0.03)">3%</button>
-            <button type="button" class="scenario-pill" data-rate="0.06" onclick="setGoalScenarioRate(0.06)">6%</button>
-            <button type="button" class="scenario-pill" data-rate="0.09" onclick="setGoalScenarioRate(0.09)">9%</button>
+            <button type="button" class="scenario-pill" data-rate="0" data-on-click="setGoalScenarioRate(0)">0%</button>
+            <button type="button" class="scenario-pill" data-rate="0.03" data-on-click="setGoalScenarioRate(0.03)">3%</button>
+            <button type="button" class="scenario-pill" data-rate="0.06" data-on-click="setGoalScenarioRate(0.06)">6%</button>
+            <button type="button" class="scenario-pill" data-rate="0.09" data-on-click="setGoalScenarioRate(0.09)">9%</button>
           </div>
         </div>
         <span id="goal-networth-horizon" style="font-size:11px; font-weight:600; color:var(--blue); background:var(--panel); padding:2px 8px; border-radius:6px; border:1px solid var(--line);">🎯 ประมาณการ: -</span>
@@ -608,9 +601,9 @@
         <div style="display:flex; gap:4px; align-items:center;">
           <span style="font-size:10px; color:var(--ink-faint);" id="lbl-fire-swr-pills-title">อัตราถอน (SWR):</span>
           <div style="display:inline-flex; gap:3px;" role="group" aria-label="Safe withdrawal rate">
-            <button type="button" class="swr-pill" data-swr="0.03" onclick="setFireSwrRate(0.03)">3.0%</button>
-            <button type="button" class="swr-pill" data-swr="0.035" onclick="setFireSwrRate(0.035)">3.5%</button>
-            <button type="button" class="swr-pill active" data-swr="0.04" onclick="setFireSwrRate(0.04)">4.0%</button>
+            <button type="button" class="swr-pill" data-swr="0.03" data-on-click="setFireSwrRate(0.03)">3.0%</button>
+            <button type="button" class="swr-pill" data-swr="0.035" data-on-click="setFireSwrRate(0.035)">3.5%</button>
+            <button type="button" class="swr-pill active" data-swr="0.04" data-on-click="setFireSwrRate(0.04)">4.0%</button>
           </div>
         </div>
         <span id="goal-fire-horizon" style="font-size:11px; font-weight:600; color:#059669; background:var(--panel); padding:2px 8px; border-radius:6px; border:1px solid var(--line);">🎯 ประมาณการ: -</span>
@@ -628,7 +621,7 @@
             <span style="font-size:11px; font-weight:700; color:var(--ink);" id="lbl-mc-title">🎲 จำลองโอกาสรอดพ้นความยากจน (Monte Carlo Ruin Probability)</span>
             <span id="badge-mc-survival" style="font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--ok-dim, #d1fae5); color:var(--ok, #059669); border:1px solid var(--ok, #059669);">โอกาสรอด 95%</span>
           </div>
-          <button type="button" id="btn-toggle-mc" onclick="toggleMonteCarloDetails()" style="background:none; border:none; color:var(--accent, #3b82f6); font-size:11px; font-weight:600; cursor:pointer; padding:2px 4px; text-decoration:underline; font-family:inherit;">
+          <button type="button" id="btn-toggle-mc" data-on-click="toggleMonteCarloDetails()" style="background:none; border:none; color:var(--accent, #3b82f6); font-size:11px; font-weight:600; cursor:pointer; padding:2px 4px; text-decoration:underline; font-family:inherit;">
             📊 ดูผลวิเคราะห์ 1,000 การทดลอง
           </button>
         </div>
@@ -666,7 +659,7 @@
           <span style="font-size:12px; font-weight:700; color:var(--ink);" id="lbl-savings-goals-title">🎯 แผนเป้าหมายการออมระยะสั้น-กลาง (Savings Goals Planner)</span>
           <div style="font-size:10px; color:var(--ink-faint);" id="lbl-savings-goals-subtitle">คำนวณเงินออมต่อเดือนและจำลองการจัดสรรเงินคงเหลือสุทธิ</div>
         </div>
-        <button type="button" class="action-btn" id="btnOpenAddGoalModal" onclick="openGoalEditorModal()" style="padding:4px 10px; font-size:11px;" aria-label="Add new savings goal">
+        <button type="button" class="action-btn" id="btnOpenAddGoalModal" data-on-click="openGoalEditorModal()" style="padding:4px 10px; font-size:11px;" aria-label="Add new savings goal">
           <span id="lbl-btn-add-goal">+ เพิ่มเป้าหมาย</span>
         </button>
       </div>
@@ -695,20 +688,20 @@
               กลยุทธ์การจัดสรร (Strategy):
             </div>
             <div style="display:inline-flex; gap:4px; width:100%;" role="group" aria-label="Goal Allocation Strategy">
-              <button type="button" class="goal-strat-btn active" id="btnGoalStratPriority" data-strategy="priority" onclick="selectGoalStrategy('priority')" style="flex:1; padding:6px 8px; font-size:10px; border-radius:6px; border:1px solid var(--line); cursor:pointer; background:var(--primary); color:#fff; font-weight:600;">
+              <button type="button" class="goal-strat-btn active" id="btnGoalStratPriority" data-strategy="priority" data-on-click="selectGoalStrategy('priority')" style="flex:1; padding:6px 8px; font-size:10px; border-radius:6px; border:1px solid var(--line); cursor:pointer; background:var(--primary); color:#fff; font-weight:600;">
                 <span id="lbl-strat-priority">ความสำคัญ (Priority)</span>
               </button>
-              <button type="button" class="goal-strat-btn" id="btnGoalStratProportional" data-strategy="proportional" onclick="selectGoalStrategy('proportional')" style="flex:1; padding:6px 8px; font-size:10px; border-radius:6px; border:1px solid var(--line); cursor:pointer; background:var(--panel); color:var(--ink); font-weight:600;">
+              <button type="button" class="goal-strat-btn" id="btnGoalStratProportional" data-strategy="proportional" data-on-click="selectGoalStrategy('proportional')" style="flex:1; padding:6px 8px; font-size:10px; border-radius:6px; border:1px solid var(--line); cursor:pointer; background:var(--panel); color:var(--ink); font-weight:600;">
                 <span id="lbl-strat-proportional">ตามสัดส่วน (Proportional)</span>
               </button>
-              <button type="button" class="goal-strat-btn" id="btnGoalStratBalanced" data-strategy="balanced" onclick="selectGoalStrategy('balanced')" style="flex:1; padding:6px 8px; font-size:10px; border-radius:6px; border:1px solid var(--line); cursor:pointer; background:var(--panel); color:var(--ink); font-weight:600;">
+              <button type="button" class="goal-strat-btn" id="btnGoalStratBalanced" data-strategy="balanced" data-on-click="selectGoalStrategy('balanced')" style="flex:1; padding:6px 8px; font-size:10px; border-radius:6px; border:1px solid var(--line); cursor:pointer; background:var(--panel); color:var(--ink); font-weight:600;">
                 <span id="lbl-strat-balanced">เท่ากัน (Balanced)</span>
               </button>
             </div>
           </div>
 
           <div>
-            <button type="button" class="action-btn" id="btnSimulateGoalAllocation" onclick="simulateGoalAllocation()" style="width:100%; padding:7px 12px; font-size:11px; font-weight:700; background:var(--accent, #3b82f6); color:#fff; border-color:var(--accent, #3b82f6); cursor:pointer; border-radius:8px;">
+            <button type="button" class="action-btn" id="btnSimulateGoalAllocation" data-on-click="simulateGoalAllocation()" style="width:100%; padding:7px 12px; font-size:11px; font-weight:700; background:var(--accent, #3b82f6); color:#fff; border-color:var(--accent, #3b82f6); cursor:pointer; border-radius:8px;">
               <span id="lbl-btn-simulate-goals">🚀 จำลองการจัดสรร</span>
             </button>
           </div>
@@ -735,7 +728,7 @@
     <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:12px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:11px;">
         <span style="font-weight:700; color:var(--ink);" id="lbl-ins-profile-title">📋 สมมติฐานความต้องการความคุ้มครอง (Capital Needs Assumptions)</span>
-        <button type="button" class="action-btn" onclick="syncInsuranceFromTools()" style="padding:2px 8px; font-size:10px;" id="btnSyncInsurance">
+        <button type="button" class="action-btn" data-on-click="syncInsuranceFromTools()" style="padding:2px 8px; font-size:10px;" id="btnSyncInsurance">
           🔄 <span id="lblSyncInsurance">ดึงข้อมูลอัตโนมัติ</span>
         </button>
       </div>
@@ -747,7 +740,7 @@
             <label for="inpInsDebt" style="font-weight:600; color:var(--ink);" id="lbl-ins-debt">ภาระหนี้สินที่ต้องปิด (Debt):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-ins-debt-sub">บ้าน/รถ/บัตร</span>
           </div>
-          <input type="number" id="inpInsDebt" min="0" step="10000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()" autocomplete="off">
+          <input type="number" id="inpInsDebt" min="0" step="10000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateInsuranceAdequacy()" autocomplete="off">
         </div>
 
         <!-- Annual Living Expenses -->
@@ -756,7 +749,7 @@
             <label for="inpInsExpenses" style="font-weight:600; color:var(--ink);" id="lbl-ins-expenses">ค่าใช้จ่ายครอบครัวต่อปี (Expenses/yr):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-ins-expenses-sub">รายเดือน x 12</span>
           </div>
-          <input type="number" id="inpInsExpenses" min="0" step="10000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()" autocomplete="off">
+          <input type="number" id="inpInsExpenses" min="0" step="10000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateInsuranceAdequacy()" autocomplete="off">
         </div>
 
         <!-- Support Horizon Years -->
@@ -765,13 +758,13 @@
             <label for="inpInsSupportYears" style="font-weight:600; color:var(--ink);" id="lbl-ins-support-years">ระยะเวลาส่งเสียเลี้ยงดู (Support Years):</label>
             <span id="valInsSupportYearsDisplay" style="font-weight:700; color:var(--core);">10 ปี</span>
           </div>
-          <input type="range" id="inpInsSupportYears" min="1" max="25" step="1" value="10" style="width:100%;" oninput="updateInsuranceAdequacy()">
+          <input type="range" id="inpInsSupportYears" min="1" max="25" step="1" value="10" style="width:100%;" data-on-input="updateInsuranceAdequacy()">
           <div style="display:flex; gap:4px; margin-top:4px; flex-wrap:wrap;">
-            <button type="button" class="ins-pill" onclick="setInsuranceSupportYears(3)" id="btnInsYear3">3 ปี</button>
-            <button type="button" class="ins-pill" onclick="setInsuranceSupportYears(5)" id="btnInsYear5">5 ปี</button>
-            <button type="button" class="ins-pill active" onclick="setInsuranceSupportYears(10)" id="btnInsYear10">10 ปี</button>
-            <button type="button" class="ins-pill" onclick="setInsuranceSupportYears(15)" id="btnInsYear15">15 ปี</button>
-            <button type="button" class="ins-pill" onclick="setInsuranceSupportYears(20)" id="btnInsYear20">20 ปี</button>
+            <button type="button" class="ins-pill" data-on-click="setInsuranceSupportYears(3)" id="btnInsYear3">3 ปี</button>
+            <button type="button" class="ins-pill" data-on-click="setInsuranceSupportYears(5)" id="btnInsYear5">5 ปี</button>
+            <button type="button" class="ins-pill active" data-on-click="setInsuranceSupportYears(10)" id="btnInsYear10">10 ปี</button>
+            <button type="button" class="ins-pill" data-on-click="setInsuranceSupportYears(15)" id="btnInsYear15">15 ปี</button>
+            <button type="button" class="ins-pill" data-on-click="setInsuranceSupportYears(20)" id="btnInsYear20">20 ปี</button>
           </div>
         </div>
 
@@ -781,7 +774,7 @@
             <label for="inpInsChild" style="font-weight:600; color:var(--ink);" id="lbl-ins-child">กองทุนการศึกษาบุตร (Child Fund):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-ins-child-sub">ค่าเล่าเรียน/เป้าหมาย</span>
           </div>
-          <input type="number" id="inpInsChild" min="0" step="50000" placeholder="0" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()" autocomplete="off">
+          <input type="number" id="inpInsChild" min="0" step="50000" placeholder="0" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateInsuranceAdequacy()" autocomplete="off">
         </div>
 
         <!-- Emergency Cushion & Final Expenses -->
@@ -790,7 +783,7 @@
             <label for="inpInsEmergency" style="font-weight:600; color:var(--ink);" id="lbl-ins-emergency">เงินสำรองฉุกเฉิน/จัดการศพ (Final Expenses):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-ins-emergency-sub">ค่าใช้จ่ายช่วงเปลี่ยนผ่าน</span>
           </div>
-          <input type="number" id="inpInsEmergency" min="0" step="50000" placeholder="200000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()" autocomplete="off">
+          <input type="number" id="inpInsEmergency" min="0" step="50000" placeholder="200000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateInsuranceAdequacy()" autocomplete="off">
         </div>
 
         <!-- Current Liquid Assets -->
@@ -799,7 +792,7 @@
             <label for="inpInsLiquid" style="font-weight:600; color:var(--ink);" id="lbl-ins-liquid">สินทรัพย์สภาพคล่องที่มี (Liquid Assets):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-ins-liquid-sub">เงินสด + พอร์ต</span>
           </div>
-          <input type="number" id="inpInsLiquid" min="0" step="10000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()" autocomplete="off">
+          <input type="number" id="inpInsLiquid" min="0" step="10000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateInsuranceAdequacy()" autocomplete="off">
         </div>
 
         <!-- Existing Life Insurance Coverage -->
@@ -808,7 +801,7 @@
             <label for="inpInsExisting" style="font-weight:600; color:var(--ink);" id="lbl-ins-existing">ทุนประกันชีวิตเดิมที่มี (Existing Coverage):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-ins-existing-sub">กรมธรรม์เดิมรวม</span>
           </div>
-          <input type="number" id="inpInsExisting" min="0" step="50000" placeholder="0" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateInsuranceAdequacy()" autocomplete="off">
+          <input type="number" id="inpInsExisting" min="0" step="50000" placeholder="0" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateInsuranceAdequacy()" autocomplete="off">
         </div>
       </div>
     </div>
@@ -877,7 +870,7 @@
         </div>
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="action-btn" id="btnBridgeInsuranceToBudget" onclick="bridgeInsurancePremiumToBudget()" style="background:var(--core); border-color:var(--core); color:#fff; font-weight:700; font-size:11px; padding:6px 14px; border-radius:8px;">
+        <button type="button" class="action-btn" id="btnBridgeInsuranceToBudget" data-on-click="bridgeInsurancePremiumToBudget()" style="background:var(--core); border-color:var(--core); color:#fff; font-weight:700; font-size:11px; padding:6px 14px; border-radius:8px;">
           <span id="lbl-btn-bridge-ins">🛡️ บันทึกเบี้ยประกันลงงบรายจ่าย (Remaining Money) ➔</span>
         </button>
       </div>
@@ -889,7 +882,7 @@
         <div style="font-weight:700; color:var(--core); margin-bottom:2px;" id="lbl-ins-tax-title">🧾 สิทธิประโยชน์ลดหย่อนภาษี (PIT Deduction)</div>
         <div id="txt-ins-tax-desc">เบี้ยประกันชีวิตนำไปลดหย่อนภาษีได้สูงสุด 100,000 บาท/ปี (ม.47(1)(ง)) — ช่วยประหยัดภาษีได้ตามฐานอัตราของคุณ</div>
       </div>
-      <button type="button" class="action-btn" onclick="window.parent.postMessage({action:'switchToTab', target:'tax-calculator-base'},'*')" style="background:var(--ok-dim); border-color:var(--ok); color:var(--ok); font-weight:700; font-size:11px; padding:6px 12px; white-space:nowrap;">
+      <button type="button" class="action-btn" data-on-click="MoneyApp.switchTab('tax-calculator-base')" style="background:var(--ok-dim); border-color:var(--ok); color:var(--ok); font-weight:700; font-size:11px; padding:6px 12px; white-space:nowrap;">
         <span id="btn-ins-goto-tax">วางแผนภาษี ➔</span>
       </button>
     </div>
@@ -908,7 +901,7 @@
     <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:12px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:11px;">
         <span style="font-weight:700; color:var(--ink);" id="lbl-bucket-assumptions-title">📋 สมมติฐานกระแสเงินสดวัยเกษียณ (Cash Flow Assumptions)</span>
-        <button type="button" class="action-btn" onclick="syncThreeBucketsFromTools()" style="padding:2px 8px; font-size:10px;" id="btnSyncThreeBuckets">
+        <button type="button" class="action-btn" data-on-click="syncThreeBucketsFromTools()" style="padding:2px 8px; font-size:10px;" id="btnSyncThreeBuckets">
           🔄 <span id="lblSyncThreeBuckets">ดึงข้อมูลอัตโนมัติ</span>
         </button>
       </div>
@@ -920,7 +913,7 @@
             <label for="inpBucketExpense" style="font-weight:600; color:var(--ink);" id="lbl-bucket-expense">ค่าใช้จ่ายยังชีพต่อปี (Living Expense/yr):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-bucket-expense-sub">รายเดือน x 12</span>
           </div>
-          <input type="number" id="inpBucketExpense" min="0" step="10000" value="360000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateThreeBucketsCalculator()" autocomplete="off">
+          <input type="number" id="inpBucketExpense" min="0" step="10000" value="360000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateThreeBucketsCalculator()" autocomplete="off">
         </div>
 
         <!-- Monthly SSO Pension -->
@@ -929,7 +922,7 @@
             <label for="inpBucketSsoPension" style="font-weight:600; color:var(--ink);" id="lbl-bucket-sso">บำนาญประกันสังคมต่อเดือน (SSO Pension):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-bucket-sso-sub">ม.33/39</span>
           </div>
-          <input type="number" id="inpBucketSsoPension" min="0" step="500" value="4125" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateThreeBucketsCalculator()" autocomplete="off">
+          <input type="number" id="inpBucketSsoPension" min="0" step="500" value="4125" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateThreeBucketsCalculator()" autocomplete="off">
         </div>
 
         <!-- Monthly Elderly Allowance -->
@@ -938,7 +931,7 @@
             <label for="inpBucketElderly" style="font-weight:600; color:var(--ink);" id="lbl-bucket-elderly">เบี้ยผู้สูงอายุต่อเดือน (Elderly Allowance):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-bucket-elderly-sub">600–1,000 บ.</span>
           </div>
-          <input type="number" id="inpBucketElderly" min="0" step="100" value="600" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateThreeBucketsCalculator()" autocomplete="off">
+          <input type="number" id="inpBucketElderly" min="0" step="100" value="600" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateThreeBucketsCalculator()" autocomplete="off">
         </div>
 
         <!-- Total Accumulated Retirement Assets -->
@@ -947,7 +940,7 @@
             <label for="inpBucketTotalAssets" style="font-weight:600; color:var(--ink);" id="lbl-bucket-assets">มูลค่าพอร์ตเกษียณรวม (Total Assets):</label>
             <span style="font-size:9.5px; color:var(--ink-faint);" id="lbl-bucket-assets-sub">สินทรัพย์ทั้งหมด</span>
           </div>
-          <input type="number" id="inpBucketTotalAssets" min="0" step="100000" value="6000000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" oninput="updateThreeBucketsCalculator()" autocomplete="off">
+          <input type="number" id="inpBucketTotalAssets" min="0" step="100000" value="6000000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateThreeBucketsCalculator()" autocomplete="off">
         </div>
 
         <!-- Bucket 1 Coverage Horizon -->
@@ -956,7 +949,7 @@
             <label for="inpBucket1Years" style="font-weight:600; color:var(--ink);" id="lbl-bucket-b1-years">ถังที่ 1: เงินสดครอบคลุม (Cash Years):</label>
             <span id="valBucket1YearsDisplay" style="font-weight:700; color:var(--ok);">2 ปี</span>
           </div>
-          <input type="range" id="inpBucket1Years" min="1" max="4" step="0.5" value="2" style="width:100%;" oninput="updateThreeBucketsCalculator()">
+          <input type="range" id="inpBucket1Years" min="1" max="4" step="0.5" value="2" style="width:100%;" data-on-input="updateThreeBucketsCalculator()">
         </div>
 
         <!-- Bucket 2 Coverage Horizon -->
@@ -965,7 +958,7 @@
             <label for="inpBucket2Years" style="font-weight:600; color:var(--ink);" id="lbl-bucket-b2-years">ถังที่ 2: ตราสารหนี้ครอบคลุม (Bonds Years):</label>
             <span id="valBucket2YearsDisplay" style="font-weight:700; color:var(--blue, #2563eb);">5 ปี</span>
           </div>
-          <input type="range" id="inpBucket2Years" min="2" max="8" step="1" value="5" style="width:100%;" oninput="updateThreeBucketsCalculator()">
+          <input type="range" id="inpBucket2Years" min="2" max="8" step="1" value="5" style="width:100%;" data-on-input="updateThreeBucketsCalculator()">
         </div>
       </div>
     </div>
@@ -1038,7 +1031,7 @@
             </label>
             <input type="number" id="inpEduChildAge" min="0" max="25" step="1" value="3"
                    style="width:100%; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:12px; font-weight:700;"
-                   oninput="onChildEducationParamChange()" inputmode="numeric" autocomplete="off">
+                   data-on-input="onChildEducationParamChange()" inputmode="numeric" autocomplete="off">
           </div>
 
           <!-- Target University Start Age -->
@@ -1048,7 +1041,7 @@
             </label>
             <input type="number" id="inpEduTargetAge" min="15" max="30" step="1" value="18"
                    style="width:100%; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:12px; font-weight:700;"
-                   oninput="onChildEducationParamChange()" inputmode="numeric" autocomplete="off">
+                   data-on-input="onChildEducationParamChange()" inputmode="numeric" autocomplete="off">
           </div>
 
           <!-- Education Track -->
@@ -1058,7 +1051,7 @@
             </label>
             <select id="selEduTrack"
                     style="width:100%; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:12px; font-weight:700;"
-                    onchange="onChildEducationTrackChange(this.value)">
+                    data-on-change="onChildEducationTrackChange(this.value)">
               <option value="thai_public">มหาวิทยาลัยรัฐบาลไทย (~60,000 บ./ปี)</option>
               <option value="bilingual">หลักสูตรสองภาษา / EP (~200,000 บ./ปี)</option>
               <option value="private">มหาวิทยาลัยเอกชน (~120,000 บ./ปี)</option>
@@ -1074,7 +1067,7 @@
             </label>
             <input type="number" id="inpEduExistingSavings" min="0" step="10000" value="0"
                    style="width:100%; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:12px; font-weight:700;"
-                   oninput="onChildEducationParamChange()" inputmode="decimal" autocomplete="off">
+                   data-on-input="onChildEducationParamChange()" inputmode="decimal" autocomplete="off">
           </div>
 
           <!-- Tuition Inflation Rate -->
@@ -1084,7 +1077,7 @@
             </label>
             <input type="number" id="inpEduInflation" min="0" max="15" step="0.5" value="5.0"
                    style="width:100%; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:12px; font-weight:700;"
-                   oninput="onChildEducationParamChange()" inputmode="decimal" autocomplete="off">
+                   data-on-input="onChildEducationParamChange()" inputmode="decimal" autocomplete="off">
           </div>
 
           <!-- Expected Investment Return -->
@@ -1094,7 +1087,7 @@
             </label>
             <input type="number" id="inpEduReturn" min="0" max="20" step="0.5" value="6.0"
                    style="width:100%; box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:12px; font-weight:700;"
-                   oninput="onChildEducationParamChange()" inputmode="decimal" autocomplete="off">
+                   data-on-input="onChildEducationParamChange()" inputmode="decimal" autocomplete="off">
           </div>
         </div>
       </div>
@@ -1146,7 +1139,7 @@
         <div style="font-size:11.5px; color:var(--ink-dim); line-height:1.45; flex:1; min-width:260px;" id="txt-edu-advice">
           💡 <strong>กลยุทธ์การออม:</strong> เงินเฟ้อค่าเล่าเรียนสูงกว่าเงินเฟ้อทั่วไป (เฉลี่ย 5% vs 2%) หากเริ่มออมตั้งแต่เนิ่นๆ ดอกเบี้ยทบต้นจะช่วยลดภาระเงินต้นที่ต้องเก็บได้มากกว่า 40%
         </div>
-        <button type="button" class="btn-action" id="btnBridgeEduToBudget" onclick="bridgeEduDcaToBudget()"
+        <button type="button" class="btn-action" id="btnBridgeEduToBudget" data-on-click="bridgeEduDcaToBudget()"
                 style="padding:7px 14px; font-size:11.5px; font-weight:700; border-radius:8px; background:var(--brand, #059669); color:#fff; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
           <span>📊</span> <span id="lbl-btn-bridge-edu">ส่งยอด DCA ไปยังงบประมาณ</span>
         </button>
@@ -1174,12 +1167,12 @@
             <span id="valInflationRateDisplay" style="font-weight:700; color:var(--blue, #2563eb);">2.5%</span>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
-            <input type="range" id="inpInflationRate" min="0.5" max="8.0" step="0.1" value="2.5" style="flex:1;" oninput="updateInflationDeflator()">
+            <input type="range" id="inpInflationRate" min="0.5" max="8.0" step="0.1" value="2.5" style="flex:1;" data-on-input="updateInflationDeflator()">
           </div>
           <div style="display:flex; gap:4px; margin-top:6px; flex-wrap:wrap;">
-            <button type="button" class="deflator-pill" onclick="setInflationRate(2.0)" id="btnInfPreset20">🇹🇭 2.0% (TH)</button>
-            <button type="button" class="deflator-pill active" onclick="setInflationRate(2.5)" id="btnInfPreset25">🌐 2.5% (Std)</button>
-            <button type="button" class="deflator-pill" onclick="setInflationRate(3.5)" id="btnInfPreset35">⚡ 3.5% (High)</button>
+            <button type="button" class="deflator-pill" data-on-click="setInflationRate(2.0)" id="btnInfPreset20">🇹🇭 2.0% (TH)</button>
+            <button type="button" class="deflator-pill active" data-on-click="setInflationRate(2.5)" id="btnInfPreset25">🌐 2.5% (Std)</button>
+            <button type="button" class="deflator-pill" data-on-click="setInflationRate(3.5)" id="btnInfPreset35">⚡ 3.5% (High)</button>
           </div>
         </div>
 
@@ -1192,13 +1185,13 @@
             <span id="valInflationHorizonDisplay" style="font-weight:700; color:var(--blue, #2563eb);">10 ปี</span>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
-            <input type="range" id="inpInflationHorizon" min="1" max="30" step="1" value="10" style="flex:1;" oninput="updateInflationDeflator()">
+            <input type="range" id="inpInflationHorizon" min="1" max="30" step="1" value="10" style="flex:1;" data-on-input="updateInflationDeflator()">
           </div>
           <div style="display:flex; gap:4px; margin-top:6px; flex-wrap:wrap;">
-            <button type="button" class="deflator-pill" onclick="setInflationHorizon(5)" id="btnHorPreset5">5 ปี</button>
-            <button type="button" class="deflator-pill active" onclick="setInflationHorizon(10)" id="btnHorPreset10">10 ปี</button>
-            <button type="button" class="deflator-pill" onclick="setInflationHorizon(20)" id="btnHorPreset20">20 ปี</button>
-            <button type="button" class="deflator-pill" onclick="setInflationHorizon(30)" id="btnHorPreset30">30 ปี</button>
+            <button type="button" class="deflator-pill" data-on-click="setInflationHorizon(5)" id="btnHorPreset5">5 ปี</button>
+            <button type="button" class="deflator-pill active" data-on-click="setInflationHorizon(10)" id="btnHorPreset10">10 ปี</button>
+            <button type="button" class="deflator-pill" data-on-click="setInflationHorizon(20)" id="btnHorPreset20">20 ปี</button>
+            <button type="button" class="deflator-pill" data-on-click="setInflationHorizon(30)" id="btnHorPreset30">30 ปี</button>
           </div>
         </div>
       </div>
@@ -1332,14 +1325,14 @@
   <div class="panel reorder-card" id="panelGrowthTrends" role="region" aria-label="Growth Trends">
     <div class="panel-title" id="lbl-chart-title">
       <span id="lbl-chart-title-txt">แนวโน้มการเติบโต (Trends)</span>
-      <button onclick="takeSnapshot()" class="action-btn" style="padding:4px 8px; font-size:10px;" aria-label="Save current monthly snapshot"><span id="lbl-btn-snapshot">+ บันทึกเดือนนี้</span></button>
+      <button data-on-click="takeSnapshot()" class="action-btn" style="padding:4px 8px; font-size:10px;" aria-label="Save current monthly snapshot"><span id="lbl-btn-snapshot">+ บันทึกเดือนนี้</span></button>
     </div>
     <div id="panelGrowthTrendsBody">
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;" role="tablist" aria-label="Chart display mode">
-        <button id="btn-chart-nw" class="chart-mode-pill active mode-nw" onclick="setChartMode('networth')" role="tab" aria-selected="true">💰 Net Worth</button>
-        <button id="btn-chart-sav" class="chart-mode-pill" onclick="setChartMode('savings')" role="tab" aria-selected="false">📈 อัตราการออม</button>
-        <button id="btn-chart-emg" class="chart-mode-pill" onclick="setChartMode('emergency')" role="tab" aria-selected="false">🛡️ เงินสำรอง</button>
-        <button id="btn-chart-debt" class="chart-mode-pill" onclick="setChartMode('debt')" role="tab" aria-selected="false">📉 หนี้คงค้าง</button>
+        <button id="btn-chart-nw" class="chart-mode-pill active mode-nw" data-on-click="setChartMode('networth')" role="tab" aria-selected="true">💰 Net Worth</button>
+        <button id="btn-chart-sav" class="chart-mode-pill" data-on-click="setChartMode('savings')" role="tab" aria-selected="false">📈 อัตราการออม</button>
+        <button id="btn-chart-emg" class="chart-mode-pill" data-on-click="setChartMode('emergency')" role="tab" aria-selected="false">🛡️ เงินสำรอง</button>
+        <button id="btn-chart-debt" class="chart-mode-pill" data-on-click="setChartMode('debt')" role="tab" aria-selected="false">📉 หนี้คงค้าง</button>
       </div>
       <!-- Trajectory & Growth KPI Banner -->
       <div id="chartTrajectoryBanner" style="display:flex; justify-content:space-between; align-items:center; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:11px; margin-bottom:10px;">
@@ -1360,7 +1353,7 @@
       </div>
       <div id="snapshotAlertBanner" style="display:none; margin-top:12px; padding:10px 14px; background:var(--ok-dim); border:1px solid var(--ok); border-radius:8px; color:var(--ok); font-size:12px; font-weight:600; align-items:center; justify-content:space-between;" role="alert">
         <span id="snapshotAlertText"></span>
-        <button onclick="this.parentElement.style.display='none'" style="background:none; border:none; color:inherit; font-size:16px; cursor:pointer; padding:0 4px;" aria-label="Dismiss">&times;</button>
+        <button data-on-click="MoneyApp.hideParent(this)" style="background:none; border:none; color:inherit; font-size:16px; cursor:pointer; padding:0 4px;" aria-label="Dismiss">&times;</button>
       </div>
     </div>
   </div>
@@ -1376,36 +1369,36 @@
           <span id="txtStorageQuota" style="color:var(--ink-dim);">ความจุ: กำลังคำนวณ...</span>
         </div>
         <div style="display:flex; gap:6px;">
-          <button id="btnArchiveSnapshots" onclick="archiveOldSnapshots()" class="action-btn" style="padding:3px 8px; font-size:10px; display:none;">📦 <span id="lblArchiveSnapshots">ย้ายข้อมูลเก่าไปคลัง (>1 ปี)</span></button>
-          <button id="btnRestoreArchive" onclick="restoreArchivedSnapshots()" class="action-btn" style="padding:3px 8px; font-size:10px; display:none; background:transparent; border:1px solid var(--line); color:var(--ink);">📂 <span id="lblRestoreArchive">กู้คืนคลัง</span></button>
+          <button id="btnArchiveSnapshots" data-on-click="archiveOldSnapshots()" class="action-btn" style="padding:3px 8px; font-size:10px; display:none;">📦 <span id="lblArchiveSnapshots">ย้ายข้อมูลเก่าไปคลัง (>1 ปี)</span></button>
+          <button id="btnRestoreArchive" data-on-click="restoreArchivedSnapshots()" class="action-btn" style="padding:3px 8px; font-size:10px; display:none; background:transparent; border:1px solid var(--line); color:var(--ink);">📂 <span id="lblRestoreArchive">กู้คืนคลัง</span></button>
         </div>
       </div>
       <div id="historyListContainer" style="margin-bottom:12px;"></div>
-      <button onclick="clearAllSnapshots()" class="reset-btn" style="width:100%; text-align:center;"><span id="btn-clear-history">ลบประวัติทั้งหมด</span></button>
+      <button data-on-click="clearAllSnapshots()" class="reset-btn" style="width:100%; text-align:center;"><span id="btn-clear-history">ลบประวัติทั้งหมด</span></button>
     </div>
   </div>
 
   <div class="panel reorder-card" id="panelQuickLinks" role="navigation" aria-label="Tools Navigation">
     <div class="panel-title" id="lbl-quick-links">ไปหน้าเครื่องมือ (Tools)</div>
     <div id="panelQuickLinksBody">
-      <div onclick="window.parent.postMessage({action:'switchToTab', target:'remaining-money'},'*')" class="quick-link"><span id="qc-rem-title">💰 คำนวณเงินคงเหลือ (Remaining)</span> <span>Alt+6</span></div>
-      <div onclick="window.parent.postMessage({action:'switchToTab', target:'rebalance'},'*')" class="quick-link"><span id="qc-rebal-title">📊 Rebalance พอร์ต</span> <span>Alt+2</span><span id="qc-rebal-sub" style="display:none;"></span></div>
-      <div onclick="window.parent.postMessage({action:'switchToTab', target:'months-slips'},'*')" class="quick-link"><span id="qc-slip-title">📄 จำลองสลิปเงินเดือน</span> <span>Alt+3</span></div>
-      <div onclick="window.parent.postMessage({action:'switchToTab', target:'tax-calculator-base'},'*')" class="quick-link"><span id="qc-tax-title">🧾 คำนวณภาษีประจำปี</span> <span>Alt+4</span></div>
-      <div onclick="window.parent.postMessage({action:'switchToTab', target:'tax-calculator'},'*')" class="quick-link"><span id="qc-pvd-title">📈 ตารางบันทึก PVD</span> <span>Alt+5</span></div>
-      <div onclick="window.parent.postMessage({action:'switchToTab', target:'debt-calculator'},'*')" class="quick-link"><span id="qc-debt-title">📉 วางแผนปลดหนี้ (Debt)</span> <span>Alt+7</span><span id="qc-debt-sub" style="display:none;"></span></div>
+      <div data-on-click="MoneyApp.switchTab('remaining-money')" class="quick-link"><span id="qc-rem-title">💰 คำนวณเงินคงเหลือ (Remaining)</span> <span>Alt+6</span></div>
+      <div data-on-click="MoneyApp.switchTab('rebalance')" class="quick-link"><span id="qc-rebal-title">📊 Rebalance พอร์ต</span> <span>Alt+2</span><span id="qc-rebal-sub" style="display:none;"></span></div>
+      <div data-on-click="MoneyApp.switchTab('months-slips')" class="quick-link"><span id="qc-slip-title">📄 จำลองสลิปเงินเดือน</span> <span>Alt+3</span></div>
+      <div data-on-click="MoneyApp.switchTab('tax-calculator-base')" class="quick-link"><span id="qc-tax-title">🧾 คำนวณภาษีประจำปี</span> <span>Alt+4</span></div>
+      <div data-on-click="MoneyApp.switchTab('tax-calculator')" class="quick-link"><span id="qc-pvd-title">📈 ตารางบันทึก PVD</span> <span>Alt+5</span></div>
+      <div data-on-click="MoneyApp.switchTab('debt-calculator')" class="quick-link"><span id="qc-debt-title">📉 วางแผนปลดหนี้ (Debt)</span> <span>Alt+7</span><span id="qc-debt-sub" style="display:none;"></span></div>
     </div>
   </div>
 
   <!-- Financial Goals Configuration Modal -->
-  <div id="goalsModal" role="dialog" aria-modal="true" aria-labelledby="goalsModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" onclick="if(event.target===this)closeGoalsModal()">
+  <div id="goalsModal" role="dialog" aria-modal="true" aria-labelledby="goalsModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" data-on-backdrop-click="closeGoalsModal()">
     <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:460px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit;">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; border-bottom:1px solid var(--line); padding-bottom:12px;">
         <h3 id="goalsModalTitle" style="margin:0; font-size:16px; font-weight:700; display:flex; align-items:center; gap:6px;">
           <span>🎯</span>
           <span id="lblGoalsModalTitle">ตั้งค่าเป้าหมายทางการเงิน</span>
         </h3>
-        <button type="button" onclick="closeGoalsModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+        <button type="button" data-on-click="closeGoalsModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
       </div>
 
       <div style="margin-bottom:16px;">
@@ -1414,9 +1407,9 @@
           <input type="number" id="inpGoalEmergencyMonths" min="1" max="60" step="1" inputmode="decimal" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
         </div>
         <div style="display:flex; gap:6px;">
-          <button type="button" onclick="setGoalEmergencyPreset(3)" class="action-btn" style="padding:4px 10px; font-size:11px;">3 <span class="lbl-months-unit">เดือน</span></button>
-          <button type="button" onclick="setGoalEmergencyPreset(6)" class="action-btn" style="padding:4px 10px; font-size:11px;">6 <span class="lbl-months-unit">เดือน</span></button>
-          <button type="button" onclick="setGoalEmergencyPreset(12)" class="action-btn" style="padding:4px 10px; font-size:11px;">12 <span class="lbl-months-unit">เดือน</span></button>
+          <button type="button" data-on-click="setGoalEmergencyPreset(3)" class="action-btn" style="padding:4px 10px; font-size:11px;">3 <span class="lbl-months-unit">เดือน</span></button>
+          <button type="button" data-on-click="setGoalEmergencyPreset(6)" class="action-btn" style="padding:4px 10px; font-size:11px;">6 <span class="lbl-months-unit">เดือน</span></button>
+          <button type="button" data-on-click="setGoalEmergencyPreset(12)" class="action-btn" style="padding:4px 10px; font-size:11px;">12 <span class="lbl-months-unit">เดือน</span></button>
         </div>
       </div>
 
@@ -1426,11 +1419,11 @@
           <input type="number" id="inpGoalNetWorth" min="10000" step="50000" inputmode="decimal" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" onclick="setGoalNetWorthPreset(100000)" class="action-btn" style="padding:4px 8px; font-size:11px;">100K</button>
-          <button type="button" onclick="setGoalNetWorthPreset(500000)" class="action-btn" style="padding:4px 8px; font-size:11px;">500K</button>
-          <button type="button" onclick="setGoalNetWorthPreset(1000000)" class="action-btn" style="padding:4px 8px; font-size:11px;">1M</button>
-          <button type="button" onclick="setGoalNetWorthPreset(5000000)" class="action-btn" style="padding:4px 8px; font-size:11px;">5M</button>
-          <button type="button" onclick="setGoalNetWorthPreset(10000000)" class="action-btn" style="padding:4px 8px; font-size:11px;">10M</button>
+          <button type="button" data-on-click="setGoalNetWorthPreset(100000)" class="action-btn" style="padding:4px 8px; font-size:11px;">100K</button>
+          <button type="button" data-on-click="setGoalNetWorthPreset(500000)" class="action-btn" style="padding:4px 8px; font-size:11px;">500K</button>
+          <button type="button" data-on-click="setGoalNetWorthPreset(1000000)" class="action-btn" style="padding:4px 8px; font-size:11px;">1M</button>
+          <button type="button" data-on-click="setGoalNetWorthPreset(5000000)" class="action-btn" style="padding:4px 8px; font-size:11px;">5M</button>
+          <button type="button" data-on-click="setGoalNetWorthPreset(10000000)" class="action-btn" style="padding:4px 8px; font-size:11px;">10M</button>
         </div>
       </div>
 
@@ -1440,10 +1433,10 @@
           <input type="number" id="inpGoalReturnRate" min="0" max="25" step="0.5" inputmode="decimal" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" onclick="setGoalReturnRatePreset(0)" class="action-btn" style="padding:4px 8px; font-size:11px;">0% (Cash)</button>
-          <button type="button" onclick="setGoalReturnRatePreset(3)" class="action-btn" style="padding:4px 8px; font-size:11px;">3% (Cons.)</button>
-          <button type="button" onclick="setGoalReturnRatePreset(6)" class="action-btn" style="padding:4px 8px; font-size:11px;">6% (Mod.)</button>
-          <button type="button" onclick="setGoalReturnRatePreset(9)" class="action-btn" style="padding:4px 8px; font-size:11px;">9% (Aggr.)</button>
+          <button type="button" data-on-click="setGoalReturnRatePreset(0)" class="action-btn" style="padding:4px 8px; font-size:11px;">0% (Cash)</button>
+          <button type="button" data-on-click="setGoalReturnRatePreset(3)" class="action-btn" style="padding:4px 8px; font-size:11px;">3% (Cons.)</button>
+          <button type="button" data-on-click="setGoalReturnRatePreset(6)" class="action-btn" style="padding:4px 8px; font-size:11px;">6% (Mod.)</button>
+          <button type="button" data-on-click="setGoalReturnRatePreset(9)" class="action-btn" style="padding:4px 8px; font-size:11px;">9% (Aggr.)</button>
         </div>
       </div>
 
@@ -1453,32 +1446,32 @@
           <input type="number" id="inpGoalAnnualExpenses" min="0" step="50000" inputmode="decimal" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; color:var(--ink); outline:none;" autocomplete="off">
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" onclick="setGoalAnnualExpensesPreset(0)" class="action-btn" style="padding:4px 8px; font-size:11px;" id="btnAutoExpenses">ดึงอัตโนมัติ (Auto)</button>
-          <button type="button" onclick="setGoalAnnualExpensesPreset(360000)" class="action-btn" style="padding:4px 8px; font-size:11px;">360K (30k/ด.)</button>
-          <button type="button" onclick="setGoalAnnualExpensesPreset(600000)" class="action-btn" style="padding:4px 8px; font-size:11px;">600K (50k/ด.)</button>
-          <button type="button" onclick="setGoalAnnualExpensesPreset(1200000)" class="action-btn" style="padding:4px 8px; font-size:11px;">1.2M (100k/ด.)</button>
+          <button type="button" data-on-click="setGoalAnnualExpensesPreset(0)" class="action-btn" style="padding:4px 8px; font-size:11px;" id="btnAutoExpenses">ดึงอัตโนมัติ (Auto)</button>
+          <button type="button" data-on-click="setGoalAnnualExpensesPreset(360000)" class="action-btn" style="padding:4px 8px; font-size:11px;">360K (30k/ด.)</button>
+          <button type="button" data-on-click="setGoalAnnualExpensesPreset(600000)" class="action-btn" style="padding:4px 8px; font-size:11px;">600K (50k/ด.)</button>
+          <button type="button" data-on-click="setGoalAnnualExpensesPreset(1200000)" class="action-btn" style="padding:4px 8px; font-size:11px;">1.2M (100k/ด.)</button>
         </div>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:14px;">
-        <button type="button" onclick="resetGoalsToDefault()" class="reset-btn" style="font-size:12px;" id="btnResetGoalsText">รีเซ็ตค่าเริ่มต้น</button>
+        <button type="button" data-on-click="resetGoalsToDefault()" class="reset-btn" style="font-size:12px;" id="btnResetGoalsText">รีเซ็ตค่าเริ่มต้น</button>
         <div style="display:flex; gap:8px;">
-          <button type="button" onclick="closeGoalsModal()" class="action-btn" style="padding:6px 12px; font-size:12px;" id="btnCloseGoalsModal">ยกเลิก</button>
-          <button type="button" onclick="saveGoalsFromModal()" class="action-btn" style="background:var(--ok); border-color:var(--ok); color:#fff; padding:6px 16px; font-size:12px; font-weight:700;" id="btnSaveGoalsText">บันทึก</button>
+          <button type="button" data-on-click="closeGoalsModal()" class="action-btn" style="padding:6px 12px; font-size:12px;" id="btnCloseGoalsModal">ยกเลิก</button>
+          <button type="button" data-on-click="saveGoalsFromModal()" class="action-btn" style="background:var(--ok); border-color:var(--ok); color:#fff; padding:6px 16px; font-size:12px; font-weight:700;" id="btnSaveGoalsText">บันทึก</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Goal Editor Modal (Add/Edit Savings Goal) -->
-  <div id="goalEditorModal" role="dialog" aria-modal="true" aria-labelledby="goalEditorModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" onclick="if(event.target===this)closeGoalEditorModal()">
+  <div id="goalEditorModal" role="dialog" aria-modal="true" aria-labelledby="goalEditorModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" data-on-backdrop-click="closeGoalEditorModal()">
     <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:440px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit;">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; border-bottom:1px solid var(--line); padding-bottom:12px;">
         <h3 id="goalEditorModalTitle" style="margin:0; font-size:16px; font-weight:700; display:flex; align-items:center; gap:6px;">
           <span>🎯</span>
           <span id="lblGoalEditorTitle">เพิ่ม / แก้ไขเป้าหมายการออม</span>
         </h3>
-        <button type="button" id="btnCloseGoalEditorX" onclick="closeGoalEditorModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+        <button type="button" id="btnCloseGoalEditorX" data-on-click="closeGoalEditorModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
       </div>
 
       <input type="hidden" id="inpGoalEditId" value="">
@@ -1532,17 +1525,17 @@
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:14px;">
-        <button type="button" id="btnDeleteGoalEditor" onclick="deleteGoalFromEditor()" class="reset-btn" style="font-size:12px; display:none; color:var(--danger); border-color:var(--danger);">ลบเป้าหมาย</button>
+        <button type="button" id="btnDeleteGoalEditor" data-on-click="deleteGoalFromEditor()" class="reset-btn" style="font-size:12px; display:none; color:var(--danger); border-color:var(--danger);">ลบเป้าหมาย</button>
         <div style="display:flex; gap:8px; margin-left:auto;">
-          <button type="button" id="btnCloseGoalEditor" onclick="closeGoalEditorModal()" class="action-btn" style="padding:6px 12px; font-size:12px;">ยกเลิก</button>
-          <button type="button" id="btnSaveGoalEditor" onclick="saveGoalFromEditor()" class="action-btn" style="background:var(--ok); border-color:var(--ok); color:#fff; padding:6px 16px; font-size:12px; font-weight:700;">บันทึก</button>
+          <button type="button" id="btnCloseGoalEditor" data-on-click="closeGoalEditorModal()" class="action-btn" style="padding:6px 12px; font-size:12px;">ยกเลิก</button>
+          <button type="button" id="btnSaveGoalEditor" data-on-click="saveGoalFromEditor()" class="action-btn" style="background:var(--ok); border-color:var(--ok); color:#fff; padding:6px 16px; font-size:12px; font-weight:700;">บันทึก</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Google Drive Export Modal -->
-  <div id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" onclick="if(event.target===this)closeDriveModal()">
+  <div id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" data-on-backdrop-click="closeDriveModal()">
     <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:500px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit; max-height:90vh; overflow-y:auto;">
       <!-- Header -->
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; border-bottom:1px solid var(--line); padding-bottom:12px;">
@@ -1550,7 +1543,7 @@
           <h3 id="driveModalTitle" data-i18n="driveModalTitle" style="margin:0; font-size:16px; font-weight:700;">บันทึกข้อมูลไปยัง Google Drive</h3>
           <div style="font-size:12px; color:var(--ink-dim); margin-top:2px;" id="driveModalSub" data-i18n="driveModalSub">ส่งออกข้อมูลไปยัง Google Drive เพื่อเปิดใน Google Sheets หรือเก็บบันทึกประวัติ</div>
         </div>
-        <button type="button" onclick="closeDriveModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+        <button type="button" data-on-click="closeDriveModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
       </div>
 
       <!-- Format Selector -->
@@ -1575,7 +1568,7 @@
 
       <!-- Action Button Row -->
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;">
-        <button class="reset-btn" id="btnDriveShareOrSave" onclick="saveToGoogleDrive()" style="background:var(--brand, #059669); color:#fff; font-weight:700; padding:8px 16px; border-radius:8px; border:none; font-size:13px; cursor:pointer;">📤 <span id="lblDriveAction" data-i18n="btnDriveShareOrSave">แชร์ / บันทึกไฟล์</span></button>
+        <button class="reset-btn" id="btnDriveShareOrSave" data-on-click="saveToGoogleDrive()" style="background:var(--brand, #059669); color:#fff; font-weight:700; padding:8px 16px; border-radius:8px; border:none; font-size:13px; cursor:pointer;">📤 <span id="lblDriveAction" data-i18n="btnDriveShareOrSave">แชร์ / บันทึกไฟล์</span></button>
         <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="reset-btn" id="btnOpenDrive" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📂 <span data-i18n="btnOpenDrive">เปิด Google Drive</span></a>
         <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="reset-btn" id="btnOpenSheets" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📊 <span data-i18n="btnOpenSheets">เปิด Google Sheets</span></a>
       </div>
@@ -1587,30 +1580,30 @@
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
       <div class="panel-title" style="margin:0;" id="lbl-fire-title">🔥 คำนวณอิสรภาพทางการเงิน (FIRE)</div>
       <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-dim); cursor:pointer;">
-        <input type="checkbox" id="chkFireRealTerms" checked onchange="updateFirePlanner()">
+        <input type="checkbox" id="chkFireRealTerms" checked data-on-change="updateFirePlanner()">
         <span id="lbl-fire-real-terms">คำนวณมูลค่าปัจจุบัน (หักเงินเฟ้อ)</span>
       </label>
     </div>
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; margin-bottom:12px;">
       <label style="font-size:11px; color:var(--ink-dim); display:flex; flex-direction:column; gap:3px;">
         <span id="lbl-fire-expenses">รายจ่ายต่อเดือน</span>
-        <input type="number" id="inpFireExpenses" value="35000" inputmode="decimal" autocomplete="off" oninput="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
+        <input type="number" id="inpFireExpenses" value="35000" inputmode="decimal" autocomplete="off" data-on-input="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
       </label>
       <label style="font-size:11px; color:var(--ink-dim); display:flex; flex-direction:column; gap:3px;">
         <span id="lbl-fire-save">เงินออมต่อเดือน</span>
-        <input type="number" id="inpFireMonthlySave" value="15000" inputmode="decimal" autocomplete="off" oninput="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
+        <input type="number" id="inpFireMonthlySave" value="15000" inputmode="decimal" autocomplete="off" data-on-input="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
       </label>
       <label style="font-size:11px; color:var(--ink-dim); display:flex; flex-direction:column; gap:3px;">
         <span id="lbl-fire-return">ผลตอบแทน/ปี (%)</span>
-        <input type="number" id="inpFireReturn" value="7" step="0.5" inputmode="decimal" autocomplete="off" oninput="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
+        <input type="number" id="inpFireReturn" value="7" step="0.5" inputmode="decimal" autocomplete="off" data-on-input="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
       </label>
       <label style="font-size:11px; color:var(--ink-dim); display:flex; flex-direction:column; gap:3px;">
         <span id="lbl-fire-inflation">เงินเฟ้อ/ปี (%)</span>
-        <input type="number" id="inpFireInflation" value="3" step="0.5" inputmode="decimal" autocomplete="off" oninput="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
+        <input type="number" id="inpFireInflation" value="3" step="0.5" inputmode="decimal" autocomplete="off" data-on-input="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
       </label>
       <label style="font-size:11px; color:var(--ink-dim); display:flex; flex-direction:column; gap:3px;">
         <span id="lbl-fire-swr">อัตราถอน SWR (%)</span>
-        <input type="number" id="inpFireSwr" value="4" step="0.25" inputmode="decimal" autocomplete="off" oninput="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
+        <input type="number" id="inpFireSwr" value="4" step="0.25" inputmode="decimal" autocomplete="off" data-on-input="updateFirePlanner()" style="padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--input-bg); color:var(--ink);">
       </label>
     </div>
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:8px;">
@@ -1633,7 +1626,7 @@
     </div>
   </div>
 
-  <p class="version-tag">Money Superapp v2.9.1</p>
+  <p class="version-tag">Money Superapp v2.10.0</p>
 
 <script src="js/engines/thai-tax-calendar.js"></script>
 <script src="js/engines/insurance.js"></script>

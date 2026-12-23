@@ -225,4 +225,66 @@ describe('Automated Security Smoke & Content Security Policy (CSP) Suite (Phase 
       assert.equal(result, '<ul>&lt;b&gt;apple&lt;/b&gt;123<i>banana</i></ul>');
     });
   });
+
+  describe('Track 1 (v2.10.0) — Strict CSP (No unsafe-inline Scripts) & Origin-Locked EventBus', () => {
+    for (const page of CORE_HTML_PAGES) {
+      it(`enforces strict script-src without unsafe-inline and zero inline scripts/handlers in ${page}`, () => {
+        const html = fs.readFileSync(path.join(ROOT_DIR, page), 'utf8');
+        const cspMatch = html.match(/<meta[^>]*http-equiv=["']Content-Security-Policy["'][^>]*content="([^"]+)"/i);
+        assert.ok(cspMatch, `${page} must declare CSP`);
+        const scriptSrc = (cspMatch[1].match(/script-src[^;]+/i) || [''])[0];
+        assert.ok(
+          !scriptSrc.includes("'unsafe-inline'"),
+          `${page} script-src must NOT contain 'unsafe-inline' (got: ${scriptSrc})`,
+        );
+
+        const inlineScripts = html.match(/<script(?![^>]*\bsrc=)[^>]*>/gi) || [];
+        assert.deepEqual(inlineScripts, [], `${page} must have zero inline <script> blocks`);
+
+        const inlineHandlers = html.match(/\bon(?:click|change|input|keydown|keyup|submit|focus|blur)="/gi) || [];
+        assert.deepEqual(inlineHandlers, [], `${page} must have zero inline on* HTML attributes`);
+      });
+    }
+
+    it('proves zero wildcard postMessage(..., "*") calls and zero inline on* HTML attributes across production JS', () => {
+      const jsFiles = getAllJsFiles(path.join(ROOT_DIR, 'js'));
+      for (const file of jsFiles) {
+        const content = fs.readFileSync(file, 'utf8');
+        const rel = path.relative(ROOT_DIR, file);
+        const wildcards = content.match(/postMessage\([^)]*['"]\*['"]/g) || [];
+        assert.deepEqual(wildcards, [], `${rel} must not use wildcard postMessage(..., '*')`);
+        const inlineAttrs = content.match(/\bon(?:click|change|input|keydown|submit)="/gi) || [];
+        assert.deepEqual(inlineAttrs, [], `${rel} must not emit inline on* HTML attributes`);
+      }
+    });
+
+    it('verifies declarative event dispatcher blocks prototype/eval paths and invokes safe handlers', () => {
+      const sharedCode = fs.readFileSync(path.join(ROOT_DIR, 'js/shared.js'), 'utf8');
+      const calls = [];
+      const mockWindow = {
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        document: { documentElement: { lang: '', dataset: {} } },
+        localStorage: { getItem: () => null, setItem: () => {} },
+        testAction: (a, b, c) => calls.push([a, b, c]),
+      };
+      const fn = new Function(
+        'window',
+        'document',
+        'localStorage',
+        'globalThis',
+        `${sharedCode}; return window.MoneyApp;`,
+      );
+      const MoneyApp = fn(mockWindow, mockWindow.document, mockWindow.localStorage, mockWindow);
+      const fakeEl = { value: '42', checked: true };
+      MoneyApp.invokeDeclarativeExpr("testAction('hello', 123, this.checked)", fakeEl, {});
+      assert.deepEqual(calls, [['hello', 123, true]]);
+
+      // Dangerous paths must be silently ignored
+      assert.doesNotThrow(() => {
+        MoneyApp.invokeDeclarativeExpr("eval('1+1')", fakeEl, {});
+        MoneyApp.invokeDeclarativeExpr('constructor.constructor("return 1")()', fakeEl, {});
+      });
+    });
+  });
 });

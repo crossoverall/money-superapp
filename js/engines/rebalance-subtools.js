@@ -305,7 +305,7 @@
           <td style="padding:4px 6px; text-align:right;">${formatMoney(lot.costPerBaht)}</td>
           <td style="padding:4px 6px; text-align:right;">${formatMoney(lot.blockFee || 0)}</td>
           <td style="padding:4px 6px; text-align:right;">
-            <button type="button" onclick="removeGoldLot(${idx})" style="background:none; border:none; color:var(--warn); cursor:pointer; font-size:11px;" aria-label="Remove lot">&times;</button>
+            <button type="button" data-on-click="removeGoldLot(${idx})" style="background:none; border:none; color:var(--warn); cursor:pointer; font-size:11px;" aria-label="Remove lot">&times;</button>
           </td>
         </tr>
       `;
@@ -975,8 +975,14 @@
       );
     } catch (_e) {}
 
-    if (typeof global.parent !== 'undefined' && global.parent !== global) {
-      global.parent.postMessage({ action: 'switchToTab', target: 'remaining-money' }, '*');
+    if (global.MoneyApp?.EventBus?.postToParent) {
+      global.MoneyApp.EventBus.postToParent({ action: 'switchToTab', target: 'remaining-money' });
+    } else if (typeof global.parent !== 'undefined' && global.parent !== global) {
+      const origin =
+        global.location && global.location.protocol !== 'file:' && global.location.origin !== 'null'
+          ? global.location.origin
+          : '*';
+      global.parent.postMessage({ action: 'switchToTab', target: 'remaining-money' }, origin);
     } else {
       global.location.href = 'remaining-money.html';
     }

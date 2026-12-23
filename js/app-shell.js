@@ -1629,7 +1629,7 @@ function updateProfileUI(currentLang) {
         const safeId = esc(p.id);
         const safeIcon = esc(p.icon || '📁');
         html += `
-          <button class="profile-menu-item ${isActive ? 'active' : ''}" onclick="switchAppProfile('${safeId}')" role="menuitem">
+          <button class="profile-menu-item ${isActive ? 'active' : ''}" data-on-click="switchAppProfile('${safeId}')" role="menuitem">
             <span class="profile-item-meta">
               <span>${safeIcon}</span>
               <span>${displayName}</span>
@@ -1640,7 +1640,7 @@ function updateProfileUI(currentLang) {
       }
       html += `
         <div class="profile-menu-divider"></div>
-        <button class="profile-menu-item" onclick="openProfileManagerFromDropdown()" role="menuitem">
+        <button class="profile-menu-item" data-on-click="openProfileManagerFromDropdown()" role="menuitem">
           <span class="profile-item-meta">
             <span>⚙️</span>
             <span>${t.profileManageBtn || 'Manage Profiles'}</span>
@@ -1739,19 +1739,19 @@ function updateProfileSettingsUI(currentLang) {
             ${
               !isActive
                 ? `
-              <button onclick="switchAppProfile('${safeProfId}')" style="background: var(--core); color: #fff; border: none; padding: 4px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer;">
+              <button data-on-click="switchAppProfile('${safeProfId}')" style="background: var(--core); color: #fff; border: none; padding: 4px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer;">
                 ${t.btnProfileSwitch || 'Switch'}
               </button>
             `
                 : ''
             }
-            <button onclick="cloneAppProfile('${safeProfId}')" title="${t.btnProfileClone || 'Clone'}" style="background: none; border: 1px solid var(--line); color: var(--ink-dim); padding: 4px 8px; border-radius: 5px; font-size: 11px; cursor: pointer;">
+            <button data-on-click="cloneAppProfile('${safeProfId}')" title="${t.btnProfileClone || 'Clone'}" style="background: none; border: 1px solid var(--line); color: var(--ink-dim); padding: 4px 8px; border-radius: 5px; font-size: 11px; cursor: pointer;">
               ${t.btnProfileClone || 'Clone'}
             </button>
             ${
               !p.isDefault && !isActive
                 ? `
-              <button onclick="deleteAppProfile('${safeProfId}')" title="${t.btnProfileDelete || 'Delete'}" style="background: none; border: 1px solid rgba(239, 68, 68, 0.4); color: #ef4444; padding: 4px 7px; border-radius: 5px; font-size: 11px; cursor: pointer;">
+              <button data-on-click="deleteAppProfile('${safeProfId}')" title="${t.btnProfileDelete || 'Delete'}" style="background: none; border: 1px solid rgba(239, 68, 68, 0.4); color: #ef4444; padding: 4px 7px; border-radius: 5px; font-size: 11px; cursor: pointer;">
                 ${t.btnProfileDelete || 'Delete'}
               </button>
             `
@@ -1970,10 +1970,10 @@ function renderRollingSnapshotsUI() {
           <div style="color: var(--ink-dim); font-size: 10px;">${safeDate} • ${itemsCount}</div>
         </div>
         <div style="display: flex; gap: 4px; flex-shrink: 0;">
-          <button onclick="restoreRollingSnapshot('${safeSnapId}')" style="background: var(--blue-dim); border: 1px solid var(--blue); color: var(--blue); padding: 3px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;">
+          <button data-on-click="restoreRollingSnapshot('${safeSnapId}')" style="background: var(--blue-dim); border: 1px solid var(--blue); color: var(--blue); padding: 3px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;">
             ${btnRestoreText}
           </button>
-          <button onclick="deleteRollingSnapshot('${safeSnapId}')" style="background: var(--danger-dim); border: 1px solid var(--danger); color: var(--danger); padding: 3px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;">
+          <button data-on-click="deleteRollingSnapshot('${safeSnapId}')" style="background: var(--danger-dim); border: 1px solid var(--danger); color: var(--danger); padding: 3px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; cursor: pointer;">
             ${btnDeleteText}
           </button>
         </div>
@@ -2199,8 +2199,16 @@ function closeOnboardingModal() {
     localStorage.setItem('moneySuperapp.onboardingComplete', 'true');
   } catch (_e) {}
 }
+function confirmOnboardingStart() {
+  if (typeof startOnboardingWithArchetype === 'function') {
+    startOnboardingWithArchetype();
+  } else {
+    closeOnboardingModal();
+  }
+}
 window.openOnboardingModal = openOnboardingModal;
 window.closeOnboardingModal = closeOnboardingModal;
+window.confirmOnboardingStart = confirmOnboardingStart;
 window.selectOnboardingArchetype = selectOnboardingArchetype;
 window.startOnboardingWithArchetype = startOnboardingWithArchetype;
 window.updateOnboardingCtaLabel = updateOnboardingCtaLabel;
@@ -3873,7 +3881,7 @@ function renderCommandPaletteResults() {
       : 'background:transparent; border-color:transparent;';
 
     html += `
-      <div class="cmd-item" data-index="${idx}" onclick="executeCommand(${idx})"
+      <div class="cmd-item" data-index="${idx}" data-on-click="executeCommand(${idx})"
            style="display:flex; justify-content:space-between; align-items:center; padding:9px 12px; margin-bottom:4px; border-radius:8px; border:1px solid; ${bgStyle} cursor:pointer; transition:all 0.12s ease;"
            onmouseenter="paletteSelectedIndex=${idx}; renderCommandPaletteResults();">
         <div style="display:flex; flex-direction:column; gap:2px; text-align:left; overflow:hidden;">

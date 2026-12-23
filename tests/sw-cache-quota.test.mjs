@@ -244,9 +244,15 @@ describe('Phase 112: Advanced Service Worker Cache Lifecycle & Storage Quota Man
       assert.ok(indexContent.includes('data-i18n="cacheQuotaTitle"'), 'Must have data-i18n="cacheQuotaTitle"');
       assert.ok(indexContent.includes('id="lbl-cache-quota-desc"'), 'Must have #lbl-cache-quota-desc');
       assert.ok(indexContent.includes('id="btn-refresh-cache"'), 'Must have #btn-refresh-cache');
-      assert.ok(indexContent.includes('onclick="refreshAppCache()"'), 'Refresh button must trigger refreshAppCache()');
+      assert.ok(
+        indexContent.includes('data-on-click="refreshAppCache()"'),
+        'Refresh button must trigger refreshAppCache()',
+      );
       assert.ok(indexContent.includes('id="btn-purge-stale"'), 'Must have #btn-purge-stale');
-      assert.ok(indexContent.includes('onclick="purgeStaleCaches()"'), 'Purge button must trigger purgeStaleCaches()');
+      assert.ok(
+        indexContent.includes('data-on-click="purgeStaleCaches()"'),
+        'Purge button must trigger purgeStaleCaches()',
+      );
       assert.ok(indexContent.includes('id="cache-version-badge"'), 'Must have #cache-version-badge');
       assert.ok(indexContent.includes('id="cache-stale-badge"'), 'Must have #cache-stale-badge');
       assert.ok(indexContent.includes('id="lbl-cache-quota-readout"'), 'Must have #lbl-cache-quota-readout');

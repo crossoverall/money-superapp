@@ -3836,7 +3836,7 @@ function renderQuickPresetsBar() {
         ? 'background:rgba(5,150,105,0.18); border-color:var(--brand, #059669); color:var(--core); font-weight:700; box-shadow:0 0 0 1px var(--brand, #059669);'
         : 'background:var(--panel-2); border-color:var(--line); color:var(--ink-dim); font-weight:500;';
       return `
-      <button type="button" onclick="selectQuickPreset('${p.id}')" title="${escapeAttr(fullName)}" style="font-size:11px; padding:4px 9px; border-radius:999px; border:1px solid; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.15s; font-family:inherit; ${activeStyle}">
+      <button type="button" data-on-click="selectQuickPreset('${p.id}')" title="${escapeAttr(fullName)}" style="font-size:11px; padding:4px 9px; border-radius:999px; border:1px solid; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.15s; font-family:inherit; ${activeStyle}">
         <span>${p.icon}</span> <span>${escapeAttr(label)}</span>
       </button>
     `;
@@ -3993,8 +3993,8 @@ function renderTemplatesModal() {
               </div>
             </div>
             <div style="display:flex; gap:6px; flex-shrink:0;">
-              <button type="button" onclick="applyBudgetTemplate(getCustomTemplates().find(x=>x.id==='${t.id}').state, '${escapeAttr(t.name)}', '${t.id}')" style="background:var(--brand, #059669); color:#fff; border:none; padding:5px 10px; border-radius:6px; font-size:11.5px; font-weight:600; cursor:pointer;">${isEN ? EN.btnApplyTemplate : 'นำไปใช้'}</button>
-              <button type="button" onclick="deleteCustomTemplate('${t.id}')" style="background:none; border:1px solid var(--line); color:var(--danger); padding:5px 8px; border-radius:6px; font-size:11.5px; cursor:pointer;" title="${isEN ? EN.btnDeleteTemplate : 'ลบแม่แบบ'}">🗑️</button>
+              <button type="button" data-on-click="applyCustomTemplateById('${t.id}')" style="background:var(--brand, #059669); color:#fff; border:none; padding:5px 10px; border-radius:6px; font-size:11.5px; font-weight:600; cursor:pointer;">${isEN ? EN.btnApplyTemplate : 'นำไปใช้'}</button>
+              <button type="button" data-on-click="deleteCustomTemplate('${t.id}')" style="background:none; border:1px solid var(--line); color:var(--danger); padding:5px 8px; border-radius:6px; font-size:11.5px; cursor:pointer;" title="${isEN ? EN.btnDeleteTemplate : 'ลบแม่แบบ'}">🗑️</button>
             </div>
           </div>
         `;
@@ -4014,11 +4014,23 @@ function renderTemplatesModal() {
             <div style="font-weight:700; font-size:13px; color:var(--ink);">${name}</div>
             <div style="font-size:11px; color:var(--ink-dim); margin-top:2px;">${desc}</div>
           </div>
-          <button type="button" onclick="applyBudgetTemplate(BUDGET_PRESETS[${idx}].state, '${escapeAttr(name)}', BUDGET_PRESETS[${idx}].id)" style="background:rgba(5, 150, 105, 0.12); border:1px solid var(--brand, #059669); color:var(--core); padding:5px 12px; border-radius:6px; font-size:11.5px; font-weight:600; cursor:pointer; flex-shrink:0;">${isEN ? EN.btnApplyTemplate : 'นำไปใช้'}</button>
+          <button type="button" data-on-click="applyPresetTemplateByIndex(${idx})" style="background:rgba(5, 150, 105, 0.12); border:1px solid var(--brand, #059669); color:var(--core); padding:5px 12px; border-radius:6px; font-size:11.5px; font-weight:600; cursor:pointer; flex-shrink:0;">${isEN ? EN.btnApplyTemplate : 'นำไปใช้'}</button>
         </div>
       `;
     }).join('');
   }
+}
+
+function applyCustomTemplateById(id) {
+  const found = getCustomTemplates().find((x) => x.id === id);
+  if (found) applyBudgetTemplate(found.state, found.name, found.id);
+}
+
+function applyPresetTemplateByIndex(idx) {
+  const preset = BUDGET_PRESETS[idx];
+  if (!preset) return;
+  const name = LANG === 'en' ? preset.nameEn : preset.nameTh;
+  applyBudgetTemplate(preset.state, name, preset.id);
 }
 
 window.addEventListener('keydown', (e) => {

@@ -367,8 +367,8 @@ if (LANG === 'en') {
     const el = document.getElementById(id);
     if (el && EN[id]) el.textContent = EN[id];
   });
-  document.querySelectorAll('#glidepathPanelBody button[onclick^="setGlidepathCohortPreset"]').forEach((btn) => {
-    const m = btn.getAttribute('onclick').match(/\d+/);
+  document.querySelectorAll('#glidepathPanelBody button[data-on-click^="setGlidepathCohortPreset"]').forEach((btn) => {
+    const m = (btn.getAttribute('data-on-click') || '').match(/\d+/);
     if (m) btn.textContent = `${m[0]} (Target ${m[0]})`;
   });
   if (document.getElementById('lblModalDesc')) document.getElementById('lblModalDesc').innerHTML = EN.lblModalDesc;
@@ -1038,14 +1038,14 @@ function updateMinBudgetBanner() {
 
   if (minBudget <= 0) {
     bannerEl.style.display = 'flex';
-    bannerEl.innerHTML = `<span>${t('minBudgetBalanced')}</span>`;
+    bannerEl.innerHTML = MoneyApp.safeHTML`<span>${t('minBudgetBalanced')}</span>`;
   } else {
     bannerEl.style.display = 'flex';
-    bannerEl.innerHTML = `
+    bannerEl.innerHTML = MoneyApp.safeHTML`
       <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
         <span>${t('minBudgetSuggestion', fmt(minBudget), fmtUSD(usdMin))}</span>
       </div>
-      <button class="min-budget-apply-btn" onclick="applyMinBudget(${minBudget})">${t('minBudgetApply')}</button>
+      <button class="min-budget-apply-btn" data-on-click="applyMinBudget(${minBudget})">${t('minBudgetApply')}</button>
     `;
   }
 }

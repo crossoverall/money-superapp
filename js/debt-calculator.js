@@ -578,6 +578,10 @@ function setDebtChartMode(mode) {
 
   computePayoff();
 }
+
+function toggleDebtChartMode(mode) {
+  setDebtChartMode(state.chartMode === mode ? 'dual' : mode);
+}
 window.setDebtChartMode = setDebtChartMode;
 
 function onExtraPaymentChange(val) {
@@ -655,20 +659,20 @@ function renderTable() {
     tr.innerHTML = `
                 <div style="display:flex; width:100%; align-items:center; gap:8px;">
                     <span id="debt-badge-${debt.id}" style="font-size:10px; font-weight:700; color:#fff; padding:2px 6px; border-radius:10px; ${orderIndex === 1 ? 'background:var(--ok);' : 'background:var(--ink-faint);'}">#${orderIndex}</span>
-                    <input type="text" value="${escapeHtml(debt.name)}" oninput="onDebtChange(${debt.id}, 'name', this.value)" class="name-input">
-                    <button onclick="removeDebtRow(${debt.id})" class="remove-btn" title="${LANG === 'en' ? 'Delete' : 'ลบ'}">&times;</button>
+                    <input type="text" value="${escapeHtml(debt.name)}" data-on-input="onDebtChange(${debt.id}, 'name', this.value)" class="name-input">
+                    <button data-on-click="removeDebtRow(${debt.id})" class="remove-btn" title="${LANG === 'en' ? 'Delete' : 'ลบ'}">&times;</button>
                 </div>
                 <div class="val-group" style="flex-basis:100%;">
                     <label>${t.colBalance}</label>
-                    <input type="number" value="${debt.balance}" step="1000" min="0" inputmode="decimal" oninput="onDebtChange(${debt.id}, 'balance', this.value)" class="value-input">
+                    <input type="number" value="${debt.balance}" step="1000" min="0" inputmode="decimal" data-on-input="onDebtChange(${debt.id}, 'balance', this.value)" class="value-input">
                 </div>
                 <div class="val-group">
                     <label>${t.colRate}</label>
-                    <input type="number" value="${debt.rate}" step="0.1" min="0" inputmode="decimal" oninput="onDebtChange(${debt.id}, 'rate', this.value)" class="value-input" style="color:var(--warn);">
+                    <input type="number" value="${debt.rate}" step="0.1" min="0" inputmode="decimal" data-on-input="onDebtChange(${debt.id}, 'rate', this.value)" class="value-input" style="color:var(--warn);">
                 </div>
                 <div class="val-group">
                     <label>${t.colMin}</label>
-                    <input type="number" value="${debt.minPayment}" step="100" min="0" inputmode="decimal" oninput="onDebtChange(${debt.id}, 'minPayment', this.value)" class="value-input" style="color:var(--blue);">
+                    <input type="number" value="${debt.minPayment}" step="100" min="0" inputmode="decimal" data-on-input="onDebtChange(${debt.id}, 'minPayment', this.value)" class="value-input" style="color:var(--blue);">
                 </div>
             `;
     tbody.appendChild(tr);
@@ -1077,7 +1081,7 @@ function computePayoff() {
     schedHtml += `
             <tr class="schedule-toggle-row">
                 <td colspan="5" style="text-align:center; padding:8px;">
-                    <button type="button" id="btnToggleFullSchedule" onclick="toggleFullSchedule()" style="background:var(--panel-2); color:var(--core); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:12px; font-weight:700; cursor:pointer;">${toggleLabel}</button>
+                    <button type="button" id="btnToggleFullSchedule" data-on-click="toggleFullSchedule()" style="background:var(--panel-2); color:var(--core); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:12px; font-weight:700; cursor:pointer;">${toggleLabel}</button>
                 </td>
             </tr>
         `;

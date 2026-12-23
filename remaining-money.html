@@ -3,16 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="2.9.1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
-  <script>
-    try {
-      var t = localStorage.getItem('moneySuperapp.theme');
-      if (t) document.documentElement.dataset.theme = t;
-      var l = localStorage.getItem('moneySuperapp.lang');
-      if (l) document.documentElement.lang = l;
-    } catch (_e) {}
-  </script>
+  <meta name="version" content="2.10.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
+  <script src="js/boot-theme.js"></script>
   <title>คำนวณเงินคงเหลือ</title>
   <link rel="stylesheet" href="css/theme.css">
   <style>
@@ -476,7 +469,7 @@
   <div class="eyebrow" id="eyebrow" data-i18n="eyebrow">เครื่องมือจัดการเงิน</div>
   <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
     <h1 id="pageTitle" style="margin:0;" data-i18n="pageTitle">คำนวณเงินคงเหลือ</h1>
-    <button type="button" class="undo-btn no-print" id="btnUndoTop" onclick="undoRemainingChange()" style="display:none;" title="เลิกทำ / Undo (Ctrl+Z)" aria-label="Undo last change">↩ <span id="lblUndo" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
+    <button type="button" class="undo-btn no-print" id="btnUndoTop" data-on-click="undoRemainingChange()" style="display:none;" title="เลิกทำ / Undo (Ctrl+Z)" aria-label="Undo last change">↩ <span id="lblUndo" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
   </div>
   <div class="sub" id="subtitle" data-i18n="subtitle">บันทึกรายได้และค่าใช้จ่าย แล้วดูว่าแต่ละเดือนเหลือเงินเท่าไหร่ — เมื่อกรอกเงินเดือน ระบบจะคำนวณภาษีและประกันสังคมโดยอัตโนมัติ</div>
 
@@ -490,14 +483,14 @@
         <!-- Populated dynamically by renderQuickPresetsBar -->
       </div>
     </div>
-    <button type="button" class="reset-btn" onclick="openTemplateModal()" style="font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-dim); cursor: pointer;" id="btnManageTemplates">
+    <button type="button" class="reset-btn" data-on-click="openTemplateModal()" style="font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-dim); cursor: pointer;" id="btnManageTemplates">
       ⚙️ <span id="lblManageTemplates" data-i18n="lblManageTemplates">จัดการแม่แบบ...</span>
     </button>
   </div>
 
   <div id="bridgeAlertBanner" style="display: none; margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; background: var(--ok-dim); border: 1px solid var(--ok); color: var(--ok); font-size: 13px; font-weight: 600; align-items: center; justify-content: space-between;">
     <span id="bridgeAlertText" data-i18n="bridgeAlertDefault">✓ นำเข้าข้อมูลสำเร็จ</span>
-    <button type="button" onclick="document.getElementById('bridgeAlertBanner').style.display='none'" style="background: none; border: none; color: var(--ok); font-size: 16px; cursor: pointer;">×</button>
+    <button type="button" data-on-click="MoneyApp.hideEl('bridgeAlertBanner')" style="background: none; border: none; color: var(--ok); font-size: 16px; cursor: pointer;">×</button>
   </div>
 
   <div class="summary-strip" id="summaryStrip">
@@ -752,21 +745,21 @@
           <span>📥</span>
           <span id="taxAccrualAlertText">นำเข้ายอดสำรองจ่ายภาษีเรียบร้อยแล้ว</span>
         </div>
-        <button type="button" onclick="document.getElementById('taxAccrualAlert').style.display='none'" style="background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px; padding:0 4px;" aria-label="Close">×</button>
+        <button type="button" data-on-click="MoneyApp.hideEl('taxAccrualAlert')" style="background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px; padding:0 4px;" aria-label="Close">×</button>
       </div>
       <div id="refinanceSavingsAlert" role="alert" aria-live="polite" style="display:none; background:var(--ok-dim, rgba(47,139,118,0.1)); border:1px solid var(--ok, #2F8B76); color:var(--ink); padding:8px 12px; border-radius:8px; font-size:12px; font-weight:600; margin-bottom:10px; align-items:center; justify-content:space-between; gap:8px;">
         <div style="display:flex; align-items:center; gap:6px;">
           <span>🔄</span>
           <span id="refinanceSavingsAlertText">นำเข้าข้อมูลรีไฟแนนซ์เรียบร้อยแล้ว</span>
         </div>
-        <button type="button" onclick="document.getElementById('refinanceSavingsAlert').style.display='none'" style="background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px; padding:0 4px;" aria-label="Close">×</button>
+        <button type="button" data-on-click="MoneyApp.hideEl('refinanceSavingsAlert')" style="background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px; padding:0 4px;" aria-label="Close">×</button>
       </div>
       <div id="insurancePremiumBridgeAlert" role="alert" aria-live="polite" style="display:none; background:var(--ok-dim, rgba(47,139,118,0.1)); border:1px solid var(--ok, #2F8B76); color:var(--ink); padding:8px 12px; border-radius:8px; font-size:12px; font-weight:600; margin-bottom:10px; align-items:center; justify-content:space-between; gap:8px;">
         <div style="display:flex; align-items:center; gap:6px;">
           <span>🛡️</span>
           <span id="insurancePremiumBridgeAlertText">นำเข้าประมาณการเบี้ยประกันชีวิตเรียบร้อยแล้ว</span>
         </div>
-        <button type="button" onclick="document.getElementById('insurancePremiumBridgeAlert').style.display='none'" style="background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px; padding:0 4px;" aria-label="Close">×</button>
+        <button type="button" data-on-click="MoneyApp.hideEl('insurancePremiumBridgeAlert')" style="background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px; padding:0 4px;" aria-label="Close">×</button>
       </div>
       <div id="expenseContainer"></div>
       <button class="add-btn" id="expenseAddBtn" data-i18n="addExpense">+ เพิ่มค่าใช้จ่าย</button>
@@ -781,7 +774,7 @@
           <span>📈</span>
           <span id="dcaBudgetBridgeAlertText">นำเข้ายอดเงินออมลงทุน DCA เรียบร้อยแล้ว</span>
         </div>
-        <button type="button" onclick="document.getElementById('dcaBudgetBridgeAlert').style.display='none'" style="background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px; padding:0 4px;" aria-label="Close">×</button>
+        <button type="button" data-on-click="MoneyApp.hideEl('dcaBudgetBridgeAlert')" style="background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px; padding:0 4px;" aria-label="Close">×</button>
       </div>
       <div id="savingContainer"></div>
       <button class="add-btn" id="savingAddBtn" data-i18n="addSaving">+ เพิ่มเงินออม</button>
@@ -802,10 +795,10 @@
           <div class="rnote" id="remainingNote" data-i18n="remainingNote">รายได้ ค่าใช้จ่าย และเงินออมเท่ากันพอดี</div>
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; margin-top:12px; align-items:center;">
-          <button class="rebalance-bridge-btn" id="bridgeToRebalanceBtn" style="display:none;" onclick="sendToRebalance()">
+          <button class="rebalance-bridge-btn" id="bridgeToRebalanceBtn" style="display:none;" data-on-click="sendToRebalance()">
             📊 <span id="lblBridgeBtn" data-i18n="lblBridgeBtn">นำเงินเหลือลงทุนไปคำนวณ Rebalance</span>
           </button>
-          <button class="debt-bridge-btn" id="bridgeToDebtBtn" style="display:none;" onclick="sendToDebtPayoff()">
+          <button class="debt-bridge-btn" id="bridgeToDebtBtn" style="display:none;" data-on-click="sendToDebtPayoff()">
             💳 <span id="lblBridgeDebtBtn" data-i18n="lblBridgeDebtBtn">นำเงินคงเหลือไปเร่งโปะหนี้ (Debt Payoff)</span>
           </button>
         </div>
@@ -817,7 +810,7 @@
   <div class="panel reorder-card" id="runwayCard" style="margin-top:16px;">
     <div class="panel-title" style="display:flex; align-items:center; justify-content:space-between; user-select:none;">
       <label for="chkShowRunway" style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:700; color:var(--ink); margin:0;">
-        <input type="checkbox" id="chkShowRunway" style="width:17px; height:17px; accent-color:var(--brand, #059669); cursor:pointer; margin:0;" onchange="onToggleRunway(this.checked)">
+        <input type="checkbox" id="chkShowRunway" style="width:17px; height:17px; accent-color:var(--brand, #059669); cursor:pointer; margin:0;" data-on-change="onToggleRunway(this.checked)">
         <span id="runwayTitle" data-i18n="runwayTitle">🛡️ คำนวณเงินสำรองฉุกเฉิน (Emergency Runway)</span>
       </label>
     </div>
@@ -833,7 +826,7 @@
             <span style="font-size:15px;">💰</span>
             <input type="number" id="txtCurrentReserve" min="0" step="1000" placeholder="เช่น 100,000"
                    style="flex:1; border:none; background:transparent; font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--ink); outline:none;"
-                   oninput="onCurrentReserveChange(this.value)" inputmode="decimal" autocomplete="off">
+                   data-on-input="onCurrentReserveChange(this.value)" inputmode="decimal" autocomplete="off">
             <span style="font-size:12px; color:var(--ink-faint);" id="lblReserveUnit" data-i18n="lblReserveUnit">บาท</span>
           </div>
         </div>
@@ -861,7 +854,7 @@
   <div class="panel reorder-card" id="panelEmergencyStressTester" style="margin-top:16px;">
     <div class="panel-title" style="display:flex; align-items:center; justify-content:space-between; user-select:none;">
       <label for="chkShowShockTester" style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:700; color:var(--ink); margin:0;">
-        <input type="checkbox" id="chkShowShockTester" style="width:17px; height:17px; accent-color:var(--brand, #059669); cursor:pointer; margin:0;" onchange="onToggleShockTester(this.checked)">
+        <input type="checkbox" id="chkShowShockTester" style="width:17px; height:17px; accent-color:var(--brand, #059669); cursor:pointer; margin:0;" data-on-change="onToggleShockTester(this.checked)">
         <span id="shockTesterTitle" data-i18n="shockTesterTitle">⚡ จำลองภาวะวิกฤตรายได้และสภาพคล่องฉุกเฉิน (Income Shock & Stress-Tester)</span>
       </label>
     </div>
@@ -879,7 +872,7 @@
             <label for="selShockScenario" id="lblShockScenario" data-i18n="lblShockScenario" style="display:block; font-size:12px; font-weight:600; color:var(--ink-dim); margin-bottom:6px;">
               สถานการณ์วิกฤต (Shock Scenario)
             </label>
-            <select id="selShockScenario" style="width:100%; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" onchange="onShockScenarioChange(this.value)">
+            <select id="selShockScenario" style="width:100%; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-change="onShockScenarioChange(this.value)">
               <option value="layoff">ถูกเลิกจ้าง (ปกส. ม.33 ชดเชย 50% สูงสุด 7,500 บ./ด. 6 เดือน)</option>
               <option value="resignation">ลาออกเอง (ปกส. ม.33 ชดเชย 30% สูงสุด 4,500 บ./ด. 3 เดือน)</option>
               <option value="medical">เจ็บป่วย/พักงาน (ปกส. ม.33 ชดเชย 50% สูงสุด 7,500 บ./ด. 3 เดือน)</option>
@@ -896,7 +889,7 @@
               <span style="font-size:15px;">🛡️</span>
               <input type="number" id="txtShockSeverance" min="0" step="1000" placeholder="0" value="0"
                      style="flex:1; border:none; background:transparent; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--ink); outline:none;"
-                     oninput="onShockSeveranceChange(this.value)" inputmode="decimal" autocomplete="off">
+                     data-on-input="onShockSeveranceChange(this.value)" inputmode="decimal" autocomplete="off">
               <span style="font-size:12px; color:var(--ink-faint);" id="lblShockSeveranceUnit" data-i18n="lblShockSeveranceUnit">บาท</span>
             </div>
           </div>
@@ -962,23 +955,23 @@
   <div class="save-status">
     <span id="saveStatus">&nbsp;</span>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-      <input type="file" id="importFileInput" accept=".json,.csv,text/csv,application/json" onchange="handleImportFile(this)" style="display:none;">
-      <button class="reset-btn" id="btnTemplates" onclick="openTemplateModal()">📋 <span id="lblTemplates" data-i18n="lblTemplates">แม่แบบงบประมาณ</span></button>
-      <button class="reset-btn" id="importBtn" onclick="document.getElementById('importFileInput').click()">📤 <span id="lblImport" data-i18n="lblImport">นำเข้าข้อมูล</span></button>
-      <button class="reset-btn" id="btnSaveToDrive" onclick="openDriveModal()">📁 <span id="lblSaveToDrive" data-i18n="btnSaveToDrive">บันทึกไปยัง Google Drive</span></button>
-      <button class="reset-btn" id="copySummaryBtn" onclick="copySummary()">📋 <span id="lblCopySummary" data-i18n="lblCopySummary">คัดลอกสรุป</span></button>
-      <button class="reset-btn" id="exportCsvBtn" onclick="exportCSV()">📥 <span id="lblExportCsv" data-i18n="lblExportCsv">ดาวน์โหลด CSV</span></button>
-      <button class="reset-btn" id="exportJsonBtn" onclick="exportJSON()">💾 <span id="lblExportJson" data-i18n="lblExportJson">ดาวน์โหลด JSON</span></button>
-      <button class="reset-btn" id="printBtn" onclick="window.print()">🖨️ <span id="lblPrint" data-i18n="lblPrint">พิมพ์ / บันทึก PDF</span></button>
-      <button class="reset-btn" id="btnUndoBottom" onclick="undoRemainingChange()" style="display:none; color:var(--brand); font-weight:700;">↩ <span id="lblUndoBottom" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
-      <button class="reset-btn" id="btnResetLayout" onclick="resetRemainingLayout()">🔄 <span id="lblResetLayout" data-i18n="lblResetLayout">จัดลำดับเดิม</span></button>
+      <input type="file" id="importFileInput" accept=".json,.csv,text/csv,application/json" data-on-change="handleImportFile(this)" style="display:none;">
+      <button class="reset-btn" id="btnTemplates" data-on-click="openTemplateModal()">📋 <span id="lblTemplates" data-i18n="lblTemplates">แม่แบบงบประมาณ</span></button>
+      <button class="reset-btn" id="importBtn" data-on-click="MoneyApp.clickEl('importFileInput')">📤 <span id="lblImport" data-i18n="lblImport">นำเข้าข้อมูล</span></button>
+      <button class="reset-btn" id="btnSaveToDrive" data-on-click="openDriveModal()">📁 <span id="lblSaveToDrive" data-i18n="btnSaveToDrive">บันทึกไปยัง Google Drive</span></button>
+      <button class="reset-btn" id="copySummaryBtn" data-on-click="copySummary()">📋 <span id="lblCopySummary" data-i18n="lblCopySummary">คัดลอกสรุป</span></button>
+      <button class="reset-btn" id="exportCsvBtn" data-on-click="exportCSV()">📥 <span id="lblExportCsv" data-i18n="lblExportCsv">ดาวน์โหลด CSV</span></button>
+      <button class="reset-btn" id="exportJsonBtn" data-on-click="exportJSON()">💾 <span id="lblExportJson" data-i18n="lblExportJson">ดาวน์โหลด JSON</span></button>
+      <button class="reset-btn" id="printBtn" data-on-click="window.print()">🖨️ <span id="lblPrint" data-i18n="lblPrint">พิมพ์ / บันทึก PDF</span></button>
+      <button class="reset-btn" id="btnUndoBottom" data-on-click="undoRemainingChange()" style="display:none; color:var(--brand); font-weight:700;">↩ <span id="lblUndoBottom" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
+      <button class="reset-btn" id="btnResetLayout" data-on-click="resetRemainingLayout()">🔄 <span id="lblResetLayout" data-i18n="lblResetLayout">จัดลำดับเดิม</span></button>
       <button class="reset-btn" id="resetBtn" data-i18n="resetBtn" style="color:var(--ink-faint);">ล้างข้อมูลที่บันทึกไว้</button>
     </div>
   </div>
-  <p class="version-tag">v2.9.1</p>
+  <p class="version-tag">v2.10.0</p>
 
   <!-- Import Preview Modal -->
-  <div id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" onclick="if(event.target===this)closeImportModal()">
+  <div id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" data-on-backdrop-click="closeImportModal()">
     <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:480px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit; max-height:90vh; overflow-y:auto;">
       <!-- Header -->
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; border-bottom:1px solid var(--line); padding-bottom:12px;">
@@ -986,7 +979,7 @@
           <h3 id="importModalTitle" data-i18n="importModalTitle" style="margin:0; font-size:16px; font-weight:700;">ตรวจสอบข้อมูลที่นำเข้า</h3>
           <span id="importFormatBadge" style="font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--brand, #059669); color:#fff;">JSON</span>
         </div>
-        <button type="button" onclick="closeImportModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+        <button type="button" data-on-click="closeImportModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
       </div>
 
       <!-- File Name Display -->
@@ -1035,14 +1028,14 @@
 
       <!-- Footer Buttons -->
       <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button type="button" id="btnCancelImportModal" data-i18n="btnCancelModal" onclick="closeImportModal()" style="padding:8px 16px; border-radius:8px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-size:13px; font-weight:600; cursor:pointer;">ยกเลิก</button>
-        <button type="button" id="btnConfirmImport" data-i18n="btnConfirmImport" onclick="confirmImport()" style="padding:8px 16px; border-radius:8px; border:none; background:var(--brand, #059669); color:#fff; font-size:13px; font-weight:600; cursor:pointer;">ยืนยันการนำเข้า</button>
+        <button type="button" id="btnCancelImportModal" data-i18n="btnCancelModal" data-on-click="closeImportModal()" style="padding:8px 16px; border-radius:8px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-size:13px; font-weight:600; cursor:pointer;">ยกเลิก</button>
+        <button type="button" id="btnConfirmImport" data-i18n="btnConfirmImport" data-on-click="confirmImport()" style="padding:8px 16px; border-radius:8px; border:none; background:var(--brand, #059669); color:#fff; font-size:13px; font-weight:600; cursor:pointer;">ยืนยันการนำเข้า</button>
       </div>
     </div>
   </div>
 
   <!-- Budget Templates Modal -->
-  <div id="templateModal" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" onclick="if(event.target===this)closeTemplateModal()">
+  <div id="templateModal" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" data-on-backdrop-click="closeTemplateModal()">
     <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:520px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit; max-height:90vh; overflow-y:auto;">
       <!-- Header -->
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; border-bottom:1px solid var(--line); padding-bottom:12px;">
@@ -1050,7 +1043,7 @@
           <span>📋</span>
           <span id="lblTemplateTitle" data-i18n="templateModalTitle">แม่แบบงบประมาณ (Budget Templates)</span>
         </h3>
-        <button type="button" onclick="closeTemplateModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+        <button type="button" data-on-click="closeTemplateModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
       </div>
 
       <!-- Save Current Budget Section -->
@@ -1058,7 +1051,7 @@
         <div style="font-size:12px; font-weight:700; color:var(--ink); margin-bottom:6px;" id="lblSaveCurrentTitle" data-i18n="lblSaveCurrentTitle">💾 บันทึกงบประมาณปัจจุบันเป็นแม่แบบ</div>
         <div style="display:flex; gap:8px;">
           <input type="text" id="txtNewTemplateName" placeholder="เช่น งบเดือนปกติ, งบประหยัดพิเศษ" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:13px; color:var(--ink); font-family:inherit; outline:none;">
-          <button type="button" onclick="saveCurrentBudgetAsTemplate()" style="background:var(--brand, #059669); color:#fff; border:none; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap;" id="btnSaveTemplate" data-i18n="btnSaveTemplate">บันทึก</button>
+          <button type="button" data-on-click="saveCurrentBudgetAsTemplate()" style="background:var(--brand, #059669); color:#fff; border:none; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap;" id="btnSaveTemplate" data-i18n="btnSaveTemplate">บันทึก</button>
         </div>
       </div>
 
@@ -1081,13 +1074,13 @@
       <!-- Footer Info -->
       <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:12px; font-size:11.5px; color:var(--ink-faint);">
         <span id="lblTemplateUndoNotice" data-i18n="lblTemplateUndoNotice">💡 นำแม่แบบมาใช้แล้ว สามารถกด ↩ เลิกทำ (Ctrl+Z) ได้ตลอดเวลา</span>
-        <button type="button" onclick="closeTemplateModal()" style="background:none; border:1px solid var(--line); color:var(--ink-dim); padding:6px 12px; border-radius:6px; cursor:pointer; font-size:12px;" id="btnCloseTemplate" data-i18n="btnCloseTemplate">ปิด</button>
+        <button type="button" data-on-click="closeTemplateModal()" style="background:none; border:1px solid var(--line); color:var(--ink-dim); padding:6px 12px; border-radius:6px; cursor:pointer; font-size:12px;" id="btnCloseTemplate" data-i18n="btnCloseTemplate">ปิด</button>
       </div>
     </div>
   </div>
 
   <!-- Google Drive Export Modal -->
-  <div id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" onclick="if(event.target===this)closeDriveModal()">
+  <div id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" data-on-backdrop-click="closeDriveModal()">
     <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:500px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit; max-height:90vh; overflow-y:auto;">
       <!-- Header -->
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; border-bottom:1px solid var(--line); padding-bottom:12px;">
@@ -1095,7 +1088,7 @@
           <h3 id="driveModalTitle" data-i18n="driveModalTitle" style="margin:0; font-size:16px; font-weight:700;">บันทึกข้อมูลไปยัง Google Drive</h3>
           <div style="font-size:12px; color:var(--ink-dim); margin-top:2px;" id="driveModalSub" data-i18n="driveModalSub">ส่งออกข้อมูลรายรับ-รายจ่ายไปยัง Google Drive เพื่อเปิดใน Google Sheets หรือเก็บบันทึกประวัติ</div>
         </div>
-        <button type="button" onclick="closeDriveModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+        <button type="button" data-on-click="closeDriveModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
       </div>
 
       <!-- Format Selector -->
@@ -1120,7 +1113,7 @@
 
       <!-- Action Button Row -->
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;">
-        <button class="reset-btn" id="btnDriveShareOrSave" onclick="saveToGoogleDrive()" style="background:var(--brand, #059669); color:#fff; font-weight:700; padding:8px 16px; border-radius:8px; border:none; font-size:13px; cursor:pointer;">📤 <span id="lblDriveAction" data-i18n="btnDriveShareOrSave">แชร์ / บันทึกไฟล์</span></button>
+        <button class="reset-btn" id="btnDriveShareOrSave" data-on-click="saveToGoogleDrive()" style="background:var(--brand, #059669); color:#fff; font-weight:700; padding:8px 16px; border-radius:8px; border:none; font-size:13px; cursor:pointer;">📤 <span id="lblDriveAction" data-i18n="btnDriveShareOrSave">แชร์ / บันทึกไฟล์</span></button>
         <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="reset-btn" id="btnOpenDrive" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📂 <span data-i18n="btnOpenDrive">เปิด Google Drive</span></a>
         <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="reset-btn" id="btnOpenSheets" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📊 <span data-i18n="btnOpenSheets">เปิด Google Sheets</span></a>
       </div>

@@ -881,9 +881,9 @@ function applyLocalization() {
   if (horiDisplay) {
     horiDisplay.textContent = `${deflatorState.horizonYears || 10} ${LANG === 'en' ? 'yrs' : 'ปี'}`;
   }
-  const goalButtons = document.querySelectorAll('#goalsModal button[onclick^="setGoalAnnualExpensesPreset"]');
+  const goalButtons = document.querySelectorAll('#goalsModal button[data-on-click^="setGoalAnnualExpensesPreset"]');
   goalButtons.forEach((btn) => {
-    const fn = btn.getAttribute('onclick') || '';
+    const fn = btn.getAttribute('data-on-click') || '';
     if (fn.includes('360000')) btn.textContent = LANG === 'en' ? '360K (30k/mo)' : '360K (30k/ด.)';
     else if (fn.includes('600000')) btn.textContent = LANG === 'en' ? '600K (50k/mo)' : '600K (50k/ด.)';
     else if (fn.includes('1200000')) btn.textContent = LANG === 'en' ? '1.2M (100k/mo)' : '1.2M (100k/ด.)';
@@ -1326,7 +1326,7 @@ function renderNextBestMoveCards(profile, health) {
             <div style="font-size:11px; color:var(--ink-dim); line-height:1.45;">${m.description}</div>
           </div>
           <div style="margin-top:2px;">
-            <button type="button" class="action-btn next-move-btn" onclick="jumpToTab('${m.targetTab}')" style="width:100%; display:flex; justify-content:center; align-items:center; padding:7px 12px; font-size:11.5px; font-weight:700; background:var(--panel); border:1px solid ${badgeBorder}; color:${badgeColor}; border-radius:8px; cursor:pointer;" aria-label="${m.actionLabel}">
+            <button type="button" class="action-btn next-move-btn" data-on-click="jumpToTab('${m.targetTab}')" style="width:100%; display:flex; justify-content:center; align-items:center; padding:7px 12px; font-size:11.5px; font-weight:700; background:var(--panel); border:1px solid ${badgeBorder}; color:${badgeColor}; border-radius:8px; cursor:pointer;" aria-label="${m.actionLabel}">
               ${m.actionLabel}
             </button>
           </div>
@@ -3339,7 +3339,7 @@ function renderSavingsGoals() {
       <div class="ms-empty-state">
         <div class="ms-empty-icon" aria-hidden="true">🎯</div>
         <div class="ms-empty-text">${safeEscape(t.emptySavingsGoals || 'No savings goals')}</div>
-        <button type="button" class="ms-empty-cta" onclick="openGoalEditorModal()">${safeEscape(t.btnAddFirstGoal || '➕ Add First Goal')}</button>
+        <button type="button" class="ms-empty-cta" data-on-click="openGoalEditorModal()">${safeEscape(t.btnAddFirstGoal || '➕ Add First Goal')}</button>
       </div>
     `;
     return;
@@ -3371,8 +3371,8 @@ function renderSavingsGoals() {
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
               ${statusBadge}
-              <button type="button" class="action-btn" onclick="openGoalEditorModal('${safeEscape(g.id)}')" style="padding:2px 6px; font-size:10px;" title="${isEn ? 'Edit' : 'แก้ไข'}">✏️</button>
-              <button type="button" class="action-btn" onclick="deleteGoal('${safeEscape(g.id)}')" style="padding:2px 6px; font-size:10px; color:var(--danger);" title="${isEn ? 'Delete' : 'ลบ'}">🗑️</button>
+              <button type="button" class="action-btn" data-on-click="openGoalEditorModal('${safeEscape(g.id)}')" style="padding:2px 6px; font-size:10px;" title="${isEn ? 'Edit' : 'แก้ไข'}">✏️</button>
+              <button type="button" class="action-btn" data-on-click="deleteGoal('${safeEscape(g.id)}')" style="padding:2px 6px; font-size:10px; color:var(--danger);" title="${isEn ? 'Delete' : 'ลบ'}">🗑️</button>
             </div>
           </div>
 
@@ -4038,7 +4038,7 @@ function renderSnapshotsTable() {
       <div class="ms-empty-state">
         <div class="ms-empty-icon" aria-hidden="true">📈</div>
         <div class="ms-empty-text">${t.emptyHistory || (LANG === 'en' ? 'No snapshot history found' : 'ยังไม่มีประวัติที่บันทึกไว้')}</div>
-        <button type="button" class="ms-empty-cta" onclick="takeSnapshot()">${t.btnRecordFirstSnapshot || (LANG === 'en' ? '➕ Record First Snapshot' : '➕ บันทึกจุดแรกเลย')}</button>
+        <button type="button" class="ms-empty-cta" data-on-click="takeSnapshot()">${t.btnRecordFirstSnapshot || (LANG === 'en' ? '➕ Record First Snapshot' : '➕ บันทึกจุดแรกเลย')}</button>
       </div>`;
     return;
   }
