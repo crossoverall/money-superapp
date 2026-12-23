@@ -1591,6 +1591,18 @@ function updateInsuranceSupportPills(activeYears) {
 }
 
 function updateInsuranceAdequacy() {
+  if (
+    typeof MoneyApp !== 'undefined' &&
+    typeof MoneyApp.isEngineLoaded === 'function' &&
+    !MoneyApp.isEngineLoaded('insurance')
+  ) {
+    MoneyApp.loadEngine('insurance')
+      .then((ok) => {
+        if (ok) updateInsuranceAdequacy();
+      })
+      .catch(() => {});
+    return;
+  }
   const debtInput = document.getElementById('inpInsDebt');
   const expensesInput = document.getElementById('inpInsExpenses');
   const supportYearsInput = document.getElementById('inpInsSupportYears');
@@ -1944,6 +1956,18 @@ function updateThreeBucketsCalculator() {
   if (b1Display) b1Display.textContent = `${bucket1Years} ${LANG === 'en' ? 'Yrs' : 'ปี'}`;
   if (b2Display) b2Display.textContent = `${bucket2Years} ${LANG === 'en' ? 'Yrs' : 'ปี'}`;
 
+  if (
+    typeof MoneyApp !== 'undefined' &&
+    typeof MoneyApp.isEngineLoaded === 'function' &&
+    !MoneyApp.isEngineLoaded('retirement-buckets')
+  ) {
+    MoneyApp.loadEngine('retirement-buckets')
+      .then((ok) => {
+        if (ok && typeof updateThreeBucketsCalculator === 'function') updateThreeBucketsCalculator();
+      })
+      .catch(() => {});
+    return;
+  }
   const calc = MoneyApp.calculateRetirementThreeBuckets({
     annualLivingExpense,
     monthlySsoPension,
@@ -2099,6 +2123,18 @@ function onChildEducationTrackChange(val) {
 }
 
 function updateChildEducationPlanner() {
+  if (
+    typeof MoneyApp !== 'undefined' &&
+    typeof MoneyApp.isEngineLoaded === 'function' &&
+    !MoneyApp.isEngineLoaded('stress-test')
+  ) {
+    MoneyApp.loadEngine('stress-test')
+      .then((ok) => {
+        if (ok) updateChildEducationPlanner();
+      })
+      .catch(() => {});
+    return;
+  }
   const inpAge = document.getElementById('inpEduChildAge');
   const inpTarget = document.getElementById('inpEduTargetAge');
   const selTrack = document.getElementById('selEduTrack');
@@ -2778,157 +2814,35 @@ function renderFinancialGoals() {
 }
 
 let _latestSimulationSeq = 0;
-let _simulationWorker = null;
-let _workerFailed = false;
-let _workerMsgId = 0;
-const _pendingWorkerRequests = new Map();
 
 function getSimulationWorker() {
-  if (_workerFailed) return null;
-  if (_simulationWorker) return _simulationWorker;
-
-  if (typeof Worker === 'undefined') {
-    _workerFailed = true;
-    return null;
+  if (typeof MoneyApp !== 'undefined' && typeof MoneyApp.getSimulationWorker === 'function') {
+    return MoneyApp.getSimulationWorker();
   }
-
-  try {
-    if (typeof location !== 'undefined' && location.protocol === 'file:') {
-      _workerFailed = true;
-      return null;
-    }
-  } catch (_e) {}
-
-  try {
-    _simulationWorker = new Worker('js/workers/simulation-worker.js');
-    _simulationWorker.onmessage = (e) => {
-      const data = e.data || {};
-      const { id, type, success, payload, result, error } = data;
-      if (!id || !_pendingWorkerRequests.has(id)) return;
-
-      const req = _pendingWorkerRequests.get(id);
-      _pendingWorkerRequests.delete(id);
-      if (req.timer) clearTimeout(req.timer);
-
-      if (success || type === 'SIMULATE_MONTE_CARLO_SUCCESS') {
-        req.resolve(payload !== undefined ? payload : result);
-      } else {
-        try {
-          const syncEngine =
-            (typeof window !== 'undefined' && window.MoneyApp && window.MoneyApp.simulateMonteCarloRetirement) ||
-            simulateMonteCarloRetirement;
-          req.resolve(syncEngine(req.params));
-        } catch (syncErr) {
-          req.reject(new Error(error || syncErr?.message));
-        }
-      }
-    };
-
-    _simulationWorker.onerror = (err) => {
-      console.warn('[SimulationWorker] Worker error encountered, falling back to main thread engine:', err);
-      _workerFailed = true;
-      try {
-        _simulationWorker.terminate();
-      } catch (_te) {}
-      _simulationWorker = null;
-
-      _pendingWorkerRequests.forEach((req) => {
-        if (req.timer) clearTimeout(req.timer);
-        try {
-          const syncEngine =
-            (typeof window !== 'undefined' && window.MoneyApp && window.MoneyApp.simulateMonteCarloRetirement) ||
-            simulateMonteCarloRetirement;
-          req.resolve(syncEngine(req.params));
-        } catch (syncErr) {
-          req.reject(syncErr);
-        }
-      });
-      _pendingWorkerRequests.clear();
-    };
-
-    return _simulationWorker;
-  } catch (err) {
-    console.warn('[SimulationWorker] Failed to create Worker (e.g. SecurityError):', err);
-    _workerFailed = true;
-    _simulationWorker = null;
-    return null;
-  }
+  return null;
 }
 
 function terminateSimulationWorker() {
-  if (_simulationWorker) {
-    try {
-      _simulationWorker.terminate();
-    } catch (_) {}
-    _simulationWorker = null;
+  if (typeof MoneyApp !== 'undefined' && typeof MoneyApp.terminateSimulationWorker === 'function') {
+    MoneyApp.terminateSimulationWorker();
   }
-  _workerFailed = false;
-  _pendingWorkerRequests.forEach((req) => {
-    if (req.timer) clearTimeout(req.timer);
-  });
-  _pendingWorkerRequests.clear();
 }
 
 function simulateMonteCarloAsync(params) {
-  return new Promise((resolve, reject) => {
-    const worker = getSimulationWorker();
-    if (!worker) {
-      try {
-        const syncEngine =
-          (typeof window !== 'undefined' && window.MoneyApp && window.MoneyApp.simulateMonteCarloRetirement) ||
-          simulateMonteCarloRetirement;
-        resolve(syncEngine(params));
-      } catch (err) {
-        reject(err);
-      }
-      return;
-    }
-
-    const id = ++_workerMsgId;
-    const timer = setTimeout(() => {
-      if (_pendingWorkerRequests.has(id)) {
-        const req = _pendingWorkerRequests.get(id);
-        _pendingWorkerRequests.delete(id);
-        console.warn(`[SimulationWorker] Request ${id} timed out after 5000ms, running synchronous fallback.`);
-        try {
-          const syncEngine =
-            (typeof window !== 'undefined' && window.MoneyApp && window.MoneyApp.simulateMonteCarloRetirement) ||
-            simulateMonteCarloRetirement;
-          req.resolve(syncEngine(req.params));
-        } catch (syncErr) {
-          req.reject(syncErr);
-        }
-      }
-    }, 5000);
-
-    _pendingWorkerRequests.set(id, {
-      resolve,
-      reject,
-      timer,
-      params,
-    });
-
-    try {
-      worker.postMessage({
-        id,
-        type: 'SIMULATE_MONTE_CARLO',
-        payload: params,
-      });
-    } catch (_postErr) {
-      if (_pendingWorkerRequests.has(id)) {
-        _pendingWorkerRequests.delete(id);
-        clearTimeout(timer);
-      }
-      try {
-        const syncEngine =
-          (typeof window !== 'undefined' && window.MoneyApp && window.MoneyApp.simulateMonteCarloRetirement) ||
-          simulateMonteCarloRetirement;
-        resolve(syncEngine(params));
-      } catch (syncErr) {
-        reject(syncErr);
-      }
-    }
-  });
+  const syncFallback = (p) => {
+    const syncEngine =
+      (typeof window !== 'undefined' && window.MoneyApp && window.MoneyApp.simulateMonteCarloRetirement) ||
+      simulateMonteCarloRetirement;
+    return syncEngine(p);
+  };
+  if (typeof MoneyApp !== 'undefined' && typeof MoneyApp.runSimulationAsync === 'function') {
+    return MoneyApp.runSimulationAsync('SIMULATE_MONTE_CARLO', params, syncFallback);
+  }
+  try {
+    return Promise.resolve(syncFallback(params));
+  } catch (err) {
+    return Promise.reject(err);
+  }
 }
 
 function updateMonteCarloUI(mcRes) {
@@ -4182,8 +4096,24 @@ function showChartTooltip(e, date, valStr) {
         : (s) => String(s ?? '');
   tip.innerHTML = `<strong>${escapeFn(date)}</strong><br>${escapeFn(valStr)}`;
   tip.style.opacity = '1';
-  tip.style.left = `${e.clientX - rect.left + 10}px`;
-  tip.style.top = `${e.clientY - rect.top - 30}px`;
+  const rawLeft = e.clientX - rect.left + 10;
+  const rawTop = e.clientY - rect.top - 30;
+  if (typeof MoneyApp !== 'undefined' && MoneyApp.Chart?.clampTooltipPosition) {
+    const pos = MoneyApp.Chart.clampTooltipPosition(
+      rawLeft,
+      rawTop,
+      tip.offsetWidth || 120,
+      tip.offsetHeight || 44,
+      rect.width || 320,
+      rect.height || 220,
+      6,
+    );
+    tip.style.left = `${pos.left}px`;
+    tip.style.top = `${pos.top}px`;
+  } else {
+    tip.style.left = `${rawLeft}px`;
+    tip.style.top = `${rawTop}px`;
+  }
 }
 
 function hideChartTooltip() {
@@ -4247,6 +4177,31 @@ function setDashboardView(view, persist = true) {
 
   if (typeof renderChart === 'function' && (!allowedSet || allowedSet.has('panelGrowthTrends'))) {
     renderChart();
+  }
+
+  // Track 3 (v2.10.2): Lazy-load secondary view engines on demand via MoneyApp.loadEngine()
+  if (typeof MoneyApp !== 'undefined' && typeof MoneyApp.loadEngine === 'function') {
+    if (!allowedSet || allowedSet.has('panelInsuranceAdequacy')) {
+      MoneyApp.loadEngine('insurance')
+        .then((ok) => {
+          if (ok && typeof updateInsuranceAdequacy === 'function') updateInsuranceAdequacy();
+        })
+        .catch(() => {});
+    }
+    if (!allowedSet || allowedSet.has('panelChildEducationPlanner')) {
+      MoneyApp.loadEngine('stress-test')
+        .then((ok) => {
+          if (ok && typeof updateChildEducationPlanner === 'function') updateChildEducationPlanner();
+        })
+        .catch(() => {});
+    }
+    if (!allowedSet || allowedSet.has('panelRetirementThreeBuckets')) {
+      MoneyApp.loadEngine('retirement-buckets')
+        .then((ok) => {
+          if (ok && typeof updateThreeBuckets === 'function') updateThreeBuckets();
+        })
+        .catch(() => {});
+    }
   }
 }
 window.setDashboardView = setDashboardView;

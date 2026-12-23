@@ -224,4 +224,39 @@ describe('Track 4 — Unified Chart Core, Worker Bridge & Windowed Amortization 
       server.close();
     }
   });
+
+  it('activates MoneyApp.loadEngine(), MoneyApp.Chart, and unified runSimulationAsync in production', () => {
+    const dashHtml = fs.readFileSync(path.join(ROOT_DIR, 'dashboard.html'), 'utf8');
+    const dashJs = fs.readFileSync(path.join(ROOT_DIR, 'js/dashboard.js'), 'utf8');
+    const dashViz = fs.readFileSync(path.join(ROOT_DIR, 'js/engines/dashboard-viz.js'), 'utf8');
+    const cashViz = fs.readFileSync(path.join(ROOT_DIR, 'js/engines/cashflow-viz.js'), 'utf8');
+    const workerJs = fs.readFileSync(path.join(ROOT_DIR, 'js/workers/simulation-worker.js'), 'utf8');
+
+    // Lazy-loaded secondary dashboard engines are not eagerly included in dashboard.html
+    for (const lazy of ['insurance.js', 'retirement-buckets.js', 'stress-test.js']) {
+      assert.ok(!dashHtml.includes(`js/engines/${lazy}`), `dashboard.html should lazy-load ${lazy} via loadEngine()`);
+    }
+    assert.ok(dashJs.includes("MoneyApp.loadEngine('insurance')"), 'dashboard.js must lazy-load insurance');
+    assert.ok(
+      dashJs.includes("MoneyApp.loadEngine('retirement-buckets')"),
+      'dashboard.js must lazy-load retirement-buckets',
+    );
+    assert.ok(dashJs.includes("MoneyApp.loadEngine('stress-test')"), 'dashboard.js must lazy-load stress-test');
+
+    // MoneyApp.Chart adoption across viz engines and dashboard tooltip clamping
+    assert.ok(dashHtml.includes('js/engines/chart-core.js'), 'dashboard.html must load chart-core.js');
+    assert.ok(dashViz.includes('Chart?.createViewBox'), 'dashboard-viz.js must delegate viewBox to MoneyApp.Chart');
+    assert.ok(cashViz.includes('Chart?.createViewBox'), 'cashflow-viz.js must delegate viewBox to MoneyApp.Chart');
+    assert.ok(dashJs.includes('Chart?.clampTooltipPosition'), 'dashboard.js must clamp tooltips via MoneyApp.Chart');
+
+    // Unified Worker delegation & SIMULATE_STRESS_TEST task
+    assert.ok(
+      dashJs.includes("MoneyApp.runSimulationAsync('SIMULATE_MONTE_CARLO'"),
+      'dashboard.js must use shared runSimulationAsync',
+    );
+    assert.ok(
+      workerJs.includes("type === 'SIMULATE_STRESS_TEST'"),
+      'simulation-worker.js must handle SIMULATE_STRESS_TEST',
+    );
+  });
 });

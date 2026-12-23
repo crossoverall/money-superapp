@@ -53,6 +53,37 @@ self.onmessage = (e) => {
     return;
   }
 
+  if (type === 'SIMULATE_STRESS_TEST') {
+    try {
+      if (
+        typeof importScripts === 'function' &&
+        (!self.MoneyApp || typeof self.MoneyApp.calculateIncomeShockStressTest !== 'function')
+      ) {
+        importScripts('../engines/stress-test.js');
+      }
+      const stressFn = self.MoneyApp?.calculateIncomeShockStressTest || self.calculateIncomeShockStressTest;
+      if (typeof stressFn !== 'function') {
+        throw new Error('Stress test engine not loaded in worker environment');
+      }
+      const result = stressFn(payload);
+      self.postMessage({
+        id,
+        type: 'SIMULATE_STRESS_TEST_SUCCESS',
+        success: true,
+        payload: result,
+        result: result,
+      });
+    } catch (err) {
+      self.postMessage({
+        id,
+        type: 'SIMULATE_STRESS_TEST_ERROR',
+        success: false,
+        error: err?.message ? err.message : String(err),
+      });
+    }
+    return;
+  }
+
   self.postMessage({
     id,
     type: 'UNKNOWN_TYPE_ERROR',

@@ -188,8 +188,15 @@
     const padT = typeof options.padT === 'number' ? options.padT : 15;
     const padB = typeof options.padB === 'number' ? options.padB : 25;
 
-    const chartW = width - padL - padR;
-    const chartH = height - padT - padB;
+    const vb =
+      global.MoneyApp?.Chart?.createViewBox?.(width, height, {
+        top: padT,
+        right: padR,
+        bottom: padB,
+        left: padL,
+      }) || null;
+    const chartW = vb ? vb.innerWidth : width - padL - padR;
+    const chartH = vb ? vb.innerHeight : height - padT - padB;
     const n = trajectoryPercentiles.length - 1;
 
     let maxVal = 1000;
@@ -358,8 +365,9 @@
     const width = 600;
     const height = 220;
     const padding = { top: 25, right: 30, bottom: 35, left: 65 };
-    const plotWidth = width - padding.left - padding.right;
-    const plotHeight = height - padding.top - padding.bottom;
+    const vb = global.MoneyApp?.Chart?.createViewBox?.(width, height, padding) || null;
+    const plotWidth = vb ? vb.innerWidth : width - padding.left - padding.right;
+    const plotHeight = vb ? vb.innerHeight : height - padding.top - padding.bottom;
 
     let values = [];
     let strokeColor = '#2563eb';

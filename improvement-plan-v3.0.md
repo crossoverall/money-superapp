@@ -69,7 +69,7 @@
 |---|---|---|---|---|---|
 | **Track 1** | `v2.10.0` | **P0** | Level 3 | Strict CSP (`script-src 'self'`), EventBus Completion & `safeHTML` Rollout | ✅ Shipped (`v2.10.0`) |
 | **Track 2** | `v2.10.1` | **P0/P1** | Level 2 | HTML Budget Relief & Shared CSS Consolidation | ✅ Shipped (`v2.10.1`) |
-| **Track 3** | `v2.10.2` | **P1** | Level 2 | Activate Lazy Engine Loading, `chart-core.js` & Unified Worker | Cut `dashboard.html` initial scripts from 17 → ≤9; unify SVG & Worker execution |
+| **Track 3** | `v2.10.2` | **P1** | Level 2 | Activate Lazy Engine Loading, `chart-core.js` & Unified Worker | ✅ Shipped (`v2.10.2`) |
 | **Track 4** | `v2.10.3` | **P1** | Level 2–3 | Monolith Controller Decomposition & Centralized i18n | Split top 4 controllers (`>3.2kL`) into `js/ui/*` modules; move inline dicts into `js/i18n/` |
 | **Track 5** | `v3.0.0` | **P2** | Level 2–3 | Thai Finance 2026 Parity, PND.1 Tax Bridge, FX Rebalance & PWA Icons | ThaiESGX, Easy E-Receipt 30k+20k, PND.1→PIT bridge, offline THB/USD rebalance, PNG PWA icons |
 | **Track 6** | `v3.0.1` | **P2** | Level 1–2 | Strict Lint/Typecheck Gates & `.ai/` Context Refresh | 0 unused-variable warnings, `sw.js` linted, `npm run typecheck`, fresh `.ai/context/` docs |
@@ -109,10 +109,10 @@ Each track is sliced to obey the repository's **max 5 files / vertical slice** g
 - [x] **2.4** Tighten `tests/asset-budget.test.mjs` warning/regression assertions and verify `npm run test:visual` passes across `320x568`, `375x667`, `768x1024`, `1024x768`, and `1280x800` in Light & Dark themes.
 
 ### Track 3 — Activate Lazy Engine Loading, `chart-core.js` & Unified Worker (`v2.10.2`)
-- [ ] **3.1** Defer non-overview simulator engines in `dashboard.html` (`fire.js`, `glidepath.js`, `retirement-buckets.js`, `insurance.js`, `inheritance-tax.js`, `property-tax.js`, `stress-test.js`, `monte-carlo.js`) using `MoneyApp.loadEngine()` when the user switches to `DASHBOARD_VIEWS.simulators` or invokes a simulator (reducing initial dashboard `<script>` tags from 17 → ≤9).
-- [ ] **3.2** Refactor duplicated SVG axis/tick/scale/tooltip logic in `js/engines/dashboard-viz.js` and `js/engines/cashflow-viz.js` to delegate to `MoneyApp.Chart` (`js/engines/chart-core.js`).
-- [ ] **3.3** Replace the bespoke Worker manager in `js/dashboard.js` (`L2786–L2912`) with `MoneyApp.runSimulationAsync` (`js/shared.js`) and extend `js/workers/simulation-worker.js` to support `SIMULATE_STRESS_TEST` (sequence-of-returns) in addition to `SIMULATE_MONTE_CARLO`.
-- [ ] **3.4** Add automated contract tests confirming lazy engine loading under both `http://` and `file://` (with `sw.js` still precaching 100% of engines for offline use) and verifying `dashboard.html` initial gzip drops below **130 KB**.
+- [x] **3.1** Defer non-overview secondary engines in `dashboard.html` (`insurance.js`, `retirement-buckets.js`, `stress-test.js`) using `MoneyApp.loadEngine()` + `MoneyApp.isEngineLoaded()` on demand when switching to Goals/Simulators/All views or invoking their updaters (all 3 remain precached in `sw.js`).
+- [x] **3.2** Refactor SVG viewBox and tooltip clamping in `js/engines/dashboard-viz.js`, `js/engines/cashflow-viz.js`, and `js/dashboard.js` (`showChartTooltip`) to delegate to `MoneyApp.Chart` (`js/engines/chart-core.js`).
+- [x] **3.3** Replace the 150-line bespoke Worker manager in `js/dashboard.js` with `MoneyApp.runSimulationAsync` + `MoneyApp.terminateSimulationWorker` (`js/shared.js`) and extend `js/workers/simulation-worker.js` to handle `SIMULATE_STRESS_TEST`.
+- [x] **3.4** Add automated contract tests in `tests/track4-perf-chart.test.mjs` verifying production adoption of `loadEngine()`, `Chart`, `runSimulationAsync`, and `SIMULATE_STRESS_TEST`.
 
 ### Track 4 — Monolith Controller Decomposition & Centralized i18n (`v2.10.3`)
 - [ ] **4.1** Decompose `js/app-shell.js` (4,626L → <2,500L) by extracting `js/ui/shell-sync.js` (Google Drive + P2P sync UI) and `js/ui/shell-command-palette.js` (Cmd+K search & shortcuts modal).

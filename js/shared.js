@@ -2591,6 +2591,7 @@
           })
         : null;
     if (existing) {
+      _loadedEngineReady.add(cleanName);
       const resolved = Promise.resolve(true);
       _loadedEnginePromises.set(cleanName, resolved);
       return resolved;
@@ -2600,7 +2601,10 @@
       script.src = src;
       script.async = true;
       script.dataset.lazyEngine = cleanName;
-      script.onload = () => resolve(true);
+      script.onload = () => {
+        _loadedEngineReady.add(cleanName);
+        resolve(true);
+      };
       script.onerror = () => {
         _loadedEnginePromises.delete(cleanName);
         reject(new Error(`Failed to load engine: ${cleanName}`));
@@ -2609,6 +2613,73 @@
     });
     _loadedEnginePromises.set(cleanName, promise);
     return promise;
+  }
+
+  const _loadedEngineReady = new Set();
+
+  function isEngineLoaded(engineName) {
+    if (typeof engineName !== 'string' || !/^[a-z0-9-]+$/i.test(engineName)) return false;
+    const cleanName = engineName.toLowerCase();
+    if (_loadedEngineReady.has(cleanName)) return true;
+    const doc = global?.document || null;
+    if (!doc || typeof doc.querySelectorAll !== 'function') return false;
+    const src = `./js/engines/${cleanName}.js`;
+    const found = Array.from(doc.querySelectorAll('script[src]')).some((el) => {
+      const s = String(el.getAttribute('src') || '');
+      return s === `js/engines/${cleanName}.js` || s === src || s.endsWith(`/js/engines/${cleanName}.js`);
+    });
+    if (found) _loadedEngineReady.add(cleanName);
+    return found;
+  }
+
+  function getSimulationWorker() {
+    const proto = global?.location ? global.location.protocol : '';
+    const isHttp = proto === 'http:' || proto === 'https:';
+    const WorkerCtor =
+      typeof global?.Worker === 'function' ? global.Worker : typeof Worker === 'function' ? Worker : null;
+    if (!isHttp || !WorkerCtor) return null;
+    if (!_simWorker) {
+      try {
+        _simWorker = new WorkerCtor('./js/workers/simulation-worker.js');
+        _simWorker.onmessage = (e) => {
+          const data = e?.data || {};
+          const entry = _simPending.get(data.id);
+          if (!entry) return;
+          _simPending.delete(data.id);
+          clearTimeout(entry.timer);
+          if (data.success || String(data.type || '').endsWith('_SUCCESS')) {
+            entry.resolve(data.result !== undefined ? data.result : data.payload);
+          } else {
+            entry.fallback();
+          }
+        };
+        _simWorker.onerror = () => {
+          for (const [, entry] of _simPending) {
+            clearTimeout(entry.timer);
+            entry.fallback();
+          }
+          _simPending.clear();
+          _simWorker = null;
+        };
+      } catch (_err) {
+        _simWorker = null;
+        return null;
+      }
+    }
+    return _simWorker;
+  }
+
+  function terminateSimulationWorker() {
+    if (_simWorker) {
+      try {
+        _simWorker.terminate();
+      } catch (_e) {}
+      _simWorker = null;
+    }
+    for (const [, entry] of _simPending) {
+      clearTimeout(entry.timer);
+    }
+    _simPending.clear();
   }
 
   let _simWorker = null;
@@ -2627,35 +2698,11 @@
         return Promise.reject(err);
       }
     };
-    const proto = typeof window !== 'undefined' && window.location ? window.location.protocol : '';
-    const isHttp = proto === 'http:' || proto === 'https:';
-    if (!isHttp || typeof Worker !== 'function') {
+    const worker = getSimulationWorker();
+    if (!worker) {
       return runFallback();
     }
     try {
-      if (!_simWorker) {
-        _simWorker = new Worker('./js/workers/simulation-worker.js');
-        _simWorker.onmessage = (e) => {
-          const data = e?.data || {};
-          const entry = _simPending.get(data.id);
-          if (!entry) return;
-          _simPending.delete(data.id);
-          clearTimeout(entry.timer);
-          if (data.success) {
-            entry.resolve(data.result !== undefined ? data.result : data.payload);
-          } else {
-            entry.fallback();
-          }
-        };
-        _simWorker.onerror = () => {
-          for (const [, entry] of _simPending) {
-            clearTimeout(entry.timer);
-            entry.fallback();
-          }
-          _simPending.clear();
-          _simWorker = null;
-        };
-      }
       const id = _simSeq++;
       return new Promise((resolve, reject) => {
         const settleFallback = () => {
@@ -2666,7 +2713,7 @@
           settleFallback();
         }, 4000);
         _simPending.set(id, { resolve, fallback: settleFallback, timer });
-        _simWorker.postMessage({ id, type: task, payload });
+        worker.postMessage({ id, type: task, payload });
       });
     } catch (_err) {
       return runFallback();
@@ -2897,8 +2944,11 @@
     Tooltip: Tooltip,
     initGuidanceAndSkipLink: initGuidanceAndSkipLink,
     loadEngine: loadEngine,
+    isEngineLoaded: isEngineLoaded,
     EventBus: EventBus,
     runSimulationAsync: runSimulationAsync,
+    getSimulationWorker: getSimulationWorker,
+    terminateSimulationWorker: terminateSimulationWorker,
     initDeclarativeEvents: initDeclarativeEvents,
     invokeDeclarativeExpr: invokeDeclarativeExpr,
     switchTab: switchTab,

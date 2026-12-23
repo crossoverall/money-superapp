@@ -785,8 +785,9 @@
     const width = 600;
     const height = 230;
     const padding = { top: 32, right: 25, bottom: 42, left: 60 };
-    const plotWidth = width - padding.left - padding.right;
-    const plotHeight = height - padding.top - padding.bottom;
+    const vb = global.MoneyApp?.Chart?.createViewBox?.(width, height, padding) || null;
+    const plotWidth = vb ? vb.innerWidth : width - padding.left - padding.right;
+    const plotHeight = vb ? vb.innerHeight : height - padding.top - padding.bottom;
 
     const mapY = (v) => padding.top + plotHeight - ((v - valMin) / valRange) * plotHeight;
     const zeroY = mapY(0);
