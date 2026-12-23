@@ -1,4 +1,4 @@
-const CACHE_NAME = 'money-superapp-v2.10.0';
+const CACHE_NAME = 'money-superapp-v2.10.1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -55,6 +55,7 @@ const ASSETS_TO_CACHE = [
   './js/workers/simulation-worker.js',
   './css/tailwind-lite.css',
   './css/theme.css',
+  './css/utilities.css',
   './manifest.json',
   './icon.svg',
   './screenshots/desktop.svg',

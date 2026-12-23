@@ -1380,16 +1380,19 @@ describe('Automated Headless Smoke & Integration Test Suite', () => {
       );
 
       // Verify all 3 auxiliary cards possess box container classes and styles
-      assert.ok(
-        rebalHtml.includes('class="panel card reorder-card" id="panelTargetDateGlidepath"'),
+      assert.match(
+        rebalHtml,
+        /class="panel card reorder-card[^"]*" id="panelTargetDateGlidepath"/,
         '#panelTargetDateGlidepath must declare panel card reorder-card box container',
       );
-      assert.ok(
-        rebalHtml.includes('class="panel card reorder-card" id="panelThaiGold"'),
+      assert.match(
+        rebalHtml,
+        /class="panel card reorder-card[^"]*" id="panelThaiGold"/,
         '#panelThaiGold must declare panel card reorder-card box container',
       );
-      assert.ok(
-        rebalHtml.includes('class="panel card reorder-card" id="panelForeignTaxAdvisor"'),
+      assert.match(
+        rebalHtml,
+        /class="panel card reorder-card[^"]*" id="panelForeignTaxAdvisor"/,
         '#panelForeignTaxAdvisor must declare panel card reorder-card box container',
       );
       assert.ok(

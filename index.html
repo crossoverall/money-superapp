@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="2.10.0">
+<meta name="version" content="2.10.1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://accounts.google.com/ https://www.googleapis.com/; frame-src 'self' https://accounts.google.com/; object-src 'none'; base-uri 'self';">
 <script src="js/boot-theme.js"></script>
 <meta name="theme-color" content="#2F8B76">
@@ -673,6 +673,7 @@
     }
   }
 </style>
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body>
 <div class="topbar">
@@ -715,7 +716,7 @@
       <span>⬇️</span>
       <span id="lbl-pwa-install" data-i18n="pwaInstallBtn">ติดตั้งแอป</span>
     </button>
-    <span class="version-badge">v2.10.0</span>
+    <span class="version-badge">v2.10.1</span>
     <button id="btn-help-modal" data-on-click="openOnboardingModal()" title="คู่มือการใช้งาน (Quick Tour)" aria-label="Open Quick Tour and Guide">
       <span class="help-icon">❓</span>
     </button>
@@ -726,7 +727,7 @@
  </div>
 </div>
 <!-- Pull-to-Refresh Indicator Bar (Phase 128) -->
-<div id="pullToRefreshBar" style="display:none; height:0px; overflow:hidden; transition:height 0.2s ease, opacity 0.2s ease; background:rgba(13, 148, 136, 0.12); border-bottom:1px solid rgba(13, 148, 136, 0.3); text-align:center; font-size:11px; font-weight:600; color:var(--brand, #0d9488); line-height:36px; user-select:none;">
+<div class="u-oh u-tc u-t11 u-fw6" id="pullToRefreshBar" style="display:none; height:0px; transition:height 0.2s ease, opacity 0.2s ease; background:rgba(13, 148, 136, 0.12); border-bottom:1px solid rgba(13, 148, 136, 0.3); color:var(--brand, #0d9488); line-height:36px; user-select:none">
   <span id="pullToRefreshText" data-i18n="pullToRefreshText">🔄 เลื่อนลงเพื่อซิงค์ข้อมูล (Pull to refresh)</span>
 </div>
 <!-- App Viewport Container with Loading Skeleton & Accessible Skip-Link -->
@@ -756,7 +757,7 @@
       <span class="pwa-status-dot online" id="pwaStatusDot"></span>
       <span id="lbl-pwa-offline-badge" data-i18n="pwaOfflineReady">พร้อมใช้งานออฟไลน์</span>
     </span>
-    <span class="privacy-ver-badge">Money Superapp v2.10.0</span>
+    <span class="privacy-ver-badge">Money Superapp v2.10.1</span>
   </div>
 </div>
 
@@ -796,17 +797,17 @@
 <div id="settingsModal" class="ms-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lbl-modal-title" style="display: none;" data-on-backdrop-click="closeSettingsModal()">
   <div class="ms-modal-dialog" style="max-width: 500px;">
     <div class="ms-modal-header" style="position: sticky; top: -20px; z-index: 10; margin-top: -4px; padding-top: 4px;">
-      <h3 style="margin: 0; font-size: 16px; font-weight: 700;" id="lbl-modal-title" data-i18n="modalTitle">จัดการข้อมูล & ความเป็นส่วนตัว</h3>
+      <h3 class="u-m0 u-t16 u-fw7" id="lbl-modal-title" data-i18n="modalTitle">จัดการข้อมูล & ความเป็นส่วนตัว</h3>
       <button data-on-click="closeSettingsModal()" class="ms-modal-close" aria-label="Close Settings">&times;</button>
     </div>
 
     <!-- Privacy Banner -->
-    <div style="background: var(--core-dim); border: 1px solid var(--core); border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; color: var(--ok); font-size: 11.5px; line-height: 1.45;">
-      <div style="font-weight: 700; margin-bottom: 2px;" id="lbl-modal-privacy-title" data-i18n="modalPrivacyTitle">🔒 ความเป็นส่วนตัว 100% ปลอดภัยบนเครื่องของคุณ</div>
+    <div class="u-r10 u-p1012 u-mb16 u-ok u-t115" style="background:var(--core-dim); border:1px solid var(--core); line-height:1.45">
+      <div class="u-fw7 u-mb2" id="lbl-modal-privacy-title" data-i18n="modalPrivacyTitle">🔒 ความเป็นส่วนตัว 100% ปลอดภัยบนเครื่องของคุณ</div>
       <div id="lbl-modal-privacy-desc" data-i18n="modalPrivacyDesc">ข้อมูลการเงินและผลการคำนวณทั้งหมดได้รับการบันทึกและประมวลผลภายในเบราว์เซอร์ของคุณเท่านั้น (Client-Side Storage) ไม่มีการส่งข้อมูลใดๆ ไปยังเซิร์ฟเวอร์ภายนอก</div>
     </div>
 
-    <div id="settingsTabBar" class="ms-view-tabs" role="tablist" aria-label="Settings Categories" style="margin-bottom: 12px;">
+    <div id="settingsTabBar" class="ms-view-tabs u-mb12" role="tablist" aria-label="Settings Categories" >
       <button type="button" class="ms-view-tab active" role="tab" aria-selected="true" data-settings-tab="all" data-on-click="selectSettingsTab('all')">
         <span id="lbl-stab-all" data-i18n="stabAll">ทั้งหมด</span>
       </button>
@@ -824,28 +825,28 @@
       </button>
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 10px;">
+    <div class="u-flex u-col u-g10" >
       <!-- Phase 139: Multi-Profile & Partition Management -->
       <div id="profileManagerCard" class="ms-modal-card" data-settings-cat="profiles">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+        <div class="u-flex u-jb u-ais u-mb10" >
           <div>
-            <div style="font-weight: 700; font-size: 13.5px; display: flex; align-items: center; gap: 6px;">
+            <div class="ms-row-center u-fw7 u-g6" style="font-size:13.5px">
               <span>👥</span>
               <span id="lbl-profile-mgr-title" data-i18n="profileMgrTitle">โปรไฟล์การเงิน & แยกข้อมูล</span>
             </div>
-            <div style="font-size: 11px; color: var(--ink-dim); margin-top: 2px;" id="lbl-profile-mgr-desc" data-i18n="profileMgrDesc">แยกข้อมูลการเงินอย่างสมบูรณ์ระหว่าง ส่วนตัว, ครอบครัว, และธุรกิจฟรีแลนซ์</div>
+            <div class="u-t11 u-dim u-mt2" id="lbl-profile-mgr-desc" data-i18n="profileMgrDesc">แยกข้อมูลการเงินอย่างสมบูรณ์ระหว่าง ส่วนตัว, ครอบครัว, และธุรกิจฟรีแลนซ์</div>
           </div>
-          <button data-on-click="toggleNewProfileForm()" id="btn-show-add-profile" style="background: var(--core); color: #fff; border: none; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+          <button class="u-bgcore u-white u-bn u-r6 u-t11 u-fw6 u-ptr u-iflex u-aic u-g4" data-on-click="toggleNewProfileForm()" id="btn-show-add-profile" style="padding:5px 10px">
             <span>➕</span>
             <span id="lbl-btn-add-profile" data-i18n="btnAddProfile">เพิ่มโปรไฟล์</span>
           </button>
         </div>
 
         <!-- Add Profile Inline Form (collapsed by default) -->
-        <div id="newProfileFormContainer" class="ms-modal-subcard" style="display: none; margin-bottom: 10px;">
-          <div style="font-size: 11.5px; font-weight: 700; margin-bottom: 8px;" id="lbl-create-profile-header" data-i18n="createProfileHeader">สร้างโปรไฟล์ใหม่</div>
-          <div style="display: grid; grid-template-columns: 50px 1fr; gap: 8px; margin-bottom: 8px;">
-            <select id="newProfileIcon" class="ms-modal-input" style="font-size: 14px; text-align: center;">
+        <div id="newProfileFormContainer" class="ms-modal-subcard u-mb10" style="display:none">
+          <div class="u-t115 u-fw7 u-mb8" id="lbl-create-profile-header" data-i18n="createProfileHeader">สร้างโปรไฟล์ใหม่</div>
+          <div class="u-grid u-g8 u-mb8" style="grid-template-columns:50px 1fr">
+            <select id="newProfileIcon" class="ms-modal-input u-t14 u-tc" >
               <option value="👤">👤</option>
               <option value="👨‍👩‍👧‍👦">👨‍👩‍👧‍👦</option>
               <option value="💼">💼</option>
@@ -855,132 +856,132 @@
               <option value="🛍️">🛍️</option>
               <option value="🌴">🌴</option>
             </select>
-            <input type="text" id="newProfileName" placeholder="Profile Name" class="ms-modal-input" style="padding: 6px 10px; font-size: 12px;" />
+            <input type="text" id="newProfileName" placeholder="Profile Name" class="ms-modal-input u-p610 u-t12" />
           </div>
-          <div style="display: flex; justify-content: flex-end; gap: 6px;">
-            <button data-on-click="toggleNewProfileForm()" class="ms-modal-btn-ghost" style="padding: 4px 10px; font-size: 11px;">
+          <div class="u-flex u-je u-g6" >
+            <button data-on-click="toggleNewProfileForm()" class="ms-modal-btn-ghost u-p410 u-t11" >
               <span id="lbl-btn-cancel-profile" data-i18n="btnCancelProfile">ยกเลิก</span>
             </button>
-            <button data-on-click="handleCreateProfileSubmit()" style="background: #10b981; color: #fff; border: none; padding: 4px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;">
+            <button class="u-white u-bn u-r6 u-t11 u-fw6 u-ptr" data-on-click="handleCreateProfileSubmit()" style="background:#10b981; padding:4px 12px">
               <span id="lbl-btn-save-profile" data-i18n="btnSaveProfile">บันทึก</span>
             </button>
           </div>
         </div>
 
         <!-- Profiles List Container -->
-        <div id="profileListContainer" style="display: flex; flex-direction: column; gap: 6px;"></div>
+        <div class="u-flex u-col u-g6" id="profileListContainer" ></div>
       </div>
 
       <!-- Google Drive Cloud Sync -->
       <div class="ms-modal-card" data-settings-cat="sync">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+        <div class="u-flex u-jb u-ais u-mb8" >
           <div>
-            <div style="font-weight: 700; font-size: 13.5px; display: flex; align-items: center; gap: 6px;">
+            <div class="ms-row-center u-fw7 u-g6" style="font-size:13.5px">
               <span>☁️</span>
               <span id="lbl-gdrive-title" data-i18n="gdriveTitle">Google Drive Cloud Sync</span>
             </div>
-            <div style="font-size: 11px; color: var(--ink-dim); margin-top: 2px;" id="lbl-gdrive-desc" data-i18n="gdriveDesc">สำรองและกู้คืนข้อมูลผ่าน Google Drive ส่วนตัวของคุณ (AppData Folder)</div>
+            <div class="u-t11 u-dim u-mt2" id="lbl-gdrive-desc" data-i18n="gdriveDesc">สำรองและกู้คืนข้อมูลผ่าน Google Drive ส่วนตัวของคุณ (AppData Folder)</div>
           </div>
         </div>
 
         <!-- Google Auth State Container -->
-        <div id="gdrive-auth-container" style="margin-top: 8px;">
+        <div class="u-mt8" id="gdrive-auth-container" >
           <!-- State 1: Signed Out -->
-          <div id="gdrive-signed-out" class="ms-modal-subcard" style="display: flex; justify-content: space-between; align-items: center;">
-            <div style="font-size: 11.5px; color: var(--ink-dim);" id="lbl-gdrive-not-connected" data-i18n="gdriveNotConnected">ยังไม่ได้เชื่อมต่อบัญชี Google</div>
-            <button data-on-click="handleGoogleSignIn()" id="btn-google-signin" style="display: inline-flex; align-items: center; gap: 8px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-sm);">
+          <div id="gdrive-signed-out" class="ms-modal-subcard ms-row-between" >
+            <div class="u-t115 u-dim" id="lbl-gdrive-not-connected" data-i18n="gdriveNotConnected">ยังไม่ได้เชื่อมต่อบัญชี Google</div>
+            <button class="u-iflex u-aic u-g8 u-bgp u-ink u-bl u-r6 u-t12 u-fw6 u-ptr" data-on-click="handleGoogleSignIn()" id="btn-google-signin" style="padding:7px 12px; box-shadow:var(--shadow-sm)">
               <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
               <span id="lbl-btn-google-signin" data-i18n="btnGoogleSignin">เข้าสู่ระบบด้วย Google</span>
             </button>
           </div>
 
           <!-- State 2: Signed In -->
-          <div id="gdrive-signed-in" style="display: none; flex-direction: column; gap: 8px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; background: var(--core-dim); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--core);">
-              <div style="display: flex; align-items: center; gap: 8px; overflow: hidden;">
-                <span id="gdrive-user-avatar" style="width: 24px; height: 24px; border-radius: 50%; background: var(--core); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff;">👤</span>
-                <span id="gdrive-user-email" style="font-size: 12px; font-weight: 600; color: var(--ink); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">user@gmail.com</span>
+          <div class="u-col u-g8" id="gdrive-signed-in" style="display:none">
+            <div class="ms-row-between u-p812 u-r8" style="background:var(--core-dim); border:1px solid var(--core)">
+              <div class="ms-row-center u-g8 u-oh" >
+                <span class="ms-row-center u-bgcore u-jc u-t11 u-fw7 u-white" id="gdrive-user-avatar" style="width:24px; height:24px; border-radius:50%">👤</span>
+                <span class="u-t12 u-fw6 u-ink u-oh u-nw" id="gdrive-user-email" style="text-overflow:ellipsis">user@gmail.com</span>
               </div>
-              <button data-on-click="handleGoogleSignOut()" id="btn-google-signout" class="ms-modal-btn-ghost" style="padding: 4px 8px; font-size: 11px;">
+              <button data-on-click="handleGoogleSignOut()" id="btn-google-signout" class="ms-modal-btn-ghost u-p48 u-t11" >
                 <span id="lbl-btn-google-signout" data-i18n="btnGoogleSignout">ออกจากระบบ</span>
               </button>
             </div>
 
             <!-- Sync Action Buttons -->
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px;">
-              <button data-on-click="saveToGoogleDrive()" id="btn-gdrive-upload" style="display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--core); color: #fff; border: none; padding: 8px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+            <div class="u-grid u-g2 u-g8 u-mt4" >
+              <button class="ms-row-center u-jc u-g6 u-bgcore u-white u-bn u-p810 u-r6 u-t12 u-fw6 u-ptr" data-on-click="saveToGoogleDrive()" id="btn-gdrive-upload" >
                 <span id="lbl-btn-gdrive-upload" data-i18n="btnGdriveUpload">📤 สำรองขึ้น Drive</span>
               </button>
-              <button data-on-click="restoreFromGoogleDrive()" id="btn-gdrive-download" style="display: flex; align-items: center; justify-content: center; gap: 6px; background: #2563eb; color: #fff; border: none; padding: 8px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+              <button class="ms-row-center u-jc u-g6 u-white u-bn u-p810 u-r6 u-t12 u-fw6 u-ptr" data-on-click="restoreFromGoogleDrive()" id="btn-gdrive-download" style="background:#2563eb">
                 <span id="lbl-btn-gdrive-download" data-i18n="btnGdriveDownload">📥 กู้คืนจาก Drive</span>
               </button>
             </div>
-            <button data-on-click="syncWithGoogleDrive()" id="btn-gdrive-sync" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--core-dim); color: var(--ok); border: 1px solid var(--core); padding: 8px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; margin-top: 2px;">
+            <button class="ms-row-center u-w100 u-jc u-g6 u-ok u-p810 u-r6 u-t12 u-fw6 u-ptr u-mt2" data-on-click="syncWithGoogleDrive()" id="btn-gdrive-sync" style="background:var(--core-dim); border:1px solid var(--core)">
               <span id="lbl-btn-gdrive-sync" data-i18n="btnGdriveSync">🔄 ตรวจสอบ & ซิงค์ข้อมูล</span>
             </button>
 
             <!-- Sync Status Text -->
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--ink-dim); padding: 0 2px;">
+            <div class="ms-row-between u-t105 u-dim" style="padding:0 2px">
               <span id="lbl-gdrive-last-sync" data-i18n="gdriveNeverSynced">สำรองล่าสุด: ยังไม่เคยสำรอง</span>
-              <span id="gdrive-sync-spinner" style="display: none; color: var(--ok);" data-i18n="gdriveWorking">⏳ กำลังทำงาน...</span>
+              <span class="u-ok" id="gdrive-sync-spinner" style="display:none" data-i18n="gdriveWorking">⏳ กำลังทำงาน...</span>
             </div>
           </div>
         </div>
 
         <!-- Optional Custom Client ID toggle for self-hosters -->
-        <details style="margin-top: 10px; font-size: 11px; color: var(--ink-dim);">
-          <summary style="cursor: pointer; user-select: none;" id="lbl-gdrive-advanced" data-i18n="gdriveAdvanced">⚙️ การตั้งค่าขั้นสูง (Client ID)</summary>
-          <div class="ms-modal-subcard" style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px; padding: 8px;">
-            <div style="display: flex; gap: 6px;">
-              <input type="text" id="inputGoogleClientId" placeholder="Google OAuth Client ID" class="ms-modal-input" style="flex: 1; font-size: 11px; padding: 4px 8px; border-radius: 4px;">
-              <button data-on-click="saveCustomClientId()" style="background: var(--line); color: var(--ink); border: none; padding: 4px 8px; border-radius: 4px; font-size: 11px; cursor: pointer;" id="lbl-btn-save-client-id" data-i18n="btnSaveClientId">บันทึก</button>
+        <details class="u-mt10 u-t11 u-dim" >
+          <summary class="u-ptr" style="user-select:none" id="lbl-gdrive-advanced" data-i18n="gdriveAdvanced">⚙️ การตั้งค่าขั้นสูง (Client ID)</summary>
+          <div class="ms-modal-subcard u-mt8 u-flex u-col u-g6 u-p8" >
+            <div class="u-flex u-g6" >
+              <input type="text" id="inputGoogleClientId" placeholder="Google OAuth Client ID" class="ms-modal-input u-f1 u-t11 u-p48 u-r4" >
+              <button class="u-ink u-bn u-p48 u-r4 u-t11 u-ptr" data-on-click="saveCustomClientId()" style="background:var(--line)" id="lbl-btn-save-client-id" data-i18n="btnSaveClientId">บันทึก</button>
             </div>
-            <div style="font-size: 10px; color: var(--ink-faint);" id="lbl-gdrive-client-id-note" data-i18n="gdriveClientIdNote">ค่าเริ่มต้น: ผูกกับ https://crossoverall.github.io</div>
+            <div class="u-t10 u-faint" id="lbl-gdrive-client-id-note" data-i18n="gdriveClientIdNote">ค่าเริ่มต้น: ผูกกับ https://crossoverall.github.io</div>
           </div>
         </details>
       </div>
 
       <!-- Export -->
-      <div class="ms-modal-card" data-settings-cat="sync" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px;">
+      <div class="ms-modal-card ms-row-between" data-settings-cat="sync" style="padding:12px 14px">
         <div>
-          <div style="font-weight: 600; font-size: 13px;" id="lbl-export-title" data-i18n="exportTitle">สำรองข้อมูลทั้งหมด (JSON / Vault)</div>
-          <div style="font-size: 11px; color: var(--ink-dim);" id="lbl-export-desc" data-i18n="exportDesc">ดาวน์โหลดไฟล์สำรองข้อมูล JSON หรือไฟล์เข้ารหัส (.vault)</div>
+          <div class="u-fw6 u-t13" id="lbl-export-title" data-i18n="exportTitle">สำรองข้อมูลทั้งหมด (JSON / Vault)</div>
+          <div class="u-t11 u-dim" id="lbl-export-desc" data-i18n="exportDesc">ดาวน์โหลดไฟล์สำรองข้อมูล JSON หรือไฟล์เข้ารหัส (.vault)</div>
         </div>
-        <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end;">
-          <button data-on-click="exportBackupData()" id="btn-export-backup" style="background: var(--core); color: #fff; border: none; padding: 7px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;">
+        <div class="u-flex u-g6 u-wrap u-je" >
+          <button class="u-bgcore u-white u-bn u-r6 u-t115 u-fw6 u-ptr" data-on-click="exportBackupData()" id="btn-export-backup" style="padding:7px 10px">
             <span id="lbl-btn-export" data-i18n="btnExport">📤 ส่งออก (JSON)</span>
           </button>
-          <button data-on-click="exportEncryptedVault()" id="btn-export-vault" style="background: #10b981; color: #fff; border: none; padding: 7px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;">
+          <button class="u-white u-bn u-r6 u-t115 u-fw6 u-ptr" data-on-click="exportEncryptedVault()" id="btn-export-vault" style="background:#10b981; padding:7px 10px">
             <span id="lbl-btn-export-vault" data-i18n="btnExportVault">🔐 ส่งออก Vault</span>
           </button>
         </div>
       </div>
 
       <!-- Import -->
-      <div class="ms-modal-card" data-settings-cat="sync" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px;">
+      <div class="ms-modal-card ms-row-between" data-settings-cat="sync" style="padding:12px 14px">
         <div>
-          <div style="font-weight: 600; font-size: 13px;" id="lbl-import-title" data-i18n="importTitle">กู้คืนข้อมูลจากไฟล์สำรอง</div>
-          <div style="font-size: 11px; color: var(--ink-dim);" id="lbl-import-desc" data-i18n="importDesc">นำเข้าไฟล์ JSON หรือไฟล์เข้ารหัส (.vault) เพื่อกู้คืนข้อมูล</div>
+          <div class="u-fw6 u-t13" id="lbl-import-title" data-i18n="importTitle">กู้คืนข้อมูลจากไฟล์สำรอง</div>
+          <div class="u-t11 u-dim" id="lbl-import-desc" data-i18n="importDesc">นำเข้าไฟล์ JSON หรือไฟล์เข้ารหัส (.vault) เพื่อกู้คืนข้อมูล</div>
         </div>
         <div>
           <input type="file" id="backupFileInput" accept=".json,.vault" style="display: none;" data-on-change="handleImportFile(this)">
-          <button data-on-click="MoneyApp.clickEl('backupFileInput')" id="btn-import-backup" style="background: #2563eb; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+          <button class="u-white u-bn u-r6 u-t12 u-fw6 u-ptr" data-on-click="MoneyApp.clickEl('backupFileInput')" id="btn-import-backup" style="background:#2563eb; padding:7px 12px">
             <span id="lbl-btn-import" data-i18n="btnImport">📥 นำเข้า</span>
           </button>
         </div>
       </div>
 
       <!-- Phase 69: Offline QR Code P2P Device Sync -->
-      <div class="ms-modal-card" data-settings-cat="sync" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px;">
+      <div class="ms-modal-card ms-row-between" data-settings-cat="sync" style="padding:12px 14px">
         <div>
-          <div style="font-weight: 600; font-size: 13px;" id="lbl-qr-sync-title" data-i18n="qrSyncTitle">📲 ซิงค์ข้ามเครื่องออฟไลน์ (Offline QR P2P Sync)</div>
-          <div style="font-size: 11px; color: var(--ink-dim);" id="lbl-qr-sync-desc" data-i18n="qrSyncDesc">ส่ง-รับข้อมูลข้ามเครื่องด้วย QR Code แบบเข้ารหัส ไม่ต้องต่อเน็ต</div>
+          <div class="u-fw6 u-t13" id="lbl-qr-sync-title" data-i18n="qrSyncTitle">📲 ซิงค์ข้ามเครื่องออฟไลน์ (Offline QR P2P Sync)</div>
+          <div class="u-t11 u-dim" id="lbl-qr-sync-desc" data-i18n="qrSyncDesc">ส่ง-รับข้อมูลข้ามเครื่องด้วย QR Code แบบเข้ารหัส ไม่ต้องต่อเน็ต</div>
         </div>
-        <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end;">
-          <button data-on-click="openQrExportModal()" id="btn-open-qr-export" style="background: #0284c7; color: #fff; border: none; padding: 7px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;">
+        <div class="u-flex u-g6 u-wrap u-je" >
+          <button class="u-white u-bn u-r6 u-t115 u-fw6 u-ptr" data-on-click="openQrExportModal()" id="btn-open-qr-export" style="background:#0284c7; padding:7px 10px">
             <span id="lbl-btn-open-qr-export" data-i18n="btnOpenQrExport">📲 ส่งออก QR</span>
           </button>
-          <button data-on-click="openQrImportModal()" id="btn-open-qr-import" style="background: #7c3aed; color: #fff; border: none; padding: 7px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;">
+          <button class="u-white u-bn u-r6 u-t115 u-fw6 u-ptr" data-on-click="openQrImportModal()" id="btn-open-qr-import" style="background:#7c3aed; padding:7px 10px">
             <span id="lbl-btn-open-qr-import" data-i18n="btnOpenQrImport">📷 สแกน QR</span>
           </button>
         </div>
@@ -988,25 +989,25 @@
 
       <!-- Phase 70: Biometric & PIN App Lock -->
       <div class="ms-modal-card" data-settings-cat="security" style="padding: 12px 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+        <div class="ms-row-between u-mb4" >
           <div>
-            <div style="font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+            <div class="ms-row-center u-fw6 u-t13 u-g6" >
               <span>🔒</span>
               <span id="lbl-app-lock-title" data-i18n="appLockTitle">การล็อกแอป & ความเป็นส่วนตัว (App Lock)</span>
             </div>
-            <div style="font-size: 11px; color: var(--ink-dim); margin-top: 2px;" id="lbl-app-lock-desc" data-i18n="appLockDesc">
+            <div class="u-t11 u-dim u-mt2" id="lbl-app-lock-desc" data-i18n="appLockDesc">
               ล็อกหน้าจอด้วยรหัส PIN หรือสแกนลายนิ้วมือ / ใบหน้า (Biometrics)
             </div>
           </div>
-          <label style="position: relative; display: inline-block; width: 40px; height: 22px; cursor: pointer; margin-left: 8px; flex-shrink: 0;">
+          <label class="u-iblock u-ptr u-fs0" style="position:relative; width:40px; height:22px; margin-left:8px">
             <input type="checkbox" id="chkAppLockEnabled" data-on-change="toggleAppLockSetting(this.checked)" style="opacity: 0; width: 0; height: 0;">
-            <span class="app-lock-slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--line); transition: .3s; border-radius: 22px;"></span>
+            <span class="app-lock-slider u-ptr" style="position:absolute; top:0; left:0; right:0; bottom:0; background-color:var(--line); transition:.3s; border-radius:22px"></span>
           </label>
         </div>
-        <div id="appLockConfigPanel" style="display: none; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 6px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11.5px;">
-            <span style="color: var(--ink-dim);" id="lbl-autolock-timeout" data-i18n="autoLockTimeout">ระยะเวลาล็อกอัตโนมัติ:</span>
-            <select id="selAutoLockTimeout" data-on-change="updateAutoLockTimeout(this.value)" class="ms-modal-input" style="padding: 4px 8px; font-size: 11px;">
+        <div class="u-col u-g8 u-btl u-mt6" id="appLockConfigPanel" style="display:none; padding-top:8px">
+          <div class="ms-row-between u-t115" >
+            <span class="u-dim" id="lbl-autolock-timeout" data-i18n="autoLockTimeout">ระยะเวลาล็อกอัตโนมัติ:</span>
+            <select id="selAutoLockTimeout" data-on-change="updateAutoLockTimeout(this.value)" class="ms-modal-input u-p48 u-t11" >
               <option value="0" data-i18n="autoLockOpt0">ล็อกทันทีเมื่อสลับหน้าต่าง</option>
               <option value="60" data-i18n="autoLockOpt1">1 นาที</option>
               <option value="300" selected data-i18n="autoLockOpt5">5 นาที (แนะนำ)</option>
@@ -1014,17 +1015,17 @@
               <option value="-1" data-i18n="autoLockOptNever">ไม่ล็อกอัตโนมัติ</option>
             </select>
           </div>
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
-            <button data-on-click="promptChangePin()" id="btnChangePin" class="ms-modal-btn-ghost" style="padding: 5px 10px; font-size: 11px;">
+          <div class="ms-row-between u-g6 u-wrap" >
+            <button data-on-click="promptChangePin()" id="btnChangePin" class="ms-modal-btn-ghost u-t11" style="padding:5px 10px">
               <span id="lbl-btn-change-pin" data-i18n="btnChangePin">🔑 เปลี่ยนรหัส PIN</span>
             </button>
-            <button data-on-click="lockAppNow()" id="btnLockNow" style="background: #e11d48; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;">
+            <button class="u-white u-bn u-r6 u-t11 u-fw6 u-ptr" data-on-click="lockAppNow()" id="btnLockNow" style="background:#e11d48; padding:5px 10px">
               <span id="lbl-btn-lock-now" data-i18n="btnLockNow">🔒 ล็อกเดี๋ยวนี้</span>
             </button>
           </div>
-          <div id="biometricEnrollRow" style="display: none; justify-content: space-between; align-items: center; font-size: 11.5px; padding-top: 4px;">
-            <span style="color: var(--ink-dim);" id="lbl-biometric-toggle" data-i18n="biometricToggle">สแกนใบหน้า / ลายนิ้วมือ (Biometrics):</span>
-            <button data-on-click="toggleBiometricsEnrollment()" id="btnBiometricToggle" style="background: var(--core-dim); border: 1px solid var(--core); color: var(--ok); padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer;">
+          <div class="u-jb u-aic u-t115" id="biometricEnrollRow" style="display:none; padding-top:4px">
+            <span class="u-dim" id="lbl-biometric-toggle" data-i18n="biometricToggle">สแกนใบหน้า / ลายนิ้วมือ (Biometrics):</span>
+            <button class="u-ok u-p48 u-r6 u-t11 u-ptr" data-on-click="toggleBiometricsEnrollment()" id="btnBiometricToggle" style="background:var(--core-dim); border:1px solid var(--core)">
               <span id="lbl-btn-biometric-status" data-i18n="btnBiometricStatusOff">เปิดใช้งาน</span>
             </button>
           </div>
@@ -1032,55 +1033,55 @@
       </div>
 
       <!-- Quick Tour Link -->
-      <div class="ms-modal-card" data-settings-cat="profiles" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px;">
+      <div class="ms-modal-card ms-row-between" data-settings-cat="profiles" style="padding:12px 14px">
         <div>
-          <div style="font-weight: 600; font-size: 13px;" id="lbl-settings-guide-title" data-i18n="settingsGuideTitle">📖 คู่มือเริ่มต้นใช้งาน (Quick Tour)</div>
-          <div style="font-size: 11px; color: var(--ink-dim);" id="lbl-settings-guide-desc" data-i18n="settingsGuideDesc">ดูภาพรวมขั้นตอนการทำงานของเครื่องมือทั้งหมด</div>
+          <div class="u-fw6 u-t13" id="lbl-settings-guide-title" data-i18n="settingsGuideTitle">📖 คู่มือเริ่มต้นใช้งาน (Quick Tour)</div>
+          <div class="u-t11 u-dim" id="lbl-settings-guide-desc" data-i18n="settingsGuideDesc">ดูภาพรวมขั้นตอนการทำงานของเครื่องมือทั้งหมด</div>
         </div>
-        <button data-on-click="closeSettingsModal(); openOnboardingModal()" style="background: none; border: 1px solid var(--core); color: var(--ok); padding: 6px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;">
+        <button class="u-bgn u-ok u-p612 u-r6 u-t115 u-fw6 u-ptr" data-on-click="closeSettingsModal(); openOnboardingModal()" style="border:1px solid var(--core)">
           <span id="lbl-btn-open-guide" data-i18n="btnOpenGuide">เปิดคู่มือ</span>
         </button>
       </div>
 
       <!-- Storage Health & Usage Inspector -->
       <div class="ms-modal-card" data-settings-cat="system" style="padding: 12px 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <div class="ms-row-between u-mb8" >
           <div>
-            <div style="font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+            <div class="ms-row-center u-fw6 u-t13 u-g6" >
               <span>🩺</span>
               <span id="lbl-storage-health-title" data-i18n="storageHealthTitle">สุขภาพข้อมูล & พื้นที่จัดเก็บ (Storage Health)</span>
             </div>
-            <div style="font-size: 11px; color: var(--ink-dim); margin-top: 2px;" id="lbl-storage-health-desc" data-i18n="storageHealthDesc">ตรวจสอบความสมบูรณ์และขนาดของข้อมูลในเครื่อง (Client-Side)</div>
+            <div class="u-t11 u-dim u-mt2" id="lbl-storage-health-desc" data-i18n="storageHealthDesc">ตรวจสอบความสมบูรณ์และขนาดของข้อมูลในเครื่อง (Client-Side)</div>
           </div>
-          <button data-on-click="runStorageHealthCheck(true)" id="btn-diagnose-storage" style="background: var(--core-dim); border: 1px solid var(--core); color: var(--ok); padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;">
+          <button class="u-ok u-r6 u-t11 u-fw6 u-ptr u-nw" data-on-click="runStorageHealthCheck(true)" id="btn-diagnose-storage" style="background:var(--core-dim); border:1px solid var(--core); padding:5px 10px">
             <span id="lbl-btn-diagnose" data-i18n="btnDiagnose">🔍 ตรวจเช็ค</span>
           </button>
         </div>
 
         <!-- Storage Progress & Status Summary -->
-        <div class="ms-modal-subcard" style="padding: 8px 10px; border-radius: 6px; font-size: 11px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="color: var(--ink-dim);" id="lbl-storage-usage-text" data-i18n="storageUsageText">พื้นที่ที่ใช้งาน:</span>
-            <span id="storage-usage-badge" style="font-weight: 700; color: var(--ok); font-family: monospace;">0.0 KB / ~5,120 KB (0.00%)</span>
+        <div class="ms-modal-subcard u-p810 u-r6 u-t11" >
+          <div class="ms-row-between u-mb4" >
+            <span class="u-dim" id="lbl-storage-usage-text" data-i18n="storageUsageText">พื้นที่ที่ใช้งาน:</span>
+            <span class="u-fw7 u-ok" id="storage-usage-badge" style="font-family:monospace">0.0 KB / ~5,120 KB (0.00%)</span>
           </div>
-          <div style="width: 100%; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 6px;">
-            <div id="storage-usage-bar" style="width: 0%; height: 100%; background: var(--core); transition: width 0.3s ease;"></div>
+          <div class="u-w100 u-oh u-mb6" style="height:6px; background:var(--line); border-radius:3px">
+            <div class="u-bgcore" id="storage-usage-bar" style="width:0%; height:100%; transition:width 0.3s ease"></div>
           </div>
-          <div id="storage-health-status" style="display: flex; justify-content: space-between; align-items: center; color: var(--ink-dim);">
+          <div class="ms-row-between u-dim" id="storage-health-status" >
             <span id="lbl-storage-integrity-status">สถานะข้อมูล: สมบูรณ์ปกติ (100% Healthy)</span>
-            <span id="storage-health-pill" style="display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; background: var(--core-dim); color: var(--ok);">✓ ปกติ</span>
+            <span class="u-iblock u-r4 u-t10 u-fw7 u-ok" id="storage-health-pill" style="padding:1px 6px; background:var(--core-dim)">✓ ปกติ</span>
           </div>
-          <div id="storage-idb-info" style="display:none; margin-top:6px; font-size:10px; color:var(--ok); background:var(--core-dim); border-radius:4px; padding:3px 6px;"></div>
+          <div class="u-mt6 u-t10 u-ok u-r4" id="storage-idb-info" style="display:none; background:var(--core-dim); padding:3px 6px"></div>
         </div>
 
         <!-- Diagnostic Key Details (Expandable) -->
-        <details id="storage-details-accordion" style="margin-top: 8px; font-size: 11px; color: var(--ink-dim);">
-          <summary style="cursor: pointer; user-select: none; color: var(--ink-dim);" id="lbl-storage-details-summary" data-i18n="storageDetailsSummary">📋 ดูรายละเอียดข้อมูลแต่ละส่วน (Key Inventory)</summary>
-          <div id="storage-keys-list" class="ms-modal-subcard" style="margin-top: 6px; max-height: 140px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 6px;">
+        <details class="u-mt8 u-t11 u-dim" id="storage-details-accordion" >
+          <summary class="u-ptr u-dim" style="user-select:none" id="lbl-storage-details-summary" data-i18n="storageDetailsSummary">📋 ดูรายละเอียดข้อมูลแต่ละส่วน (Key Inventory)</summary>
+          <div id="storage-keys-list" class="ms-modal-subcard u-mt6 u-flex u-col u-g4 u-p6 u-r6" style="max-height:140px; overflow-y:auto">
             <!-- Populated dynamically by runStorageHealthCheck() -->
           </div>
-          <div id="storage-repair-container" style="display: none; margin-top: 8px; text-align: right;">
-            <button data-on-click="repairCorruptedStorage()" style="background: var(--danger); color: #fff; border: none; padding: 5px 10px; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer;">
+          <div class="u-mt8 u-tr" id="storage-repair-container" style="display:none">
+            <button class="u-white u-bn u-t11 u-fw6 u-ptr" data-on-click="repairCorruptedStorage()" style="background:var(--danger); padding:5px 10px; border-radius:5px">
               <span id="lbl-btn-repair-storage" data-i18n="btnRepairStorage">🛠️ ซ่อมแซมข้อมูลที่เสียหาย</span>
             </button>
           </div>
@@ -1089,45 +1090,45 @@
 
       <!-- Phase 112: Advanced Service Worker Cache Lifecycle & Storage Quota Management -->
       <div class="ms-modal-card" data-settings-cat="system" style="padding: 12px 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+        <div class="u-flex u-jb u-ais u-mb8" >
           <div>
-            <div style="font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+            <div class="ms-row-center u-fw6 u-t13 u-g6" >
               <span>💾</span>
               <span id="lbl-cache-quota-title" data-i18n="cacheQuotaTitle">โควต้าพื้นที่และแคชออฟไลน์ (Storage & Cache Quota)</span>
             </div>
-            <div style="font-size: 11px; color: var(--ink-dim); margin-top: 2px;" id="lbl-cache-quota-desc" data-i18n="cacheQuotaDesc">
+            <div class="u-t11 u-dim u-mt2" id="lbl-cache-quota-desc" data-i18n="cacheQuotaDesc">
               ตรวจสอบขนาดพื้นที่จัดเก็บในอุปกรณ์และสถานะแคชออฟไลน์ของระบบ
             </div>
           </div>
-          <div style="display: flex; gap: 6px; flex-shrink: 0; margin-left: 8px;">
-            <button data-on-click="refreshAppCache()" id="btn-refresh-cache" style="background: var(--core-dim); border: 1px solid var(--core); color: var(--ok); padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;">
+          <div class="u-flex u-g6 u-fs0" style="margin-left:8px">
+            <button class="u-ok u-r6 u-t11 u-fw6 u-ptr u-nw" data-on-click="refreshAppCache()" id="btn-refresh-cache" style="background:var(--core-dim); border:1px solid var(--core); padding:5px 9px">
               <span id="lbl-btn-refresh-cache" data-i18n="btnRefreshCache">🔄 อัปเดตแคช</span>
             </button>
-            <button data-on-click="purgeStaleCaches()" id="btn-purge-stale" style="background: var(--danger-dim); border: 1px solid var(--danger); color: var(--danger); padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;">
+            <button class="u-danger u-r6 u-t11 u-fw6 u-ptr u-nw" data-on-click="purgeStaleCaches()" id="btn-purge-stale" style="background:var(--danger-dim); border:1px solid var(--danger); padding:5px 9px">
               <span id="lbl-btn-purge-stale" data-i18n="btnPurgeStale">🧹 ล้างแคชเก่า</span>
             </button>
           </div>
         </div>
 
         <!-- Storage & Cache Status Container -->
-        <div class="ms-modal-subcard" style="padding: 8px 10px; border-radius: 6px; font-size: 11px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <div style="display: flex; align-items: center; gap: 6px;">
-              <span style="color: var(--ink-dim);" id="lbl-cache-version-label" data-i18n="cacheVersionLabel">เวอร์ชันแคชที่ใช้งาน:</span>
-              <span id="cache-version-badge" style="font-weight: 700; color: var(--ok); font-family: monospace; background: var(--core-dim); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--core);">v2.5.54</span>
+        <div class="ms-modal-subcard u-p810 u-r6 u-t11" >
+          <div class="ms-row-between u-mb6" >
+            <div class="ms-row-center u-g6" >
+              <span class="u-dim" id="lbl-cache-version-label" data-i18n="cacheVersionLabel">เวอร์ชันแคชที่ใช้งาน:</span>
+              <span class="u-fw7 u-ok u-r4" id="cache-version-badge" style="font-family:monospace; background:var(--core-dim); padding:1px 6px; border:1px solid var(--core)">v2.5.54</span>
             </div>
-            <span id="cache-stale-badge" style="display: none; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; background: var(--danger-dim); color: var(--danger); border: 1px solid var(--danger);">0 Stale</span>
+            <span class="u-r4 u-t10 u-fw6 u-danger" id="cache-stale-badge" style="display:none; padding:1px 6px; background:var(--danger-dim); border:1px solid var(--danger)">0 Stale</span>
           </div>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <span style="color: var(--ink-dim);" id="lbl-cache-usage-label" data-i18n="cacheUsageLabel">พื้นที่ใช้งาน / โควต้าทั้งหมด:</span>
-            <span id="lbl-cache-quota-readout" style="font-weight: 700; color: var(--ok); font-family: monospace;">0 B / 0 B (0.0%)</span>
+          <div class="ms-row-between u-mb4" >
+            <span class="u-dim" id="lbl-cache-usage-label" data-i18n="cacheUsageLabel">พื้นที่ใช้งาน / โควต้าทั้งหมด:</span>
+            <span class="u-fw7 u-ok" id="lbl-cache-quota-readout" style="font-family:monospace">0 B / 0 B (0.0%)</span>
           </div>
-          <div style="width: 100%; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 6px;">
-            <div id="cache-quota-bar" style="width: 0%; height: 100%; background: var(--core); transition: width 0.3s ease;"></div>
+          <div class="u-w100 u-oh u-mb6" style="height:6px; background:var(--line); border-radius:3px">
+            <div class="u-bgcore" id="cache-quota-bar" style="width:0%; height:100%; transition:width 0.3s ease"></div>
           </div>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; color: var(--ink-dim); font-size: 10.5px;">
+          <div class="ms-row-between u-dim u-t105" >
             <span id="lbl-cache-status-text" data-i18n="cacheStatusReady">พร้อมใช้งานออฟไลน์สมบูรณ์</span>
           </div>
         </div>
@@ -1135,33 +1136,33 @@
 
       <!-- Phase 147: Automated Rolling Backup Snapshots -->
       <div class="ms-modal-card" data-settings-cat="sync" style="padding: 12px 14px;" id="rollingBackupSection">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+        <div class="u-flex u-jb u-ais u-mb8" >
           <div>
-            <div style="font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+            <div class="ms-row-center u-fw6 u-t13 u-g6" >
               <span>📦</span>
               <span id="lbl-rolling-backup-title" data-i18n="rollingBackupTitle">จุดสำรองข้อมูลประวัติอัตโนมัติ (Rolling Snapshots)</span>
             </div>
-            <div style="font-size: 11px; color: var(--ink-dim); margin-top: 2px;" id="lbl-rolling-backup-desc" data-i18n="rollingBackupDesc">
+            <div class="u-t11 u-dim u-mt2" id="lbl-rolling-backup-desc" data-i18n="rollingBackupDesc">
               จัดเก็บจุดสำรองข้อมูลย้อนหลัง 5 จุดล่าสุดในเครื่องโดยอัตโนมัติ
             </div>
           </div>
-          <button data-on-click="createManualRollingSnapshot()" id="btn-create-snapshot" style="background: var(--core-dim); border: 1px solid var(--core); color: var(--ok); padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;">
+          <button class="u-ok u-r6 u-t11 u-fw6 u-ptr u-nw" data-on-click="createManualRollingSnapshot()" id="btn-create-snapshot" style="background:var(--core-dim); border:1px solid var(--core); padding:5px 9px">
             <span id="lbl-btn-create-snapshot" data-i18n="btnCreateSnapshot">➕ สร้างจุดสำรองทันที</span>
           </button>
         </div>
 
-        <div id="rolling-snapshots-list" class="ms-modal-subcard" style="padding: 8px 10px; border-radius: 6px; font-size: 11px; max-height: 140px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;">
-          <div style="color: var(--ink-dim); font-style: italic; text-align: center; padding: 6px 0;" id="lbl-no-snapshots" data-i18n="noSnapshotsFound">-</div>
+        <div id="rolling-snapshots-list" class="ms-modal-subcard u-p810 u-r6 u-t11 u-flex u-col u-g6" style="max-height:140px; overflow-y:auto">
+          <div class="u-dim u-tc" style="font-style:italic; padding:6px 0" id="lbl-no-snapshots" data-i18n="noSnapshotsFound">-</div>
         </div>
       </div>
 
       <!-- Reset -->
-      <div class="ms-modal-card" data-settings-cat="system" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px dashed var(--danger);">
+      <div class="ms-modal-card ms-row-between" data-settings-cat="system" style="padding:12px 14px; border:1px dashed var(--danger)">
         <div>
-          <div style="font-weight: 600; font-size: 13px; color: var(--danger);" id="lbl-reset-title" data-i18n="resetTitle">ล้างข้อมูลทั้งหมด (Master Reset)</div>
-          <div style="font-size: 11px; color: var(--ink-dim);" id="lbl-reset-desc" data-i18n="resetDesc">ลบข้อมูลในเครื่องมือทั้งหมดและคืนค่าเริ่มต้น</div>
+          <div class="u-fw6 u-t13 u-danger" id="lbl-reset-title" data-i18n="resetTitle">ล้างข้อมูลทั้งหมด (Master Reset)</div>
+          <div class="u-t11 u-dim" id="lbl-reset-desc" data-i18n="resetDesc">ลบข้อมูลในเครื่องมือทั้งหมดและคืนค่าเริ่มต้น</div>
         </div>
-        <button data-on-click="resetAllData()" id="btn-master-reset" style="background: var(--danger); color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+        <button class="u-white u-bn u-r6 u-t12 u-fw6 u-ptr" data-on-click="resetAllData()" id="btn-master-reset" style="background:var(--danger); padding:7px 12px">
           <span id="lbl-btn-reset" data-i18n="btnReset">🗑️ ล้างทั้งหมด</span>
         </button>
       </div>
@@ -1172,107 +1173,107 @@
 <!-- Onboarding & Quick Tour Modal -->
 <div id="onboardingModal" class="ms-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lbl-onboarding-title" style="display: none;" data-on-backdrop-click="closeOnboardingModal()">
   <div class="ms-modal-dialog" style="max-width: 540px; padding: 22px;">
-    <div class="ms-modal-header" style="align-items: flex-start; margin-bottom: 12px; padding-bottom: 12px;">
+    <div class="ms-modal-header u-ais u-mb12" style="padding-bottom:12px">
       <div>
-        <h3 style="margin: 0; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+        <h3 class="ms-row-center u-m0 u-fw7 u-g8" style="font-size:17px">
           <span>🚀</span>
           <span id="lbl-onboarding-title" data-i18n="onboardingTitle">เริ่มต้นใช้งาน Money Superapp</span>
         </h3>
-        <p style="margin: 4px 0 0; font-size: 12px; color: var(--ink-dim);" id="lbl-onboarding-subtitle" data-i18n="onboardingSubtitle">คู่มือ 5 ขั้นตอนจัดระเบียบการเงินแบบครบวงจร ปลอดภัย 100% บนเครื่องของคุณ</p>
+        <p class="u-t12 u-dim" style="margin:4px 0 0" id="lbl-onboarding-subtitle" data-i18n="onboardingSubtitle">คู่มือ 5 ขั้นตอนจัดระเบียบการเงินแบบครบวงจร ปลอดภัย 100% บนเครื่องของคุณ</p>
       </div>
       <button data-on-click="closeOnboardingModal()" class="ms-modal-close" style="font-size: 22px;" aria-label="Close Tour">&times;</button>
     </div>
 
     <!-- Archetype Quick-Start Selector Title & Tabs -->
-    <div style="margin-bottom: 6px;">
-      <span id="lbl-archetype-selector-title" data-i18n="archetypeSelectorTitle" style="font-size: 11.5px; font-weight: 600; color: var(--ink-dim);">เลือกแนวทางการเงินเริ่มต้นของคุณ:</span>
+    <div class="u-mb6" >
+      <span class="u-t115 u-fw6 u-dim" id="lbl-archetype-selector-title" data-i18n="archetypeSelectorTitle" >เลือกแนวทางการเงินเริ่มต้นของคุณ:</span>
     </div>
-    <div id="onboardingArchetypes" role="tablist" aria-label="Financial Archetypes" style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
-      <button type="button" id="btn-archetype-salaried" role="tab" aria-selected="true" data-on-click="selectOnboardingArchetype('salaried')" style="flex: 1 1 calc(33.333% - 6px); min-width: 130px; background: var(--core-dim); border: 1.5px solid var(--core); border-radius: 10px; padding: 10px; text-align: left; cursor: pointer; transition: all 0.2s ease;">
-        <div id="lbl-archetype-salaried-title" data-i18n="archetypeSalariedTitle" style="font-weight: 700; font-size: 12.5px; color: var(--ok);">💼 พนักงานประจำ</div>
-        <div id="lbl-archetype-salaried-desc" data-i18n="archetypeSalariedDesc" style="font-size: 11px; color: var(--ink-dim); margin-top: 2px;">สลิปเงินเดือน &amp; ภาษี</div>
+    <div class="u-flex u-g8 u-mb14 u-wrap" id="onboardingArchetypes" role="tablist" aria-label="Financial Archetypes" >
+      <button class="u-r10 u-p10 u-tl u-ptr" type="button" id="btn-archetype-salaried" role="tab" aria-selected="true" data-on-click="selectOnboardingArchetype('salaried')" style="flex:1 1 calc(33.333% - 6px); min-width:130px; background:var(--core-dim); border:1.5px solid var(--core); transition:all 0.2s ease">
+        <div class="u-fw7 u-t125 u-ok" id="lbl-archetype-salaried-title" data-i18n="archetypeSalariedTitle" >💼 พนักงานประจำ</div>
+        <div class="u-t11 u-dim u-mt2" id="lbl-archetype-salaried-desc" data-i18n="archetypeSalariedDesc" >สลิปเงินเดือน &amp; ภาษี</div>
       </button>
-      <button type="button" id="btn-archetype-freelance" role="tab" aria-selected="false" data-on-click="selectOnboardingArchetype('freelance')" style="flex: 1 1 calc(33.333% - 6px); min-width: 130px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: left; cursor: pointer; transition: all 0.2s ease;">
-        <div id="lbl-archetype-freelance-title" data-i18n="archetypeFreelanceTitle" style="font-weight: 700; font-size: 12.5px; color: var(--ink);">🚀 ฟรีแลนซ์ / ธุรกิจ</div>
-        <div id="lbl-archetype-freelance-desc" data-i18n="archetypeFreelanceDesc" style="font-size: 11px; color: var(--ink-dim); margin-top: 2px;">เงินคงเหลือ &amp; กระแสเงินสด</div>
+      <button class="ms-card-p2 u-tl u-ptr" type="button" id="btn-archetype-freelance" role="tab" aria-selected="false" data-on-click="selectOnboardingArchetype('freelance')" style="flex:1 1 calc(33.333% - 6px); min-width:130px; transition:all 0.2s ease">
+        <div class="u-fw7 u-t125 u-ink" id="lbl-archetype-freelance-title" data-i18n="archetypeFreelanceTitle" >🚀 ฟรีแลนซ์ / ธุรกิจ</div>
+        <div class="u-t11 u-dim u-mt2" id="lbl-archetype-freelance-desc" data-i18n="archetypeFreelanceDesc" >เงินคงเหลือ &amp; กระแสเงินสด</div>
       </button>
-      <button type="button" id="btn-archetype-investor" role="tab" aria-selected="false" data-on-click="selectOnboardingArchetype('investor')" style="flex: 1 1 calc(33.333% - 6px); min-width: 130px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: left; cursor: pointer; transition: all 0.2s ease;">
-        <div id="lbl-archetype-investor-title" data-i18n="archetypeInvestorTitle" style="font-weight: 700; font-size: 12.5px; color: var(--ink);">📈 นักลงทุน / ปลดหนี้</div>
-        <div id="lbl-archetype-investor-desc" data-i18n="archetypeInvestorDesc" style="font-size: 11px; color: var(--ink-dim); margin-top: 2px;">ปรับพอร์ต &amp; แผนปลดหนี้</div>
+      <button class="ms-card-p2 u-tl u-ptr" type="button" id="btn-archetype-investor" role="tab" aria-selected="false" data-on-click="selectOnboardingArchetype('investor')" style="flex:1 1 calc(33.333% - 6px); min-width:130px; transition:all 0.2s ease">
+        <div class="u-fw7 u-t125 u-ink" id="lbl-archetype-investor-title" data-i18n="archetypeInvestorTitle" >📈 นักลงทุน / ปลดหนี้</div>
+        <div class="u-t11 u-dim u-mt2" id="lbl-archetype-investor-desc" data-i18n="archetypeInvestorDesc" >ปรับพอร์ต &amp; แผนปลดหนี้</div>
       </button>
     </div>
 
     <!-- Workflow Steps List -->
-    <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+    <div class="u-flex u-col u-g10 u-mb16" >
       <!-- Step 1: Payslip -->
-      <div id="onboarding-step-1" class="onboarding-step-card" style="background: var(--core-dim); border: 1.5px solid var(--core); border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: all 0.2s ease;">
-        <div style="flex: 1;">
-          <div style="font-weight: 700; font-size: 13px; color: var(--ok);" id="lbl-step1-title" data-i18n="step1Title">1. 💵 สลิปเงินเดือน (Payslip)</div>
-          <div style="font-size: 11.5px; color: var(--ink-dim); margin-top: 2px;" id="lbl-step1-desc" data-i18n="step1Desc">จำลองรายได้สุทธิ, ภาษีหัก ณ ที่จ่าย, ปกส., และเงินสะสมกองทุนสำรองเลี้ยงชีพ (PVD)</div>
+      <div id="onboarding-step-1" class="onboarding-step-card ms-row-between u-r10 u-p12 u-g10" style="background:var(--core-dim); border:1.5px solid var(--core); transition:all 0.2s ease">
+        <div class="u-f1" >
+          <div class="u-fw7 u-t13 u-ok" id="lbl-step1-title" data-i18n="step1Title">1. 💵 สลิปเงินเดือน (Payslip)</div>
+          <div class="u-t115 u-dim u-mt2" id="lbl-step1-desc" data-i18n="step1Desc">จำลองรายได้สุทธิ, ภาษีหัก ณ ที่จ่าย, ปกส., และเงินสะสมกองทุนสำรองเลี้ยงชีพ (PVD)</div>
         </div>
-        <button data-on-click="closeOnboardingModal(); activateTab('months-slips')" class="tour-step-btn" style="background: var(--core-dim); border: 1px solid var(--core); color: var(--ok); padding: 6px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;">
+        <button data-on-click="closeOnboardingModal(); activateTab('months-slips')" class="tour-step-btn u-ok u-p612 u-r6 u-t115 u-fw6 u-ptr u-nw" style="background:var(--core-dim); border:1px solid var(--core)">
           <span class="lbl-btn-try-step" data-i18n="btnTryStep">เปิดใช้</span>
         </button>
       </div>
 
       <!-- Step 2: Remaining Money -->
-      <div id="onboarding-step-2" class="onboarding-step-card ms-modal-card" style="padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: all 0.2s ease;">
-        <div style="flex: 1;">
-          <div style="font-weight: 700; font-size: 13px; color: var(--blue);" id="lbl-step2-title" data-i18n="step2Title">2. 💰 เงินคงเหลือ (Remaining Money)</div>
-          <div style="font-size: 11.5px; color: var(--ink-dim); margin-top: 2px;" id="lbl-step2-desc" data-i18n="step2Desc">วางแผนงบรายจ่าย จัดสรรเงินออมฉุกเฉิน และส่งเงินส่วนเกินไปลงทุน</div>
+      <div id="onboarding-step-2" class="onboarding-step-card ms-modal-card ms-row-between u-p12 u-g10" style="transition:all 0.2s ease">
+        <div class="u-f1" >
+          <div class="u-fw7 u-t13 u-blue" id="lbl-step2-title" data-i18n="step2Title">2. 💰 เงินคงเหลือ (Remaining Money)</div>
+          <div class="u-t115 u-dim u-mt2" id="lbl-step2-desc" data-i18n="step2Desc">วางแผนงบรายจ่าย จัดสรรเงินออมฉุกเฉิน และส่งเงินส่วนเกินไปลงทุน</div>
         </div>
-        <button data-on-click="closeOnboardingModal(); activateTab('remaining-money')" class="tour-step-btn" style="background: var(--blue-dim); border: 1px solid var(--blue); color: var(--blue); padding: 6px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;">
+        <button data-on-click="closeOnboardingModal(); activateTab('remaining-money')" class="tour-step-btn u-blue u-p612 u-r6 u-t115 u-fw6 u-ptr u-nw" style="background:var(--blue-dim); border:1px solid var(--blue)">
           <span class="lbl-btn-try-step" data-i18n="btnTryStep">เปิดใช้</span>
         </button>
       </div>
 
       <!-- Step 3: Rebalance -->
-      <div id="onboarding-step-3" class="onboarding-step-card ms-modal-card" style="padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: all 0.2s ease;">
-        <div style="flex: 1;">
-          <div style="font-weight: 700; font-size: 13px; color: var(--purple);" id="lbl-step3-title" data-i18n="step3Title">3. ⚖️ ปรับพอร์ต (Rebalance)</div>
-          <div style="font-size: 11.5px; color: var(--ink-dim); margin-top: 2px;" id="lbl-step3-desc" data-i18n="step3Desc">จัดสรรเงินลงทุนตามสัดส่วนเป้าหมาย คำนวณ DCA ขั้นต่ำแบบ Zero-Drift</div>
+      <div id="onboarding-step-3" class="onboarding-step-card ms-modal-card ms-row-between u-p12 u-g10" style="transition:all 0.2s ease">
+        <div class="u-f1" >
+          <div class="u-fw7 u-t13 u-purple" id="lbl-step3-title" data-i18n="step3Title">3. ⚖️ ปรับพอร์ต (Rebalance)</div>
+          <div class="u-t115 u-dim u-mt2" id="lbl-step3-desc" data-i18n="step3Desc">จัดสรรเงินลงทุนตามสัดส่วนเป้าหมาย คำนวณ DCA ขั้นต่ำแบบ Zero-Drift</div>
         </div>
-        <button data-on-click="closeOnboardingModal(); activateTab('rebalance')" class="tour-step-btn" style="background: var(--purple-dim); border: 1px solid var(--purple); color: var(--purple); padding: 6px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;">
+        <button data-on-click="closeOnboardingModal(); activateTab('rebalance')" class="tour-step-btn u-purple u-p612 u-r6 u-t115 u-fw6 u-ptr u-nw" style="background:var(--purple-dim); border:1px solid var(--purple)">
           <span class="lbl-btn-try-step" data-i18n="btnTryStep">เปิดใช้</span>
         </button>
       </div>
 
       <!-- Step 4: Debt Payoff -->
-      <div id="onboarding-step-4" class="onboarding-step-card ms-modal-card" style="padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: all 0.2s ease;">
-        <div style="flex: 1;">
-          <div style="font-weight: 700; font-size: 13px; color: var(--warn);" id="lbl-step4-title" data-i18n="step4Title">4. 📉 วางแผนปลดหนี้ (Debt Payoff)</div>
-          <div style="font-size: 11.5px; color: var(--ink-dim); margin-top: 2px;" id="lbl-step4-desc" data-i18n="step4Desc">เปรียบเทียบวิธี Snowball และ Avalanche พร้อมกราฟ Timeline ปลดหนี้</div>
+      <div id="onboarding-step-4" class="onboarding-step-card ms-modal-card ms-row-between u-p12 u-g10" style="transition:all 0.2s ease">
+        <div class="u-f1" >
+          <div class="u-fw7 u-t13 u-warn" id="lbl-step4-title" data-i18n="step4Title">4. 📉 วางแผนปลดหนี้ (Debt Payoff)</div>
+          <div class="u-t115 u-dim u-mt2" id="lbl-step4-desc" data-i18n="step4Desc">เปรียบเทียบวิธี Snowball และ Avalanche พร้อมกราฟ Timeline ปลดหนี้</div>
         </div>
-        <button data-on-click="closeOnboardingModal(); activateTab('debt-calculator')" class="tour-step-btn" style="background: var(--warn-dim); border: 1px solid var(--warn); color: var(--warn); padding: 6px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;">
+        <button data-on-click="closeOnboardingModal(); activateTab('debt-calculator')" class="tour-step-btn u-warn u-p612 u-r6 u-t115 u-fw6 u-ptr u-nw" style="background:var(--warn-dim); border:1px solid var(--warn)">
           <span class="lbl-btn-try-step" data-i18n="btnTryStep">เปิดใช้</span>
         </button>
       </div>
 
       <!-- Step 5: Dashboard -->
-      <div id="onboarding-step-5" class="onboarding-step-card ms-modal-card" style="padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: all 0.2s ease;">
-        <div style="flex: 1;">
-          <div style="font-weight: 700; font-size: 13px; color: var(--ok);" id="lbl-step5-title" data-i18n="step5Title">5. 📊 ภาพรวม & แดชบอร์ด (Dashboard)</div>
-          <div style="font-size: 11.5px; color: var(--ink-dim); margin-top: 2px;" id="lbl-step5-desc" data-i18n="step5Desc">บันทึกประวัติความมั่งคั่งสุทธิ (Net Worth) และติดตามเป้าหมายการเงินระยะยาว</div>
+      <div id="onboarding-step-5" class="onboarding-step-card ms-modal-card ms-row-between u-p12 u-g10" style="transition:all 0.2s ease">
+        <div class="u-f1" >
+          <div class="u-fw7 u-t13 u-ok" id="lbl-step5-title" data-i18n="step5Title">5. 📊 ภาพรวม & แดชบอร์ด (Dashboard)</div>
+          <div class="u-t115 u-dim u-mt2" id="lbl-step5-desc" data-i18n="step5Desc">บันทึกประวัติความมั่งคั่งสุทธิ (Net Worth) และติดตามเป้าหมายการเงินระยะยาว</div>
         </div>
-        <button data-on-click="closeOnboardingModal(); activateTab('dashboard')" class="tour-step-btn" style="background: var(--ok-dim); border: 1px solid var(--ok); color: var(--ok); padding: 6px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;">
+        <button data-on-click="closeOnboardingModal(); activateTab('dashboard')" class="tour-step-btn u-ok u-p612 u-r6 u-t115 u-fw6 u-ptr u-nw" style="background:var(--ok-dim); border:1px solid var(--ok)">
           <span class="lbl-btn-try-step" data-i18n="btnTryStep">เปิดใช้</span>
         </button>
       </div>
     </div>
 
     <!-- Guarantees Pills -->
-    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
-      <span id="badge-onboard-safe" style="background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 11px; color: var(--ink-dim);" data-i18n="badgeOnboardSafe">🔒 ปลอดภัย 100% บนเครื่อง</span>
-      <span id="badge-onboard-drive" style="background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 11px; color: var(--ink-dim);" data-i18n="badgeOnboardDrive">☁️ ซิงค์ Google Drive ได้</span>
-      <span id="badge-onboard-keys" style="background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 11px; color: var(--ink-dim);" data-i18n="badgeOnboardKeys">⌨️ คีย์ลัด Alt+1..7</span>
+    <div class="u-flex u-g8 u-wrap u-mb16" >
+      <span class="u-bgp2 u-bl u-rpill u-p410 u-t11 u-dim" id="badge-onboard-safe" data-i18n="badgeOnboardSafe">🔒 ปลอดภัย 100% บนเครื่อง</span>
+      <span class="u-bgp2 u-bl u-rpill u-p410 u-t11 u-dim" id="badge-onboard-drive" data-i18n="badgeOnboardDrive">☁️ ซิงค์ Google Drive ได้</span>
+      <span class="u-bgp2 u-bl u-rpill u-p410 u-t11 u-dim" id="badge-onboard-keys" data-i18n="badgeOnboardKeys">⌨️ คีย์ลัด Alt+1..7</span>
     </div>
 
     <!-- Action Footer -->
-    <div style="display: flex; flex-direction: column; gap: 8px;">
-      <button id="btn-onboarding-main-cta" data-on-click="confirmOnboardingStart()" style="width: 100%; background: var(--core); color: #FFFFFF; border: none; padding: 11px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: background 0.15s;">
+    <div class="u-flex u-col u-g8" >
+      <button class="u-w100 u-bgcore u-bn u-r8 u-fw7 u-ptr" id="btn-onboarding-main-cta" data-on-click="confirmOnboardingStart()" style="color:#FFFFFF; padding:11px 16px; font-size:13.5px; transition:background 0.15s">
         <span id="lbl-btn-get-started" data-i18n="btnGetStarted">🚀 เริ่มต้นใช้งานเลย</span>
       </button>
-      <div style="text-align: center; font-size: 11px; color: var(--ink-faint);" id="lbl-onboarding-footer-note" data-i18n="onboardingFooterNote">
+      <div class="u-tc u-t11 u-faint" id="lbl-onboarding-footer-note" data-i18n="onboardingFooterNote">
         💡 สามารถกดเปิดคู่มือนี้ได้ตลอดเวลาจากปุ่ม ❓ บนแถบเมนูด้านบน
       </div>
     </div>
@@ -1283,76 +1284,76 @@
 <div id="gdriveConflictModal" class="ms-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lbl-gdrive-conflict-title" style="display: none; z-index: 10001;" data-on-backdrop-click="closeGdriveConflictModal()">
   <div class="ms-modal-dialog" style="max-width: 520px;">
     <div class="ms-modal-header">
-      <h3 id="lbl-gdrive-conflict-title" style="margin: 0; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+      <h3 class="ms-row-center u-m0 u-t15 u-fw7 u-g8" id="lbl-gdrive-conflict-title" >
         <span>☁️</span>
         <span data-i18n="gdriveConflictTitle">จัดการการซิงค์ข้อมูล Google Drive</span>
       </h3>
       <button data-on-click="closeGdriveConflictModal()" aria-label="Close" class="ms-modal-close" style="font-size: 18px;">✕</button>
     </div>
 
-    <div style="font-size: 12.5px; color: var(--ink-dim); margin-bottom: 14px; line-height: 1.5;" id="lbl-gdrive-conflict-desc" data-i18n="gdriveConflictDesc">
+    <div class="u-t125 u-dim u-mb14 u-lh15" id="lbl-gdrive-conflict-desc" data-i18n="gdriveConflictDesc">
       พบข้อมูลสำรองใน Google Drive แตกต่างจากข้อมูลในเครื่องนี้ กรุณาเลือกวิธีจัดการข้อมูลที่ต้องการ:
     </div>
 
     <!-- Side-by-Side Comparison Grid -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
+    <div class="u-grid u-g2 u-g10 u-mb14" >
       <!-- Local Card -->
-      <div class="ms-modal-subcard" style="padding: 12px;">
-        <div style="font-weight: 700; font-size: 12.5px; color: var(--ok); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+      <div class="ms-modal-subcard u-p12" >
+        <div class="ms-row-center u-fw7 u-t125 u-ok u-mb6 u-g6" >
           <span>💻</span>
           <span id="lbl-gdrive-local-title" data-i18n="gdriveLocalTitle">ข้อมูลในเครื่อง</span>
         </div>
-        <div style="font-size: 11px; color: var(--ink-dim); margin-bottom: 4px;">
+        <div class="u-t11 u-dim u-mb4" >
           <span id="lbl-gdrive-local-time-label" data-i18n="gdriveTimeLabel">บันทึกล่าสุด:</span>
-          <div id="gdrive-local-time" style="font-weight: 600; color: var(--ink); margin-top: 1px;">-</div>
+          <div class="u-fw6 u-ink" id="gdrive-local-time" style="margin-top:1px">-</div>
         </div>
-        <div style="font-size: 11px; color: var(--ink-dim);">
+        <div class="u-t11 u-dim" >
           <span id="lbl-gdrive-local-keys-label" data-i18n="gdriveKeysLabel">ชุดข้อมูล:</span>
-          <span id="gdrive-local-keys" style="font-weight: 600; color: var(--ink);">-</span>
+          <span class="u-fw6 u-ink" id="gdrive-local-keys" >-</span>
         </div>
       </div>
 
       <!-- Cloud Card -->
-      <div class="ms-modal-subcard" style="padding: 12px;">
-        <div style="font-weight: 700; font-size: 12.5px; color: var(--blue); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+      <div class="ms-modal-subcard u-p12" >
+        <div class="ms-row-center u-fw7 u-t125 u-blue u-mb6 u-g6" >
           <span>☁️</span>
           <span id="lbl-gdrive-cloud-title" data-i18n="gdriveCloudTitle">Google Drive</span>
         </div>
-        <div style="font-size: 11px; color: var(--ink-dim); margin-bottom: 4px;">
+        <div class="u-t11 u-dim u-mb4" >
           <span id="lbl-gdrive-cloud-time-label" data-i18n="gdriveTimeLabel">บันทึกล่าสุด:</span>
-          <div id="gdrive-cloud-time" style="font-weight: 600; color: var(--ink); margin-top: 1px;">-</div>
+          <div class="u-fw6 u-ink" id="gdrive-cloud-time" style="margin-top:1px">-</div>
         </div>
-        <div style="font-size: 11px; color: var(--ink-dim);">
+        <div class="u-t11 u-dim" >
           <span id="lbl-gdrive-cloud-keys-label" data-i18n="gdriveKeysLabel">ชุดข้อมูล:</span>
-          <span id="gdrive-cloud-keys" style="font-weight: 600; color: var(--ink);">-</span>
+          <span class="u-fw6 u-ink" id="gdrive-cloud-keys" >-</span>
         </div>
       </div>
     </div>
 
     <!-- Diff Summary -->
-    <div class="ms-modal-card" style="border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; font-size: 11.5px;">
-      <div style="font-weight: 600; color: var(--ink); margin-bottom: 4px;" id="lbl-gdrive-diff-title" data-i18n="gdriveDiffTitle">
+    <div class="ms-modal-card u-r8 u-p1012 u-mb16 u-t115" >
+      <div class="u-fw6 u-ink u-mb4" id="lbl-gdrive-diff-title" data-i18n="gdriveDiffTitle">
         รายการความเปลี่ยนแปลงที่ตรวจพบ:
       </div>
-      <div id="gdrive-diff-summary" style="color: var(--ink-dim); max-height: 100px; overflow-y: auto; line-height: 1.4;">
+      <div class="u-dim u-lh14" id="gdrive-diff-summary" style="max-height:100px; overflow-y:auto">
         -
       </div>
     </div>
 
     <!-- Action Buttons -->
-    <div style="display: flex; flex-direction: column; gap: 8px;">
-      <button data-on-click="resolveGdriveConflict('merge')" id="btn-gdrive-resolve-merge" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--core); color: #fff; border: none; padding: 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;">
+    <div class="u-flex u-col u-g8" >
+      <button class="ms-row-center u-jc u-g8 u-bgcore u-white u-bn u-p10 u-r8 u-t125 u-fw6 u-ptr" data-on-click="resolveGdriveConflict('merge')" id="btn-gdrive-resolve-merge" >
         <span id="lbl-btn-gdrive-resolve-merge" data-i18n="btnGdriveResolveMerge">🔀 ผสานข้อมูลทั้งสอง (Smart Merge - แนะนำ)</span>
       </button>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-        <button data-on-click="resolveGdriveConflict('cloud')" id="btn-gdrive-resolve-cloud" style="display: flex; align-items: center; justify-content: center; gap: 6px; background: #2563eb; color: #fff; border: none; padding: 9px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;">
+      <div class="u-grid u-g2 u-g8" >
+        <button class="ms-row-center u-jc u-g6 u-white u-bn u-r8 u-t12 u-fw6 u-ptr" data-on-click="resolveGdriveConflict('cloud')" id="btn-gdrive-resolve-cloud" style="background:#2563eb; padding:9px">
           <span id="lbl-btn-gdrive-resolve-cloud" data-i18n="btnGdriveResolveCloud">📥 กู้คืนจาก Cloud</span>
         </button>
-        <button data-on-click="resolveGdriveConflict('local')" id="btn-gdrive-resolve-local" style="display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--panel-2); color: var(--ink); border: 1px solid var(--core); padding: 9px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;">
+        <button class="ms-row-center u-jc u-g6 u-bgp2 u-ink u-r8 u-t12 u-fw6 u-ptr" data-on-click="resolveGdriveConflict('local')" id="btn-gdrive-resolve-local" style="border:1px solid var(--core); padding:9px">
           <span id="lbl-btn-gdrive-resolve-local" data-i18n="btnGdriveResolveLocal">📤 แทนที่ด้วยเครื่องนี้</span>
         </button>
       </div>
-      <button data-on-click="closeGdriveConflictModal()" id="btn-gdrive-resolve-cancel" class="ms-modal-btn-ghost" style="padding: 8px; border-radius: 8px; font-size: 12px; margin-top: 4px;">
+      <button data-on-click="closeGdriveConflictModal()" id="btn-gdrive-resolve-cancel" class="ms-modal-btn-ghost u-p8 u-r8 u-t12 u-mt4" >
         <span id="lbl-btn-gdrive-resolve-cancel" data-i18n="btnCancel">ยกเลิก</span>
       </button>
     </div>
@@ -1360,68 +1361,68 @@
 </div>
 
 <!-- Command Palette & Omnisearch Modal -->
-<div id="cmdPaletteModal" class="modal-backdrop ms-modal-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette" style="display:none; align-items:flex-start; padding-top:10vh;" data-on-backdrop-click="closeCommandPalette()">
-  <div class="ms-modal-dialog" style="padding:0; border-radius:12px; width:92%; max-width:540px; overflow:hidden; font-family:inherit;">
-    <div style="display:flex; align-items:center; padding:12px 14px; border-bottom:1px solid var(--line); gap:8px;">
-      <span style="font-size:16px;">🔍</span>
-      <input type="text" id="cmdPaletteInput" placeholder="Type a command, tool, or feature... (e.g. tax, rmf, fire)" style="background:none; border:none; outline:none; color:var(--ink); font-size:14px; width:100%; font-family:inherit;" data-on-input="filterCommandPalette()" data-on-keydown="handleCommandPaletteKey(event)" autocomplete="off" />
-      <span style="font-size:10px; color:var(--ink-dim); background:var(--panel-2); padding:2px 6px; border-radius:4px; border:1px solid var(--line);">ESC</span>
+<div id="cmdPaletteModal" class="modal-backdrop ms-modal-backdrop u-ais" role="dialog" aria-modal="true" aria-label="Command Palette" style="display:none; padding-top:10vh" data-on-backdrop-click="closeCommandPalette()">
+  <div class="ms-modal-dialog u-r12 u-oh" style="padding:0; width:92%; max-width:540px; font-family:inherit">
+    <div class="ms-row-center u-bbl u-g8" style="padding:12px 14px">
+      <span class="u-t16" >🔍</span>
+      <input class="u-bgn u-bn u-no u-ink u-t14 u-w100" type="text" id="cmdPaletteInput" placeholder="Type a command, tool, or feature... (e.g. tax, rmf, fire)" style="font-family:inherit" data-on-input="filterCommandPalette()" data-on-keydown="handleCommandPaletteKey(event)" autocomplete="off" />
+      <span class="u-t10 u-dim u-bgp2 u-p26 u-r4 u-bl" >ESC</span>
     </div>
-    <div id="cmdPaletteResults" style="max-height:360px; overflow-y:auto; padding:6px;">
+    <div class="u-p6" id="cmdPaletteResults" style="max-height:360px; overflow-y:auto">
       <!-- Populated dynamically via JS -->
     </div>
-    <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:var(--panel-2); border-top:1px solid var(--line); font-size:11px; color:var(--ink-dim);">
+    <div class="ms-row-between u-p812 u-bgp2 u-btl u-t11 u-dim" >
       <span>↑↓ to navigate • ↵ to select • ESC to close</span>
-      <span style="font-size:10px; color:var(--ink-faint);">Money Superapp Omnisearch</span>
+      <span class="u-t10 u-faint" >Money Superapp Omnisearch</span>
     </div>
   </div>
 </div>
 
 <!-- Phase 69: QR Code Export Modal (Animated P2P Slices) -->
 <div id="qrExportModal" class="ms-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lbl-qr-export-title" style="display: none; z-index: 10000;" data-on-backdrop-click="closeQrExportModal()">
-  <div class="ms-modal-dialog" style="max-width: 440px; text-align: center;">
-    <div class="ms-modal-header" style="margin-bottom: 12px;">
-      <h3 style="margin: 0; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; text-align: left;">
+  <div class="ms-modal-dialog u-tc" style="max-width:440px">
+    <div class="ms-modal-header u-mb12" >
+      <h3 class="ms-row-center u-m0 u-t15 u-fw7 u-g6 u-tl" >
         <span>📲</span>
         <span id="lbl-qr-export-title" data-i18n="qrExportModalTitle">ส่งออกข้อมูลผ่าน QR Code (Offline P2P)</span>
       </h3>
       <button data-on-click="closeQrExportModal()" class="ms-modal-close" aria-label="Close">&times;</button>
     </div>
 
-    <p style="font-size: 11.5px; color: var(--ink-dim); margin: 0 0 12px; line-height: 1.4; text-align: left;" id="lbl-qr-export-desc" data-i18n="qrExportModalDesc">
+    <p class="u-t115 u-dim u-lh14 u-tl" style="margin:0 0 12px" id="lbl-qr-export-desc" data-i18n="qrExportModalDesc">
       ข้อมูลถูกเข้ารหัส AES-GCM แล้วแปลงเป็น Animated QR Code ให้สแกนรับทีละชิ้น
     </p>
 
     <!-- QR Code SVG Container -->
-    <div style="background: #ffffff; padding: 14px; border-radius: 12px; border: 1px solid var(--line); display: inline-flex; justify-content: center; align-items: center; margin: 0 auto 12px; box-shadow: var(--shadow-sm);">
-      <div id="qrExportSvgContainer" style="width: 240px; height: 240px; display: flex; align-items: center; justify-content: center;">
+    <div class="u-p14 u-r12 u-bl u-iflex u-jc u-aic" style="background:#ffffff; margin:0 auto 12px; box-shadow:var(--shadow-sm)">
+      <div class="ms-row-center u-jc" id="qrExportSvgContainer" style="width:240px; height:240px">
         <!-- Injected dynamically -->
       </div>
     </div>
 
     <!-- Progress & Counter -->
-    <div style="margin-bottom: 12px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--ok); margin-bottom: 4px;">
+    <div class="u-mb12" >
+      <div class="ms-row-between u-t12 u-fw6 u-ok u-mb4" >
         <span id="lbl-qr-counter-text">ชิ้นส่วน</span>
         <span id="qrExportCounter" style="font-family: monospace;">1 / 1</span>
       </div>
-      <div style="width: 100%; height: 6px; background: var(--panel-2); border-radius: 3px; overflow: hidden; border: 1px solid var(--line);">
-        <div id="qrExportProgressFill" style="width: 100%; height: 100%; background: #0284c7; transition: width 0.2s ease;"></div>
+      <div class="u-w100 u-bgp2 u-oh u-bl" style="height:6px; border-radius:3px">
+        <div class="u-w100" id="qrExportProgressFill" style="height:100%; background:#0284c7; transition:width 0.2s ease"></div>
       </div>
     </div>
 
     <!-- Frame Controls -->
-    <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
-      <button data-on-click="prevQrExportFrame()" id="btn-qr-prev" style="background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); padding: 6px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;">
+    <div class="u-flex u-jc u-g8 u-wrap" >
+      <button class="u-bgp2 u-ink u-bl u-p612 u-r6 u-t115 u-fw6 u-ptr" data-on-click="prevQrExportFrame()" id="btn-qr-prev" >
         <span id="lbl-qr-btn-prev" data-i18n="qrBtnPrev">◀ ก่อนหน้า</span>
       </button>
-      <button data-on-click="toggleQrExportAutoPlay()" id="btn-qr-autoplay" style="background: #0284c7; color: #ffffff; border: none; padding: 6px 14px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;">
+      <button class="u-bn u-r6 u-t115 u-fw6 u-ptr" data-on-click="toggleQrExportAutoPlay()" id="btn-qr-autoplay" style="background:#0284c7; color:#ffffff; padding:6px 14px">
         <span id="lbl-qr-btn-autoplay" data-i18n="qrBtnAutoPlay">▶ เล่นวนอัตโนมัติ</span>
       </button>
-      <button data-on-click="nextQrExportFrame()" id="btn-qr-next" style="background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); padding: 6px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;">
+      <button class="u-bgp2 u-ink u-bl u-p612 u-r6 u-t115 u-fw6 u-ptr" data-on-click="nextQrExportFrame()" id="btn-qr-next" >
         <span id="lbl-qr-btn-next" data-i18n="qrBtnNext">ถัดไป ▶</span>
       </button>
-      <button data-on-click="copyQrCurrentChunk()" id="btn-qr-copy-chunk" class="ms-modal-btn-ghost" style="padding: 6px 10px; font-size: 11px;">
+      <button data-on-click="copyQrCurrentChunk()" id="btn-qr-copy-chunk" class="ms-modal-btn-ghost u-p610 u-t11" >
         <span id="lbl-qr-btn-copy-chunk" data-i18n="qrBtnCopyChunk">📋 คัดลอกชิ้นส่วน</span>
       </button>
     </div>
@@ -1431,62 +1432,62 @@
 <!-- Phase 69: QR Code Import Modal (Camera Scanner & Manual Chunk Input) -->
 <div id="qrImportModal" class="ms-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lbl-qr-import-title" style="display: none; z-index: 10000;" data-on-backdrop-click="closeQrImportModal()">
   <div class="ms-modal-dialog" style="max-width: 480px;">
-    <div class="ms-modal-header" style="margin-bottom: 12px;">
-      <h3 style="margin: 0; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px;">
+    <div class="ms-modal-header u-mb12" >
+      <h3 class="ms-row-center u-m0 u-t15 u-fw7 u-g6" >
         <span>📷</span>
         <span id="lbl-qr-import-title" data-i18n="qrImportModalTitle">สแกน / นำเข้า QR Code (Offline P2P)</span>
       </h3>
       <button data-on-click="closeQrImportModal()" class="ms-modal-close" aria-label="Close">&times;</button>
     </div>
 
-    <p style="font-size: 11.5px; color: var(--ink-dim); margin: 0 0 12px; line-height: 1.4;" id="lbl-qr-import-desc" data-i18n="qrImportModalDesc">
+    <p class="u-t115 u-dim u-lh14" style="margin:0 0 12px" id="lbl-qr-import-desc" data-i18n="qrImportModalDesc">
       สแกน QR Code จากเครื่องต้นทาง หรือวางโค้ดชิ้นส่วนเพื่อประกอบข้อมูลและถอดรหัส
     </p>
 
     <!-- Camera Video Viewport (if supported) -->
-    <div id="qrCameraContainer" style="position: relative; width: 100%; height: 210px; background: #000000; border-radius: 10px; overflow: hidden; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line);">
-      <video id="qrScanVideo" playsinline autoplay muted style="width: 100%; height: 100%; object-fit: cover;"></video>
-      <div id="qrCameraOverlay" style="position: absolute; border: 2px dashed var(--ok); width: 150px; height: 150px; border-radius: 12px; pointer-events: none; box-shadow: 0 0 0 9999px rgba(0,0,0,0.35); transition: border-color 0.2s ease;"></div>
-      <div id="qrCameraFallbackNotice" style="display: none; padding: 14px; text-align: center; color: #cbd5e1; font-size: 11.5px;" data-i18n="qrCameraFallback">
+    <div class="ms-row-center u-w100 u-r10 u-oh u-mb12 u-jc u-bl" id="qrCameraContainer" style="position:relative; height:210px; background:#000000">
+      <video class="u-w100" id="qrScanVideo" playsinline autoplay muted style="height:100%; object-fit:cover"></video>
+      <div class="u-r12" id="qrCameraOverlay" style="position:absolute; border:2px dashed var(--ok); width:150px; height:150px; pointer-events:none; box-shadow:0 0 0 9999px rgba(0,0,0,0.35); transition:border-color 0.2s ease"></div>
+      <div class="u-p14 u-tc u-t115" id="qrCameraFallbackNotice" style="display:none; color:#cbd5e1" data-i18n="qrCameraFallback">
         📷 กล้องไม่พร้อมใช้งาน หรือเบราว์เซอร์ไม่รองรับ BarcodeDetector คุณสามารถวางโค้ด JSON ชิ้นส่วนด้านล่าง
       </div>
     </div>
 
     <!-- Camera Controls & Image Picker -->
-    <div style="display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
-      <button type="button" data-on-click="toggleQrCameraFacing()" id="btn-qr-switch-camera" style="display: none; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;">
+    <div class="u-flex u-jc u-g8 u-mb12 u-wrap" >
+      <button class="u-bgp2 u-ink u-bl u-p612 u-r6 u-t11 u-fw6 u-ptr" type="button" data-on-click="toggleQrCameraFacing()" id="btn-qr-switch-camera" style="display:none">
         <span id="lbl-btn-qr-switch-camera" data-i18n="qrBtnSwitchCamera">🔄 สลับกล้อง</span>
       </button>
-      <button type="button" data-on-click="toggleQrCameraTorch()" id="btn-qr-torch" style="display: none; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;">
+      <button class="u-bgp2 u-ink u-bl u-p612 u-r6 u-t11 u-fw6 u-ptr" type="button" data-on-click="toggleQrCameraTorch()" id="btn-qr-torch" style="display:none">
         <span id="lbl-btn-qr-torch" data-i18n="qrBtnTorch">💡 ไฟฉาย</span>
       </button>
       <input type="file" id="qrImageFileInput" accept="image/*" style="display: none;" data-on-change="handleQrImageUpload(this)">
-      <button type="button" data-on-click="MoneyApp.clickEl('qrImageFileInput')" id="btn-qr-pick-image" style="background: #0284c7; color: #ffffff; border: none; padding: 6px 14px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;">
+      <button class="u-bn u-r6 u-t11 u-fw6 u-ptr" type="button" data-on-click="MoneyApp.clickEl('qrImageFileInput')" id="btn-qr-pick-image" style="background:#0284c7; color:#ffffff; padding:6px 14px">
         <span id="lbl-btn-qr-pick-image" data-i18n="qrBtnPickImage">🖼️ เลือกรูปภาพ QR</span>
       </button>
     </div>
 
     <!-- Chunk Ingestion Progress Tracker -->
-    <div class="ms-modal-card" style="border-radius: 8px; padding: 10px 12px; margin-bottom: 12px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 4px;">
-        <span style="font-weight: 600; color: var(--ink);" id="lbl-qr-import-status">ความคืบหน้าการรับข้อมูล:</span>
-        <span id="qrImportProgressText" style="font-weight: 700; color: var(--ok); font-family: monospace;">0 / 0 ชิ้นส่วน</span>
+    <div class="ms-modal-card u-r8 u-p1012 u-mb12" >
+      <div class="ms-row-between u-t12 u-mb4" >
+        <span class="u-fw6 u-ink" id="lbl-qr-import-status">ความคืบหน้าการรับข้อมูล:</span>
+        <span class="u-fw7 u-ok" id="qrImportProgressText" style="font-family:monospace">0 / 0 ชิ้นส่วน</span>
       </div>
-      <div style="width: 100%; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden;">
+      <div class="u-w100 u-oh" style="height:6px; background:var(--line); border-radius:3px">
         <div id="qrImportProgressBar" style="width: 0%; height: 100%; background: #7c3aed; transition: width 0.2s ease;"></div>
       </div>
-      <div id="qrImportMissingNotice" style="font-size: 10.5px; color: var(--ink-dim); margin-top: 4px;">
+      <div class="u-t105 u-dim u-mt4" id="qrImportMissingNotice" >
         รอสแกนชิ้นส่วนแรก...
       </div>
     </div>
 
     <!-- Manual Chunk Paste Area -->
-    <details style="font-size: 11.5px; color: var(--ink-dim);">
-      <summary style="cursor: pointer; user-select: none; color: var(--ok); font-weight: 600;" id="lbl-qr-manual-summary">⌨️ วางโค้ดชิ้นส่วนด้วยตนเอง (Manual Fallback)</summary>
-      <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px;">
-        <textarea id="qrManualChunkInput" rows="3" placeholder="วางข้อมูลชิ้นส่วน JSON ที่นี่ (เช่น {&quot;c&quot;:1,&quot;t&quot;:3,&quot;d&quot;:&quot;...&quot;})" class="ms-modal-input" style="width: 100%; padding: 8px; font-family: monospace; font-size: 11px; resize: vertical; box-sizing: border-box;"></textarea>
-        <div style="display: flex; justify-content: flex-end; gap: 6px;">
-          <button data-on-click="processManualQrChunk()" id="btn-process-qr-chunk" style="background: #7c3aed; color: #ffffff; border: none; padding: 6px 14px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;">
+    <details class="u-t115 u-dim" >
+      <summary class="u-ptr u-ok u-fw6" style="user-select:none" id="lbl-qr-manual-summary">⌨️ วางโค้ดชิ้นส่วนด้วยตนเอง (Manual Fallback)</summary>
+      <div class="u-mt8 u-flex u-col u-g8" >
+        <textarea id="qrManualChunkInput" rows="3" placeholder="วางข้อมูลชิ้นส่วน JSON ที่นี่ (เช่น {&quot;c&quot;:1,&quot;t&quot;:3,&quot;d&quot;:&quot;...&quot;})" class="ms-modal-input u-w100 u-p8 u-t11 u-bb" style="font-family:monospace; resize:vertical"></textarea>
+        <div class="u-flex u-je u-g6" >
+          <button class="u-bn u-r6 u-t115 u-fw6 u-ptr" data-on-click="processManualQrChunk()" id="btn-process-qr-chunk" style="background:#7c3aed; color:#ffffff; padding:6px 14px">
             <span id="lbl-btn-process-qr-chunk" data-i18n="qrBtnProcessChunk">📥 บันทึกชิ้นส่วนนี้</span>
           </button>
         </div>
@@ -1496,33 +1497,33 @@
 </div>
 
 <!-- Phase 70: Fullscreen App Lock Screen Overlay -->
-<div id="appLockOverlay" role="dialog" aria-modal="true" aria-labelledby="lbl-lock-screen-title" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #070B09; z-index: 99999; flex-direction: column; align-items: center; justify-content: center; padding: 20px; user-select: none;">
-  <div style="max-width: 320px; width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center;">
-    <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(79, 168, 148, 0.15); border: 1px solid #2F8B76; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 12px;">
+<div class="u-col u-aic u-jc" id="appLockOverlay" role="dialog" aria-modal="true" aria-labelledby="lbl-lock-screen-title" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:#070B09; z-index:99999; padding:20px; user-select:none">
+  <div class="ms-row-center u-w100 u-col u-tc" style="max-width:320px">
+    <div class="ms-row-center u-jc u-mb12" style="width:56px; height:56px; border-radius:50%; background:rgba(79, 168, 148, 0.15); border:1px solid #2F8B76; font-size:26px">
       🔒
     </div>
-    <h2 id="lbl-lock-screen-title" style="margin: 0 0 6px; font-size: 18px; font-weight: 700; color: #EAF2EE;" data-i18n="lockScreenTitle">
+    <h2 class="u-fw7" id="lbl-lock-screen-title" style="margin:0 0 6px; font-size:18px; color:#EAF2EE" data-i18n="lockScreenTitle">
       Money Superapp
     </h2>
-    <p id="lbl-lock-screen-subtitle" style="margin: 0 0 20px; font-size: 12px; color: #8FA69C;" data-i18n="lockScreenSubtitle">
+    <p class="u-t12" id="lbl-lock-screen-subtitle" style="margin:0 0 20px; color:#8FA69C" data-i18n="lockScreenSubtitle">
       กรุณากรอกรหัส PIN 6 หลักเพื่อปลดล็อก
     </p>
 
     <!-- 6 PIN Dots Indicator -->
-    <div id="pinDotsContainer" style="display: flex; gap: 12px; margin-bottom: 24px;">
-      <span class="pin-dot" id="pindot-0" style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #2F8B76; background: transparent; transition: all 0.15s ease;"></span>
-      <span class="pin-dot" id="pindot-1" style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #2F8B76; background: transparent; transition: all 0.15s ease;"></span>
-      <span class="pin-dot" id="pindot-2" style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #2F8B76; background: transparent; transition: all 0.15s ease;"></span>
-      <span class="pin-dot" id="pindot-3" style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #2F8B76; background: transparent; transition: all 0.15s ease;"></span>
-      <span class="pin-dot" id="pindot-4" style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #2F8B76; background: transparent; transition: all 0.15s ease;"></span>
-      <span class="pin-dot" id="pindot-5" style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #2F8B76; background: transparent; transition: all 0.15s ease;"></span>
+    <div class="u-flex u-g12" id="pinDotsContainer" style="margin-bottom:24px">
+      <span class="pin-dot u-bgt" id="pindot-0" style="width:14px; height:14px; border-radius:50%; border:2px solid #2F8B76; transition:all 0.15s ease"></span>
+      <span class="pin-dot u-bgt" id="pindot-1" style="width:14px; height:14px; border-radius:50%; border:2px solid #2F8B76; transition:all 0.15s ease"></span>
+      <span class="pin-dot u-bgt" id="pindot-2" style="width:14px; height:14px; border-radius:50%; border:2px solid #2F8B76; transition:all 0.15s ease"></span>
+      <span class="pin-dot u-bgt" id="pindot-3" style="width:14px; height:14px; border-radius:50%; border:2px solid #2F8B76; transition:all 0.15s ease"></span>
+      <span class="pin-dot u-bgt" id="pindot-4" style="width:14px; height:14px; border-radius:50%; border:2px solid #2F8B76; transition:all 0.15s ease"></span>
+      <span class="pin-dot u-bgt" id="pindot-5" style="width:14px; height:14px; border-radius:50%; border:2px solid #2F8B76; transition:all 0.15s ease"></span>
     </div>
 
     <!-- Error notice -->
-    <div id="pinErrorNotice" style="min-height: 20px; font-size: 11.5px; color: #ef4444; margin-bottom: 12px; font-weight: 600;"></div>
+    <div class="u-t115 u-mb12 u-fw6" id="pinErrorNotice" style="min-height:20px; color:#ef4444"></div>
 
     <!-- Numeric Keypad Grid 3x4 -->
-    <div style="display: grid; grid-template-columns: repeat(3, 66px); gap: 14px; margin-bottom: 20px;">
+    <div class="u-grid" style="grid-template-columns:repeat(3, 66px); gap:14px; margin-bottom:20px">
       <button type="button" class="pin-key-btn" data-on-click="enterPinDigit('1')">1</button>
       <button type="button" class="pin-key-btn" data-on-click="enterPinDigit('2')">2</button>
       <button type="button" class="pin-key-btn" data-on-click="enterPinDigit('3')">3</button>
@@ -1538,7 +1539,7 @@
     </div>
 
     <!-- Biometric Unlock Button (if enrolled) -->
-    <button type="button" id="btnBiometricUnlock" data-on-click="triggerBiometricUnlock()" style="display: none; align-items: center; justify-content: center; gap: 8px; background: rgba(79, 168, 148, 0.15); border: 1px solid #2F8B76; color: #4FA894; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; width: 100%;">
+    <button class="u-aic u-jc u-g8 u-r10 u-t13 u-fw6 u-ptr u-w100" type="button" id="btnBiometricUnlock" data-on-click="triggerBiometricUnlock()" style="display:none; background:rgba(79, 168, 148, 0.15); border:1px solid #2F8B76; color:#4FA894; padding:10px 18px">
       <span>🪪</span>
       <span id="lbl-btn-biometric-unlock" data-i18n="btnBiometricUnlock">ปลดล็อกด้วย Face ID / Touch ID</span>
     </button>

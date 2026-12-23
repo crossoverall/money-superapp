@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="2.10.0">
+  <meta name="version" content="2.10.1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
   <script src="js/boot-theme.js"></script>
   <title>คำนวณเงินคงเหลือ</title>
@@ -463,34 +463,35 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body>
 
   <div class="eyebrow" id="eyebrow" data-i18n="eyebrow">เครื่องมือจัดการเงิน</div>
-  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-    <h1 id="pageTitle" style="margin:0;" data-i18n="pageTitle">คำนวณเงินคงเหลือ</h1>
+  <div class="ms-row-between u-wrap u-g8" >
+    <h1 class="u-m0" id="pageTitle" data-i18n="pageTitle">คำนวณเงินคงเหลือ</h1>
     <button type="button" class="undo-btn no-print" id="btnUndoTop" data-on-click="undoRemainingChange()" style="display:none;" title="เลิกทำ / Undo (Ctrl+Z)" aria-label="Undo last change">↩ <span id="lblUndo" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
   </div>
   <div class="sub" id="subtitle" data-i18n="subtitle">บันทึกรายได้และค่าใช้จ่าย แล้วดูว่าแต่ละเดือนเหลือเงินเท่าไหร่ — เมื่อกรอกเงินเดือน ระบบจะคำนวณภาษีและประกันสังคมโดยอัตโนมัติ</div>
 
   <!-- Quick Budget Template Presets Bar -->
-  <div class="budget-presets-bar no-print" style="margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-      <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-faint); display: flex; align-items: center; gap: 4px;" id="lblPresetBarTitle">
+  <div class="budget-presets-bar no-print ms-row-between u-mb14 u-r12 u-bgp u-bl u-wrap u-g8" style="padding:10px 14px">
+    <div class="ms-row-center u-g8 u-wrap" >
+      <span class="ms-row-center u-t11 u-fw7 u-faint u-g4" style="text-transform:uppercase; letter-spacing:.05em" id="lblPresetBarTitle">
         <span>📋</span> <span id="txtPresetBarTitle" data-i18n="txtPresetBarTitle">โหมดงบประมาณ:</span>
       </span>
-      <div id="quickPresetsGroup" style="display: flex; gap: 6px; flex-wrap: wrap;">
+      <div class="u-flex u-g6 u-wrap" id="quickPresetsGroup" >
         <!-- Populated dynamically by renderQuickPresetsBar -->
       </div>
     </div>
-    <button type="button" class="reset-btn" data-on-click="openTemplateModal()" style="font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-dim); cursor: pointer;" id="btnManageTemplates">
+    <button type="button" class="reset-btn u-t115 u-fw6 u-r8 u-bl u-bgp2 u-dim u-ptr" data-on-click="openTemplateModal()" style="padding:5px 12px" id="btnManageTemplates">
       ⚙️ <span id="lblManageTemplates" data-i18n="lblManageTemplates">จัดการแม่แบบ...</span>
     </button>
   </div>
 
-  <div id="bridgeAlertBanner" style="display: none; margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; background: var(--ok-dim); border: 1px solid var(--ok); color: var(--ok); font-size: 13px; font-weight: 600; align-items: center; justify-content: space-between;">
+  <div class="u-mb16 u-r10 u-ok u-t13 u-fw6 u-aic u-jb" id="bridgeAlertBanner" style="display:none; padding:12px 16px; background:var(--ok-dim); border:1px solid var(--ok)">
     <span id="bridgeAlertText" data-i18n="bridgeAlertDefault">✓ นำเข้าข้อมูลสำเร็จ</span>
-    <button type="button" data-on-click="MoneyApp.hideEl('bridgeAlertBanner')" style="background: none; border: none; color: var(--ok); font-size: 16px; cursor: pointer;">×</button>
+    <button class="u-bgn u-bn u-ok u-t16 u-ptr" type="button" data-on-click="MoneyApp.hideEl('bridgeAlertBanner')" >×</button>
   </div>
 
   <div class="summary-strip" id="summaryStrip">
@@ -512,26 +513,26 @@
 
   <!-- Visual Cashflow Allocation Bar & Waterfall -->
   <div class="cashflow-panel reorder-card" id="cashflowPanel">
-    <div class="panel-title" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <span style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-dim);" id="lblCashflowTitle" data-i18n="lblCashflowTitle">สัดส่วนกระแสเงินสด (Cashflow Allocation)</span>
-        <div class="view-toggle-group" style="display:inline-flex; background:var(--panel-2); border:1px solid var(--line); border-radius:8px; padding:2px; flex-wrap:wrap;">
+    <div class="panel-title ms-row-between u-mb10 u-wrap u-g8" >
+      <div class="ms-row-center u-g8 u-wrap" >
+        <span class="u-t12 u-fw7 u-dim" style="text-transform:uppercase; letter-spacing:.05em" id="lblCashflowTitle" data-i18n="lblCashflowTitle">สัดส่วนกระแสเงินสด (Cashflow Allocation)</span>
+        <div class="view-toggle-group u-iflex u-bgp2 u-bl u-r8 u-wrap" style="padding:2px">
           <button type="button" id="btnCfViewWaterfall" class="btn-cf-view active" title="Waterfall Stream">🌊 <span id="lblCfViewWaterfall" data-i18n="lblCfViewWaterfall">น้ำตก (Waterfall)</span></button>
           <button type="button" id="btnCfViewBar" class="btn-cf-view" title="Proportion Bar">📊 <span id="lblCfViewBar" data-i18n="lblCfViewBar">แถบสัดส่วน (Bar)</span></button>
           <button type="button" id="btnCfView503020" class="btn-cf-view" title="50/30/20 Rule">🎯 <span id="lblCfView503020" data-i18n="lblCfView503020">กฎ 50/30/20</span></button>
           <button type="button" id="btnCfViewSankey" class="btn-cf-view" title="Sankey Flow Stream">🔀 <span id="lblCfViewSankey" data-i18n="lblCfViewSankey">สายธาร (Sankey)</span></button>
         </div>
       </div>
-      <span id="cashflowSurplusBadge" style="font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px;"></span>
+      <span class="u-t11 u-fw7 u-p28 u-rpill" id="cashflowSurplusBadge" ></span>
     </div>
 
     <div id="cashflowPanelBody">
     <!-- 1. Interactive Waterfall Stream Diagram -->
     <div id="cashflowWaterfallContainer" class="cashflow-waterfall-wrap">
-      <svg id="svgCashflowWaterfall" viewBox="0 0 600 230" style="width:100%; height:auto; display:block; min-width:380px;"></svg>
+      <svg class="u-w100 u-block" id="svgCashflowWaterfall" viewBox="0 0 600 230" style="height:auto; min-width:380px"></svg>
 
       <!-- Category Filter Chips -->
-      <div id="cfCategoryChips" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; padding:0 4px;" role="tablist" aria-label="Waterfall Category Filter">
+      <div class="u-flex u-wrap u-g6 u-mt10" id="cfCategoryChips" style="padding:0 4px" role="tablist" aria-label="Waterfall Category Filter">
         <button type="button" class="btn-cf-chip active" data-category="all" id="btnCfChipAll" role="tab" aria-selected="true">
           <span id="lblCfChipAll" data-i18n="lblCfChipAll">ทั้งหมด</span>
         </button>
@@ -553,54 +554,54 @@
       </div>
 
       <!-- Drill-Down Details Panel -->
-      <div id="cfDrilldownCard" style="display:none; margin-top:12px; padding:12px; background:var(--panel); border:1px solid var(--line); border-radius:8px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-          <div style="font-size:12px; font-weight:700; color:var(--ink);" id="cfDrilldownTitle"></div>
-          <div style="font-size:12px; font-weight:800; color:var(--primary);" id="cfDrilldownTotal"></div>
+      <div class="u-mt12 u-p12 u-bgp u-bl u-r8" id="cfDrilldownCard" style="display:none">
+        <div class="ms-row-between u-mb8 u-wrap u-g6" >
+          <div class="u-t12 u-fw7 u-ink" id="cfDrilldownTitle"></div>
+          <div class="u-t12 u-fw8" style="color:var(--primary)" id="cfDrilldownTotal"></div>
         </div>
-        <div id="cfDrilldownNeedsWants" style="display:none; margin-bottom:8px; font-size:11px; padding:6px 10px; background:var(--panel-2); border-radius:6px; border:1px solid var(--line);">
-          <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
-            <span style="color:var(--blue); font-weight:600;"><span id="lblCfDrillNeeds" data-i18n="lblCfDrillNeeds">จำเป็น</span>: <span id="cfDrillNeedsVal">0</span></span>
-            <span style="color:var(--purple); font-weight:600;"><span id="lblCfDrillWants" data-i18n="lblCfDrillWants">ตามใจ</span>: <span id="cfDrillWantsVal">0</span></span>
+        <div class="u-mb8 u-t11 u-p610 u-bgp2 u-r6 u-bl" id="cfDrilldownNeedsWants" style="display:none">
+          <div class="u-flex u-jb u-mb2" >
+            <span class="u-blue u-fw6" ><span id="lblCfDrillNeeds" data-i18n="lblCfDrillNeeds">จำเป็น</span>: <span id="cfDrillNeedsVal">0</span></span>
+            <span class="u-purple u-fw6" ><span id="lblCfDrillWants" data-i18n="lblCfDrillWants">ตามใจ</span>: <span id="cfDrillWantsVal">0</span></span>
           </div>
         </div>
-        <div id="cfDrilldownList" style="max-height:160px; overflow-y:auto; font-size:11px; display:flex; flex-direction:column; gap:4px;"></div>
+        <div class="u-t11 u-flex u-col u-g4" id="cfDrilldownList" style="max-height:160px; overflow-y:auto"></div>
       </div>
 
       <!-- Surplus Allocation Simulator Card -->
-      <div id="cfSurplusSimCard" style="display:none; margin-top:12px; padding:12px; background:var(--panel); border:1px solid var(--ok, #10b981); border-radius:8px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span style="font-size:12px; font-weight:700; color:var(--ink);" id="lblSurplusSimTitle" data-i18n="lblSurplusSimTitle">จัดสรรเงินคงเหลือสุทธิ (Surplus Allocation)</span>
-          <span id="cfSurplusSimTotalBadge" style="font-size:11px; font-weight:800; color:var(--ok); background:rgba(16,185,129,0.12); padding:2px 8px; border-radius:999px;">0</span>
+      <div class="u-mt12 u-p12 u-bgp u-r8" id="cfSurplusSimCard" style="display:none; border:1px solid var(--ok, #10b981)">
+        <div class="ms-row-between u-mb8" >
+          <span class="u-t12 u-fw7 u-ink" id="lblSurplusSimTitle" data-i18n="lblSurplusSimTitle">จัดสรรเงินคงเหลือสุทธิ (Surplus Allocation)</span>
+          <span class="u-t11 u-fw8 u-ok u-p28 u-rpill" id="cfSurplusSimTotalBadge" style="background:rgba(16,185,129,0.12)">0</span>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; font-size:11px;">
+        <div class="u-grid u-g10 u-t11" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr))">
           <div>
-            <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+            <div class="u-flex u-jb u-mb2" >
               <span id="lblSimReserve" data-i18n="lblSimReserve">สำรองฉุกเฉิน</span>
-              <span id="valSimReserve" style="font-weight:700; color:var(--blue);">0 (40%)</span>
+              <span class="u-fw7 u-blue" id="valSimReserve" >0 (40%)</span>
             </div>
-            <input type="range" id="rngSimReserve" min="0" max="100" value="40" style="width:100%; accent-color:var(--blue);" />
+            <input class="u-w100" type="range" id="rngSimReserve" min="0" max="100" value="40" style="accent-color:var(--blue)" />
           </div>
           <div>
-            <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+            <div class="u-flex u-jb u-mb2" >
               <span id="lblSimDebt" data-i18n="lblSimDebt">เร่งปลดหนี้</span>
-              <span id="valSimDebt" style="font-weight:700; color:var(--purple);">0 (30%)</span>
+              <span class="u-fw7 u-purple" id="valSimDebt" >0 (30%)</span>
             </div>
-            <input type="range" id="rngSimDebt" min="0" max="100" value="30" style="width:100%; accent-color:var(--purple);" />
+            <input class="u-w100" type="range" id="rngSimDebt" min="0" max="100" value="30" style="accent-color:var(--purple)" />
           </div>
           <div>
-            <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+            <div class="u-flex u-jb u-mb2" >
               <span id="lblSimDca" data-i18n="lblSimDca">ลงทุนสม่ำเสมอ DCA</span>
-              <span id="valSimDca" style="font-weight:700; color:var(--ok);">0 (30%)</span>
+              <span class="u-fw7 u-ok" id="valSimDca" >0 (30%)</span>
             </div>
-            <input type="range" id="rngSimDca" min="0" max="100" value="30" style="width:100%; accent-color:var(--ok);" />
+            <input class="u-w100" type="range" id="rngSimDca" min="0" max="100" value="30" style="accent-color:var(--ok)" />
           </div>
         </div>
-        <div style="margin-top:10px; display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-          <button type="button" id="btnBridgeSurplusGoals" class="btn-subtle" style="font-size:11px; padding:4px 10px; border-radius:6px; background:var(--accent, #3b82f6); color:#fff; border:none; cursor:pointer;">
+        <div class="u-mt10 u-flex u-je u-g8 u-wrap" >
+          <button type="button" id="btnBridgeSurplusGoals" class="btn-subtle u-t11 u-p410 u-r6 u-white u-bn u-ptr" style="background:var(--accent, #3b82f6)">
             <span id="lblBridgeGoals" data-i18n="lblBridgeGoals">🎯 ส่งยอดคงเหลือไปยังเป้าหมายการออม ➔</span>
           </button>
-          <button type="button" id="btnBridgeSurplusDca" class="btn-subtle" style="font-size:11px; padding:4px 10px; border-radius:6px; background:var(--primary); color:#fff; border:none; cursor:pointer;">
+          <button type="button" id="btnBridgeSurplusDca" class="btn-subtle u-t11 u-p410 u-r6 u-white u-bn u-ptr" style="background:var(--primary)">
             <span id="lblBridgeDca" data-i18n="lblBridgeDca">ส่งยอด DCA ไป Rebalance พอร์ต ➔</span>
           </button>
         </div>
@@ -617,11 +618,11 @@
 
     <!-- 3. 50/30/20 Budget Rule Compliance Donut & Runway Visualizer -->
     <div id="cashflow503020Container" style="display:none; padding:10px 0;">
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; align-items:center;">
+      <div class="u-grid u-aic" style="grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px">
         <!-- Left: Donut Chart with central status -->
-        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+        <div class="ms-row-center u-col u-jc u-tc" >
           <div style="position:relative; width:160px; height:160px;">
-            <svg viewBox="0 0 180 180" style="width:100%; height:100%; transform: rotate(-90deg);" id="svg503020Donut" aria-label="50/30/20 Budget Donut">
+            <svg class="u-w100" viewBox="0 0 180 180" style="height:100%; transform:rotate(-90deg)" id="svg503020Donut" aria-label="50/30/20 Budget Donut">
               <!-- Background base circle -->
               <circle cx="90" cy="90" r="70" fill="transparent" stroke="var(--line, #e2e8f0)" stroke-width="16" />
               <!-- Needs circle (Blue) -->
@@ -631,99 +632,99 @@
               <!-- Savings circle (Emerald/Ok) -->
               <circle id="donutCircleSavings" cx="90" cy="90" r="70" fill="transparent" stroke="var(--ok)" stroke-width="16" stroke-dasharray="0 439.82" stroke-dashoffset="0" stroke-linecap="round" />
             </svg>
-            <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none;">
-              <span style="font-size:10px; font-weight:700; text-transform:uppercase; color:var(--ink-faint); letter-spacing:0.05em;" id="lblDonutTitle" data-i18n="lblDonutTitle">Rule 50/30/20</span>
-              <span id="badge503020Status" style="font-size:11px; font-weight:800; margin-top:2px; padding:2px 8px; border-radius:999px; background:var(--ok-dim); color:var(--ok);">สมดุล 🎉</span>
+            <div class="ms-row-center u-col u-jc" style="position:absolute; inset:0; pointer-events:none">
+              <span class="u-t10 u-fw7 u-faint" style="text-transform:uppercase; letter-spacing:0.05em" id="lblDonutTitle" data-i18n="lblDonutTitle">Rule 50/30/20</span>
+              <span class="u-t11 u-fw8 u-mt2 u-p28 u-rpill u-ok" id="badge503020Status" style="background:var(--ok-dim)">สมดุล 🎉</span>
             </div>
           </div>
         </div>
 
         <!-- Right: 3 Category Benchmark Bars & Runway Score -->
-        <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="u-flex u-col u-g8" >
           <!-- Needs Card -->
-          <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:8px 12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; margin-bottom:4px;">
-              <div style="display:flex; align-items:center; gap:6px;">
+          <div class="u-bgp2 u-bl u-r10 u-p812" >
+            <div class="ms-row-between u-t11 u-mb4" >
+              <div class="ms-row-center u-g6" >
                 <span style="width:8px; height:8px; border-radius:50%; background:var(--blue);"></span>
-                <b style="color:var(--ink);" id="lbl503020Needs" data-i18n="lbl503020Needs">จำเป็น (Needs):</b>
-                <span style="color:var(--ink-faint); font-size:10px;" id="lblTarget50" data-i18n="lblTarget50">เป้า 50%</span>
+                <b class="u-ink" id="lbl503020Needs" data-i18n="lbl503020Needs">จำเป็น (Needs):</b>
+                <span class="u-faint u-t10" id="lblTarget50" data-i18n="lblTarget50">เป้า 50%</span>
               </div>
-              <span style="font-weight:700; color:var(--blue);" id="val503020Needs">0 บาท (0%)</span>
+              <span class="u-fw7 u-blue" id="val503020Needs">0 บาท (0%)</span>
             </div>
-            <div style="width:100%; height:5px; background:var(--line); border-radius:999px; overflow:hidden;">
+            <div class="u-w100 u-rpill u-oh" style="height:5px; background:var(--line)">
               <div id="bar503020Needs" style="height:100%; background:var(--blue); width:0%; transition:width 0.3s;"></div>
             </div>
           </div>
 
           <!-- Wants Card -->
-          <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:8px 12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; margin-bottom:4px;">
-              <div style="display:flex; align-items:center; gap:6px;">
+          <div class="u-bgp2 u-bl u-r10 u-p812" >
+            <div class="ms-row-between u-t11 u-mb4" >
+              <div class="ms-row-center u-g6" >
                 <span style="width:8px; height:8px; border-radius:50%; background:var(--purple);"></span>
-                <b style="color:var(--ink);" id="lbl503020Wants" data-i18n="lbl503020Wants">ตามใจ (Wants):</b>
-                <span style="color:var(--ink-faint); font-size:10px;" id="lblTarget30" data-i18n="lblTarget30">เป้า 30%</span>
+                <b class="u-ink" id="lbl503020Wants" data-i18n="lbl503020Wants">ตามใจ (Wants):</b>
+                <span class="u-faint u-t10" id="lblTarget30" data-i18n="lblTarget30">เป้า 30%</span>
               </div>
-              <span style="font-weight:700; color:var(--purple);" id="val503020Wants">0 บาท (0%)</span>
+              <span class="u-fw7 u-purple" id="val503020Wants">0 บาท (0%)</span>
             </div>
-            <div style="width:100%; height:5px; background:var(--line); border-radius:999px; overflow:hidden;">
+            <div class="u-w100 u-rpill u-oh" style="height:5px; background:var(--line)">
               <div id="bar503020Wants" style="height:100%; background:var(--purple); width:0%; transition:width 0.3s;"></div>
             </div>
           </div>
 
           <!-- Savings Card -->
-          <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:8px 12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; margin-bottom:4px;">
-              <div style="display:flex; align-items:center; gap:6px;">
+          <div class="u-bgp2 u-bl u-r10 u-p812" >
+            <div class="ms-row-between u-t11 u-mb4" >
+              <div class="ms-row-center u-g6" >
                 <span style="width:8px; height:8px; border-radius:50%; background:var(--ok);"></span>
-                <b style="color:var(--ink);" id="lbl503020Savings" data-i18n="lbl503020Savings">ออม & ลงทุน (Savings):</b>
-                <span style="color:var(--ink-faint); font-size:10px;" id="lblTarget20" data-i18n="lblTarget20">เป้า 20%</span>
+                <b class="u-ink" id="lbl503020Savings" data-i18n="lbl503020Savings">ออม & ลงทุน (Savings):</b>
+                <span class="u-faint u-t10" id="lblTarget20" data-i18n="lblTarget20">เป้า 20%</span>
               </div>
-              <span style="font-weight:700; color:var(--ok);" id="val503020Savings">0 บาท (0%)</span>
+              <span class="u-fw7 u-ok" id="val503020Savings">0 บาท (0%)</span>
             </div>
-            <div style="width:100%; height:5px; background:var(--line); border-radius:999px; overflow:hidden;">
+            <div class="u-w100 u-rpill u-oh" style="height:5px; background:var(--line)">
               <div id="bar503020Savings" style="height:100%; background:var(--ok); width:0%; transition:width 0.3s;"></div>
             </div>
           </div>
 
           <!-- Mini Runway Callout inside 50/30/20 -->
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; padding:6px 10px; background:var(--blue-dim); border:1px solid var(--line); border-radius:8px;">
-            <span style="color:var(--ink-dim);" id="lbl503020Runway" data-i18n="lbl503020Runway">🛡️ กระสุนเงินสำรองฉุกเฉิน (Runway):</span>
-            <span style="font-weight:700;" id="val503020Runway">0.0 เดือน</span>
+          <div class="ms-row-between u-t11 u-p610 u-bl u-r8" style="background:var(--blue-dim)">
+            <span class="u-dim" id="lbl503020Runway" data-i18n="lbl503020Runway">🛡️ กระสุนเงินสำรองฉุกเฉิน (Runway):</span>
+            <span class="u-fw7" id="val503020Runway">0.0 เดือน</span>
           </div>
         </div>
       </div>
     </div>
 
     <!-- 4. Interactive Cash Flow Sankey Stream Visualizer -->
-    <div id="cashflowSankeyContainer" class="cashflow-sankey-wrap" style="display:none; width:100%; overflow-x:auto;">
-      <svg id="svgCashflowSankey" viewBox="0 0 600 240" style="width:100%; height:auto; display:block; min-width:440px;" role="img" aria-label="Cashflow Sankey Flow Stream"></svg>
+    <div id="cashflowSankeyContainer" class="cashflow-sankey-wrap u-w100 u-oxa" style="display:none">
+      <svg class="u-w100 u-block" id="svgCashflowSankey" viewBox="0 0 600 240" style="height:auto; min-width:440px" role="img" aria-label="Cashflow Sankey Flow Stream"></svg>
     </div>
 
     <div class="cashflow-legend">
       <div class="cf-legend-item">
         <span class="cf-legend-dot" style="background:var(--ok);"></span>
         <span id="lblCfIncome" data-i18n="lblCfIncome">รายได้รวม:</span>
-        <b id="cfValIncome" style="color:var(--ink);">0 บาท (100%)</b>
+        <b class="u-ink" id="cfValIncome" >0 บาท (100%)</b>
       </div>
       <div class="cf-legend-item">
         <span class="cf-legend-dot" style="background:var(--purple);"></span>
         <span id="lblCfDeductions" data-i18n="lblCfDeductions">หักตามกฎหมาย:</span>
-        <b id="cfValDeductions" style="color:var(--ink);">0 บาท (0%)</b>
+        <b class="u-ink" id="cfValDeductions" >0 บาท (0%)</b>
       </div>
       <div class="cf-legend-item">
         <span class="cf-legend-dot" style="background:#f43f5e;"></span>
         <span id="lblCfExpenses" data-i18n="lblCfExpenses">ค่าใช้จ่ายทั่วไป:</span>
-        <b id="cfValExpenses" style="color:var(--ink);">0 บาท (0%)</b>
+        <b class="u-ink" id="cfValExpenses" >0 บาท (0%)</b>
       </div>
       <div class="cf-legend-item">
         <span class="cf-legend-dot" style="background:#0284c7;"></span>
         <span id="lblCfSavings" data-i18n="lblCfSavings">เงินออม:</span>
-        <b id="cfValSavings" style="color:var(--ink);">0 บาท (0%)</b>
+        <b class="u-ink" id="cfValSavings" >0 บาท (0%)</b>
       </div>
       <div class="cf-legend-item">
         <span class="cf-legend-dot" id="cfLegendDotRemaining" style="background:#059669;"></span>
         <span id="lblCfRemaining" data-i18n="lblCfRemaining">คงเหลือลงทุน:</span>
-        <b id="cfValRemaining" style="color:var(--ink);">0 บาท (0%)</b>
+        <b class="u-ink" id="cfValRemaining" >0 บาท (0%)</b>
       </div>
     </div>
     </div>
@@ -740,26 +741,26 @@
   <div class="panel reorder-card" id="panelExpense">
     <div class="panel-title" id="expensePanelTitle" data-i18n="expensePanelTitle">ค่าใช้จ่าย</div>
     <div id="panelExpenseBody">
-      <div id="taxAccrualAlert" role="alert" aria-live="polite" style="display:none; background:var(--warn-dim, rgba(245,158,11,0.1)); border:1px solid var(--warn, #f59e0b); color:var(--ink); padding:8px 12px; border-radius:8px; font-size:12px; font-weight:600; margin-bottom:10px; align-items:center; justify-content:space-between; gap:8px;">
-        <div style="display:flex; align-items:center; gap:6px;">
+      <div class="u-ink u-p812 u-r8 u-t12 u-fw6 u-mb10 u-aic u-jb u-g8" id="taxAccrualAlert" role="alert" aria-live="polite" style="display:none; background:var(--warn-dim, rgba(245,158,11,0.1)); border:1px solid var(--warn, #f59e0b)">
+        <div class="ms-row-center u-g6" >
           <span>📥</span>
           <span id="taxAccrualAlertText">นำเข้ายอดสำรองจ่ายภาษีเรียบร้อยแล้ว</span>
         </div>
-        <button type="button" data-on-click="MoneyApp.hideEl('taxAccrualAlert')" style="background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px; padding:0 4px;" aria-label="Close">×</button>
+        <button class="u-bgn u-bn u-dim u-ptr u-t14" type="button" data-on-click="MoneyApp.hideEl('taxAccrualAlert')" style="padding:0 4px" aria-label="Close">×</button>
       </div>
-      <div id="refinanceSavingsAlert" role="alert" aria-live="polite" style="display:none; background:var(--ok-dim, rgba(47,139,118,0.1)); border:1px solid var(--ok, #2F8B76); color:var(--ink); padding:8px 12px; border-radius:8px; font-size:12px; font-weight:600; margin-bottom:10px; align-items:center; justify-content:space-between; gap:8px;">
-        <div style="display:flex; align-items:center; gap:6px;">
+      <div class="u-ink u-p812 u-r8 u-t12 u-fw6 u-mb10 u-aic u-jb u-g8" id="refinanceSavingsAlert" role="alert" aria-live="polite" style="display:none; background:var(--ok-dim, rgba(47,139,118,0.1)); border:1px solid var(--ok, #2F8B76)">
+        <div class="ms-row-center u-g6" >
           <span>🔄</span>
           <span id="refinanceSavingsAlertText">นำเข้าข้อมูลรีไฟแนนซ์เรียบร้อยแล้ว</span>
         </div>
-        <button type="button" data-on-click="MoneyApp.hideEl('refinanceSavingsAlert')" style="background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px; padding:0 4px;" aria-label="Close">×</button>
+        <button class="u-bgn u-bn u-dim u-ptr u-t14" type="button" data-on-click="MoneyApp.hideEl('refinanceSavingsAlert')" style="padding:0 4px" aria-label="Close">×</button>
       </div>
-      <div id="insurancePremiumBridgeAlert" role="alert" aria-live="polite" style="display:none; background:var(--ok-dim, rgba(47,139,118,0.1)); border:1px solid var(--ok, #2F8B76); color:var(--ink); padding:8px 12px; border-radius:8px; font-size:12px; font-weight:600; margin-bottom:10px; align-items:center; justify-content:space-between; gap:8px;">
-        <div style="display:flex; align-items:center; gap:6px;">
+      <div class="u-ink u-p812 u-r8 u-t12 u-fw6 u-mb10 u-aic u-jb u-g8" id="insurancePremiumBridgeAlert" role="alert" aria-live="polite" style="display:none; background:var(--ok-dim, rgba(47,139,118,0.1)); border:1px solid var(--ok, #2F8B76)">
+        <div class="ms-row-center u-g6" >
           <span>🛡️</span>
           <span id="insurancePremiumBridgeAlertText">นำเข้าประมาณการเบี้ยประกันชีวิตเรียบร้อยแล้ว</span>
         </div>
-        <button type="button" data-on-click="MoneyApp.hideEl('insurancePremiumBridgeAlert')" style="background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px; padding:0 4px;" aria-label="Close">×</button>
+        <button class="u-bgn u-bn u-dim u-ptr u-t14" type="button" data-on-click="MoneyApp.hideEl('insurancePremiumBridgeAlert')" style="padding:0 4px" aria-label="Close">×</button>
       </div>
       <div id="expenseContainer"></div>
       <button class="add-btn" id="expenseAddBtn" data-i18n="addExpense">+ เพิ่มค่าใช้จ่าย</button>
@@ -769,12 +770,12 @@
   <div class="panel reorder-card" id="panelSaving">
     <div class="panel-title" id="savingPanelTitle" data-i18n="savingPanelTitle">เงินออม</div>
     <div id="panelSavingBody">
-      <div id="dcaBudgetBridgeAlert" role="alert" aria-live="polite" style="display:none; background:var(--core-dim, rgba(47,139,118,0.1)); border:1px solid var(--core, #2F8B76); color:var(--ink); padding:8px 12px; border-radius:8px; font-size:12px; font-weight:600; margin-bottom:10px; align-items:center; justify-content:space-between; gap:8px;">
-        <div style="display:flex; align-items:center; gap:6px;">
+      <div class="u-ink u-p812 u-r8 u-t12 u-fw6 u-mb10 u-aic u-jb u-g8" id="dcaBudgetBridgeAlert" role="alert" aria-live="polite" style="display:none; background:var(--core-dim, rgba(47,139,118,0.1)); border:1px solid var(--core, #2F8B76)">
+        <div class="ms-row-center u-g6" >
           <span>📈</span>
           <span id="dcaBudgetBridgeAlertText">นำเข้ายอดเงินออมลงทุน DCA เรียบร้อยแล้ว</span>
         </div>
-        <button type="button" data-on-click="MoneyApp.hideEl('dcaBudgetBridgeAlert')" style="background:none; border:none; color:var(--ink-dim); cursor:pointer; font-size:14px; padding:0 4px;" aria-label="Close">×</button>
+        <button class="u-bgn u-bn u-dim u-ptr u-t14" type="button" data-on-click="MoneyApp.hideEl('dcaBudgetBridgeAlert')" style="padding:0 4px" aria-label="Close">×</button>
       </div>
       <div id="savingContainer"></div>
       <button class="add-btn" id="savingAddBtn" data-i18n="addSaving">+ เพิ่มเงินออม</button>
@@ -794,7 +795,7 @@
           <div class="rvalue zero" id="remainingValue">0 บาท</div>
           <div class="rnote" id="remainingNote" data-i18n="remainingNote">รายได้ ค่าใช้จ่าย และเงินออมเท่ากันพอดี</div>
         </div>
-        <div style="display:flex; flex-direction:column; gap:6px; margin-top:12px; align-items:center;">
+        <div class="ms-row-center u-col u-g6 u-mt12" >
           <button class="rebalance-bridge-btn" id="bridgeToRebalanceBtn" style="display:none;" data-on-click="sendToRebalance()">
             📊 <span id="lblBridgeBtn" data-i18n="lblBridgeBtn">นำเงินเหลือลงทุนไปคำนวณ Rebalance</span>
           </button>
@@ -807,72 +808,70 @@
   </div>
 
   <!-- Emergency Fund Runway Card -->
-  <div class="panel reorder-card" id="runwayCard" style="margin-top:16px;">
-    <div class="panel-title" style="display:flex; align-items:center; justify-content:space-between; user-select:none;">
-      <label for="chkShowRunway" style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:700; color:var(--ink); margin:0;">
-        <input type="checkbox" id="chkShowRunway" style="width:17px; height:17px; accent-color:var(--brand, #059669); cursor:pointer; margin:0;" data-on-change="onToggleRunway(this.checked)">
+  <div class="panel reorder-card u-mt16" id="runwayCard" >
+    <div class="panel-title ms-row-between" style="user-select:none">
+      <label class="u-iflex u-aic u-g8 u-ptr u-t13 u-fw7 u-ink u-m0" for="chkShowRunway" >
+        <input class="u-ptr u-m0" type="checkbox" id="chkShowRunway" style="width:17px; height:17px; accent-color:var(--brand, #059669)" data-on-change="onToggleRunway(this.checked)">
         <span id="runwayTitle" data-i18n="runwayTitle">🛡️ คำนวณเงินสำรองฉุกเฉิน (Emergency Runway)</span>
       </label>
     </div>
 
     <div id="runwayCardBody">
-      <div id="runwayContent" style="display:none; margin-top:14px; border-top:1px solid var(--line); padding-top:14px;">
+      <div class="u-mt14 u-btl" id="runwayContent" style="display:none; padding-top:14px">
         <!-- Reserve input -->
-        <div style="margin-bottom:14px;">
-          <label for="txtCurrentReserve" id="lblCurrentReserve" data-i18n="lblCurrentReserve" style="display:block; font-size:12px; font-weight:600; color:var(--ink-dim); margin-bottom:6px;">
+        <div class="u-mb14" >
+          <label class="u-block u-t12 u-fw6 u-dim u-mb6" for="txtCurrentReserve" id="lblCurrentReserve" data-i18n="lblCurrentReserve" >
             เงินสำรองฉุกเฉินสะสมที่มีอยู่ปัจจุบัน (บาท)
           </label>
-          <div style="display:flex; align-items:center; gap:8px; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:8px 12px;">
-            <span style="font-size:15px;">💰</span>
-            <input type="number" id="txtCurrentReserve" min="0" step="1000" placeholder="เช่น 100,000"
-                   style="flex:1; border:none; background:transparent; font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--ink); outline:none;"
-                   data-on-input="onCurrentReserveChange(this.value)" inputmode="decimal" autocomplete="off">
-            <span style="font-size:12px; color:var(--ink-faint);" id="lblReserveUnit" data-i18n="lblReserveUnit">บาท</span>
+          <div class="ms-row-center u-g8 u-bgp2 u-bl u-r10 u-p812" >
+            <span class="u-t15" >💰</span>
+            <input class="u-f1 u-bn u-bgt u-t15 u-fw6 u-ink u-no" type="number" id="txtCurrentReserve" min="0" step="1000" placeholder="เช่น 100,000" style="font-variant-numeric:tabular-nums" data-on-input="onCurrentReserveChange(this.value)" inputmode="decimal" autocomplete="off">
+            <span class="u-t12 u-faint" id="lblReserveUnit" data-i18n="lblReserveUnit">บาท</span>
           </div>
         </div>
 
         <!-- Indicator & Gauge Box -->
-        <div id="runwayIndicatorBox" style="text-align:center; padding:14px; background:var(--panel-2); border:1px solid var(--line); border-radius:12px;">
+        <div class="u-tc u-p14 u-bgp2 u-bl u-r12" id="runwayIndicatorBox" >
           <div id="kpiEmergency" aria-live="polite" role="status">
-            <div style="display:flex; align-items:center; justify-content:center; gap:14px; margin:4px 0 8px;">
-              <div style="font-size:34px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-0.02em;" id="runwayMonths">—</div>
-              <div style="font-size:13px; color:var(--ink-dim); text-align:left;" id="runwayUnit">เดือน<br><span style="font-size:11px;" id="runwayFormula"></span></div>
+            <div class="ms-row-center u-jc" style="gap:14px; margin:4px 0 8px">
+              <div class="u-fw7" style="font-size:34px; font-variant-numeric:tabular-nums; letter-spacing:-0.02em" id="runwayMonths">—</div>
+              <div class="u-t13 u-dim u-tl" id="runwayUnit">เดือน<br><span class="u-t11" id="runwayFormula"></span></div>
             </div>
-            <div id="runwayBar" style="height:8px; border-radius:5px; overflow:hidden; background:var(--panel-3, rgba(0,0,0,0.06)); margin:8px 0;">
+            <div class="u-oh" id="runwayBar" style="height:8px; border-radius:5px; background:var(--panel-3, rgba(0,0,0,0.06)); margin:8px 0">
               <div id="runwayBarFill" style="height:100%; border-radius:5px; transition:width 0.3s, background 0.3s;"></div>
             </div>
-            <div id="runwayBadge" style="display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; margin-top:4px;"></div>
+            <div class="u-iblock u-t12 u-fw7 u-rpill u-mt4" id="runwayBadge" style="padding:3px 10px"></div>
             
             <!-- Target comparison & pace note -->
-            <div id="runwayTargetNote" style="margin-top:12px; font-size:12px; color:var(--ink-dim); line-height:1.6; text-align:left; border-top:1px dashed var(--line); padding-top:10px;"></div>
+            <div class="u-mt12 u-t12 u-dim u-tl" id="runwayTargetNote" style="line-height:1.6; border-top:1px dashed var(--line); padding-top:10px"></div>
           </div>
         </div>
       </div>
   </div>
 
   <!-- Phase 67: Emergency Fund & Income Shock Stress-Tester Card -->
-  <div class="panel reorder-card" id="panelEmergencyStressTester" style="margin-top:16px;">
-    <div class="panel-title" style="display:flex; align-items:center; justify-content:space-between; user-select:none;">
-      <label for="chkShowShockTester" style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:700; color:var(--ink); margin:0;">
-        <input type="checkbox" id="chkShowShockTester" style="width:17px; height:17px; accent-color:var(--brand, #059669); cursor:pointer; margin:0;" data-on-change="onToggleShockTester(this.checked)">
+  <div class="panel reorder-card u-mt16" id="panelEmergencyStressTester" >
+    <div class="panel-title ms-row-between" style="user-select:none">
+      <label class="u-iflex u-aic u-g8 u-ptr u-t13 u-fw7 u-ink u-m0" for="chkShowShockTester" >
+        <input class="u-ptr u-m0" type="checkbox" id="chkShowShockTester" style="width:17px; height:17px; accent-color:var(--brand, #059669)" data-on-change="onToggleShockTester(this.checked)">
         <span id="shockTesterTitle" data-i18n="shockTesterTitle">⚡ จำลองภาวะวิกฤตรายได้และสภาพคล่องฉุกเฉิน (Income Shock & Stress-Tester)</span>
       </label>
     </div>
 
     <div id="panelEmergencyStressTesterBody">
-      <div id="shockTesterContent" style="display:none; margin-top:14px; border-top:1px solid var(--line); padding-top:14px;">
-        <div style="font-size:12px; color:var(--ink-dim); margin-bottom:14px; line-height:1.5;" id="lblShockTesterDesc" data-i18n="lblShockTesterDesc">
+      <div class="u-mt14 u-btl" id="shockTesterContent" style="display:none; padding-top:14px">
+        <div class="u-t12 u-dim u-mb14 u-lh15" id="lblShockTesterDesc" data-i18n="lblShockTesterDesc">
           จำลองสถานการณ์ตกงานกะทันหัน หรือสูญเสียรายได้ 100% เพื่อเปรียบเทียบระยะเวลาอยู่รอดระหว่างการใช้ชีวิตตามปกติ vs รัดเข็มขัดเฉพาะรายจ่ายจำเป็น พร้อมประเมินเงินชดเชยประกันสังคม ม.33 และเงินชดเชยตามกฎหมาย
         </div>
 
         <!-- Controls Grid -->
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:16px;">
+        <div class="u-grid u-g12 u-mb16" style="grid-template-columns:repeat(auto-fit, minmax(220px, 1fr))">
           <!-- Scenario selector -->
           <div>
-            <label for="selShockScenario" id="lblShockScenario" data-i18n="lblShockScenario" style="display:block; font-size:12px; font-weight:600; color:var(--ink-dim); margin-bottom:6px;">
+            <label class="u-block u-t12 u-fw6 u-dim u-mb6" for="selShockScenario" id="lblShockScenario" data-i18n="lblShockScenario" >
               สถานการณ์วิกฤต (Shock Scenario)
             </label>
-            <select id="selShockScenario" style="width:100%; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-change="onShockScenarioChange(this.value)">
+            <select class="u-w100 u-bgp2 u-bl u-r10 u-p812 u-t13 u-fw6 u-ink u-no" id="selShockScenario" data-on-change="onShockScenarioChange(this.value)">
               <option value="layoff">ถูกเลิกจ้าง (ปกส. ม.33 ชดเชย 50% สูงสุด 7,500 บ./ด. 6 เดือน)</option>
               <option value="resignation">ลาออกเอง (ปกส. ม.33 ชดเชย 30% สูงสุด 4,500 บ./ด. 3 เดือน)</option>
               <option value="medical">เจ็บป่วย/พักงาน (ปกส. ม.33 ชดเชย 50% สูงสุด 7,500 บ./ด. 3 เดือน)</option>
@@ -882,70 +881,68 @@
 
           <!-- Severance Buffer -->
           <div>
-            <label for="txtShockSeverance" id="lblShockSeverance" data-i18n="lblShockSeverance" style="display:block; font-size:12px; font-weight:600; color:var(--ink-dim); margin-bottom:6px;">
+            <label class="u-block u-t12 u-fw6 u-dim u-mb6" for="txtShockSeverance" id="lblShockSeverance" data-i18n="lblShockSeverance" >
               เงินชดเชยเลิกจ้างตามกฎหมาย / เงินก้อนสำรองเสริม (บาท)
             </label>
-            <div style="display:flex; align-items:center; gap:8px; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:8px 12px;">
-              <span style="font-size:15px;">🛡️</span>
-              <input type="number" id="txtShockSeverance" min="0" step="1000" placeholder="0" value="0"
-                     style="flex:1; border:none; background:transparent; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--ink); outline:none;"
-                     data-on-input="onShockSeveranceChange(this.value)" inputmode="decimal" autocomplete="off">
-              <span style="font-size:12px; color:var(--ink-faint);" id="lblShockSeveranceUnit" data-i18n="lblShockSeveranceUnit">บาท</span>
+            <div class="ms-row-center u-g8 u-bgp2 u-bl u-r10 u-p812" >
+              <span class="u-t15" >🛡️</span>
+              <input class="u-f1 u-bn u-bgt u-t14 u-fw6 u-ink u-no" type="number" id="txtShockSeverance" min="0" step="1000" placeholder="0" value="0" style="font-variant-numeric:tabular-nums" data-on-input="onShockSeveranceChange(this.value)" inputmode="decimal" autocomplete="off">
+              <span class="u-t12 u-faint" id="lblShockSeveranceUnit" data-i18n="lblShockSeveranceUnit">บาท</span>
             </div>
           </div>
         </div>
 
         <!-- 3 Output Cards -->
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:16px;">
+        <div class="u-grid u-g10 u-mb16" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr))">
           <!-- Card 1: Barebones Runway -->
-          <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center;">
-            <div style="font-size:11px; font-weight:700; color:var(--ink-dim); text-transform:uppercase;" id="lblShockBarebonesTitle" data-i18n="lblShockBarebonesTitle">
+          <div class="u-bgp2 u-bl u-r12 u-p12 u-tc" >
+            <div class="u-t11 u-fw7 u-dim" style="text-transform:uppercase" id="lblShockBarebonesTitle" data-i18n="lblShockBarebonesTitle">
               รัดเข็มขัดสูงสุด (Barebones)
             </div>
-            <div style="font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--brand, #059669); margin:6px 0 2px;" id="valShockBarebonesMonths">
+            <div class="u-fw7" style="font-size:26px; font-variant-numeric:tabular-nums; color:var(--brand, #059669); margin:6px 0 2px" id="valShockBarebonesMonths">
               —
             </div>
-            <div style="font-size:11px; color:var(--ink-dim);" id="valShockBarebonesDrain">รายจ่ายจำเป็นเท่านั้น</div>
+            <div class="u-t11 u-dim" id="valShockBarebonesDrain">รายจ่ายจำเป็นเท่านั้น</div>
           </div>
 
           <!-- Card 2: With SSO Offset -->
-          <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center;">
-            <div style="font-size:11px; font-weight:700; color:var(--ink-dim); text-transform:uppercase;" id="lblShockSsoTitle" data-i18n="lblShockSsoTitle">
+          <div class="u-bgp2 u-bl u-r12 u-p12 u-tc" >
+            <div class="u-t11 u-fw7 u-dim" style="text-transform:uppercase" id="lblShockSsoTitle" data-i18n="lblShockSsoTitle">
               รวมเงินชดเชย ปกส. ม.33
             </div>
-            <div style="font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; color:#2563eb; margin:6px 0 2px;" id="valShockSsoMonths">
+            <div class="u-fw7" style="font-size:26px; font-variant-numeric:tabular-nums; color:#2563eb; margin:6px 0 2px" id="valShockSsoMonths">
               —
             </div>
-            <div style="font-size:11px; color:var(--ink-dim);" id="valShockSsoBonus">ช่วยยืดเวลาได้ +0 เดือน</div>
+            <div class="u-t11 u-dim" id="valShockSsoBonus">ช่วยยืดเวลาได้ +0 เดือน</div>
           </div>
 
           <!-- Card 3: Standard Lifestyle -->
-          <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center;">
-            <div style="font-size:11px; font-weight:700; color:var(--ink-dim); text-transform:uppercase;" id="lblShockStandardTitle" data-i18n="lblShockStandardTitle">
+          <div class="u-bgp2 u-bl u-r12 u-p12 u-tc" >
+            <div class="u-t11 u-fw7 u-dim" style="text-transform:uppercase" id="lblShockStandardTitle" data-i18n="lblShockStandardTitle">
               ใช้ชีวิตปกติ (ไม่ลดรายจ่าย)
             </div>
-            <div style="font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; color:#e11d48; margin:6px 0 2px;" id="valShockStandardMonths">
+            <div class="u-fw7" style="font-size:26px; font-variant-numeric:tabular-nums; color:#e11d48; margin:6px 0 2px" id="valShockStandardMonths">
               —
             </div>
-            <div style="font-size:11px; color:var(--ink-dim);" id="valShockStandardDrain">Needs + Wants + หนี้</div>
+            <div class="u-t11 u-dim" id="valShockStandardDrain">Needs + Wants + หนี้</div>
           </div>
         </div>
 
         <!-- Risk Status Banner & Recommendations -->
-        <div id="boxShockVerdict" style="padding:12px 14px; border-radius:10px; margin-bottom:14px; display:flex; align-items:center; gap:12px;">
+        <div class="ms-row-center u-r10 u-mb14 u-g12" id="boxShockVerdict" style="padding:12px 14px">
           <span style="font-size:24px;" id="icoShockVerdict">🛡️</span>
           <div>
-            <div style="font-size:13px; font-weight:700;" id="txtShockVerdictTitle">ระดับความปลอดภัยของเงินสำรอง</div>
-            <div style="font-size:12px; color:var(--ink-dim); margin-top:2px;" id="txtShockVerdictDesc"></div>
+            <div class="u-t13 u-fw7" id="txtShockVerdictTitle">ระดับความปลอดภัยของเงินสำรอง</div>
+            <div class="u-t12 u-dim u-mt2" id="txtShockVerdictDesc"></div>
           </div>
         </div>
 
         <!-- Liquidity Ladder Breakdown -->
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:14px;">
-          <div style="font-size:12px; font-weight:700; color:var(--ink); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+        <div class="u-bgp2 u-bl u-r12 u-p14" >
+          <div class="ms-row-center u-t12 u-fw7 u-ink u-mb8 u-g6" >
             <span>🪜</span> <span id="lblShockLadderTitle" data-i18n="lblShockLadderTitle">ลำดับขั้นการดึงสภาพคล่องมาใช้ยามวิกฤต (Liquidity Survival Ladder)</span>
           </div>
-          <div id="listShockLadder" style="font-size:12px; color:var(--ink-dim); display:flex; flex-direction:column; gap:6px; line-height:1.5;"></div>
+          <div class="u-t12 u-dim u-flex u-col u-g6 u-lh15" id="listShockLadder" ></div>
         </div>
       </div>
     </div>
@@ -954,7 +951,7 @@
 
   <div class="save-status">
     <span id="saveStatus">&nbsp;</span>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+    <div class="ms-row-center u-g10 u-wrap" >
       <input type="file" id="importFileInput" accept=".json,.csv,text/csv,application/json" data-on-change="handleImportFile(this)" style="display:none;">
       <button class="reset-btn" id="btnTemplates" data-on-click="openTemplateModal()">📋 <span id="lblTemplates" data-i18n="lblTemplates">แม่แบบงบประมาณ</span></button>
       <button class="reset-btn" id="importBtn" data-on-click="MoneyApp.clickEl('importFileInput')">📤 <span id="lblImport" data-i18n="lblImport">นำเข้าข้อมูล</span></button>
@@ -963,63 +960,63 @@
       <button class="reset-btn" id="exportCsvBtn" data-on-click="exportCSV()">📥 <span id="lblExportCsv" data-i18n="lblExportCsv">ดาวน์โหลด CSV</span></button>
       <button class="reset-btn" id="exportJsonBtn" data-on-click="exportJSON()">💾 <span id="lblExportJson" data-i18n="lblExportJson">ดาวน์โหลด JSON</span></button>
       <button class="reset-btn" id="printBtn" data-on-click="window.print()">🖨️ <span id="lblPrint" data-i18n="lblPrint">พิมพ์ / บันทึก PDF</span></button>
-      <button class="reset-btn" id="btnUndoBottom" data-on-click="undoRemainingChange()" style="display:none; color:var(--brand); font-weight:700;">↩ <span id="lblUndoBottom" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
+      <button class="reset-btn u-fw7" id="btnUndoBottom" data-on-click="undoRemainingChange()" style="display:none; color:var(--brand)">↩ <span id="lblUndoBottom" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
       <button class="reset-btn" id="btnResetLayout" data-on-click="resetRemainingLayout()">🔄 <span id="lblResetLayout" data-i18n="lblResetLayout">จัดลำดับเดิม</span></button>
-      <button class="reset-btn" id="resetBtn" data-i18n="resetBtn" style="color:var(--ink-faint);">ล้างข้อมูลที่บันทึกไว้</button>
+      <button class="reset-btn u-faint" id="resetBtn" data-i18n="resetBtn" >ล้างข้อมูลที่บันทึกไว้</button>
     </div>
   </div>
-  <p class="version-tag">v2.10.0</p>
+  <p class="version-tag">v2.10.1</p>
 
   <!-- Import Preview Modal -->
-  <div id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" data-on-backdrop-click="closeImportModal()">
-    <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:480px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit; max-height:90vh; overflow-y:auto;">
+  <div class="u-aic u-jc" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; backdrop-filter:blur(2px)" data-on-backdrop-click="closeImportModal()">
+    <div class="u-bgp u-bl u-ink" style="border-radius:16px; width:92%; max-width:480px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); font-family:inherit; max-height:90vh; overflow-y:auto">
       <!-- Header -->
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; border-bottom:1px solid var(--line); padding-bottom:12px;">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <h3 id="importModalTitle" data-i18n="importModalTitle" style="margin:0; font-size:16px; font-weight:700;">ตรวจสอบข้อมูลที่นำเข้า</h3>
-          <span id="importFormatBadge" style="font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--brand, #059669); color:#fff;">JSON</span>
+      <div class="ms-row-between u-mb12 u-bbl" style="padding-bottom:12px">
+        <div class="ms-row-center u-g8" >
+          <h3 class="u-m0 u-t16 u-fw7" id="importModalTitle" data-i18n="importModalTitle" >ตรวจสอบข้อมูลที่นำเข้า</h3>
+          <span class="u-t11 u-fw7 u-p28 u-rpill u-white" id="importFormatBadge" style="background:var(--brand, #059669)">JSON</span>
         </div>
-        <button type="button" data-on-click="closeImportModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+        <button class="u-bgn u-bn u-faint u-ptr" type="button" data-on-click="closeImportModal()" style="font-size:22px; line-height:1; padding:0 4px" aria-label="Close">&times;</button>
       </div>
 
       <!-- File Name Display -->
-      <div style="font-size:12px; color:var(--ink-dim); margin-bottom:14px; word-break:break-all;">
-        <span id="lblImportFile" data-i18n="importFileLabel" style="color:var(--ink-faint);">📄 ไฟล์: </span><strong id="importFileName">—</strong>
+      <div class="u-t12 u-dim u-mb14" style="word-break:break-all">
+        <span class="u-faint" id="lblImportFile" data-i18n="importFileLabel" >📄 ไฟล์: </span><strong id="importFileName">—</strong>
       </div>
 
       <!-- Summary Section -->
-      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:16px; display:flex; flex-direction:column; gap:8px;">
-        <div style="display:flex; justify-content:space-between; font-size:13px;">
-          <span id="lblImportSummaryIncome" data-i18n="importSummaryIncome" style="color:var(--ink-dim);">รายได้</span>
-          <span id="importIncomeSummary" style="font-weight:700; color:var(--core);">0 บาท</span>
+      <div class="u-bgp2 u-bl u-r12 u-p12 u-mb16 u-flex u-col u-g8" >
+        <div class="u-flex u-jb u-t13" >
+          <span class="u-dim" id="lblImportSummaryIncome" data-i18n="importSummaryIncome" >รายได้</span>
+          <span class="u-fw7 u-core" id="importIncomeSummary" >0 บาท</span>
         </div>
-        <div style="display:flex; justify-content:space-between; font-size:13px;">
-          <span id="lblImportSummaryExpense" data-i18n="importSummaryExpense" style="color:var(--ink-dim);">ค่าใช้จ่าย</span>
-          <span id="importExpenseSummary" style="font-weight:700; color:var(--warn);">0 บาท</span>
+        <div class="u-flex u-jb u-t13" >
+          <span class="u-dim" id="lblImportSummaryExpense" data-i18n="importSummaryExpense" >ค่าใช้จ่าย</span>
+          <span class="u-fw7 u-warn" id="importExpenseSummary" >0 บาท</span>
         </div>
-        <div style="display:flex; justify-content:space-between; font-size:13px;">
-          <span id="lblImportSummarySaving" data-i18n="importSummarySaving" style="color:var(--ink-dim);">เงินออม</span>
-          <span id="importSavingSummary" style="font-weight:700; color:#2563eb;">0 บาท</span>
+        <div class="u-flex u-jb u-t13" >
+          <span class="u-dim" id="lblImportSummarySaving" data-i18n="importSummarySaving" >เงินออม</span>
+          <span class="u-fw7" id="importSavingSummary" style="color:#2563eb">0 บาท</span>
         </div>
-        <div style="border-top:1px dashed var(--line); margin-top:4px; padding-top:8px; display:flex; justify-content:space-between; font-size:14px;">
-          <span id="lblImportSummaryNet" data-i18n="importSummaryNet" style="font-weight:600;">กระแสเงินสดสุทธิ</span>
-          <span id="importRemainingSummary" style="font-weight:700;">0 บาท</span>
+        <div class="u-mt4 u-flex u-jb u-t14" style="border-top:1px dashed var(--line); padding-top:8px">
+          <span class="u-fw6" id="lblImportSummaryNet" data-i18n="importSummaryNet" >กระแสเงินสดสุทธิ</span>
+          <span class="u-fw7" id="importRemainingSummary" >0 บาท</span>
         </div>
-        <div id="importRunwayRow" style="display:none; border-top:1px dashed var(--line); margin-top:4px; padding-top:8px; justify-content:space-between; font-size:12px; color:var(--ink-dim);">
+        <div class="u-mt4 u-jb u-t12 u-dim" id="importRunwayRow" style="display:none; border-top:1px dashed var(--line); padding-top:8px">
           <span id="lblImportSummaryRunway" data-i18n="importSummaryRunway">เงินสำรองฉุกเฉิน</span>
-          <span id="importRunwaySummary" style="font-weight:600;">—</span>
+          <span class="u-fw6" id="importRunwaySummary" >—</span>
         </div>
       </div>
 
       <!-- Mode Selector -->
       <div style="margin-bottom:18px;">
-        <div id="lblImportMethod" data-i18n="importMethod" style="font-size:12px; font-weight:600; color:var(--ink-dim); margin-bottom:8px;">วิธีการนำเข้า:</div>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px;">
+        <div class="u-t12 u-fw6 u-dim u-mb8" id="lblImportMethod" data-i18n="importMethod" >วิธีการนำเข้า:</div>
+        <div class="u-flex u-col u-g8" >
+          <label class="ms-row-center u-g8 u-ptr u-t13" >
             <input type="radio" id="importModeReplace" name="importMode" value="replace" checked style="accent-color:var(--brand, #059669);">
             <span id="lblModeReplace" data-i18n="importModeReplace">แทนที่ข้อมูลปัจจุบัน</span>
           </label>
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px;">
+          <label class="ms-row-center u-g8 u-ptr u-t13" >
             <input type="radio" id="importModeMerge" name="importMode" value="merge" style="accent-color:var(--brand, #059669);">
             <span id="lblModeMerge" data-i18n="importModeMerge">รวมเข้ากับข้อมูลปัจจุบัน</span>
           </label>
@@ -1027,95 +1024,95 @@
       </div>
 
       <!-- Footer Buttons -->
-      <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button type="button" id="btnCancelImportModal" data-i18n="btnCancelModal" data-on-click="closeImportModal()" style="padding:8px 16px; border-radius:8px; border:1px solid var(--line); background:var(--panel-2); color:var(--ink); font-size:13px; font-weight:600; cursor:pointer;">ยกเลิก</button>
-        <button type="button" id="btnConfirmImport" data-i18n="btnConfirmImport" data-on-click="confirmImport()" style="padding:8px 16px; border-radius:8px; border:none; background:var(--brand, #059669); color:#fff; font-size:13px; font-weight:600; cursor:pointer;">ยืนยันการนำเข้า</button>
+      <div class="u-flex u-je u-g10" >
+        <button class="u-r8 u-bl u-bgp2 u-ink u-t13 u-fw6 u-ptr" type="button" id="btnCancelImportModal" data-i18n="btnCancelModal" data-on-click="closeImportModal()" style="padding:8px 16px">ยกเลิก</button>
+        <button class="u-r8 u-bn u-white u-t13 u-fw6 u-ptr" type="button" id="btnConfirmImport" data-i18n="btnConfirmImport" data-on-click="confirmImport()" style="padding:8px 16px; background:var(--brand, #059669)">ยืนยันการนำเข้า</button>
       </div>
     </div>
   </div>
 
   <!-- Budget Templates Modal -->
-  <div id="templateModal" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" data-on-backdrop-click="closeTemplateModal()">
-    <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:520px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit; max-height:90vh; overflow-y:auto;">
+  <div class="u-aic u-jc" id="templateModal" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; backdrop-filter:blur(2px)" data-on-backdrop-click="closeTemplateModal()">
+    <div class="u-bgp u-bl u-ink" style="border-radius:16px; width:92%; max-width:520px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); font-family:inherit; max-height:90vh; overflow-y:auto">
       <!-- Header -->
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; border-bottom:1px solid var(--line); padding-bottom:12px;">
-        <h3 id="templateModalTitle" style="margin:0; font-size:16px; font-weight:700; display:flex; align-items:center; gap:6px;">
+      <div class="ms-row-between u-mb14 u-bbl" style="padding-bottom:12px">
+        <h3 class="ms-row-center u-m0 u-t16 u-fw7 u-g6" id="templateModalTitle" >
           <span>📋</span>
           <span id="lblTemplateTitle" data-i18n="templateModalTitle">แม่แบบงบประมาณ (Budget Templates)</span>
         </h3>
-        <button type="button" data-on-click="closeTemplateModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+        <button class="u-bgn u-bn u-faint u-ptr" type="button" data-on-click="closeTemplateModal()" style="font-size:22px; line-height:1; padding:0 4px" aria-label="Close">&times;</button>
       </div>
 
       <!-- Save Current Budget Section -->
-      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:16px;">
-        <div style="font-size:12px; font-weight:700; color:var(--ink); margin-bottom:6px;" id="lblSaveCurrentTitle" data-i18n="lblSaveCurrentTitle">💾 บันทึกงบประมาณปัจจุบันเป็นแม่แบบ</div>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="txtNewTemplateName" placeholder="เช่น งบเดือนปกติ, งบประหยัดพิเศษ" style="flex:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:13px; color:var(--ink); font-family:inherit; outline:none;">
-          <button type="button" data-on-click="saveCurrentBudgetAsTemplate()" style="background:var(--brand, #059669); color:#fff; border:none; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap;" id="btnSaveTemplate" data-i18n="btnSaveTemplate">บันทึก</button>
+      <div class="u-bgp2 u-bl u-r12 u-p12 u-mb16" >
+        <div class="u-t12 u-fw7 u-ink u-mb6" id="lblSaveCurrentTitle" data-i18n="lblSaveCurrentTitle">💾 บันทึกงบประมาณปัจจุบันเป็นแม่แบบ</div>
+        <div class="u-flex u-g8" >
+          <input class="u-f1 u-bg u-bl u-r8 u-p610 u-t13 u-ink u-no" type="text" id="txtNewTemplateName" placeholder="เช่น งบเดือนปกติ, งบประหยัดพิเศษ" style="font-family:inherit">
+          <button class="u-white u-bn u-r8 u-t12 u-fw6 u-ptr u-nw" type="button" data-on-click="saveCurrentBudgetAsTemplate()" style="background:var(--brand, #059669); padding:6px 14px" id="btnSaveTemplate" data-i18n="btnSaveTemplate">บันทึก</button>
         </div>
       </div>
 
       <!-- Custom Saved Templates List -->
-      <div style="margin-bottom:16px;">
-        <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); margin-bottom:8px;" id="lblCustomTemplatesHeader" data-i18n="lblCustomTemplatesHeader">แม่แบบที่คุณบันทึกไว้</div>
-        <div id="customTemplatesContainer" style="display:flex; flex-direction:column; gap:8px;">
+      <div class="u-mb16" >
+        <div class="u-t12 u-fw7 u-faint u-mb8" style="text-transform:uppercase; letter-spacing:.05em" id="lblCustomTemplatesHeader" data-i18n="lblCustomTemplatesHeader">แม่แบบที่คุณบันทึกไว้</div>
+        <div class="u-flex u-col u-g8" id="customTemplatesContainer" >
           <!-- Populated dynamically -->
         </div>
       </div>
 
       <!-- Curated Starter Presets -->
-      <div style="margin-bottom:16px;">
-        <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); margin-bottom:8px;" id="lblPresetTemplatesHeader" data-i18n="lblPresetTemplatesHeader">แม่แบบมาตรฐานแนะนำ</div>
-        <div id="starterPresetsContainer" style="display:flex; flex-direction:column; gap:8px;">
+      <div class="u-mb16" >
+        <div class="u-t12 u-fw7 u-faint u-mb8" style="text-transform:uppercase; letter-spacing:.05em" id="lblPresetTemplatesHeader" data-i18n="lblPresetTemplatesHeader">แม่แบบมาตรฐานแนะนำ</div>
+        <div class="u-flex u-col u-g8" id="starterPresetsContainer" >
           <!-- Populated dynamically -->
         </div>
       </div>
 
       <!-- Footer Info -->
-      <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:12px; font-size:11.5px; color:var(--ink-faint);">
+      <div class="ms-row-between u-btl u-t115 u-faint" style="padding-top:12px">
         <span id="lblTemplateUndoNotice" data-i18n="lblTemplateUndoNotice">💡 นำแม่แบบมาใช้แล้ว สามารถกด ↩ เลิกทำ (Ctrl+Z) ได้ตลอดเวลา</span>
-        <button type="button" data-on-click="closeTemplateModal()" style="background:none; border:1px solid var(--line); color:var(--ink-dim); padding:6px 12px; border-radius:6px; cursor:pointer; font-size:12px;" id="btnCloseTemplate" data-i18n="btnCloseTemplate">ปิด</button>
+        <button class="u-bgn u-bl u-dim u-p612 u-r6 u-ptr u-t12" type="button" data-on-click="closeTemplateModal()" id="btnCloseTemplate" data-i18n="btnCloseTemplate">ปิด</button>
       </div>
     </div>
   </div>
 
   <!-- Google Drive Export Modal -->
-  <div id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" data-on-backdrop-click="closeDriveModal()">
-    <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:500px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit; max-height:90vh; overflow-y:auto;">
+  <div class="u-aic u-jc" id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; backdrop-filter:blur(2px)" data-on-backdrop-click="closeDriveModal()">
+    <div class="u-bgp u-bl u-ink" style="border-radius:16px; width:92%; max-width:500px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); font-family:inherit; max-height:90vh; overflow-y:auto">
       <!-- Header -->
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; border-bottom:1px solid var(--line); padding-bottom:12px;">
+      <div class="ms-row-between u-mb12 u-bbl" style="padding-bottom:12px">
         <div>
-          <h3 id="driveModalTitle" data-i18n="driveModalTitle" style="margin:0; font-size:16px; font-weight:700;">บันทึกข้อมูลไปยัง Google Drive</h3>
-          <div style="font-size:12px; color:var(--ink-dim); margin-top:2px;" id="driveModalSub" data-i18n="driveModalSub">ส่งออกข้อมูลรายรับ-รายจ่ายไปยัง Google Drive เพื่อเปิดใน Google Sheets หรือเก็บบันทึกประวัติ</div>
+          <h3 class="u-m0 u-t16 u-fw7" id="driveModalTitle" data-i18n="driveModalTitle" >บันทึกข้อมูลไปยัง Google Drive</h3>
+          <div class="u-t12 u-dim u-mt2" id="driveModalSub" data-i18n="driveModalSub">ส่งออกข้อมูลรายรับ-รายจ่ายไปยัง Google Drive เพื่อเปิดใน Google Sheets หรือเก็บบันทึกประวัติ</div>
         </div>
-        <button type="button" data-on-click="closeDriveModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+        <button class="u-bgn u-bn u-faint u-ptr" type="button" data-on-click="closeDriveModal()" style="font-size:22px; line-height:1; padding:0 4px" aria-label="Close">&times;</button>
       </div>
 
       <!-- Format Selector -->
-      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:16px;">
-        <div style="font-size:12px; font-weight:700; color:var(--ink); margin-bottom:10px;" id="lblDriveFormat" data-i18n="driveFormatLabel">เลือกรูปแบบไฟล์ที่ต้องการส่งออก:</div>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <div style="display:flex; align-items:flex-start; gap:8px;">
-            <input type="radio" name="driveFormat" id="driveFormatCsv" value="csv" checked style="accent-color:var(--brand, #059669); margin-top:2px;">
-            <label for="driveFormatCsv" data-i18n="driveFormatCsv" style="cursor:pointer; font-size:13px;">CSV (เหมาะสำหรับ Google Sheets / บันทึกรายจ่ายต่อเนื่อง)</label>
+      <div class="u-bgp2 u-bl u-r12 u-p14 u-mb16" >
+        <div class="u-t12 u-fw7 u-ink u-mb10" id="lblDriveFormat" data-i18n="driveFormatLabel">เลือกรูปแบบไฟล์ที่ต้องการส่งออก:</div>
+        <div class="u-flex u-col u-g10" >
+          <div class="u-flex u-ais u-g8" >
+            <input class="u-mt2" type="radio" name="driveFormat" id="driveFormatCsv" value="csv" checked style="accent-color:var(--brand, #059669)">
+            <label class="u-ptr u-t13" for="driveFormatCsv" data-i18n="driveFormatCsv" >CSV (เหมาะสำหรับ Google Sheets / บันทึกรายจ่ายต่อเนื่อง)</label>
           </div>
-          <div style="display:flex; align-items:flex-start; gap:8px;">
-            <input type="radio" name="driveFormat" id="driveFormatPdf" value="pdf" style="accent-color:var(--brand, #059669); margin-top:2px;">
-            <label for="driveFormatPdf" data-i18n="driveFormatPdf" style="cursor:pointer; font-size:13px;">PDF (เหมาะสำหรับพิมพ์ / บันทึกเอกสารสรุป)</label>
+          <div class="u-flex u-ais u-g8" >
+            <input class="u-mt2" type="radio" name="driveFormat" id="driveFormatPdf" value="pdf" style="accent-color:var(--brand, #059669)">
+            <label class="u-ptr u-t13" for="driveFormatPdf" data-i18n="driveFormatPdf" >PDF (เหมาะสำหรับพิมพ์ / บันทึกเอกสารสรุป)</label>
           </div>
         </div>
       </div>
 
       <!-- Quick Tip Box -->
-      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:16px; font-size:12px; color:var(--ink-dim); line-height:1.5;">
+      <div class="u-bgp2 u-bl u-r12 u-p12 u-mb16 u-t12 u-dim u-lh15" >
         <span id="lblDriveGuide" data-i18n="driveGuide">💡 เคล็ดลับ: เมื่อเลือก CSV ระบบจะเตรียมไฟล์ที่พร้อมเปิดด้วย Google Sheets ได้ทันที หากเปิดบนมือถือสามารถกดบันทึกลง Google Drive ได้โดยตรง</span>
       </div>
 
       <!-- Action Button Row -->
-      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;">
-        <button class="reset-btn" id="btnDriveShareOrSave" data-on-click="saveToGoogleDrive()" style="background:var(--brand, #059669); color:#fff; font-weight:700; padding:8px 16px; border-radius:8px; border:none; font-size:13px; cursor:pointer;">📤 <span id="lblDriveAction" data-i18n="btnDriveShareOrSave">แชร์ / บันทึกไฟล์</span></button>
-        <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="reset-btn" id="btnOpenDrive" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📂 <span data-i18n="btnOpenDrive">เปิด Google Drive</span></a>
-        <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="reset-btn" id="btnOpenSheets" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📊 <span data-i18n="btnOpenSheets">เปิด Google Sheets</span></a>
+      <div class="ms-row-center u-g10 u-wrap u-je" >
+        <button class="reset-btn u-white u-fw7 u-r8 u-bn u-t13 u-ptr" id="btnDriveShareOrSave" data-on-click="saveToGoogleDrive()" style="background:var(--brand, #059669); padding:8px 16px">📤 <span id="lblDriveAction" data-i18n="btnDriveShareOrSave">แชร์ / บันทึกไฟล์</span></button>
+        <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="reset-btn ms-pill-link" id="btnOpenDrive" >📂 <span data-i18n="btnOpenDrive">เปิด Google Drive</span></a>
+        <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="reset-btn ms-pill-link" id="btnOpenSheets" >📊 <span data-i18n="btnOpenSheets">เปิด Google Sheets</span></a>
       </div>
     </div>
   </div>

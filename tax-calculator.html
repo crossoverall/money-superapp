@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="version" content="2.10.0">
+  <meta name="version" content="2.10.1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
   <script src="js/boot-theme.js"></script>
   <meta name="description" content="คำนวณภาษีเงินชดเชยและเงินสะสมกองทุนสำรองเลี้ยงชีพ (PVD) — ครอบคลุมสมาชิกไม่เกิน 5 ปี, 5 ปีขึ้นไปอายุไม่ถึง 55, และ 5 ปีขึ้นไปอายุ 55 ปีขึ้นไป">
@@ -370,25 +370,26 @@
 
     .tip:hover .tip-box { display: block; }
   </style>
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body>
   <div class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+    <div class="ms-row-between u-mb14 u-wrap u-g8" >
       <div>
-        <h1 id="lbl-h1" style="margin:0;" data-i18n="lbl-h1">คำนวณภาษีเงินชดเชย + PVD</h1>
+        <h1 class="u-m0" id="lbl-h1" data-i18n="lbl-h1">คำนวณภาษีเงินชดเชย + PVD</h1>
         <p class="subtitle" id="lbl-subtitle" style="margin:4px 0 0;" data-i18n="lbl-subtitle">เลือกเงื่อนไขที่ตรงกับสถานการณ์ของคุณ</p>
       </div>
-      <button type="button" id="btnResetTaxLayout" data-on-click="resetTaxLayout()" class="reset-btn" style="width:auto; padding:5px 12px; font-size:0.75rem; margin-top:0;" title="รีเซ็ตลำดับการแสดงผล / Reset Layout">
+      <button type="button" id="btnResetTaxLayout" data-on-click="resetTaxLayout()" class="reset-btn u-wa u-r75" style="padding:5px 12px; margin-top:0" title="รีเซ็ตลำดับการแสดงผล / Reset Layout">
         ↺ <span id="lbl-reset-tax-layout" data-i18n="lbl-reset-tax-layout">รีเซ็ตลำดับ</span>
       </button>
     </div>
 
-    <div id="taxPanelsContainer" style="display:flex; flex-direction:column; gap:16px;">
+    <div class="u-flex u-col" id="taxPanelsContainer" style="gap:16px">
       <div id="cardLayoutToolbar" class="card-layout-toolbar no-print"></div>
       <!-- 1. Severance & PVD Inputs Panel -->
-      <div id="panelSeveranceInputs" class="reorder-card" style="background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px;">
-        <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h2 class="panel-title" style="font-size:0.95rem; font-weight:700; color:var(--ink); margin:0;" id="lbl-panel-sev-inputs" data-i18n="lbl-panel-sev-inputs">
+      <div id="panelSeveranceInputs" class="reorder-card u-bl u-r10 u-p16" style="background:var(--surface)">
+        <div class="panel-header ms-row-between u-mb12" >
+          <h2 class="panel-title u-r95 u-fw7 u-ink u-m0" id="lbl-panel-sev-inputs" data-i18n="lbl-panel-sev-inputs">
             1. ข้อมูลเงินชดเชยและกองทุนสำรองเลี้ยงชีพ
           </h2>
         </div>
@@ -405,30 +406,30 @@
     <div class="section-label" id="lbl-severance" data-i18n="lbl-severance">เงินชดเชย</div>
     <div class="pvd-group">
       <div class="field">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+        <div class="ms-row-between u-mb4" >
           <label style="margin-bottom: 0;">
             <span id="lbl-severanceLegal" data-i18n="lbl-severanceLegal">เงินชดเชยตามกฎหมาย</span>
             <span class="badge-exempt" id="badge-severanceLegal" data-i18n="badge-severanceLegal">ยกเว้น 600,000 บาท</span>
           </label>
-          <button type="button" id="btn-toggle-sev-calc" data-on-click="toggleSeveranceCalc()" style="background: none; border: none; color: var(--accent); font-size: 0.75rem; font-weight: 600; cursor: pointer; padding: 2px 4px; text-decoration: underline; font-family: inherit;" data-i18n="btn-toggle-sev-calc">
+          <button class="u-bgn u-bn u-r75 u-fw6 u-ptr" type="button" id="btn-toggle-sev-calc" data-on-click="toggleSeveranceCalc()" style="color:var(--accent); padding:2px 4px; text-decoration:underline; font-family:inherit" data-i18n="btn-toggle-sev-calc">
             🧮 ช่วยคำนวณตามอายุงาน
           </button>
         </div>
         <input type="number" id="severanceLegal" placeholder="300000" min="0" step="0.01" inputmode="decimal" autocomplete="off" />
 
         <!-- Severance Auto-Calculator Panel -->
-        <div id="severance-calc-panel" style="display: none; margin-top: 8px; padding: 12px; background: var(--surface-2); border: 1px dashed var(--line); border-radius: 8px;">
-          <div style="font-size: 0.78rem; font-weight: 700; color: var(--ink); margin-bottom: 8px;" id="lbl-sev-calc-title" data-i18n="lbl-sev-calc-title">
+        <div class="u-mt8 u-p12 u-r8" id="severance-calc-panel" style="display:none; background:var(--surface-2); border:1px dashed var(--line)">
+          <div class="u-r78 u-fw7 u-ink u-mb8" id="lbl-sev-calc-title" data-i18n="lbl-sev-calc-title">
             คำนวณเงินชดเชยตามอายุงาน (พ.ร.บ. คุ้มครองแรงงาน)
           </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+          <div class="u-grid u-g2 u-g8 u-mb8" >
             <div>
-              <label style="font-size: 0.72rem; color: var(--ink-dim); margin-bottom: 2px;" id="lbl-last-wage" data-i18n="lbl-last-wage">เงินเดือนงวดสุดท้าย (บาท)</label>
-              <input type="number" id="lastMonthlyWage" placeholder="50000" min="0" step="0.01" style="font-size: 0.82rem; padding: 6px 8px;" data-on-input="updateSeveranceCalc()" inputmode="decimal" autocomplete="off" />
+              <label class="u-r72 u-dim u-mb2" id="lbl-last-wage" data-i18n="lbl-last-wage">เงินเดือนงวดสุดท้าย (บาท)</label>
+              <input class="u-r82" type="number" id="lastMonthlyWage" placeholder="50000" min="0" step="0.01" style="padding:6px 8px" data-on-input="updateSeveranceCalc()" inputmode="decimal" autocomplete="off" />
             </div>
             <div>
-              <label style="font-size: 0.72rem; color: var(--ink-dim); margin-bottom: 2px;" id="lbl-tenure-bracket" data-i18n="lbl-tenure-bracket">เกณฑ์อายุงาน</label>
-              <select id="tenureBracket" style="width: 100%; font-size: 0.82rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card-bg); color: var(--ink); height: 32px;" data-on-change="updateSeveranceCalc()">
+              <label class="u-r72 u-dim u-mb2" id="lbl-tenure-bracket" data-i18n="lbl-tenure-bracket">เกณฑ์อายุงาน</label>
+              <select class="u-w100 u-r82 u-bl u-r6 u-bgc u-ink" id="tenureBracket" style="padding:6px 8px; height:32px" data-on-change="updateSeveranceCalc()">
                 <option value="0">&lt; 120 วัน (0 วัน)</option>
                 <option value="1">120 วัน – &lt; 1 ปี (30 วัน / 1 เดือน)</option>
                 <option value="2">1 ปี – &lt; 3 ปี (90 วัน / 3 เดือน)</option>
@@ -439,11 +440,11 @@
               </select>
             </div>
           </div>
-          <div style="display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); padding: 8px 10px; border-radius: 6px; margin-bottom: 8px;">
-            <span style="font-size: 0.75rem; color: var(--ink-dim);" id="lbl-sev-calc-result" data-i18n="lbl-sev-calc-result">ยอดชดเชยตามสิทธิ์:</span>
-            <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent);" id="sev-calc-preview">0.00 บาท (180 วัน)</span>
+          <div class="ms-row-between u-bgc u-p810 u-r6 u-mb8" >
+            <span class="u-r75 u-dim" id="lbl-sev-calc-result" data-i18n="lbl-sev-calc-result">ยอดชดเชยตามสิทธิ์:</span>
+            <span class="u-r85 u-fw7" style="color:var(--accent)" id="sev-calc-preview">0.00 บาท (180 วัน)</span>
           </div>
-          <button type="button" class="calc-btn" data-on-click="applySeveranceCalc()" style="margin-top: 0; padding: 6px 12px; font-size: 0.78rem; width: 100%;" id="btn-apply-sev" data-i18n="btn-apply-sev">
+          <button type="button" class="calc-btn u-p612 u-r78 u-w100" data-on-click="applySeveranceCalc()" style="margin-top:0" id="btn-apply-sev" data-i18n="btn-apply-sev">
             ✓ นำค่ายอดเงินชดเชยไปใช้
           </button>
         </div>
@@ -502,9 +503,9 @@
       </div>
 
       <!-- 2. Severance Results Panel -->
-      <div id="panelSeveranceResults" class="reorder-card" style="background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px;">
-        <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h2 class="panel-title" style="font-size:0.95rem; font-weight:700; color:var(--ink); margin:0;" id="lbl-panel-sev-results" data-i18n="lbl-panel-sev-results">
+      <div id="panelSeveranceResults" class="reorder-card u-bl u-r10 u-p16" style="background:var(--surface)">
+        <div class="panel-header ms-row-between u-mb12" >
+          <h2 class="panel-title u-r95 u-fw7 u-ink u-m0" id="lbl-panel-sev-results" data-i18n="lbl-panel-sev-results">
             2. ผลการคำนวณภาษี &amp; สิทธิโอนย้าย RMF
           </h2>
         </div>
@@ -545,283 +546,283 @@
         </span>
         <span class="result-value" id="res-tax"></span>
       </div>
-      <div class="result-row highlight" style="background: var(--ok-dim, rgba(47, 139, 118, 0.12)); border: 1px solid var(--ok); border-radius: 8px; padding: 10px; margin-top: 8px; border-bottom: none;">
-        <span class="result-label" style="color: var(--ok); font-weight: 700;">
+      <div class="result-row highlight u-r8 u-p10 u-mt8" style="background:var(--ok-dim, rgba(47, 139, 118, 0.12)); border:1px solid var(--ok); border-bottom:none">
+        <span class="result-label u-ok u-fw7" >
           <span id="lbl-res-net" data-i18n="lbl-res-net">ยอดรับสุทธิหลังหักภาษี</span>
-          <span class="tip" style="background: var(--ok); color: #fff;">?<span class="tip-box" id="tip-net" data-i18n="tip-net">= ยอดเงินชดเชยทั้งหมด + ยอด PVD ทั้งหมด − ภาษีที่ต้องจ่าย</span></span>
+          <span class="tip u-white" style="background:var(--ok)">?<span class="tip-box" id="tip-net" data-i18n="tip-net">= ยอดเงินชดเชยทั้งหมด + ยอด PVD ทั้งหมด − ภาษีที่ต้องจ่าย</span></span>
         </span>
-        <span class="result-value" id="res-net" style="color: var(--ok); font-size: 1.25rem; font-weight: 700;"></span>
+        <span class="result-value u-ok u-fw7" id="res-net" style="font-size:1.25rem"></span>
       </div>
 
       <!-- PVD to RMF Rollover Tax Optimizer (Active in Tab 1) -->
-      <div id="rmf-optimizer-card" style="display: none; margin-top: 14px; padding: 14px; background: var(--surface-2); border: 1px solid var(--accent); border-radius: 10px;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+      <div class="u-mt14 u-p14 u-r10" id="rmf-optimizer-card" style="display:none; background:var(--surface-2); border:1px solid var(--accent)">
+        <div class="u-flex u-jb u-ais u-mb8" >
           <div>
-            <div style="font-size: 0.88rem; font-weight: 700; color: var(--ink);" id="lbl-rmf-opt-title" data-i18n="lbl-rmf-opt-title">
+            <div class="u-fw7 u-ink" style="font-size:0.88rem" id="lbl-rmf-opt-title" data-i18n="lbl-rmf-opt-title">
               🔄 เปรียบเทียบ: รับเงินก้อน vs โอนเข้า RMF
             </div>
-            <div style="font-size: 0.72rem; color: var(--ink-dim);" id="lbl-rmf-opt-subtitle" data-i18n="lbl-rmf-opt-subtitle">
+            <div class="u-r72 u-dim" id="lbl-rmf-opt-subtitle" data-i18n="lbl-rmf-opt-subtitle">
               กลยุทธ์ประหยัดภาษีเมื่ออายุงาน ≥ 5 ปี และอายุ &lt; 55 ปี
             </div>
           </div>
-          <span id="opt-savings-badge" class="result-value exempt-badge" style="font-size: 0.75rem; background: var(--ok); color: #fff; padding: 3px 8px; border-radius: 99px;">
+          <span id="opt-savings-badge" class="result-value exempt-badge u-r75 u-white u-p38" style="background:var(--ok); border-radius:99px">
             ประหยัดภาษี 0 บาท
           </span>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+        <div class="u-grid u-g2 u-g10 u-mt10" >
           <!-- Option A: Full Lump Sum -->
-          <div style="background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px;">
-            <div style="font-size: 0.78rem; font-weight: 700; color: var(--danger); margin-bottom: 6px;" id="lbl-opt-lump-title" data-i18n="lbl-opt-lump-title">
+          <div class="u-bgc u-bl u-r8 u-p10" >
+            <div class="u-r78 u-fw7 u-danger u-mb6" id="lbl-opt-lump-title" data-i18n="lbl-opt-lump-title">
               ทางเลือก A: รับเงินก้อน
             </div>
-            <div style="display:flex; align-items:center; gap:5px;">
-              <div style="font-size: 0.72rem; color: var(--ink-dim);" id="lbl-opt-lump-tax-lbl" data-i18n="lbl-opt-lump-tax-lbl">ภาษี ม.48(5):</div>
+            <div class="ms-row-center" style="gap:5px">
+              <div class="u-r72 u-dim" id="lbl-opt-lump-tax-lbl" data-i18n="lbl-opt-lump-tax-lbl">ภาษี ม.48(5):</div>
               <button type="button" class="ms-help-btn" data-ms-glossary="section485" aria-label="Section 48(5) Tax Info" aria-expanded="false">?</button>
             </div>
-            <div style="font-size: 0.95rem; font-weight: 700; color: var(--danger); margin-bottom: 6px;" id="opt-lump-tax">0.00 บาท</div>
+            <div class="u-r95 u-fw7 u-danger u-mb6" id="opt-lump-tax">0.00 บาท</div>
             
-            <div style="font-size: 0.72rem; color: var(--ink-dim);" id="lbl-opt-lump-net-lbl" data-i18n="lbl-opt-lump-net-lbl">เงินสดรับสุทธิทันที:</div>
-            <div style="font-size: 0.95rem; font-weight: 700; color: var(--ink);" id="opt-lump-net">0.00 บาท</div>
+            <div class="u-r72 u-dim" id="lbl-opt-lump-net-lbl" data-i18n="lbl-opt-lump-net-lbl">เงินสดรับสุทธิทันที:</div>
+            <div class="u-r95 u-fw7 u-ink" id="opt-lump-net">0.00 บาท</div>
           </div>
 
           <!-- Option B: Rollover to RMF -->
-          <div style="background: var(--card-bg); border: 1px solid var(--ok); border-radius: 8px; padding: 10px;">
-            <div style="font-size: 0.78rem; font-weight: 700; color: var(--ok); margin-bottom: 6px;" id="lbl-opt-rmf-title" data-i18n="lbl-opt-rmf-title">
+          <div class="u-bgc u-r8 u-p10" style="border:1px solid var(--ok)">
+            <div class="u-r78 u-fw7 u-ok u-mb6" id="lbl-opt-rmf-title" data-i18n="lbl-opt-rmf-title">
               ทางเลือก B: โอนเข้า RMF
             </div>
-            <div style="font-size: 0.72rem; color: var(--ink-dim);" id="lbl-opt-rmf-tax-lbl" data-i18n="lbl-opt-rmf-tax-lbl">ภาษี ม.48(5) (ชดเชย):</div>
-            <div style="font-size: 0.95rem; font-weight: 700; color: var(--ok); margin-bottom: 6px;" id="opt-rmf-tax">0.00 บาท</div>
+            <div class="u-r72 u-dim" id="lbl-opt-rmf-tax-lbl" data-i18n="lbl-opt-rmf-tax-lbl">ภาษี ม.48(5) (ชดเชย):</div>
+            <div class="u-r95 u-fw7 u-ok u-mb6" id="opt-rmf-tax">0.00 บาท</div>
 
-            <div style="font-size: 0.72rem; color: var(--ink-dim);" id="lbl-opt-rmf-invested-lbl" data-i18n="lbl-opt-rmf-invested-lbl">ยอดสะสมลงทุนต่อใน RMF:</div>
-            <div style="font-size: 0.95rem; font-weight: 700; color: var(--accent); margin-bottom: 6px;" id="opt-rmf-invested">0.00 บาท</div>
+            <div class="u-r72 u-dim" id="lbl-opt-rmf-invested-lbl" data-i18n="lbl-opt-rmf-invested-lbl">ยอดสะสมลงทุนต่อใน RMF:</div>
+            <div class="u-r95 u-fw7 u-mb6" style="color:var(--accent)" id="opt-rmf-invested">0.00 บาท</div>
 
-            <div style="font-size: 0.72rem; color: var(--ink-dim);" id="lbl-opt-rmf-total-lbl" data-i18n="lbl-opt-rmf-total-lbl">รวมความมั่งคั่งสุทธิ:</div>
-            <div style="font-size: 0.95rem; font-weight: 700; color: var(--ok);" id="opt-rmf-total">0.00 บาท</div>
+            <div class="u-r72 u-dim" id="lbl-opt-rmf-total-lbl" data-i18n="lbl-opt-rmf-total-lbl">รวมความมั่งคั่งสุทธิ:</div>
+            <div class="u-r95 u-fw7 u-ok" id="opt-rmf-total">0.00 บาท</div>
           </div>
         </div>
 
-        <div style="margin-top: 10px; font-size: 0.72rem; line-height: 1.45; color: var(--ink-dim); background: var(--card-bg); border-radius: 6px; padding: 8px;" id="lbl-opt-note" data-i18n="lbl-opt-note">
+        <div class="u-mt10 u-r72 u-dim u-bgc u-r6 u-p8" style="line-height:1.45" id="lbl-opt-note" data-i18n="lbl-opt-note">
           💡 <strong>ข้อแนะนำ:</strong> การโอนย้าย PVD เข้ากองทุน RMF for PVD ภายใน 30 วันหลังสิ้นสุดสภาพพนักงาน ทำให้ยอด PVD ทั้งหมดได้รับยกเว้นภาษีทันที และคงสถานะการลงทุนต่อเนื่องจนถึงอายุ 55 ปีบริบูรณ์เพื่อถอนออกโดยปลอดภาษี 100%
         </div>
       </div>
 
-          <button type="button" class="calc-btn" id="btn-export-to-remaining" data-on-click="exportPayoutToRemaining()" style="background: var(--core); margin-top: 14px; width: 100%;">
+          <button type="button" class="calc-btn u-bgcore u-mt14 u-w100" id="btn-export-to-remaining" data-on-click="exportPayoutToRemaining()" >
             📤 <span id="lbl-export-remaining" data-i18n="lbl-export-remaining">ส่งยอดสุทธินี้ไปยัง เงินคงเหลือ (Remaining Money)</span>
           </button>
           <button class="reset-btn" data-on-click="reset()" id="btn-reset" data-i18n="btn-reset">ล้างข้อมูล</button>
         </div>
-        <div id="resultsEmptyHint" style="font-size:0.8rem; color:var(--ink-faint); text-align:center; padding:12px 0;" data-i18n="resultsEmptyHint">
+        <div class="u-r80 u-faint u-tc" id="resultsEmptyHint" style="padding:12px 0" data-i18n="resultsEmptyHint">
           💡 กรอกข้อมูลในส่วนที่ 1 แล้วกด "คำนวณภาษี" เพื่อแสดงผลลัพธ์
         </div>
       </div>
     </div>
 
     <!-- 3. Social Security Benefits & Pension Simulator (Roadmap Phase 50) -->
-    <div id="sso-simulator-card" class="reorder-card" style="margin-top: 0; padding: 14px; background: var(--surface-2); border: 1px solid var(--accent); border-radius: 10px;">
-      <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" data-on-click="toggleSsoSimulator()" id="btn-toggle-sso" role="button" tabindex="0" aria-expanded="false">
+    <div id="sso-simulator-card" class="reorder-card u-p14 u-r10" style="margin-top:0; background:var(--surface-2); border:1px solid var(--accent)">
+      <div class="panel-header ms-row-between u-ptr" data-on-click="toggleSsoSimulator()" id="btn-toggle-sso" role="button" tabindex="0" aria-expanded="false">
         <div>
-          <div style="font-size: 0.88rem; font-weight: 700; color: var(--ink);" class="panel-title" id="lbl-sso-title" data-i18n="lbl-sso-title">
+          <div style="font-size:0.88rem" class="panel-title u-fw7 u-ink" id="lbl-sso-title" data-i18n="lbl-sso-title">
             🏥 จำลองสิทธิประโยชน์ &amp; บำนาญชราภาพ ประกันสังคม (Social Security Benefits &amp; Pension)
           </div>
-          <div style="font-size: 0.72rem; color: var(--ink-dim);" id="lbl-sso-subtitle" data-i18n="lbl-sso-subtitle">
+          <div class="u-r72 u-dim" id="lbl-sso-subtitle" data-i18n="lbl-sso-subtitle">
             มาตรา 33 (พนักงานประจำ), มาตรา 39 (ภาคสมัครใจ), มาตรา 40 (อิสระ)
           </div>
         </div>
-        <span id="sso-toggle-arrow" style="font-size: 14px; color: var(--accent); font-weight: 700;">▼</span>
+        <span class="u-t14 u-fw7" id="sso-toggle-arrow" style="color:var(--accent)">▼</span>
       </div>
 
-        <div id="sso-panel-body" style="display: none; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px;">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 6px;">
+        <div class="u-mt12 u-btl" id="sso-panel-body" style="display:none; padding-top:10px">
+          <div class="u-grid u-g10 u-mt6" style="grid-template-columns:repeat(auto-fit, minmax(130px, 1fr))">
             <div>
-              <label for="ssoSectionSelect" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lbl-sso-sec" data-i18n="lbl-sso-sec">มาตรา (Section)</label>
-              <select id="ssoSectionSelect" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" data-on-change="onSsoSectionChange()">
+              <label class="u-block u-r72 u-fw6 u-lbl u-mb4" for="ssoSectionSelect" id="lbl-sso-sec" data-i18n="lbl-sso-sec">มาตรา (Section)</label>
+              <select id="ssoSectionSelect" class="input-field u-w100 u-r82 u-p6" data-on-change="onSsoSectionChange()">
                 <option value="33" selected id="opt-sso-33" data-i18n="opt-sso-33">ม.33 (ลูกจ้างประจำ)</option>
                 <option value="39" id="opt-sso-39" data-i18n="opt-sso-39">ม.39 (ผู้ประกันตนภาคสมัครใจ)</option>
                 <option value="40" id="opt-sso-40" data-i18n="opt-sso-40">ม.40 (อาชีพอิสระ/ฟรีแลนซ์)</option>
               </select>
             </div>
             <div id="ssoWageGroup">
-              <label for="txtSsoWage" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lbl-sso-wage" data-i18n="lbl-sso-wage">เงินเดือนเฉลี่ย 60 เดือนสุดท้าย</label>
-              <input type="number" id="txtSsoWage" value="15000" min="1650" max="100000" step="500" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" data-on-input="calculateSsoBenefits()" inputmode="decimal" autocomplete="off" />
+              <label class="u-block u-r72 u-fw6 u-lbl u-mb4" for="txtSsoWage" id="lbl-sso-wage" data-i18n="lbl-sso-wage">เงินเดือนเฉลี่ย 60 เดือนสุดท้าย</label>
+              <input type="number" id="txtSsoWage" value="15000" min="1650" max="100000" step="500" class="input-field u-w100 u-r82 u-p6" data-on-input="calculateSsoBenefits()" inputmode="decimal" autocomplete="off" />
             </div>
             <div>
-              <label for="txtSsoYears" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lbl-sso-years" data-i18n="lbl-sso-years">ระยะเวลาส่งเงินสมทบ (ปี)</label>
-              <input type="number" id="txtSsoYears" value="20" min="1" max="50" step="1" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" data-on-input="calculateSsoBenefits()" inputmode="numeric" autocomplete="off" />
+              <label class="u-block u-r72 u-fw6 u-lbl u-mb4" for="txtSsoYears" id="lbl-sso-years" data-i18n="lbl-sso-years">ระยะเวลาส่งเงินสมทบ (ปี)</label>
+              <input type="number" id="txtSsoYears" value="20" min="1" max="50" step="1" class="input-field u-w100 u-r82 u-p6" data-on-input="calculateSsoBenefits()" inputmode="numeric" autocomplete="off" />
             </div>
           </div>
 
           <!-- Results Cards -->
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
-            <div style="background: var(--card-bg); border: 1px solid var(--ok); border-radius: 8px; padding: 10px;">
-              <div style="font-size: 0.72rem; color: var(--ink-dim);" id="lbl-sso-res-pension" data-i18n="lbl-sso-res-pension">บำนาญชราภาพตลอดชีพ:</div>
-              <div style="font-size: 1.1rem; font-weight: 700; color: var(--ok); margin: 4px 0;" id="valSsoPension">4,125.00 บาท/เดือน</div>
-              <div style="font-size: 0.70rem; color: var(--ink-faint);" id="valSsoPensionFormula">อัตรา 27.5% (ฐาน 20% + เพิ่ม 7.5% จาก 5 ปีส่วนเกิน)</div>
+          <div class="u-grid u-g2 u-g10 u-mt12" >
+            <div class="u-bgc u-r8 u-p10" style="border:1px solid var(--ok)">
+              <div class="u-r72 u-dim" id="lbl-sso-res-pension" data-i18n="lbl-sso-res-pension">บำนาญชราภาพตลอดชีพ:</div>
+              <div class="u-fw7 u-ok" style="font-size:1.1rem; margin:4px 0" id="valSsoPension">4,125.00 บาท/เดือน</div>
+              <div class="u-r70 u-faint" id="valSsoPensionFormula">อัตรา 27.5% (ฐาน 20% + เพิ่ม 7.5% จาก 5 ปีส่วนเกิน)</div>
             </div>
-            <div style="background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px;">
-              <div style="font-size: 0.72rem; color: var(--ink-dim);" id="lbl-sso-res-lump" data-i18n="lbl-sso-res-lump">บำเหน็จ (หากส่งไม่ถึง 15 ปี) / รวม 20 ปี:</div>
-              <div style="font-size: 1.1rem; font-weight: 700; color: var(--accent); margin: 4px 0;" id="valSsoCumulative">990,000.00 บาท</div>
-              <div style="font-size: 0.70rem; color: var(--ink-faint);" id="valSsoCumulativeDesc">ประมาณการรับบำนาญสะสมรวม 20 ปีหลังเกษียณ</div>
+            <div class="u-bgc u-bl u-r8 u-p10" >
+              <div class="u-r72 u-dim" id="lbl-sso-res-lump" data-i18n="lbl-sso-res-lump">บำเหน็จ (หากส่งไม่ถึง 15 ปี) / รวม 20 ปี:</div>
+              <div class="u-fw7" style="font-size:1.1rem; color:var(--accent); margin:4px 0" id="valSsoCumulative">990,000.00 บาท</div>
+              <div class="u-r70 u-faint" id="valSsoCumulativeDesc">ประมาณการรับบำนาญสะสมรวม 20 ปีหลังเกษียณ</div>
             </div>
           </div>
 
           <!-- Statutory Allowances Badge -->
-          <div id="ssoStatutoryAllowances" style="margin-top: 10px; padding: 8px 10px; background: var(--card-bg); border-radius: 8px; font-size: 0.72rem; line-height: 1.45; color: var(--ink-dim); border: 1px solid var(--line);"></div>
+          <div class="u-mt10 u-p810 u-bgc u-r8 u-r72 u-dim u-bl" id="ssoStatutoryAllowances" style="line-height:1.45"></div>
         </div>
       </div>
 
       <!-- 4. Thai Inheritance & Annual Gift Tax Simulator (Roadmap Phase 58) -->
-      <div id="inheritance-tax-card" class="reorder-card" style="margin-top: 0; padding: 14px; background: var(--surface-2); border: 1px solid var(--accent); border-radius: 10px;" role="region" aria-label="Thai Inheritance & Gift Tax Simulator">
-        <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" data-on-click="toggleInheritanceTaxCard()" id="btn-toggle-inher" role="button" tabindex="0" aria-expanded="false">
+      <div id="inheritance-tax-card" class="reorder-card u-p14 u-r10" style="margin-top:0; background:var(--surface-2); border:1px solid var(--accent)" role="region" aria-label="Thai Inheritance & Gift Tax Simulator">
+        <div class="panel-header ms-row-between u-ptr" data-on-click="toggleInheritanceTaxCard()" id="btn-toggle-inher" role="button" tabindex="0" aria-expanded="false">
           <div>
-            <div style="font-size: 0.88rem; font-weight: 700; color: var(--ink);" class="panel-title" id="lbl-inher-title" data-i18n="lbl-inher-title">
+            <div style="font-size:0.88rem" class="panel-title u-fw7 u-ink" id="lbl-inher-title" data-i18n="lbl-inher-title">
               🏛️ จำลองภาษีการรับมรดก &amp; ภาษีการรับการให้ (Thai Inheritance &amp; Gift Tax)
             </div>
-            <div style="font-size: 0.72rem; color: var(--ink-dim);" id="lbl-inher-subtitle" data-i18n="lbl-inher-subtitle">
+            <div class="u-r72 u-dim" id="lbl-inher-subtitle" data-i18n="lbl-inher-subtitle">
               พ.ร.บ. ภาษีการรับมรดก พ.ศ. 2558 &amp; ประมวลรัษฎากร ม.42(26)-(28)
             </div>
           </div>
-          <span id="inher-toggle-arrow" style="font-size: 14px; color: var(--accent); font-weight: 700;">▼</span>
+          <span class="u-t14 u-fw7" id="inher-toggle-arrow" style="color:var(--accent)">▼</span>
         </div>
 
-        <div id="inher-panel-body" style="display: none; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px;">
+        <div class="u-mt12 u-btl" id="inher-panel-body" style="display:none; padding-top:10px">
           <!-- Sub-mode Selector -->
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 3px; margin-bottom: 12px;">
-            <button type="button" class="tab active" id="btnSubTabInher" data-on-click="setInherSubTab('inher')" style="font-size: 0.70rem; padding: 6px 2px;">
+          <div class="u-grid u-g3 u-g4 u-bgc u-bl u-r8 u-mb12" style="padding:3px">
+            <button type="button" class="tab active u-r70" id="btnSubTabInher" data-on-click="setInherSubTab('inher')" style="padding:6px 2px">
               <span id="lblSubTabInher" data-i18n="lblSubTabInher">ภาษีมรดก</span>
             </button>
-            <button type="button" class="tab" id="btnSubTabGift" data-on-click="setInherSubTab('gift')" style="font-size: 0.70rem; padding: 6px 2px;">
+            <button type="button" class="tab u-r70" id="btnSubTabGift" data-on-click="setInherSubTab('gift')" style="padding:6px 2px">
               <span id="lblSubTabGift" data-i18n="lblSubTabGift">ภาษีการให้</span>
             </button>
-            <button type="button" class="tab" id="btnSubTabStrategy" data-on-click="setInherSubTab('strategy')" style="font-size: 0.70rem; padding: 6px 2px;">
+            <button type="button" class="tab u-r70" id="btnSubTabStrategy" data-on-click="setInherSubTab('strategy')" style="padding:6px 2px">
               <span id="lblSubTabStrategy" data-i18n="lblSubTabStrategy">กลยุทธ์ส่งต่อ</span>
             </button>
           </div>
 
           <!-- Sub-panel 1: Inheritance Tax -->
-          <div id="subpanel-inher" style="display: block;">
-            <div style="margin-bottom: 10px;">
-              <label for="txtEstateValue" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lblEstateValue" data-i18n="lblEstateValue">
+          <div class="u-block" id="subpanel-inher" >
+            <div class="u-mb10" >
+              <label class="u-block u-r72 u-fw6 u-lbl u-mb4" for="txtEstateValue" id="lblEstateValue" data-i18n="lblEstateValue">
                 มูลค่าทรัพย์สินมรดกสุทธิ (Total Estate Value)
               </label>
-              <input type="number" id="txtEstateValue" value="160000000" min="0" step="1000000" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" data-on-input="updateInheritanceTaxUI()" inputmode="decimal" autocomplete="off" />
-              <div style="display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap;">
-                <button type="button" class="tab" data-on-click="setEstatePreset(50000000)" style="width: auto; padding: 2px 8px; font-size: 0.68rem; background: var(--card-bg); border: 1px solid var(--line);">50M</button>
-                <button type="button" class="tab" data-on-click="setEstatePreset(100000000)" style="width: auto; padding: 2px 8px; font-size: 0.68rem; background: var(--card-bg); border: 1px solid var(--line);">100M</button>
-                <button type="button" class="tab" data-on-click="setEstatePreset(150000000)" style="width: auto; padding: 2px 8px; font-size: 0.68rem; background: var(--card-bg); border: 1px solid var(--line);">150M</button>
-                <button type="button" class="tab" data-on-click="setEstatePreset(200000000)" style="width: auto; padding: 2px 8px; font-size: 0.68rem; background: var(--card-bg); border: 1px solid var(--line);">200M</button>
-                <button type="button" class="tab" data-on-click="setEstatePreset(300000000)" style="width: auto; padding: 2px 8px; font-size: 0.68rem; background: var(--card-bg); border: 1px solid var(--line);">300M</button>
+              <input type="number" id="txtEstateValue" value="160000000" min="0" step="1000000" class="input-field u-w100 u-r82 u-p6" data-on-input="updateInheritanceTaxUI()" inputmode="decimal" autocomplete="off" />
+              <div class="u-flex u-g4 u-mt6 u-wrap" >
+                <button type="button" class="tab u-wa u-p28 u-r68 u-bgc u-bl" data-on-click="setEstatePreset(50000000)" >50M</button>
+                <button type="button" class="tab u-wa u-p28 u-r68 u-bgc u-bl" data-on-click="setEstatePreset(100000000)" >100M</button>
+                <button type="button" class="tab u-wa u-p28 u-r68 u-bgc u-bl" data-on-click="setEstatePreset(150000000)" >150M</button>
+                <button type="button" class="tab u-wa u-p28 u-r68 u-bgc u-bl" data-on-click="setEstatePreset(200000000)" >200M</button>
+                <button type="button" class="tab u-wa u-p28 u-r68 u-bgc u-bl" data-on-click="setEstatePreset(300000000)" >300M</button>
               </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 12px;">
+            <div class="u-grid u-g10 u-mb12" style="grid-template-columns:repeat(auto-fit, minmax(130px, 1fr))">
               <div>
-                <label for="selHeirRel" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lblHeirRel" data-i18n="lblHeirRel">
+                <label class="u-block u-r72 u-fw6 u-lbl u-mb4" for="selHeirRel" id="lblHeirRel" data-i18n="lblHeirRel">
                   ความสัมพันธ์ของผู้รับมรดก
                 </label>
-                <select id="selHeirRel" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" data-on-change="updateInheritanceTaxUI()">
+                <select id="selHeirRel" class="input-field u-w100 u-r82 u-p6" data-on-change="updateInheritanceTaxUI()">
                   <option value="ascendant_descendant" selected id="optHeirChild" data-i18n="optHeirChild">บุพการี / ผู้สืบสันดาน (เสีย 5% ส่วนเกิน)</option>
                   <option value="spouse" id="optHeirSpouse" data-i18n="optHeirSpouse">คู่สมรสตามกฎหมาย (ยกเว้น 100%)</option>
                   <option value="other" id="optHeirOther" data-i18n="optHeirOther">บุคคลอื่น / ญาติพี่น้อง (เสีย 10% ส่วนเกิน)</option>
                 </select>
               </div>
               <div>
-                <label for="txtHeirCount" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lblHeirCount" data-i18n="lblHeirCount">
+                <label class="u-block u-r72 u-fw6 u-lbl u-mb4" for="txtHeirCount" id="lblHeirCount" data-i18n="lblHeirCount">
                   จำนวนผู้รับมรดก (แบ่งเท่ากัน)
                 </label>
-                <input type="number" id="txtHeirCount" value="1" min="1" max="20" step="1" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" data-on-input="updateInheritanceTaxUI()" inputmode="numeric" autocomplete="off" />
+                <input type="number" id="txtHeirCount" value="1" min="1" max="20" step="1" class="input-field u-w100 u-r82 u-p6" data-on-input="updateInheritanceTaxUI()" inputmode="numeric" autocomplete="off" />
               </div>
             </div>
 
             <!-- Inheritance Cards Grid -->
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
-              <div style="background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px;">
-                <div style="font-size: 0.70rem; color: var(--ink-dim);" id="lblCardInherPortion" data-i18n="lblCardInherPortion">ส่วนแบ่งมรดกต่อคน:</div>
-                <div style="font-size: 0.95rem; font-weight: 700; color: var(--ink);" id="valInherPortion">0.00 บาท</div>
-                <div style="font-size: 0.68rem; color: var(--ok); margin-top: 2px;" id="valInherExempt">ยกเว้น 100,000,000 บาท</div>
+            <div class="u-grid u-g2 u-g8 u-mb10" >
+              <div class="u-bgc u-bl u-r8 u-p8" >
+                <div class="u-r70 u-dim" id="lblCardInherPortion" data-i18n="lblCardInherPortion">ส่วนแบ่งมรดกต่อคน:</div>
+                <div class="u-r95 u-fw7 u-ink" id="valInherPortion">0.00 บาท</div>
+                <div class="u-r68 u-ok u-mt2" id="valInherExempt">ยกเว้น 100,000,000 บาท</div>
               </div>
-              <div style="background: var(--card-bg); border: 1px solid var(--danger); border-radius: 8px; padding: 8px;">
-                <div style="font-size: 0.70rem; color: var(--danger);" id="lblCardInherTax" data-i18n="lblCardInherTax">ภาษีมรดกที่ต้องจ่ายรวม:</div>
-                <div style="font-size: 0.95rem; font-weight: 700; color: var(--danger);" id="valInherTotalTax">0.00 บาท</div>
-                <div style="font-size: 0.68rem; color: var(--ink-dim); margin-top: 2px;" id="valInherNet">มรดกสุทธิ: 0.00 บาท</div>
+              <div class="u-bgc u-r8 u-p8" style="border:1px solid var(--danger)">
+                <div class="u-r70 u-danger" id="lblCardInherTax" data-i18n="lblCardInherTax">ภาษีมรดกที่ต้องจ่ายรวม:</div>
+                <div class="u-r95 u-fw7 u-danger" id="valInherTotalTax">0.00 บาท</div>
+                <div class="u-r68 u-dim u-mt2" id="valInherNet">มรดกสุทธิ: 0.00 บาท</div>
               </div>
             </div>
           </div>
 
           <!-- Sub-panel 2: Annual Gift Tax -->
           <div id="subpanel-gift" style="display: none;">
-            <div style="margin-bottom: 10px;">
-              <label for="selGiftType" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lblGiftType" data-i18n="lblGiftType">
+            <div class="u-mb10" >
+              <label class="u-block u-r72 u-fw6 u-lbl u-mb4" for="selGiftType" id="lblGiftType" data-i18n="lblGiftType">
                 ประเภทการให้ระหว่างมีชีวิต (Gift Category)
               </label>
-              <select id="selGiftType" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" data-on-change="updateInheritanceTaxUI()">
+              <select id="selGiftType" class="input-field u-w100 u-r82 u-p6" data-on-change="updateInheritanceTaxUI()">
                 <option value="family_movable" selected id="optGiftMovable" data-i18n="optGiftMovable">ม.42(27) ครอบครัวให้เงิน/สังหาริมทรัพย์ (ยกเว้น 20M/ปี)</option>
                 <option value="parent_to_child_realestate" id="optGiftRealestate" data-i18n="optGiftRealestate">ม.42(26) พ่อแม่ยกอสังหาฯ ให้บุตรชอบด้วย กม. (ยกเว้น 20M/ปี)</option>
                 <option value="other_customary" id="optGiftOther" data-i18n="optGiftOther">ม.42(28) บุคคลอื่นให้ตามประเพณี/เสน่หา (ยกเว้น 10M/ปี)</option>
               </select>
             </div>
-            <div style="margin-bottom: 10px;">
-              <label for="txtAnnualGiftValue" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lblAnnualGiftValue" data-i18n="lblAnnualGiftValue">
+            <div class="u-mb10" >
+              <label class="u-block u-r72 u-fw6 u-lbl u-mb4" for="txtAnnualGiftValue" id="lblAnnualGiftValue" data-i18n="lblAnnualGiftValue">
                 มูลค่าทรัพย์สินที่ให้ในรอบปีภาษี (Annual Gift Value)
               </label>
-              <input type="number" id="txtAnnualGiftValue" value="25000000" min="0" step="500000" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" data-on-input="updateInheritanceTaxUI()" inputmode="decimal" autocomplete="off" />
+              <input type="number" id="txtAnnualGiftValue" value="25000000" min="0" step="500000" class="input-field u-w100 u-r82 u-p6" data-on-input="updateInheritanceTaxUI()" inputmode="decimal" autocomplete="off" />
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
-              <div style="background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px;">
-                <div style="font-size: 0.70rem; color: var(--ink-dim);" id="lblCardGiftExempt" data-i18n="lblCardGiftExempt">สิทธิยกเว้นภาษีประจำปี:</div>
-                <div style="font-size: 0.95rem; font-weight: 700; color: var(--ok);" id="valGiftExempt">20,000,000.00 บาท</div>
-                <div style="font-size: 0.68rem; color: var(--ink-dim); margin-top: 2px;" id="valGiftTaxable">ส่วนเกินเสียภาษี: 0.00 บาท</div>
+            <div class="u-grid u-g2 u-g8 u-mb10" >
+              <div class="u-bgc u-bl u-r8 u-p8" >
+                <div class="u-r70 u-dim" id="lblCardGiftExempt" data-i18n="lblCardGiftExempt">สิทธิยกเว้นภาษีประจำปี:</div>
+                <div class="u-r95 u-fw7 u-ok" id="valGiftExempt">20,000,000.00 บาท</div>
+                <div class="u-r68 u-dim u-mt2" id="valGiftTaxable">ส่วนเกินเสียภาษี: 0.00 บาท</div>
               </div>
-              <div style="background: var(--card-bg); border: 1px solid var(--warn); border-radius: 8px; padding: 8px;">
-                <div style="font-size: 0.70rem; color: var(--warn);" id="lblCardGiftTax" data-i18n="lblCardGiftTax">ภาษีการให้ (5% Final Tax):</div>
-                <div style="font-size: 0.95rem; font-weight: 700; color: var(--danger);" id="valGiftTax">250,000.00 บาท</div>
-                <div style="font-size: 0.68rem; color: var(--ink-dim); margin-top: 2px;" id="valGiftNet">ยอดรับสุทธิ: 24,750,000.00 บาท</div>
+              <div class="u-bgc u-r8 u-p8" style="border:1px solid var(--warn)">
+                <div class="u-r70 u-warn" id="lblCardGiftTax" data-i18n="lblCardGiftTax">ภาษีการให้ (5% Final Tax):</div>
+                <div class="u-r95 u-fw7 u-danger" id="valGiftTax">250,000.00 บาท</div>
+                <div class="u-r68 u-dim u-mt2" id="valGiftNet">ยอดรับสุทธิ: 24,750,000.00 บาท</div>
               </div>
             </div>
           </div>
 
           <!-- Sub-panel 3: Wealth Transfer Strategy Optimizer -->
           <div id="subpanel-strategy" style="display: none;">
-            <div style="margin-bottom: 10px;">
-              <label for="txtStrategyYears" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lblStrategyYears" data-i18n="lblStrategyYears">
+            <div class="u-mb10" >
+              <label class="u-block u-r72 u-fw6 u-lbl u-mb4" for="txtStrategyYears" id="lblStrategyYears" data-i18n="lblStrategyYears">
                 ระยะเวลาวางแผนทยอยให้ก่อนเสียชีวิต (ปี)
               </label>
-              <input type="number" id="txtStrategyYears" value="3" min="1" max="20" step="1" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" data-on-input="updateInheritanceTaxUI()" inputmode="numeric" autocomplete="off" />
+              <input type="number" id="txtStrategyYears" value="3" min="1" max="20" step="1" class="input-field u-w100 u-r82 u-p6" data-on-input="updateInheritanceTaxUI()" inputmode="numeric" autocomplete="off" />
             </div>
 
             <!-- Strategy Comparison Grid -->
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
-              <div style="background: var(--card-bg); border: 1px solid var(--danger); border-radius: 8px; padding: 8px;">
-                <div style="font-size: 0.72rem; font-weight: 700; color: var(--danger); margin-bottom: 4px;" id="lblStrategyOptATitle" data-i18n="lblStrategyOptATitle">
+            <div class="u-grid u-g2 u-g8 u-mb10" >
+              <div class="u-bgc u-r8 u-p8" style="border:1px solid var(--danger)">
+                <div class="u-r72 u-fw7 u-danger u-mb4" id="lblStrategyOptATitle" data-i18n="lblStrategyOptATitle">
                   ทางเลือก 1: มรดกทีเดียว
                 </div>
-                <div style="font-size: 0.68rem; color: var(--ink-dim);" id="lblStrategyTaxALbl" data-i18n="lblStrategyTaxALbl">ภาษีมรดกที่ต้องจ่าย:</div>
-                <div style="font-size: 0.90rem; font-weight: 700; color: var(--danger); margin-bottom: 4px;" id="valStrategyTaxA">0.00 บาท</div>
-                <div style="font-size: 0.68rem; color: var(--ink-dim);" id="lblStrategyNetALbl" data-i18n="lblStrategyNetALbl">มรดกสุทธิส่งถึงทายาท:</div>
-                <div style="font-size: 0.82rem; font-weight: 700; color: var(--ink);" id="valStrategyNetA">0.00 บาท</div>
+                <div class="u-r68 u-dim" id="lblStrategyTaxALbl" data-i18n="lblStrategyTaxALbl">ภาษีมรดกที่ต้องจ่าย:</div>
+                <div class="u-fw7 u-danger u-mb4" style="font-size:0.90rem" id="valStrategyTaxA">0.00 บาท</div>
+                <div class="u-r68 u-dim" id="lblStrategyNetALbl" data-i18n="lblStrategyNetALbl">มรดกสุทธิส่งถึงทายาท:</div>
+                <div class="u-r82 u-fw7 u-ink" id="valStrategyNetA">0.00 บาท</div>
               </div>
 
-              <div style="background: var(--card-bg); border: 1px solid var(--ok); border-radius: 8px; padding: 8px;">
-                <div style="font-size: 0.72rem; font-weight: 700; color: var(--ok); margin-bottom: 4px;" id="lblStrategyOptBTitle" data-i18n="lblStrategyOptBTitle">
+              <div class="u-bgc u-r8 u-p8" style="border:1px solid var(--ok)">
+                <div class="u-r72 u-fw7 u-ok u-mb4" id="lblStrategyOptBTitle" data-i18n="lblStrategyOptBTitle">
                   ทางเลือก 2: ทยอยให้ + มรดก
                 </div>
-                <div style="font-size: 0.68rem; color: var(--ink-dim);" id="lblStrategyGiftsBLbl" data-i18n="lblStrategyGiftsBLbl">ทยอยให้ปลอดภาษีรวม:</div>
-                <div style="font-size: 0.82rem; font-weight: 700; color: var(--accent); margin-bottom: 4px;" id="valStrategyGiftsB">0.00 บาท</div>
-                <div style="font-size: 0.68rem; color: var(--ink-dim);" id="lblStrategyTaxBLbl" data-i18n="lblStrategyTaxBLbl">ภาษีมรดกส่วนที่เหลือ:</div>
-                <div style="font-size: 0.90rem; font-weight: 700; color: var(--ok);" id="valStrategyTaxB">0.00 บาท</div>
+                <div class="u-r68 u-dim" id="lblStrategyGiftsBLbl" data-i18n="lblStrategyGiftsBLbl">ทยอยให้ปลอดภาษีรวม:</div>
+                <div class="u-r82 u-fw7 u-mb4" style="color:var(--accent)" id="valStrategyGiftsB">0.00 บาท</div>
+                <div class="u-r68 u-dim" id="lblStrategyTaxBLbl" data-i18n="lblStrategyTaxBLbl">ภาษีมรดกส่วนที่เหลือ:</div>
+                <div class="u-fw7 u-ok" style="font-size:0.90rem" id="valStrategyTaxB">0.00 บาท</div>
               </div>
             </div>
 
             <!-- Tax Savings Banner -->
-            <div style="background: var(--ok-dim, rgba(47, 139, 118, 0.12)); border: 1px solid var(--ok); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; text-align: center;">
-              <span style="font-size: 0.72rem; color: var(--ok); font-weight: 600;" id="lblStrategySavingsTitle" data-i18n="lblStrategySavingsTitle">🎉 ประหยัดภาษีได้สูงสุด:</span>
-              <div style="font-size: 1.15rem; font-weight: 800; color: var(--ok); margin-top: 2px;" id="valStrategySavings">3,000,000.00 บาท (ลดลง 100%)</div>
+            <div class="u-r8 u-p810 u-mb10 u-tc" style="background:var(--ok-dim, rgba(47, 139, 118, 0.12)); border:1px solid var(--ok)">
+              <span class="u-r72 u-ok u-fw6" id="lblStrategySavingsTitle" data-i18n="lblStrategySavingsTitle">🎉 ประหยัดภาษีได้สูงสุด:</span>
+              <div class="u-fw8 u-ok u-mt2" style="font-size:1.15rem" id="valStrategySavings">3,000,000.00 บาท (ลดลง 100%)</div>
             </div>
           </div>
 
           <!-- Statutory Guidance Note -->
-          <div style="background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.70rem; line-height: 1.45; color: var(--ink-dim);" id="boxInheritanceGuidance">
+          <div class="u-bgc u-bl u-r8 u-p810 u-r70 u-dim" style="line-height:1.45" id="boxInheritanceGuidance">
             ⚖️ <strong id="lblInherLawTitle" data-i18n="lblInherLawTitle">ข้อมูลทางกฎหมาย:</strong>
             <span id="txtInherLawDesc" data-i18n="txtInherLawDesc">พ.ร.บ. ภาษีการรับมรดก พ.ศ. 2558 กำหนดให้ผู้รับมรดกแต่ละคนได้รับยกเว้น 100 ล้านบาทแรก ส่วนเกินเสียภาษี 5% (บุพการี/ผู้สืบสันดาน) หรือ 10% (บุคคลอื่น) โดยคู่สมรสตามกฎหมายได้รับยกเว้น 100% ต้องยื่นแบบ ภ.ม.1 ภายใน 150 วันนับแต่วันรับมรดก</span>
           </div>
@@ -829,26 +830,26 @@
       </div>
 
       <!-- 5. Thai Land & Building Tax Calculator (Roadmap Phase 61) -->
-      <div id="land-building-tax-card" class="reorder-card" style="margin-top: 0; padding: 14px; background: var(--surface-2); border: 1px solid var(--accent); border-radius: 10px;" role="region" aria-label="Thai Land & Building Tax Calculator">
-        <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" data-on-click="toggleLandTaxCard()" id="btn-toggle-land" role="button" tabindex="0" aria-expanded="false">
+      <div id="land-building-tax-card" class="reorder-card u-p14 u-r10" style="margin-top:0; background:var(--surface-2); border:1px solid var(--accent)" role="region" aria-label="Thai Land & Building Tax Calculator">
+        <div class="panel-header ms-row-between u-ptr" data-on-click="toggleLandTaxCard()" id="btn-toggle-land" role="button" tabindex="0" aria-expanded="false">
           <div>
-            <div style="font-size: 0.88rem; font-weight: 700; color: var(--ink);" class="panel-title" id="lbl-land-title" data-i18n="lbl-land-title">
+            <div style="font-size:0.88rem" class="panel-title u-fw7 u-ink" id="lbl-land-title" data-i18n="lbl-land-title">
               🏡 จำลองภาษีที่ดินและสิ่งปลูกสร้าง (Land &amp; Building Tax)
             </div>
-            <div style="font-size: 0.72rem; color: var(--ink-dim);" id="lbl-land-subtitle" data-i18n="lbl-land-subtitle">
+            <div class="u-r72 u-dim" id="lbl-land-subtitle" data-i18n="lbl-land-subtitle">
               พ.ร.บ. ภาษีที่ดินและสิ่งปลูกสร้าง พ.ศ. 2562 (คำนวณตามราคาประเมินทุนทรัพย์)
             </div>
           </div>
-          <span id="land-toggle-arrow" style="font-size: 14px; color: var(--accent); font-weight: 700;">▼</span>
+          <span class="u-t14 u-fw7" id="land-toggle-arrow" style="color:var(--accent)">▼</span>
         </div>
 
-        <div id="land-panel-body" style="display: none; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px;">
+        <div class="u-mt12 u-btl" id="land-panel-body" style="display:none; padding-top:10px">
           <!-- Land Classification Category Selector -->
-          <div style="margin-bottom: 10px;">
-            <label for="selLandCategory" style="display: block; font-size: 0.72rem; font-weight: 600; color: var(--label); margin-bottom: 4px;" id="lblLandCategory" data-i18n="lblLandCategory">
+          <div class="u-mb10" >
+            <label class="u-block u-r72 u-fw6 u-lbl u-mb4" for="selLandCategory" id="lblLandCategory" data-i18n="lblLandCategory">
               ประเภทการใช้ประโยชน์ที่ดิน/สิ่งปลูกสร้าง (Usage Category)
             </label>
-            <select id="selLandCategory" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" data-on-change="updateLandTaxUI()">
+            <select id="selLandCategory" class="input-field u-w100 u-r82 u-p6" data-on-change="updateLandTaxUI()">
               <option value="residential_primary" selected id="optLandResPrimary" data-i18n="optLandResPrimary">ที่อยู่อาศัยหลัก (บ้าน+ที่ดิน มีชื่อในทะเบียนบ้าน - ยกเว้น 50 ล้าน)</option>
               <option value="residential_building_only" id="optLandResBldg" data-i18n="optLandResBldg">ที่อยู่อาศัยหลัก (เฉพาะตัวบ้าน มีชื่อในทะเบียนบ้าน - ยกเว้น 10 ล้าน)</option>
               <option value="residential_secondary" id="optLandResSecondary" data-i18n="optLandResSecondary">ที่อยู่อาศัยหลังอื่น / คอนโดปล่อยเช่า (เสียตั้งแต่บาทแรก)</option>
@@ -859,89 +860,89 @@
           </div>
 
           <!-- Official Appraisal Value Input -->
-          <div style="margin-bottom: 10px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-              <label for="txtLandAppraisalValue" style="font-size: 0.72rem; font-weight: 600; color: var(--label);" id="lblLandAppraisal" data-i18n="lblLandAppraisal">
+          <div class="u-mb10" >
+            <div class="ms-row-between u-mb4" >
+              <label class="u-r72 u-fw6 u-lbl" for="txtLandAppraisalValue" id="lblLandAppraisal" data-i18n="lblLandAppraisal">
                 ราคาประเมินทุนทรัพย์ตามบัญชีกรมธนารักษ์ (Appraisal Value)
               </label>
-              <span id="badgeLandExemption" style="font-size: 0.70rem; font-weight: 700; color: var(--ok); background: var(--card-bg); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--ok);">
+              <span class="u-r70 u-fw7 u-ok u-bgc u-p26 u-r4" id="badgeLandExemption" style="border:1px solid var(--ok)">
                 ยกเว้น 50,000,000 บาท
               </span>
             </div>
-            <input type="number" id="txtLandAppraisalValue" value="5000000" min="0" step="500000" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" data-on-input="updateLandTaxUI()" inputmode="decimal" autocomplete="off" />
+            <input type="number" id="txtLandAppraisalValue" value="5000000" min="0" step="500000" class="input-field u-w100 u-r82 u-p6" data-on-input="updateLandTaxUI()" inputmode="decimal" autocomplete="off" />
 
             <!-- Quick Presets -->
-            <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px;">
-              <button type="button" class="tab" data-on-click="setLandPreset(3000000)" style="font-size: 0.68rem; padding: 3px 6px; width: auto;">3M</button>
-              <button type="button" class="tab" data-on-click="setLandPreset(10000000)" style="font-size: 0.68rem; padding: 3px 6px; width: auto;">10M</button>
-              <button type="button" class="tab" data-on-click="setLandPreset(30000000)" style="font-size: 0.68rem; padding: 3px 6px; width: auto;">30M</button>
-              <button type="button" class="tab" data-on-click="setLandPreset(60000000)" style="font-size: 0.68rem; padding: 3px 6px; width: auto;">60M</button>
-              <button type="button" class="tab" data-on-click="setLandPreset(120000000)" style="font-size: 0.68rem; padding: 3px 6px; width: auto;">120M</button>
+            <div class="u-flex u-wrap u-g4 u-mt6" >
+              <button type="button" class="tab u-r68 u-wa" data-on-click="setLandPreset(3000000)" style="padding:3px 6px">3M</button>
+              <button type="button" class="tab u-r68 u-wa" data-on-click="setLandPreset(10000000)" style="padding:3px 6px">10M</button>
+              <button type="button" class="tab u-r68 u-wa" data-on-click="setLandPreset(30000000)" style="padding:3px 6px">30M</button>
+              <button type="button" class="tab u-r68 u-wa" data-on-click="setLandPreset(60000000)" style="padding:3px 6px">60M</button>
+              <button type="button" class="tab u-r68 u-wa" data-on-click="setLandPreset(120000000)" style="padding:3px 6px">120M</button>
             </div>
           </div>
 
           <!-- Vacant Land Consecutive Years (conditional) -->
-          <div id="rowVacantYears" style="display: none; margin-bottom: 10px; background: var(--card-bg); padding: 8px 10px; border-radius: 8px; border: 1px dashed var(--warn);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-              <label for="txtVacantYears" style="font-size: 0.72rem; font-weight: 600; color: var(--warn);" id="lblVacantYears" data-i18n="lblVacantYears">
+          <div class="u-mb10 u-bgc u-p810 u-r8" id="rowVacantYears" style="display:none; border:1px dashed var(--warn)">
+            <div class="ms-row-between u-mb4" >
+              <label class="u-r72 u-fw6 u-warn" for="txtVacantYears" id="lblVacantYears" data-i18n="lblVacantYears">
                 จำนวนปีติดต่อกันที่ปล่อยทิ้งไว้รกร้างว่างเปล่า (ปี)
               </label>
-              <span id="badgeVacantSurcharge" style="font-size: 0.70rem; font-weight: 700; color: var(--danger);">
+              <span class="u-r70 u-fw7 u-danger" id="badgeVacantSurcharge" >
                 อัตราปกติ
               </span>
             </div>
-            <input type="number" id="txtVacantYears" value="0" min="0" max="30" step="1" class="input-field" style="width: 100%; font-size: 0.82rem; padding: 6px;" data-on-input="updateLandTaxUI()" inputmode="numeric" autocomplete="off" />
-            <div style="font-size: 0.68rem; color: var(--ink-dim); margin-top: 4px;" id="txtVacantRule" data-i18n="txtVacantRule">
+            <input type="number" id="txtVacantYears" value="0" min="0" max="30" step="1" class="input-field u-w100 u-r82 u-p6" data-on-input="updateLandTaxUI()" inputmode="numeric" autocomplete="off" />
+            <div class="u-r68 u-dim u-mt4" id="txtVacantRule" data-i18n="txtVacantRule">
               * กฎหมายกำหนดหากทิ้งไว้ว่างเปล่าติดต่อกันตั้งแต่ 3 ปีขึ้นไป จะเสียภาษีเพิ่มขึ้น +0.3% ทุกๆ 3 ปี สูงสุดไม่เกิน 3.0%
             </div>
           </div>
 
           <!-- Primary Result Cards Grid -->
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
-            <div style="background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px;">
-              <div style="font-size: 0.70rem; color: var(--ink-dim);" id="lblCardLandTaxableBase" data-i18n="lblCardLandTaxableBase">ฐานภาษีที่ต้องคำนวณ:</div>
-              <div style="font-size: 0.95rem; font-weight: 700; color: var(--ink);" id="valLandTaxableBase">0.00 บาท</div>
-              <div style="font-size: 0.68rem; color: var(--ok); margin-top: 2px;" id="valLandExemptSummary">ยกเว้น: 50,000,000 บาท</div>
+          <div class="u-grid u-g2 u-g8 u-mb10" >
+            <div class="u-bgc u-bl u-r8 u-p8" >
+              <div class="u-r70 u-dim" id="lblCardLandTaxableBase" data-i18n="lblCardLandTaxableBase">ฐานภาษีที่ต้องคำนวณ:</div>
+              <div class="u-r95 u-fw7 u-ink" id="valLandTaxableBase">0.00 บาท</div>
+              <div class="u-r68 u-ok u-mt2" id="valLandExemptSummary">ยกเว้น: 50,000,000 บาท</div>
             </div>
-            <div style="background: var(--card-bg); border: 1px solid var(--accent); border-radius: 8px; padding: 8px;">
-              <div style="font-size: 0.70rem; color: var(--accent);" id="lblCardLandTotalTax" data-i18n="lblCardLandTotalTax">ภาษีที่ดินที่ต้องชำระต่อปี:</div>
-              <div style="font-size: 0.95rem; font-weight: 700; color: var(--accent);" id="valLandTotalTax">0.00 บาท</div>
-              <div style="font-size: 0.68rem; color: var(--ink-dim); margin-top: 2px;" id="valLandEffectiveRate">อัตราเฉลี่ย: 0.00%</div>
+            <div class="u-bgc u-r8 u-p8" style="border:1px solid var(--accent)">
+              <div class="u-r70" style="color:var(--accent)" id="lblCardLandTotalTax" data-i18n="lblCardLandTotalTax">ภาษีที่ดินที่ต้องชำระต่อปี:</div>
+              <div class="u-r95 u-fw7" style="color:var(--accent)" id="valLandTotalTax">0.00 บาท</div>
+              <div class="u-r68 u-dim u-mt2" id="valLandEffectiveRate">อัตราเฉลี่ย: 0.00%</div>
             </div>
           </div>
 
           <!-- Installment Box (3 งวด) -->
-          <div id="boxLandInstallment" style="display: none; background: var(--ok-dim, rgba(47, 139, 118, 0.12)); border: 1px solid var(--ok); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: 0.72rem; color: var(--ok); font-weight: 700;" id="lblLandInstallmentTitle" data-i18n="lblLandInstallmentTitle">
+          <div class="u-r8 u-p810 u-mb10" id="boxLandInstallment" style="display:none; background:var(--ok-dim, rgba(47, 139, 118, 0.12)); border:1px solid var(--ok)">
+            <div class="ms-row-between" >
+              <span class="u-r72 u-ok u-fw7" id="lblLandInstallmentTitle" data-i18n="lblLandInstallmentTitle">
                 💳 สิทธิผ่อนชำระ 3 งวด (ไม่เสียดอกเบี้ย):
               </span>
-              <span style="font-size: 0.85rem; font-weight: 800; color: var(--ok);" id="valLandInstallmentMonthly">
+              <span class="u-r85 u-fw8 u-ok" id="valLandInstallmentMonthly">
                 0.00 บาท/งวด
               </span>
             </div>
-            <div style="font-size: 0.68rem; color: var(--ink-dim); margin-top: 3px;" id="txtLandInstallmentDesc" data-i18n="txtLandInstallmentDesc">
+            <div class="u-r68 u-dim" style="margin-top:3px" id="txtLandInstallmentDesc" data-i18n="txtLandInstallmentDesc">
               ยอดภาษีตั้งแต่ 3,000 บาทขึ้นไป สามารถแบ่งผ่อนกับ อปท. ได้ 3 งวดเท่าๆ กัน (เม.ย., พ.ค., มิ.ย.)
             </div>
           </div>
 
           <!-- Progressive Tier Breakdown Accordion/Container -->
-          <div id="landTaxTiersContainer" style="margin-bottom: 10px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px;">
-            <div style="font-size: 0.70rem; font-weight: 700; color: var(--ink-dim); margin-bottom: 6px;" id="lblLandTiersHeader" data-i18n="lblLandTiersHeader">
+          <div class="u-mb10 u-bgc u-bl u-r8 u-p8" id="landTaxTiersContainer" >
+            <div class="u-r70 u-fw7 u-dim u-mb6" id="lblLandTiersHeader" data-i18n="lblLandTiersHeader">
               รายละเอียดการคำนวณตามขั้นบันได (Statutory Tiers):
             </div>
-            <div id="landTaxTiersList" style="display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem;"></div>
+            <div class="u-flex u-col u-g4 u-r72" id="landTaxTiersList" ></div>
           </div>
 
           <!-- Statutory Guidance Note -->
-          <div style="background: var(--card-bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.70rem; line-height: 1.45; color: var(--ink-dim);" id="boxLandGuidance">
+          <div class="u-bgc u-bl u-r8 u-p810 u-r70 u-dim" style="line-height:1.45" id="boxLandGuidance">
             🏛️ <strong id="lblLandLawTitle" data-i18n="lblLandLawTitle">ข้อมูลทางกฎหมาย:</strong>
             <span id="txtLandLawDesc" data-i18n="txtLandLawDesc">จัดเก็บโดย อปท. (กทม., เมืองพัทยา, เทศบาล, หรือ อบต.) ตามราคาประเมินทุนทรัพย์ที่ดินและสิ่งปลูกสร้างของกรมธนารักษ์ (ไม่ใช่ราคาตลาด) มีหนังสือแจ้งประเมิน (ภ.ด.ส. 6 / ภ.ด.ส. 7) ในช่วง ก.พ.–มี.ค. กำหนดชำระภาษีภายในวันที่ 30 เมษายนของทุกปี</span>
           </div>
         </div>
       </div>
     </div> <!-- end #taxPanelsContainer -->
-    <p style="text-align:center;font-size:0.72rem;color:#94a3b8;margin-top:16px;">v2.10.0</p>
+    <p class="u-tc u-r72 u-mt16" style="color:#94a3b8">v2.10.1</p>
   </div>
 
   <script src="js/engines/inheritance-tax.js"></script>

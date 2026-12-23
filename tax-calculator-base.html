@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="version" content="2.10.0">
+    <meta name="version" content="2.10.1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
     <script src="js/boot-theme.js"></script>
     <meta name="description" content="คำนวณภาษีเงินได้บุคคลธรรมดา — ประมาณการภาษีเงินได้จากเงินเดือนและโบนัส พร้อมแสดงรายละเอียดตามขั้นบันได">
@@ -93,24 +93,25 @@
             }
         }
     </style>
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
-<body class="min-h-screen flex flex-col items-center justify-start p-4 md:py-8" style="background-color: var(--bg); color: var(--ink);">
+<body class="min-h-screen flex flex-col items-center justify-start p-4 md:py-8 u-ink" style="background-color:var(--bg)">
 
-    <div id="screenCalculatorCard" class="bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-lg w-full max-w-4xl no-print" style="background:var(--panel); border:1px solid var(--line);">
+    <div id="screenCalculatorCard" class="bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-lg w-full max-w-4xl no-print u-bgp u-bl" >
         <div class="flex items-center justify-between mb-4">
             <h1 class="text-2xl font-semibold text-gray-800" id="lbl-title" data-i18n="lbl-title">คำนวณภาษีเบื้องต้น 📊</h1>
             <div class="flex items-center gap-2">
-                <button type="button" id="btnResetTaxBaseLayout" data-on-click="resetTaxBaseLayout()" class="py-1 px-2.5 text-xs font-semibold rounded-lg no-print" style="color:var(--ink-dim); background:var(--panel-2); border:1px solid var(--line); cursor:pointer;" title="รีเซ็ตลำดับการแสดงผล / Reset Layout">
+                <button type="button" id="btnResetTaxBaseLayout" data-on-click="resetTaxBaseLayout()" class="py-1 px-2.5 text-xs font-semibold rounded-lg no-print u-dim u-bgp2 u-bl u-ptr" title="รีเซ็ตลำดับการแสดงผล / Reset Layout">
                     ↺ <span id="lbl-reset-taxbase-layout" data-i18n="lbl-reset-taxbase-layout">รีเซ็ตลำดับ</span>
                 </button>
-                <button type="button" data-on-click="undoTaxChange()" id="btn-undo-tax-top" class="py-1 px-2.5 text-xs font-semibold rounded-lg no-print" style="display:none; color:var(--core); background:var(--panel-2); border:1px solid var(--line); cursor:pointer;" title="เลิกทำ / Undo (Ctrl+Z)" aria-label="Undo last change">↩ <span id="lbl-undo-tax-top" data-i18n="lbl-undo-tax-top">เลิกทำ (Undo)</span></button>
+                <button type="button" data-on-click="undoTaxChange()" id="btn-undo-tax-top" class="py-1 px-2.5 text-xs font-semibold rounded-lg no-print u-core u-bgp2 u-bl u-ptr" style="display:none" title="เลิกทำ / Undo (Ctrl+Z)" aria-label="Undo last change">↩ <span id="lbl-undo-tax-top" data-i18n="lbl-undo-tax-top">เลิกทำ (Undo)</span></button>
             </div>
         </div>
 
         <div id="taxCardsContainer" class="space-y-4">
             <div id="cardLayoutToolbar" class="card-layout-toolbar no-print"></div>
             <!-- 1. Income Card -->
-            <div id="panelTaxIncome" class="reorder-card bg-white p-4 rounded-xl border" style="border-color:var(--line);">
+            <div id="panelTaxIncome" class="reorder-card bg-white p-4 rounded-xl border u-bcl" >
                 <div class="panel-header flex items-center justify-between mb-3">
                     <h3 class="panel-title text-base font-bold text-gray-800" id="lbl-panel-income" data-i18n="lbl-panel-income">1. ข้อมูลรายได้ (Income)</h3>
                 </div>
@@ -178,7 +179,7 @@
                 </div>
 
                 <!-- 12-Month Inconsistent Income Breakdown Helper -->
-                <details class="border rounded-lg p-3 text-xs" style="background:var(--panel-2); border-color:var(--line);">
+                <details class="border rounded-lg p-3 text-xs u-bgp2 u-bcl" >
                     <summary class="font-medium text-gray-700 dark:text-gray-300 cursor-pointer select-none" id="lbl-months-helper" data-i18n="lbl-months-helper">➕ ตัวช่วยรวมรายได้ 12 เดือน (หากรายได้แต่ละเดือนไม่เท่ากัน)</summary>
                     <div class="mt-2 pt-2 border-t" style="border-top-color:var(--line);">
                         <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-2" id="lbl-months-subhint" data-i18n="lbl-months-subhint">กรอกรายได้ในแต่ละเดือน ระบบจะคำนวณยอดรวมทั้งปีให้อัตโนมัติ</p>
@@ -198,7 +199,7 @@
                         </div>
                         <div class="flex justify-between items-center mt-2.5 pt-1.5 border-t" style="border-top-color:var(--line);">
                             <span class="font-medium text-gray-600 dark:text-gray-300" id="lbl-months-total" data-i18n="lbl-months-total">รวม 12 เดือน:</span>
-                            <span class="font-bold" style="color:var(--core);" id="months-breakdown-total">0 บาท</span>
+                            <span class="font-bold u-core" id="months-breakdown-total">0 บาท</span>
                         </div>
                     </div>
                 </details>
@@ -209,7 +210,7 @@
                         <span class="text-[11px] text-gray-400" id="lbl-yearly-pvd-tag" data-i18n="lbl-yearly-pvd-tag">ไม่เกิน 15% ของเงินได้</span>
                     </div>
                     <input type="number" id="yearlyPvd" placeholder="เช่น 30000 (หากไม่มีใส่ 0)" class="w-full px-4 py-2 border rounded-lg focus:outline-none" data-on-input="calculateTax()" inputmode="decimal" autocomplete="off">
-                    <div id="warn-yearly-pvd" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
+                    <div class="u-amb6 u-t11 u-fw5" id="warn-yearly-pvd" style="display:none; margin-top:3px"></div>
                 </div>
 
                 <div>
@@ -218,7 +219,7 @@
                         <span class="text-[11px] text-gray-400" id="lbl-yearly-sso-tag" data-i18n="lbl-yearly-sso-tag">สูงสุด 13,800 บาท</span>
                     </div>
                     <input type="number" id="yearlySso" placeholder="เช่น 9000 (ฟรีแลนซ์/ไม่ได้ส่งใส่ 0)" class="w-full px-4 py-2 border rounded-lg focus:outline-none" data-on-input="calculateTax()" inputmode="decimal" autocomplete="off">
-                    <div id="warn-yearly-sso" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
+                    <div class="u-amb6 u-t11 u-fw5" id="warn-yearly-sso" style="display:none; margin-top:3px"></div>
                 </div>
             </div>
         </div>
@@ -226,12 +227,12 @@
 </div>
 
     <!-- 2. Deductions & Withheld Card -->
-    <div id="panelTaxDeductions" class="reorder-card bg-white p-4 rounded-xl border" style="border-color:var(--line);">
+    <div id="panelTaxDeductions" class="reorder-card bg-white p-4 rounded-xl border u-bcl" >
         <div class="panel-header flex items-center justify-between mb-3">
             <h3 class="panel-title text-base font-bold text-gray-800" id="lbl-panel-deductions" data-i18n="lbl-panel-deductions">2. สิทธิลดหย่อน &amp; ภาษีหัก ณ ที่จ่าย (Deductions &amp; Withheld)</h3>
         </div>
         <div id="panelTaxDeductionsBody" class="space-y-4">
-            <details class="border rounded-lg p-3 text-sm" style="background:var(--panel-2); border-color:var(--line);">
+            <details class="border rounded-lg p-3 text-sm u-bgp2 u-bcl" >
                 <summary class="font-medium text-gray-700 cursor-pointer select-none flex items-center justify-between gap-2 flex-wrap">
                     <span id="lbl-more-deduct" data-i18n="lbl-more-deduct">+ ค่าลดหย่อนเพิ่มเติม (SSF, RMF, ThaiESG, ประกัน, ดอกเบี้ยบ้าน, Easy E-Receipt)</span>
                     <span id="badge-more-deduct-total" class="ms-pill-badge">0</span>
@@ -243,7 +244,7 @@
                             <button type="button" class="ms-help-btn" id="tip-fund" data-ms-glossary="thaiEsgCap" aria-label="ThaiESG and Retirement Fund Caps" aria-expanded="false">?</button>
                         </div>
                         <input type="number" id="fundDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" data-on-input="calculateTax()" aria-label="กองทุนเกษียณ SSF / RMF" inputmode="decimal" autocomplete="off">
-                        <div id="warn-fund" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
+                        <div class="u-amb6 u-t11 u-fw5" id="warn-fund" style="display:none; margin-top:3px"></div>
                     </div>
                     <div>
                         <div class="flex items-center justify-between mb-1">
@@ -251,15 +252,15 @@
                             <span class="text-xs text-gray-400 cursor-help" title="Thai ESG: ลดหย่อนได้ไม่เกิน 30% ของเงินได้ และสูงสุดไม่เกิน 300,000 บาท (ถือครอง 5 ปี แยกต่างหากจากเพดานเกษียณ 500,000 บาท)" id="tip-thaiesg">ℹ️</span>
                         </div>
                         <input type="number" id="thaiEsgDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" data-on-input="calculateTax()" aria-label="กองทุน ThaiESG" inputmode="decimal" autocomplete="off">
-                        <div id="warn-thaiesg" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
+                        <div class="u-amb6 u-t11 u-fw5" id="warn-thaiesg" style="display:none; margin-top:3px"></div>
                     </div>
-                    <div class="rounded-lg p-2.5 border" style="background:var(--panel); border-color:var(--line);">
+                    <div class="rounded-lg p-2.5 border u-bgp u-bcl" >
                         <div class="flex items-center justify-between mb-1">
                             <label class="block text-xs font-medium text-gray-600" id="lbl-easyreceipt-deduct" data-i18n="lbl-easyreceipt-deduct">มาตรการ Easy E-Receipt (สูงสุด 50,000 บาท/ปี)</label>
                             <span class="text-xs text-gray-400 cursor-help" title="Easy E-Receipt: ค่าซื้อสินค้าหรือบริการที่มีใบกำกับภาษีอิเล็กทรอนิกส์ (e-Tax Invoice & e-Receipt) สูงสุด 50,000 บาท" id="tip-easyreceipt">ℹ️</span>
                         </div>
                         <input type="number" id="easyReceiptDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" data-on-input="handleEasyReceiptMainInput()" aria-label="มาตรการ Easy E-Receipt" inputmode="decimal" autocomplete="off">
-                        <div id="warn-easyreceipt" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
+                        <div class="u-amb6 u-t11 u-fw5" id="warn-easyreceipt" style="display:none; margin-top:3px"></div>
 
                         <!-- Easy E-Receipt Quota Meter -->
                         <div id="easyreceipt-meter-wrap" class="mt-2" style="display:none;">
@@ -287,7 +288,7 @@
                                 <div>
                                     <label class="block text-[11px] text-gray-500 mb-0.5" id="lbl-easyreceipt-nonvat" data-i18n="lbl-easyreceipt-nonvat">2. ร้านไม่จด VAT: หนังสือ/OTOP (e-Receipt สูงสุด 20,000 บาท)</label>
                                     <input type="number" id="easyReceiptNonVat" placeholder="0" class="w-full px-2.5 py-1 border rounded text-xs focus:outline-none" data-on-input="handleEasyReceiptSubInput()" aria-label="e-Receipt ร้านไม่จด VAT" inputmode="decimal" autocomplete="off">
-                                    <div id="warn-easyreceipt-nonvat" style="display:none; color:#d97706; font-size:10px; margin-top:2px;"></div>
+                                    <div class="u-amb6 u-t10 u-mt2" id="warn-easyreceipt-nonvat" style="display:none"></div>
                                 </div>
                             </div>
                         </details>
@@ -295,12 +296,12 @@
                     <div>
                         <label class="block text-xs font-medium text-gray-600 mb-1" id="lbl-ins-deduct" data-i18n="lbl-ins-deduct">เบี้ยประกันชีวิต + สุขภาพ (สูงสุด 100,000 บาท/ปี)</label>
                         <input type="number" id="insuranceDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" data-on-input="calculateTax()" aria-label="เบี้ยประกันชีวิตและสุขภาพ" inputmode="decimal" autocomplete="off">
-                        <div id="warn-insurance" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
+                        <div class="u-amb6 u-t11 u-fw5" id="warn-insurance" style="display:none; margin-top:3px"></div>
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-gray-600 mb-1" id="lbl-mortgage-deduct" data-i18n="lbl-mortgage-deduct">ดอกเบี้ยเงินกู้ยืมเพื่อที่อยู่อาศัย (สูงสุด 100,000 บาท/ปี)</label>
                         <input type="number" id="mortgageDeduct" placeholder="0" class="w-full px-3 py-1.5 border rounded-lg focus:outline-none text-sm" data-on-input="calculateTax()" aria-label="ดอกเบี้ยเงินกู้ยืมเพื่อที่อยู่อาศัย" inputmode="decimal" autocomplete="off">
-                        <div id="warn-mortgage" style="display:none; color:#d97706; font-size:11px; margin-top:3px; font-weight:500;"></div>
+                        <div class="u-amb6 u-t11 u-fw5" id="warn-mortgage" style="display:none; margin-top:3px"></div>
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-gray-600 mb-1" id="lbl-other-deduct" data-i18n="lbl-other-deduct">ลดหย่อนอื่นๆ เช่น บิดามารดา บุตร เงินบริจาค (บาท/ปี)</label>
@@ -310,66 +311,66 @@
             </details>
 
             <!-- Tax Withholding at Source (50 Tawi) Input & Payslip Bridge -->
-            <div class="mt-4 p-3.5 rounded-xl space-y-2.5" style="background:var(--panel-2); border:1px solid var(--line);">
+            <div class="mt-4 p-3.5 rounded-xl space-y-2.5 u-bgp2 u-bl" >
                 <div class="flex items-center justify-between">
-                    <label class="block text-xs font-bold flex items-center gap-1.5" style="color:var(--ink);" id="lbl-withheld-tax" for="withheldTax">
+                    <label class="block text-xs font-bold flex items-center gap-1.5 u-ink" id="lbl-withheld-tax" for="withheldTax">
                         <span>📄</span>
                         <span id="txt-withheld-label" data-i18n="txt-withheld-label">ภาษีหัก ณ ที่จ่ายสะสมทั้งปี (ใบ 50 ทวิ)</span>
                     </label>
-                    <button type="button" id="btn-import-payslip-tax" data-on-click="importWithholdingFromPayslip()" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg shadow-xs transition-colors" style="background:var(--panel); color:var(--core); border:1px solid var(--line);" title="ดึงยอดภาษีหัก ณ ที่จ่ายทั้งปีจากสลิปเงินเดือน">
+                    <button type="button" id="btn-import-payslip-tax" data-on-click="importWithholdingFromPayslip()" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg shadow-xs transition-colors u-bgp u-core u-bl" title="ดึงยอดภาษีหัก ณ ที่จ่ายทั้งปีจากสลิปเงินเดือน">
                         <span>📥</span> <span id="txt-import-payslip" data-i18n="txt-import-payslip">ดึงจากสลิปเงินเดือน</span>
                     </button>
                 </div>
                 <div class="relative">
-                    <input type="number" id="withheldTax" placeholder="0" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold pr-12" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-input="calculateTax()" aria-label="ภาษีหัก ณ ที่จ่ายสะสมทั้งปี (ใบ 50 ทวิ)" autocomplete="off">
-                    <span class="absolute right-3 top-2 text-xs font-medium" style="color:var(--ink-faint);" id="lbl-withheld-unit" data-i18n="lbl-withheld-unit">บาท</span>
+                    <input type="number" id="withheldTax" placeholder="0" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold pr-12 ms-inp-theme" data-on-input="calculateTax()" aria-label="ภาษีหัก ณ ที่จ่ายสะสมทั้งปี (ใบ 50 ทวิ)" autocomplete="off">
+                    <span class="absolute right-3 top-2 text-xs font-medium u-faint" id="lbl-withheld-unit" data-i18n="lbl-withheld-unit">บาท</span>
                 </div>
-                <p class="text-[11px] leading-normal" style="color:var(--ink-dim);" id="lbl-withheld-hint" data-i18n="lbl-withheld-hint">
+                <p class="text-[11px] leading-normal u-dim" id="lbl-withheld-hint" data-i18n="lbl-withheld-hint">
                     ยอดรวมภาษีที่ถูกหักไว้แล้วจากเงินเดือน โบนัส หรือค่าจ้างฟรีแลนซ์ (ระบุในหนังสือรับรอง 50 ทวิ) เพื่อเทียบยอดขอคืนหรือชำระเพิ่ม
                 </p>
-                <div id="payslip-import-feedback" style="display:none; background:var(--panel); border:1px solid var(--core); color:var(--ink);" class="p-2 rounded text-[11px] font-medium items-center justify-between"></div>
+                <div id="payslip-import-feedback" style="display:none; border:1px solid var(--core)" class="p-2 rounded text-[11px] font-medium items-center justify-between u-bgp u-ink"></div>
             </div>
         </div>
     </div>
 
     <!-- 3. Thai Stock Dividend Tax Credit Simulator (Section 47 bis) - Roadmap Phase 60 -->
-    <div id="dividendTaxCreditCard" class="reorder-card mt-4 p-4 rounded-xl border space-y-3" style="background:var(--panel-2); border-color:var(--line);" role="region" aria-label="Thai Stock Dividend Tax Credit Simulator">
+    <div id="dividendTaxCreditCard" class="reorder-card mt-4 p-4 rounded-xl border space-y-3 u-bgp2 u-bcl" role="region" aria-label="Thai Stock Dividend Tax Credit Simulator">
         <div class="panel-header flex items-center justify-between cursor-pointer" data-on-click="toggleDividendTaxCredit()" id="btn-toggle-dividend-credit" role="button" tabindex="0">
             <div class="flex items-center gap-2">
                 <span class="text-base">📈</span>
                 <div>
-                    <span class="panel-title block text-xs font-bold" style="color:var(--ink);" id="lbl-div-credit-title" data-i18n="lbl-div-credit-title">เครดิตภาษีเงินปันผลหุ้นไทย (ม.47 ทวิ)</span>
-                    <span class="block text-[11px]" style="color:var(--ink-dim);" id="lbl-div-credit-sub" data-i18n="lbl-div-credit-sub">จำลองสิทธิ์ขอคืนภาษีเงินปันผลหุ้นไทย หรือเลือก Final Tax 10%</span>
+                    <span class="panel-title block text-xs font-bold u-ink" id="lbl-div-credit-title" data-i18n="lbl-div-credit-title">เครดิตภาษีเงินปันผลหุ้นไทย (ม.47 ทวิ)</span>
+                    <span class="block text-[11px] u-dim" id="lbl-div-credit-sub" data-i18n="lbl-div-credit-sub">จำลองสิทธิ์ขอคืนภาษีเงินปันผลหุ้นไทย หรือเลือก Final Tax 10%</span>
                 </div>
             </div>
         </div>
 
-        <div id="dividendTaxCreditCardBody" class="panel-body space-y-3 pt-2" style="border-top:1px solid var(--line);">
+        <div id="dividendTaxCreditCardBody" class="panel-body space-y-3 pt-2 u-btl" >
                     <!-- Dividend Cash Amount & Presets -->
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <label class="block text-xs font-medium" style="color:var(--ink);" id="lbl-div-amount" for="inpDividendAmount" data-i18n="lbl-div-amount">เงินปันผลรับรวมทั้งปี (บาท)</label>
-                            <span class="text-[10px]" style="color:var(--ink-faint);" id="lbl-div-amount-sub" data-i18n="lbl-div-amount-sub">ก่อนหัก ณ ที่จ่าย 10%</span>
+                            <label class="block text-xs font-medium u-ink" id="lbl-div-amount" for="inpDividendAmount" data-i18n="lbl-div-amount">เงินปันผลรับรวมทั้งปี (บาท)</label>
+                            <span class="text-[10px] u-faint" id="lbl-div-amount-sub" data-i18n="lbl-div-amount-sub">ก่อนหัก ณ ที่จ่าย 10%</span>
                         </div>
-                        <input type="number" id="inpDividendAmount" placeholder="0" min="0" step="1000" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-input="updateDividendTaxCreditUI()" autocomplete="off">
+                        <input type="number" id="inpDividendAmount" placeholder="0" min="0" step="1000" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold ms-inp-theme" data-on-input="updateDividendTaxCreditUI()" autocomplete="off">
                         
                         <!-- Quick Presets -->
                         <div class="flex gap-1.5 mt-2 flex-wrap">
-                            <button type="button" data-on-click="setDividendPreset(10000)" class="px-2 py-0.5 rounded text-[11px] font-semibold" style="background:var(--panel); border:1px solid var(--line); color:var(--ink-dim); cursor:pointer;">10k</button>
-                            <button type="button" data-on-click="setDividendPreset(50000)" class="px-2 py-0.5 rounded text-[11px] font-semibold" style="background:var(--panel); border:1px solid var(--line); color:var(--ink-dim); cursor:pointer;">50k</button>
-                            <button type="button" data-on-click="setDividendPreset(100000)" class="px-2 py-0.5 rounded text-[11px] font-semibold" style="background:var(--panel); border:1px solid var(--line); color:var(--ink-dim); cursor:pointer;">100k</button>
-                            <button type="button" data-on-click="setDividendPreset(250000)" class="px-2 py-0.5 rounded text-[11px] font-semibold" style="background:var(--panel); border:1px solid var(--line); color:var(--ink-dim); cursor:pointer;">250k</button>
-                            <button type="button" data-on-click="setDividendPreset(500000)" class="px-2 py-0.5 rounded text-[11px] font-semibold" style="background:var(--panel); border:1px solid var(--line); color:var(--ink-dim); cursor:pointer;">500k</button>
+                            <button type="button" data-on-click="setDividendPreset(10000)" class="px-2 py-0.5 rounded text-[11px] font-semibold u-bgp u-bl u-dim u-ptr" >10k</button>
+                            <button type="button" data-on-click="setDividendPreset(50000)" class="px-2 py-0.5 rounded text-[11px] font-semibold u-bgp u-bl u-dim u-ptr" >50k</button>
+                            <button type="button" data-on-click="setDividendPreset(100000)" class="px-2 py-0.5 rounded text-[11px] font-semibold u-bgp u-bl u-dim u-ptr" >100k</button>
+                            <button type="button" data-on-click="setDividendPreset(250000)" class="px-2 py-0.5 rounded text-[11px] font-semibold u-bgp u-bl u-dim u-ptr" >250k</button>
+                            <button type="button" data-on-click="setDividendPreset(500000)" class="px-2 py-0.5 rounded text-[11px] font-semibold u-bgp u-bl u-dim u-ptr" >500k</button>
                         </div>
                     </div>
 
                     <!-- Corporate Tax Rate Selector -->
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <label class="block text-xs font-medium" style="color:var(--ink);" id="lbl-cit-rate" for="selCitRate" data-i18n="lbl-cit-rate">อัตราภาษีเงินได้นิติบุคคลของบริษัท (CIT Rate)</label>
-                            <span class="text-[10px] font-semibold" style="color:var(--core);" id="lbl-credit-factor-preview">เครดิต 25% (x 20/80)</span>
+                            <label class="block text-xs font-medium u-ink" id="lbl-cit-rate" for="selCitRate" data-i18n="lbl-cit-rate">อัตราภาษีเงินได้นิติบุคคลของบริษัท (CIT Rate)</label>
+                            <span class="text-[10px] font-semibold u-core" id="lbl-credit-factor-preview">เครดิต 25% (x 20/80)</span>
                         </div>
-                        <select id="selCitRate" class="w-full px-3 py-1.5 rounded-lg text-xs font-semibold" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-change="updateDividendTaxCreditUI()">
+                        <select id="selCitRate" class="w-full px-3 py-1.5 rounded-lg text-xs font-semibold ms-inp-theme" data-on-change="updateDividendTaxCreditUI()">
                             <option value="0.20" selected id="opt-cit-20" data-i18n="opt-cit-20">20% (บริษัทจดทะเบียน SET / mai ทั่วไป - เครดิต 25%)</option>
                             <option value="0.25" id="opt-cit-25" data-i18n="opt-cit-25">25% (อัตราภาษีนิติบุคคลเดิม / กิจการพิเศษ - เครดิต 33.33%)</option>
                             <option value="0.15" id="opt-cit-15" data-i18n="opt-cit-15">15% (SME / กิจการลดหย่อนพิเศษ - เครดิต 17.65%)</option>
@@ -380,119 +381,119 @@
                     <!-- Side-by-Side Comparison Grid -->
                     <div class="grid grid-cols-2 gap-2 text-xs">
                         <!-- Option A: Final Tax -->
-                        <div class="p-2.5 rounded-lg border space-y-1.5" style="background:var(--panel); border-color:var(--line);">
-                            <div class="font-bold text-[11px]" style="color:var(--ink-dim);" id="lbl-opt-final-tax" data-i18n="lbl-opt-final-tax">ทางเลือก 1: หัก 10% จบ (Final Tax)</div>
-                            <div class="text-sm font-black" style="color:var(--ink);" id="val-opt-final-tax">0 บาท</div>
-                            <div class="text-[10px]" style="color:var(--ink-faint);" id="desc-opt-final-tax" data-i18n="desc-opt-final-tax">หัก ณ ที่จ่าย 10% ไม่ต้องนำเงินปันผลไปยื่นรวม</div>
+                        <div class="p-2.5 rounded-lg border space-y-1.5 u-bgp u-bcl" >
+                            <div class="font-bold text-[11px] u-dim" id="lbl-opt-final-tax" data-i18n="lbl-opt-final-tax">ทางเลือก 1: หัก 10% จบ (Final Tax)</div>
+                            <div class="text-sm font-black u-ink" id="val-opt-final-tax">0 บาท</div>
+                            <div class="text-[10px] u-faint" id="desc-opt-final-tax" data-i18n="desc-opt-final-tax">หัก ณ ที่จ่าย 10% ไม่ต้องนำเงินปันผลไปยื่นรวม</div>
                         </div>
 
                         <!-- Option B: Claim Tax Credit -->
-                        <div class="p-2.5 rounded-lg border space-y-1.5" style="background:var(--panel); border-color:var(--line);" id="boxOptionCredit">
-                            <div class="font-bold text-[11px]" style="color:var(--core);" id="lbl-opt-claim-credit" data-i18n="lbl-opt-claim-credit">ทางเลือก 2: ยื่นเครดิตภาษี (ม.47 ทวิ)</div>
-                            <div class="text-sm font-black" style="color:var(--core);" id="val-opt-claim-credit">0 บาท</div>
-                            <div class="text-[10px]" style="color:var(--ink-faint);" id="desc-opt-claim-credit" data-i18n="desc-opt-claim-credit">รวมเงินปันผล + เครดิตเพื่อขอคืนภาษี</div>
+                        <div class="p-2.5 rounded-lg border space-y-1.5 u-bgp u-bcl" id="boxOptionCredit">
+                            <div class="font-bold text-[11px] u-core" id="lbl-opt-claim-credit" data-i18n="lbl-opt-claim-credit">ทางเลือก 2: ยื่นเครดิตภาษี (ม.47 ทวิ)</div>
+                            <div class="text-sm font-black u-core" id="val-opt-claim-credit">0 บาท</div>
+                            <div class="text-[10px] u-faint" id="desc-opt-claim-credit" data-i18n="desc-opt-claim-credit">รวมเงินปันผล + เครดิตเพื่อขอคืนภาษี</div>
                         </div>
                     </div>
 
                     <!-- Recommendation Verdict Callout -->
-                    <div id="divCreditVerdictBox" class="p-2.5 rounded-lg text-xs leading-relaxed border" style="background:var(--ok-dim); border-color:var(--ok); color:var(--ok);">
+                    <div id="divCreditVerdictBox" class="p-2.5 rounded-lg text-xs leading-relaxed border u-ok" style="background:var(--ok-dim); border-color:var(--ok)">
                         💡 <strong>คำแนะนำ:</strong> กรอกจำนวนเงินปันผลเพื่อเปรียบเทียบสิทธิประโยชน์ทางภาษี
                     </div>
 
                     <!-- Integration Toggle: Include in main tax calculation -->
-                    <div class="flex items-center justify-between p-2 rounded-lg border text-xs" style="background:var(--panel); border-color:var(--line);">
+                    <div class="flex items-center justify-between p-2 rounded-lg border text-xs u-bgp u-bcl" >
                         <div class="flex items-center gap-2">
-                            <input type="checkbox" id="chkApplyDividendToTax" data-on-change="toggleApplyDividendToTax()" style="accent-color:var(--core); width:16px; height:16px; cursor:pointer;">
-                            <label for="chkApplyDividendToTax" class="font-semibold cursor-pointer" style="color:var(--ink);" id="lbl-apply-div-tax" data-i18n="lbl-apply-div-tax">นำไปคำนวณในแบบภาษีรวมทันที</label>
+                            <input class="u-ptr" type="checkbox" id="chkApplyDividendToTax" data-on-change="toggleApplyDividendToTax()" style="accent-color:var(--core); width:16px; height:16px">
+                            <label for="chkApplyDividendToTax" class="font-semibold cursor-pointer u-ink" id="lbl-apply-div-tax" data-i18n="lbl-apply-div-tax">นำไปคำนวณในแบบภาษีรวมทันที</label>
                         </div>
-                        <span class="text-[10px] font-bold" style="color:var(--ink-dim);" id="badge-applied-status">ปิดอยู่</span>
+                        <span class="text-[10px] font-bold u-dim" id="badge-applied-status">ปิดอยู่</span>
                     </div>
                 </div>
             </div>
 
             <!-- 3.5 Spousal Joint vs Separate Tax Filing Optimizer (Pillar 5.2) -->
-            <div id="spousalTaxOptimizerCard" class="reorder-card mt-4 p-4 rounded-xl border space-y-3" style="background:var(--panel-2); border-color:var(--line);" role="region" aria-label="Spousal Joint vs Separate Tax Filing Optimizer">
+            <div id="spousalTaxOptimizerCard" class="reorder-card mt-4 p-4 rounded-xl border space-y-3 u-bgp2 u-bcl" role="region" aria-label="Spousal Joint vs Separate Tax Filing Optimizer">
                 <div class="panel-header flex items-center justify-between cursor-pointer" data-on-click="toggleSpousalOptimizer()" id="btn-toggle-spouse-optimizer" role="button" tabindex="0">
                     <div class="flex items-center gap-2">
                         <span class="text-base">👩‍❤️‍👨</span>
                         <div>
-                            <span class="panel-title block text-xs font-bold" style="color:var(--ink);" id="lbl-spouse-opt-title" data-i18n="lbl-spouse-opt-title">วางแผนภาษีคู่สมรส (Joint vs Separate Filing Optimizer)</span>
-                            <span class="block text-[11px]" style="color:var(--ink-dim);" id="lbl-spouse-opt-sub" data-i18n="lbl-spouse-opt-sub">คำนวณเปรียบเทียบภาระภาษีรวมแบบยื่นรวม vs ยื่นแยก เพื่อหาทางเลือกที่ประหยัดที่สุด</span>
+                            <span class="panel-title block text-xs font-bold u-ink" id="lbl-spouse-opt-title" data-i18n="lbl-spouse-opt-title">วางแผนภาษีคู่สมรส (Joint vs Separate Filing Optimizer)</span>
+                            <span class="block text-[11px] u-dim" id="lbl-spouse-opt-sub" data-i18n="lbl-spouse-opt-sub">คำนวณเปรียบเทียบภาระภาษีรวมแบบยื่นรวม vs ยื่นแยก เพื่อหาทางเลือกที่ประหยัดที่สุด</span>
                         </div>
                     </div>
-                    <span class="text-xs font-bold px-2 py-0.5 rounded" style="background:var(--panel); border:1px solid var(--line); color:var(--ink-dim);" id="badge-spouse-opt-status"></span>
+                    <span class="text-xs font-bold px-2 py-0.5 rounded u-bgp u-bl u-dim" id="badge-spouse-opt-status"></span>
                 </div>
 
-                <div id="spousalTaxOptimizerCardBody" class="panel-body space-y-3 pt-2" style="border-top:1px solid var(--line);">
+                <div id="spousalTaxOptimizerCardBody" class="panel-body space-y-3 pt-2 u-btl" >
                     <!-- Enable Checkbox Toggle -->
-                    <div class="flex items-center justify-between p-2 rounded-lg border text-xs" style="background:var(--panel); border-color:var(--line);">
+                    <div class="flex items-center justify-between p-2 rounded-lg border text-xs u-bgp u-bcl" >
                         <div class="flex items-center gap-2">
-                            <input type="checkbox" id="chkEnableSpouseOptimizer" data-on-change="updateSpousalTaxOptimizerUI()" style="accent-color:var(--core); width:16px; height:16px; cursor:pointer;">
-                            <label for="chkEnableSpouseOptimizer" class="font-semibold cursor-pointer" style="color:var(--ink);" id="lbl-enable-spouse-opt" data-i18n="lbl-enable-spouse-opt">เปิดการจำลองภาษีคู่สมรส</label>
+                            <input class="u-ptr" type="checkbox" id="chkEnableSpouseOptimizer" data-on-change="updateSpousalTaxOptimizerUI()" style="accent-color:var(--core); width:16px; height:16px">
+                            <label for="chkEnableSpouseOptimizer" class="font-semibold cursor-pointer u-ink" id="lbl-enable-spouse-opt" data-i18n="lbl-enable-spouse-opt">เปิดการจำลองภาษีคู่สมรส</label>
                         </div>
                     </div>
 
                     <!-- Spouse Inputs Body -->
                     <div id="spouseOptimizerBody" class="space-y-3" style="display:none;">
                         <!-- Spouse Has Income Toggle -->
-                        <div class="flex items-center justify-between p-2 rounded-lg border text-xs" style="background:var(--panel); border-color:var(--line);">
+                        <div class="flex items-center justify-between p-2 rounded-lg border text-xs u-bgp u-bcl" >
                             <div class="flex items-center gap-2">
-                                <input type="checkbox" id="chkSpouseHasIncome" checked data-on-change="updateSpousalTaxOptimizerUI()" style="accent-color:var(--core); width:16px; height:16px; cursor:pointer;">
-                                <label for="chkSpouseHasIncome" class="font-semibold cursor-pointer" style="color:var(--ink);" id="lbl-spouse-has-income" data-i18n="lbl-spouse-has-income">คู่สมรสมีเงินได้ในปีภาษีนี้</label>
+                                <input class="u-ptr" type="checkbox" id="chkSpouseHasIncome" checked data-on-change="updateSpousalTaxOptimizerUI()" style="accent-color:var(--core); width:16px; height:16px">
+                                <label for="chkSpouseHasIncome" class="font-semibold cursor-pointer u-ink" id="lbl-spouse-has-income" data-i18n="lbl-spouse-has-income">คู่สมรสมีเงินได้ในปีภาษีนี้</label>
                             </div>
                         </div>
 
                         <!-- Spouse Annual Income -->
                         <div id="rowSpouseIncome">
                             <div class="flex items-center justify-between mb-1">
-                                <label class="block text-xs font-medium" style="color:var(--ink);" id="lbl-spouse-income" for="inpSpouseAnnualIncome" data-i18n="lbl-spouse-income">เงินได้ทั้งปีของคู่สมรส (บาท)</label>
-                                <span class="text-[10px]" style="color:var(--ink-faint);" id="lbl-spouse-income-hint" data-i18n="lbl-spouse-income-hint">เงินเดือน + โบนัส + รายได้อื่น</span>
+                                <label class="block text-xs font-medium u-ink" id="lbl-spouse-income" for="inpSpouseAnnualIncome" data-i18n="lbl-spouse-income">เงินได้ทั้งปีของคู่สมรส (บาท)</label>
+                                <span class="text-[10px] u-faint" id="lbl-spouse-income-hint" data-i18n="lbl-spouse-income-hint">เงินเดือน + โบนัส + รายได้อื่น</span>
                             </div>
-                            <input type="number" id="inpSpouseAnnualIncome" placeholder="0" min="0" step="5000" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-input="updateSpousalTaxOptimizerUI()" autocomplete="off">
+                            <input type="number" id="inpSpouseAnnualIncome" placeholder="0" min="0" step="5000" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold ms-inp-theme" data-on-input="updateSpousalTaxOptimizerUI()" autocomplete="off">
                         </div>
 
                         <!-- Spouse Deductions -->
                         <div>
                             <div class="flex items-center justify-between mb-1">
-                                <label class="block text-xs font-medium" style="color:var(--ink);" id="lbl-spouse-deductions" for="inpSpouseDeductions" data-i18n="lbl-spouse-deductions">ค่าลดหย่อนอื่นๆ ของคู่สมรส (บาท)</label>
-                                <span class="text-[10px]" style="color:var(--ink-faint);" id="lbl-spouse-deductions-hint" data-i18n="lbl-spouse-deductions-hint">ประกัน/PVD/กองทุน/เลี้ยงดูบิดามารดา (ไม่รวม 60,000 ส่วนตัว)</span>
+                                <label class="block text-xs font-medium u-ink" id="lbl-spouse-deductions" for="inpSpouseDeductions" data-i18n="lbl-spouse-deductions">ค่าลดหย่อนอื่นๆ ของคู่สมรส (บาท)</label>
+                                <span class="text-[10px] u-faint" id="lbl-spouse-deductions-hint" data-i18n="lbl-spouse-deductions-hint">ประกัน/PVD/กองทุน/เลี้ยงดูบิดามารดา (ไม่รวม 60,000 ส่วนตัว)</span>
                             </div>
-                            <input type="number" id="inpSpouseDeductions" placeholder="0" min="0" step="1000" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-input="updateSpousalTaxOptimizerUI()" autocomplete="off">
+                            <input type="number" id="inpSpouseDeductions" placeholder="0" min="0" step="1000" inputmode="decimal" class="w-full px-3 py-1.5 rounded-lg text-sm font-semibold ms-inp-theme" data-on-input="updateSpousalTaxOptimizerUI()" autocomplete="off">
                         </div>
 
                         <!-- Side-by-Side Comparison Grid -->
                         <div class="grid grid-cols-2 gap-2 text-xs">
                             <!-- Option A: Separate Filing -->
-                            <div class="p-2.5 rounded-lg border space-y-1.5" style="background:var(--panel); border-color:var(--line);">
-                                <div class="font-bold text-[11px]" style="color:var(--ink-dim);" id="lbl-spouse-sep-title" data-i18n="lbl-spouse-sep-title">ทางเลือก 1: ยื่นแยกเดี่ยว (Separate)</div>
+                            <div class="p-2.5 rounded-lg border space-y-1.5 u-bgp u-bcl" >
+                                <div class="font-bold text-[11px] u-dim" id="lbl-spouse-sep-title" data-i18n="lbl-spouse-sep-title">ทางเลือก 1: ยื่นแยกเดี่ยว (Separate)</div>
                                 <div class="flex justify-between text-[11px]"><span id="lbl-spouse-you" data-i18n="lbl-spouse-you">ภาษีคุณ:</span> <span id="valSpouseSepA" class="font-bold">0</span></div>
                                 <div class="flex justify-between text-[11px]"><span id="lbl-spouse-partner" data-i18n="lbl-spouse-partner">ภาษีคู่สมรส:</span> <span id="valSpouseSepB" class="font-bold">0</span></div>
                                 <div class="border-t pt-1 flex justify-between font-bold text-xs" style="border-top-color:var(--line);">
                                     <span id="lbl-spouse-sep-sum" data-i18n="lbl-spouse-sep-sum">รวมภาษีทั้งบ้าน:</span>
-                                    <span id="valSpouseSepTotal" style="color:var(--ink);">0</span>
+                                    <span class="u-ink" id="valSpouseSepTotal" >0</span>
                                 </div>
                             </div>
 
                             <!-- Option B: Joint Filing -->
-                            <div class="p-2.5 rounded-lg border space-y-1.5" style="background:var(--panel); border-color:var(--line);">
-                                <div class="font-bold text-[11px]" style="color:var(--ink-dim);" id="lbl-spouse-joint-title" data-i18n="lbl-spouse-joint-title">ทางเลือก 2: ยื่นรวมกัน (Joint)</div>
-                                <div class="text-[11px]" style="color:var(--ink-faint);" id="desc-spouse-joint" data-i18n="desc-spouse-joint">รวมรายได้และค่าลดหย่อนทั้งหมด</div>
+                            <div class="p-2.5 rounded-lg border space-y-1.5 u-bgp u-bcl" >
+                                <div class="font-bold text-[11px] u-dim" id="lbl-spouse-joint-title" data-i18n="lbl-spouse-joint-title">ทางเลือก 2: ยื่นรวมกัน (Joint)</div>
+                                <div class="text-[11px] u-faint" id="desc-spouse-joint" data-i18n="desc-spouse-joint">รวมรายได้และค่าลดหย่อนทั้งหมด</div>
                                 <div class="border-t pt-1 flex justify-between font-bold text-xs" style="border-top-color:var(--line); margin-top:20px;">
                                     <span id="lbl-spouse-joint-sum" data-i18n="lbl-spouse-joint-sum">รวมภาษีทั้งบ้าน:</span>
-                                    <span id="valSpouseJointTotal" style="color:var(--ink);">0</span>
+                                    <span class="u-ink" id="valSpouseJointTotal" >0</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Recommendation Verdict Callout -->
-                        <div id="spouseVerdictBox" class="p-2.5 rounded-lg text-xs leading-relaxed border" style="background:var(--ok-dim); border-color:var(--ok); color:var(--ok);">
+                        <div id="spouseVerdictBox" class="p-2.5 rounded-lg text-xs leading-relaxed border u-ok" style="background:var(--ok-dim); border-color:var(--ok)">
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- 4. Tax Results & Dynamic Refund Card -->
-            <div id="panelTaxResults" class="reorder-card bg-white p-4 rounded-xl border" style="border-color:var(--line);">
+            <div id="panelTaxResults" class="reorder-card bg-white p-4 rounded-xl border u-bcl" >
                 <div class="panel-header flex items-center justify-between mb-3">
                     <h3 class="panel-title text-base font-bold text-gray-800" id="lbl-panel-results" data-i18n="lbl-panel-results">3. สรุปผลภาษีและเงินคืน (Tax Results &amp; Refund)</h3>
                 </div>
@@ -526,35 +527,35 @@
 
                         <div class="border-t pt-3 mt-3 flex justify-between items-center text-base" style="border-top-color:var(--line);">
                             <span class="font-semibold text-gray-800" id="lbl-netIncome" data-i18n="lbl-netIncome">เงินได้สุทธิ:</span>
-                            <span id="netIncome" class="font-semibold" style="color:var(--core);">0 บาท</span>
+                            <span id="netIncome" class="font-semibold u-core" >0 บาท</span>
                         </div>
                     </div>
 
-                    <div id="cardNetPayable" class="mt-4 p-4 rounded-xl border text-center" style="background:var(--panel-2); border-color:var(--line);" aria-live="polite" role="status">
-                        <span class="block text-sm mb-1" style="color:var(--ink-dim);" id="lbl-taxAmount" data-i18n="lbl-taxAmount">ภาษีที่ต้องชำระโดยประมาณ</span>
-                        <span id="taxAmount" class="text-3xl font-bold" style="color:var(--core);">0</span>
-                        <span class="font-medium" style="color:var(--ink-dim);" id="unitLabel"> บาท</span>
+                    <div id="cardNetPayable" class="mt-4 p-4 rounded-xl border text-center u-bgp2 u-bcl" aria-live="polite" role="status">
+                        <span class="block text-sm mb-1 u-dim" id="lbl-taxAmount" data-i18n="lbl-taxAmount">ภาษีที่ต้องชำระโดยประมาณ</span>
+                        <span id="taxAmount" class="text-3xl font-bold u-core" >0</span>
+                        <span class="font-medium u-dim" id="unitLabel"> บาท</span>
                     </div>
 
                     <!-- Tax Refund / Additional Payable Dynamic Verdict Card -->
-                    <div id="taxRefundCard" class="mt-4 p-4 rounded-xl border space-y-3 transition-all duration-300" style="background:var(--panel-2); border-color:var(--line);" aria-live="polite" role="status">
+                    <div id="taxRefundCard" class="mt-4 p-4 rounded-xl border space-y-3 transition-all duration-300 u-bgp2 u-bcl" aria-live="polite" role="status">
                         <div class="flex items-center justify-between">
-                            <span id="refundVerdictBadge" class="px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shadow-xs" style="background:var(--core); color:#ffffff;">
+                            <span id="refundVerdictBadge" class="px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shadow-xs u-bgcore" style="color:#ffffff">
                                 <span>✓</span> <span>ภาษีพอดี</span>
                             </span>
-                            <span id="refundComparisonSub" class="text-[11px] font-semibold" style="color:var(--ink-dim);">ภาษีคำนวณตรงกับยอดหัก ณ ที่จ่าย</span>
+                            <span id="refundComparisonSub" class="text-[11px] font-semibold u-dim" >ภาษีคำนวณตรงกับยอดหัก ณ ที่จ่าย</span>
                         </div>
                         <div class="flex items-baseline justify-between">
                             <div>
-                                <span class="block text-xs font-medium" style="color:var(--ink-dim);" id="lbl-net-balance-headline" data-i18n="lbl-net-balance-headline">ผลการยื่นภาษีสุทธิ</span>
-                                <span id="refundNetBalanceAmount" class="text-2xl sm:text-3xl font-black tracking-tight" style="color:var(--core);">0 บาท</span>
+                                <span class="block text-xs font-medium u-dim" id="lbl-net-balance-headline" data-i18n="lbl-net-balance-headline">ผลการยื่นภาษีสุทธิ</span>
+                                <span id="refundNetBalanceAmount" class="text-2xl sm:text-3xl font-black tracking-tight u-core" >0 บาท</span>
                             </div>
-                            <div class="text-right text-[11px] space-y-0.5" style="color:var(--ink-dim);">
-                                <div><span id="lbl-card-calc-tax" data-i18n="lbl-card-calc-tax">ภาษีที่คำนวณได้:</span> <span id="cardCalcTaxVal" class="font-semibold" style="color:var(--ink);">0 บาท</span></div>
-                                <div><span id="lbl-card-withheld-tax" data-i18n="lbl-card-withheld-tax">หักไว้แล้ว (50 ทวิ):</span> <span id="cardWithheldVal" class="font-semibold" style="color:var(--ink);">0 บาท</span></div>
+                            <div class="text-right text-[11px] space-y-0.5 u-dim" >
+                                <div><span id="lbl-card-calc-tax" data-i18n="lbl-card-calc-tax">ภาษีที่คำนวณได้:</span> <span id="cardCalcTaxVal" class="font-semibold u-ink" >0 บาท</span></div>
+                                <div><span id="lbl-card-withheld-tax" data-i18n="lbl-card-withheld-tax">หักไว้แล้ว (50 ทวิ):</span> <span id="cardWithheldVal" class="font-semibold u-ink" >0 บาท</span></div>
                             </div>
                         </div>
-                        <div id="refundActionBox" class="p-2.5 rounded-lg text-xs leading-relaxed border" style="background:var(--panel); border-color:var(--line); color:var(--ink);">
+                        <div id="refundActionBox" class="p-2.5 rounded-lg text-xs leading-relaxed border u-bgp u-bcl u-ink" >
                             💡 <strong>ยอดภาษีพอดี:</strong> ภาษีที่ถูกหักไว้ตรงกับยอดที่ต้องชำระพอดี ยื่นแบบแสดงรายการตามปกติโดยไม่ต้องชำระเพิ่มและไม่มีเงินภาษีคืน
                         </div>
 
@@ -563,7 +564,7 @@
                             <button type="button" id="btnBridgeTaxAccrualMonthly" data-on-click="sendTaxPayableToBudget('monthly')" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer" style="background:var(--warn); color:#ffffff; border:1px solid rgba(0,0,0,0.1);">
                                 <span>📥</span> <span id="lblBridgeTaxAccrualMonthly" data-i18n="lblBridgeTaxAccrualMonthly">ตั้งสำรองจ่ายภาษีรายเดือนในงบประมาณ (Remaining Money)</span>
                             </button>
-                            <button type="button" id="btnBridgeTaxAccrualInstallments" data-on-click="sendTaxPayableToBudget('installment')" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer" style="display:none; background:var(--panel); color:var(--warn); border:1px solid var(--warn);">
+                            <button type="button" id="btnBridgeTaxAccrualInstallments" data-on-click="sendTaxPayableToBudget('installment')" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer u-bgp u-warn" style="display:none; border:1px solid var(--warn)">
                                 <span>💳</span> <span id="lblBridgeTaxAccrualInstallments" data-i18n="lblBridgeTaxAccrualInstallments">ตั้งงบผ่อนชำระ 3 งวด (0%) ในงบประมาณ</span>
                             </button>
                         </div>
@@ -572,7 +573,7 @@
                             <button type="button" id="btnBridgeTaxRefundToDebt" data-on-click="sendTaxRefundToDebt()" class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer" style="background:var(--ok); color:#ffffff; border:1px solid rgba(0,0,0,0.1);">
                                 <span>⚡</span> <span id="lblBridgeTaxRefundToDebt" data-i18n="lblBridgeTaxRefundToDebt">นำเงินคืนภาษีไปโปะหนี้ก้อนใหญ่ (Debt Payoff)</span>
                             </button>
-                            <button type="button" id="btnBridgeTaxRefundToRebalance" data-on-click="sendTaxRefundToRebalance()" class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer" style="background:var(--panel); color:var(--core); border:1px solid var(--line);">
+                            <button type="button" id="btnBridgeTaxRefundToRebalance" data-on-click="sendTaxRefundToRebalance()" class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer u-bgp u-core u-bl" >
                                 <span>📊</span> <span id="lblBridgeTaxRefundToRebalance" data-i18n="lblBridgeTaxRefundToRebalance">นำไปเพิ่มงบลงทุน Rebalance</span>
                             </button>
                         </div>
@@ -580,28 +581,28 @@
 
                     <div class="mt-4">
                         <div class="flex items-center justify-between mb-2">
-                            <p class="text-xs font-semibold uppercase tracking-wide" style="color:var(--ink-dim);" id="lbl-breakdownTitle" data-i18n="lbl-breakdownTitle">รายละเอียดภาษีตามขั้นบันได (Waterfall)</p>
-                            <span id="txt-effective-tax-rate" class="text-xs font-bold" style="color:var(--ink-dim);"></span>
+                            <p class="text-xs font-semibold uppercase tracking-wide u-dim" id="lbl-breakdownTitle" data-i18n="lbl-breakdownTitle">รายละเอียดภาษีตามขั้นบันได (Waterfall)</p>
+                            <span id="txt-effective-tax-rate" class="text-xs font-bold u-dim" ></span>
                         </div>
 
                         <!-- Segmented Waterfall Bar -->
-                        <div id="waterfallBarContainer" class="w-full h-3 rounded-full overflow-hidden flex mb-2.5 border" style="background:var(--panel-2); border-color:var(--line);" role="progressbar" aria-label="Tax bracket distribution"></div>
+                        <div id="waterfallBarContainer" class="w-full h-3 rounded-full overflow-hidden flex mb-2.5 border u-bgp2 u-bcl" role="progressbar" aria-label="Tax bracket distribution"></div>
 
                         <!-- Headroom Alert Banner -->
                         <div id="bracketHeadroomBanner" class="p-2.5 rounded-lg text-xs mb-3 border flex items-center justify-between" style="display:none;"></div>
 
                         <!-- Phase 79: Thai PIT Bracket Boundary & Step-Down Headroom Analyzer -->
-                        <div id="boxTaxBracketStepDown" class="p-3.5 rounded-xl border text-xs mb-3 space-y-2.5" style="background:var(--panel-2); border-color:var(--line);">
-                            <div class="flex justify-between items-center flex-wrap gap-2 pb-1.5 border-b" style="border-color:var(--line);">
-                                <div class="font-bold flex items-center gap-1.5" style="color:var(--ink);">
+                        <div id="boxTaxBracketStepDown" class="p-3.5 rounded-xl border text-xs mb-3 space-y-2.5 u-bgp2 u-bcl" >
+                            <div class="flex justify-between items-center flex-wrap gap-2 pb-1.5 border-b u-bcl" >
+                                <div class="font-bold flex items-center gap-1.5 u-ink" >
                                     <span>🎯</span>
                                     <span id="lblStepDownTitle" data-i18n="lblStepDownTitle">วิเคราะห์การลดฐานภาษี (Bracket Step-Down Analyzer)</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
-                                    <span id="badgeCurrentBracket" class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:var(--core-dim); color:var(--core); border:1px solid var(--core);">
+                                    <span id="badgeCurrentBracket" class="text-[10px] font-bold px-2 py-0.5 rounded-full u-core" style="background:var(--core-dim); border:1px solid var(--core)">
                                         ฐาน 0%
                                     </span>
-                                    <span id="badgeTargetBracket" class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:var(--ok-dim); color:var(--ok); border:1px solid var(--ok);">
+                                    <span id="badgeTargetBracket" class="text-[10px] font-bold px-2 py-0.5 rounded-full u-ok" style="background:var(--ok-dim); border:1px solid var(--ok)">
                                         เป้าหมาย: ยกเว้นภาษี
                                     </span>
                                 </div>
@@ -609,74 +610,74 @@
 
                             <!-- Key Metrics Grid -->
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center" id="stepDownMetricsGrid">
-                                <div class="p-2 rounded-lg border" style="background:var(--panel); border-color:var(--line);">
-                                    <div class="text-[10px]" style="color:var(--ink-dim);" id="lblMetricStepDownNeed" data-i18n="lblMetricStepDownNeed">ลดหย่อนเพิ่มเพื่อลดฐาน</div>
-                                    <div class="font-bold font-mono text-xs sm:text-sm mt-0.5" style="color:var(--core);" id="valMetricStepDownNeed">0 บาท</div>
+                                <div class="p-2 rounded-lg border u-bgp u-bcl" >
+                                    <div class="text-[10px] u-dim" id="lblMetricStepDownNeed" data-i18n="lblMetricStepDownNeed">ลดหย่อนเพิ่มเพื่อลดฐาน</div>
+                                    <div class="font-bold font-mono text-xs sm:text-sm mt-0.5 u-core" id="valMetricStepDownNeed">0 บาท</div>
                                 </div>
-                                <div class="p-2 rounded-lg border" style="background:var(--panel); border-color:var(--line);">
-                                    <div class="text-[10px]" style="color:var(--ink-dim);" id="lblMetricStepDownSaved" data-i18n="lblMetricStepDownSaved">ประหยัดภาษีทันที</div>
-                                    <div class="font-bold font-mono text-xs sm:text-sm mt-0.5" style="color:var(--ok);" id="valMetricStepDownSaved">0 บาท</div>
+                                <div class="p-2 rounded-lg border u-bgp u-bcl" >
+                                    <div class="text-[10px] u-dim" id="lblMetricStepDownSaved" data-i18n="lblMetricStepDownSaved">ประหยัดภาษีทันที</div>
+                                    <div class="font-bold font-mono text-xs sm:text-sm mt-0.5 u-ok" id="valMetricStepDownSaved">0 บาท</div>
                                 </div>
-                                <div class="p-2 rounded-lg border" style="background:var(--panel); border-color:var(--line);">
-                                    <div class="text-[10px]" style="color:var(--ink-dim);" id="lblMetricStepDownRoi" data-i18n="lblMetricStepDownRoi">ผลตอบแทนภาษี (ROI)</div>
-                                    <div class="font-bold font-mono text-xs sm:text-sm mt-0.5" style="color:var(--core);" id="valMetricStepDownRoi">0%</div>
+                                <div class="p-2 rounded-lg border u-bgp u-bcl" >
+                                    <div class="text-[10px] u-dim" id="lblMetricStepDownRoi" data-i18n="lblMetricStepDownRoi">ผลตอบแทนภาษี (ROI)</div>
+                                    <div class="font-bold font-mono text-xs sm:text-sm mt-0.5 u-core" id="valMetricStepDownRoi">0%</div>
                                 </div>
-                                <div class="p-2 rounded-lg border" style="background:var(--panel); border-color:var(--line);">
-                                    <div class="text-[10px]" style="color:var(--ink-dim);" id="lblMetricToTaxFree" data-i18n="lblMetricToTaxFree">ลดหย่อนสู่ภาษี 0 บาท</div>
+                                <div class="p-2 rounded-lg border u-bgp u-bcl" >
+                                    <div class="text-[10px] u-dim" id="lblMetricToTaxFree" data-i18n="lblMetricToTaxFree">ลดหย่อนสู่ภาษี 0 บาท</div>
                                     <div class="font-bold font-mono text-xs sm:text-sm mt-0.5 text-gray-700 dark:text-gray-200" id="valMetricToTaxFree">0 บาท</div>
                                 </div>
                             </div>
 
                             <!-- Progress Track within Current Tier -->
                             <div class="space-y-1">
-                                <div class="flex justify-between items-center text-[10.5px]" style="color:var(--ink-dim);">
+                                <div class="flex justify-between items-center text-[10.5px] u-dim" >
                                     <span id="lblStepDownTrackStart">ขั้นต่ำ 0 บาท</span>
                                     <span id="valStepDownTrackProgress" class="font-semibold">0% ในขั้น</span>
                                     <span id="lblStepDownTrackEnd">150,000 บาท</span>
                                 </div>
-                                <div class="w-full h-2 rounded-full overflow-hidden" style="background:var(--panel); border:1px solid var(--line);">
-                                    <div id="barStepDownProgress" class="h-full rounded-full transition-all duration-300" style="width: 0%; background:var(--core);"></div>
+                                <div class="w-full h-2 rounded-full overflow-hidden u-bgp u-bl" >
+                                    <div id="barStepDownProgress" class="h-full rounded-full transition-all duration-300 u-bgcore" style="width:0%"></div>
                                 </div>
                             </div>
 
                             <!-- Callout Explanation -->
-                            <div id="stepDownCalloutDesc" class="p-2 rounded-lg border text-[11px] leading-relaxed" style="background:var(--panel); border-color:var(--line); color:var(--ink);">
+                            <div id="stepDownCalloutDesc" class="p-2 rounded-lg border text-[11px] leading-relaxed u-bgp u-bcl u-ink" >
                                 กำลังคำนวณสิทธิประโยชน์การลดฐานภาษี...
                             </div>
 
                             <!-- Action Bridge Buttons -->
                             <div class="flex flex-col sm:flex-row items-center gap-2 pt-1">
-                                <button type="button" id="btnCopyStepDownTarget" data-on-click="copyStepDownTarget(this)" class="w-full sm:w-auto flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer" style="background:var(--panel); color:var(--ink); border:1px solid var(--line);">
+                                <button type="button" id="btnCopyStepDownTarget" data-on-click="copyStepDownTarget(this)" class="w-full sm:w-auto flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer u-bgp u-ink u-bl" >
                                     <span>📋</span> <span id="lblBtnCopyStepDown" data-i18n="lblBtnCopyStepDown">คัดลอกยอดลดหย่อนเป้าหมาย</span>
                                 </button>
-                                <button type="button" id="btnBridgeStepDownToRebalance" data-on-click="sendStepDownToRebalance()" class="w-full sm:w-auto flex-1 py-1.5 px-3 rounded-lg text-xs font-bold text-white flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer" style="background:var(--core); border:1px solid rgba(0,0,0,0.1);">
+                                <button type="button" id="btnBridgeStepDownToRebalance" data-on-click="sendStepDownToRebalance()" class="w-full sm:w-auto flex-1 py-1.5 px-3 rounded-lg text-xs font-bold text-white flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer u-bgcore" style="border:1px solid rgba(0,0,0,0.1)">
                                     <span>📊</span> <span id="lblBtnBridgeStepDownRebalance" data-i18n="lblBtnBridgeStepDownRebalance">ส่งยอดไปวางแผน DCA กองทุน</span>
                                 </button>
                             </div>
                         </div>
 
                         <!-- Detailed Tiers List -->
-                        <div id="taxBreakdown" class="space-y-2 text-xs" style="color:var(--ink-dim);"></div>
+                        <div id="taxBreakdown" class="space-y-2 text-xs u-dim" ></div>
                     </div>
                 </div>
             </div>
 
             <!-- 5. Tax Optimization Advisor & Deduction Capacity Room -->
-            <div id="taxAdvisorCard" class="reorder-card mt-4 p-4 rounded-xl border space-y-3 text-xs" style="display:none; background:var(--panel-2); border-color:var(--line);">
+            <div id="taxAdvisorCard" class="reorder-card mt-4 p-4 rounded-xl border space-y-3 text-xs u-bgp2 u-bcl" style="display:none">
                 <div class="panel-header flex items-center justify-between">
-                    <span class="panel-title font-bold flex items-center gap-1.5" style="color:var(--ink);" id="lbl-advisor-title">
+                    <span class="panel-title font-bold flex items-center gap-1.5 u-ink" id="lbl-advisor-title">
                         <span>💡</span> <span id="txt-advisor-title" data-i18n="txt-advisor-title">คำแนะนำและโอกาสประหยัดภาษี (Optimization Room)</span>
                     </span>
-                    <span id="badge-marginal-rate" class="px-2.5 py-0.5 rounded-full font-bold text-[11px]" style="background:var(--core-dim); color:var(--core);"></span>
+                    <span id="badge-marginal-rate" class="px-2.5 py-0.5 rounded-full font-bold text-[11px] u-core" style="background:var(--core-dim)"></span>
                 </div>
                 <div id="taxAdvisorBody" class="space-y-3">
-                    <p id="advisor-summary" class="leading-relaxed" style="color:var(--ink-dim);"></p>
+                    <p id="advisor-summary" class="leading-relaxed u-dim" ></p>
 
                     <!-- Deduction Capacity Progress Meters -->
-                    <div class="p-3 rounded-lg border space-y-2.5" id="advisor-meters-box" style="background:var(--panel); border-color:var(--line); color:var(--ink);">
-                        <div class="flex justify-between items-center text-[11px] font-semibold" style="color:var(--ink-dim);">
+                    <div class="p-3 rounded-lg border space-y-2.5 u-bgp u-bcl u-ink" id="advisor-meters-box" >
+                        <div class="flex justify-between items-center text-[11px] font-semibold u-dim" >
                             <span id="lbl-capacity-title" data-i18n="lbl-capacity-title">📊 สิทธิ์ลดหย่อนและโควตาคงเหลือ (Deduction Capacity)</span>
-                            <span id="txt-total-room-badge" class="px-2 py-0.5 rounded font-bold" style="background:var(--core-dim); color:var(--core);"></span>
+                            <span id="txt-total-room-badge" class="px-2 py-0.5 rounded font-bold u-core" style="background:var(--core-dim)"></span>
                         </div>
                         <div id="capacityMetersList" class="space-y-2">
                             <!-- Dynamic capacity meters rendered by updateTaxAdvisor -->
@@ -684,24 +685,24 @@
                     </div>
 
                     <!-- What-If Simulation Playground -->
-                    <div id="advisor-sim-box" class="p-3 rounded-lg border space-y-2" style="display:none; background:var(--panel); border-color:var(--line); color:var(--ink);">
-                        <div class="flex justify-between items-center text-[11px] font-semibold" style="color:var(--ink-dim);">
+                    <div id="advisor-sim-box" class="p-3 rounded-lg border space-y-2 u-bgp u-bcl u-ink" style="display:none">
+                        <div class="flex justify-between items-center text-[11px] font-semibold u-dim" >
                             <span id="lbl-sim-title" data-i18n="lbl-sim-title">⚡ จำลองผลภาษีเมื่อลงทุนเพิ่ม (What-If Simulation)</span>
-                            <span id="txt-sim-roi-badge" class="px-2 py-0.5 rounded font-bold text-[10px]" style="background:var(--core-dim); color:var(--core);"></span>
+                            <span id="txt-sim-roi-badge" class="px-2 py-0.5 rounded font-bold text-[10px] u-core" style="background:var(--core-dim)"></span>
                         </div>
                         <!-- Simulation Quick Pills -->
                         <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="text-[11px] font-medium" style="color:var(--ink-dim);" id="lbl-sim-pills" data-i18n="lbl-sim-pills">เลือกลงทุนเพิ่ม:</span>
-                            <button type="button" class="sim-pill px-2 py-1 rounded border font-medium text-[11px] transition-all" style="background:var(--panel-2); color:var(--ink); border-color:var(--line);" data-on-click="selectSimExtra(10000)">+10k</button>
-                            <button type="button" class="sim-pill px-2 py-1 rounded border font-medium text-[11px] transition-all" style="background:var(--panel-2); color:var(--ink); border-color:var(--line);" data-on-click="selectSimExtra(30000)">+30k</button>
-                            <button type="button" class="sim-pill px-2 py-1 rounded border font-medium text-[11px] transition-all" style="background:var(--panel-2); color:var(--ink); border-color:var(--line);" data-on-click="selectSimExtra(50000)">+50k</button>
-                            <button type="button" class="sim-pill px-2 py-1 rounded border font-medium text-[11px] transition-all" style="background:var(--panel-2); color:var(--ink); border-color:var(--line);" data-on-click="selectSimExtra(100000)">+100k</button>
-                            <button type="button" class="sim-pill px-2 py-1 rounded border font-medium text-[11px] transition-all" style="background:var(--panel-2); color:var(--ink); border-color:var(--line);" data-on-click="selectSimExtra('max')">Max Room</button>
+                            <span class="text-[11px] font-medium u-dim" id="lbl-sim-pills" data-i18n="lbl-sim-pills">เลือกลงทุนเพิ่ม:</span>
+                            <button type="button" class="sim-pill px-2 py-1 rounded border font-medium text-[11px] transition-all u-bgp2 u-ink u-bcl" data-on-click="selectSimExtra(10000)">+10k</button>
+                            <button type="button" class="sim-pill px-2 py-1 rounded border font-medium text-[11px] transition-all u-bgp2 u-ink u-bcl" data-on-click="selectSimExtra(30000)">+30k</button>
+                            <button type="button" class="sim-pill px-2 py-1 rounded border font-medium text-[11px] transition-all u-bgp2 u-ink u-bcl" data-on-click="selectSimExtra(50000)">+50k</button>
+                            <button type="button" class="sim-pill px-2 py-1 rounded border font-medium text-[11px] transition-all u-bgp2 u-ink u-bcl" data-on-click="selectSimExtra(100000)">+100k</button>
+                            <button type="button" class="sim-pill px-2 py-1 rounded border font-medium text-[11px] transition-all u-bgp2 u-ink u-bcl" data-on-click="selectSimExtra('max')">Max Room</button>
                         </div>
                         <!-- Simulated Result Callout -->
-                        <div id="sim-result-callout" class="p-2.5 rounded border text-[11px] leading-normal" style="background:var(--panel-2); border-color:var(--line); color:var(--ink);"></div>
+                        <div id="sim-result-callout" class="p-2.5 rounded border text-[11px] leading-normal u-bgp2 u-bcl u-ink" ></div>
                         <div class="flex justify-end pt-1">
-                            <button type="button" id="btn-apply-sim" data-on-click="applyCurrentSimulation()" class="py-1 px-3 text-white font-medium rounded-md text-[11px] transition-all shadow-xs" style="background:var(--core);" data-i18n="btn-apply-sim">
+                            <button type="button" id="btn-apply-sim" data-on-click="applyCurrentSimulation()" class="py-1 px-3 text-white font-medium rounded-md text-[11px] transition-all shadow-xs u-bgcore" data-i18n="btn-apply-sim">
                                 ✓ นำยอดจำลองนี้ไปกรอกจริง
                             </button>
                         </div>
@@ -709,13 +710,13 @@
 
                     <!-- Legacy Quick Actions -->
                     <div id="advisor-actions" class="flex flex-wrap gap-2 pt-1">
-                        <button type="button" id="btn-advisor-drop" data-on-click="applyAdvisorDropOne()" class="flex-1 py-1.5 px-2 text-white font-medium rounded-lg text-center transition-all shadow-xs" style="background:var(--core);" data-i18n="btn-advisor-drop">
+                        <button type="button" id="btn-advisor-drop" data-on-click="applyAdvisorDropOne()" class="flex-1 py-1.5 px-2 text-white font-medium rounded-lg text-center transition-all shadow-xs u-bgcore" data-i18n="btn-advisor-drop">
                             🎯 ลด 1 ขั้นบันได
                         </button>
-                        <button type="button" id="btn-advisor-max" data-on-click="applyAdvisorMax()" class="flex-1 py-1.5 px-2 text-white font-medium rounded-lg text-center transition-all shadow-xs" style="background:var(--core);" data-i18n="btn-advisor-max">
+                        <button type="button" id="btn-advisor-max" data-on-click="applyAdvisorMax()" class="flex-1 py-1.5 px-2 text-white font-medium rounded-lg text-center transition-all shadow-xs u-bgcore" data-i18n="btn-advisor-max">
                             🌟 ใช้สิทธิ์สูงสุด
                         </button>
-                        <button type="button" id="btn-advisor-revert" data-on-click="revertAdvisorOptimization()" class="py-1.5 px-2 font-medium rounded-lg text-center transition-all" style="display:none; background:var(--panel-2); color:var(--ink); border:1px solid var(--line);" data-i18n="btn-advisor-revert">
+                        <button type="button" id="btn-advisor-revert" data-on-click="revertAdvisorOptimization()" class="py-1.5 px-2 font-medium rounded-lg text-center transition-all u-bgp2 u-ink u-bl" style="display:none" data-i18n="btn-advisor-revert">
                             ↺ คืนค่าเดิม
                         </button>
                     </div>
@@ -723,64 +724,64 @@
             </div>
 
             <!-- Phase 66: Thai Revenue Dept. ภ.ง.ด. 90/91 Statutory e-Filing Form Pre-fill Worksheet -->
-            <div id="panelEFilingWorksheet" class="reorder-card bg-white p-4 rounded-xl border" style="border-color:var(--line);">
+            <div id="panelEFilingWorksheet" class="reorder-card bg-white p-4 rounded-xl border u-bcl" >
                 <div class="panel-header flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
                         <h3 class="panel-title text-base font-bold text-gray-800" id="lbl-panel-efiling" data-i18n="lbl-panel-efiling">
                             📋 ใบกรอก ภ.ง.ด. 90/91 e-Filing (Revenue Dept. Worksheet)
                         </h3>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:var(--ok-dim); color:var(--ok); border:1px solid var(--ok);">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full u-ok" style="background:var(--ok-dim); border:1px solid var(--ok)">
                             RD Online Match
                         </span>
                     </div>
                     <div class="flex items-center gap-2 no-print">
-                        <button type="button" data-on-click="openDriveModal()" class="py-1 px-2.5 text-xs font-semibold rounded-lg flex items-center gap-1" style="background:rgba(5, 150, 105, 0.12); color:var(--brand, #059669); border:1px solid var(--brand, #059669); cursor:pointer;" id="btnSaveToDrive" title="บันทึกไปยัง Google Drive / Save to Google Drive">
+                        <button type="button" data-on-click="openDriveModal()" class="py-1 px-2.5 text-xs font-semibold rounded-lg flex items-center gap-1 u-ptr" style="background:rgba(5, 150, 105, 0.12); color:var(--brand, #059669); border:1px solid var(--brand, #059669)" id="btnSaveToDrive" title="บันทึกไปยัง Google Drive / Save to Google Drive">
                             📁 <span id="lblSaveToDrive" data-i18n="btnSaveToDrive">บันทึกไปยัง Google Drive</span>
                         </button>
-                        <button type="button" data-on-click="copyAllEFilingSummary()" class="py-1 px-2.5 text-xs font-semibold rounded-lg" style="background:var(--panel-2); color:var(--ink); border:1px solid var(--line); cursor:pointer;" id="btnCopyAllEFiling" title="คัดลอกข้อมูลสรุปทั้งหมดสำหรับยื่นภาษี">
+                        <button type="button" data-on-click="copyAllEFilingSummary()" class="py-1 px-2.5 text-xs font-semibold rounded-lg u-bgp2 u-ink u-bl u-ptr" id="btnCopyAllEFiling" title="คัดลอกข้อมูลสรุปทั้งหมดสำหรับยื่นภาษี">
                             📋 <span id="lblBtnCopyAllEFiling" data-i18n="lblBtnCopyAllEFiling">คัดลอกสรุปทั้งหมด</span>
                         </button>
                     </div>
                 </div>
                 <div id="panelEFilingWorksheetBody" class="space-y-4">
                     <!-- Guidance Bar -->
-                    <div class="p-2.5 rounded-lg border text-xs flex items-center justify-between flex-wrap gap-2" style="background:var(--panel-2); border-color:var(--line);">
+                    <div class="p-2.5 rounded-lg border text-xs flex items-center justify-between flex-wrap gap-2 u-bgp2 u-bcl" >
                         <div class="flex items-center gap-2">
                             <span>🌐</span>
-                            <span id="lblEFilingPortalDesc" class="text-xs" style="color:var(--ink-dim);" data-i18n="lblEFilingPortalDesc">
+                            <span id="lblEFilingPortalDesc" class="text-xs u-dim" data-i18n="lblEFilingPortalDesc">
                                 ตัวเลขจัดเรียงตรงตามหน้าจอระบบยื่นแบบออนไลน์ของกรมสรรพากร (efiling.rd.go.th) กดปุ่มคัดลอกเพื่อนำไปวางได้ทันที
                             </span>
                         </div>
-                        <a href="https://efiling.rd.go.th" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-xs font-semibold rounded-md text-white flex items-center gap-1" style="background:var(--core);" id="linkRdOnline" data-i18n="linkRdOnline">
+                        <a href="https://efiling.rd.go.th" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-xs font-semibold rounded-md text-white flex items-center gap-1 u-bgcore" id="linkRdOnline" data-i18n="linkRdOnline">
                             <span>เปิดเว็บสรรพากร ➔</span>
                         </a>
                     </div>
 
                     <!-- Phase 74: Statutory 500,000 THB Retirement Deductions Ceiling Pool Warning Bridge -->
-                    <div id="boxRetirementPool500k" class="p-3 rounded-xl border space-y-2 text-xs" style="background:var(--panel); border-color:var(--line);">
+                    <div id="boxRetirementPool500k" class="p-3 rounded-xl border space-y-2 text-xs u-bgp u-bcl" >
                         <div class="flex justify-between items-center flex-wrap gap-2">
-                            <div class="font-bold flex items-center gap-1.5" style="color:var(--ink);">
+                            <div class="font-bold flex items-center gap-1.5 u-ink" >
                                 <span>🛡️</span>
                                 <span id="lblPool500kTitle" data-i18n="lblPool500kTitle">เพดานลดหย่อนกลุ่มเกษียณ 500,000 บาท (ม.47 แห่งประมวลรัษฎากร)</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <span id="badgePoolStatus" class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:var(--ok-dim); color:var(--ok); border:1px solid var(--ok);">
+                                <span id="badgePoolStatus" class="text-[10px] font-bold px-2 py-0.5 rounded-full u-ok" style="background:var(--ok-dim); border:1px solid var(--ok)">
                                     ปลอดภัย (Safe)
                                 </span>
-                                <span id="valPoolCombinedText" class="font-mono font-bold" style="color:var(--ink);">0 / 500,000 บาท</span>
+                                <span id="valPoolCombinedText" class="font-mono font-bold u-ink" >0 / 500,000 บาท</span>
                             </div>
                         </div>
 
                         <!-- Progress Bar Container -->
-                        <div class="w-full h-2 rounded-full overflow-hidden" style="background:var(--panel-2); border:1px solid var(--line);">
-                            <div id="barPoolProgress" class="h-full rounded-full transition-all duration-300" style="width: 0%; background:var(--core);"></div>
+                        <div class="w-full h-2 rounded-full overflow-hidden u-bgp2 u-bl" >
+                            <div id="barPoolProgress" class="h-full rounded-full transition-all duration-300 u-bgcore" style="width:0%"></div>
                         </div>
 
                         <!-- Breakdown Chips & Headroom Notice -->
-                        <div class="flex justify-between items-center flex-wrap gap-2 text-[11px] pt-1" style="color:var(--ink-dim);">
+                        <div class="flex justify-between items-center flex-wrap gap-2 text-[11px] pt-1 u-dim" >
                             <div class="flex items-center gap-2 flex-wrap" id="poolBreakdownChips">
-                                <span class="px-1.5 py-0.5 rounded" style="background:var(--panel-2); border:1px solid var(--line);">PVD: <strong id="valPoolPvd" class="font-mono">0</strong></span>
-                                <span class="px-1.5 py-0.5 rounded" style="background:var(--panel-2); border:1px solid var(--line);">SSF/RMF: <strong id="valPoolRmf" class="font-mono">0</strong></span>
+                                <span class="px-1.5 py-0.5 rounded u-bgp2 u-bl" >PVD: <strong id="valPoolPvd" class="font-mono">0</strong></span>
+                                <span class="px-1.5 py-0.5 rounded u-bgp2 u-bl" >SSF/RMF: <strong id="valPoolRmf" class="font-mono">0</strong></span>
                             </div>
                             <div id="valPoolHeadroomNotice" class="font-medium text-emerald-600">
                                 💡 เพดานคงเหลืออีก: <strong id="valPoolHeadroom" class="font-mono">500,000</strong> บาท
@@ -800,14 +801,14 @@
                     </div>
 
                     <!-- Phase 74: ภ.ง.ด. 90/91 Statutory Pre-Flight Checklist -->
-                    <div id="panelEFilingPreFlightChecklist" class="p-3 rounded-xl border space-y-2.5 text-xs" style="background:var(--panel); border-color:var(--line);">
-                        <div class="flex justify-between items-center flex-wrap gap-2 pb-1 border-b" style="border-color:var(--line);">
-                            <div class="font-bold flex items-center gap-1.5" style="color:var(--ink);">
+                    <div id="panelEFilingPreFlightChecklist" class="p-3 rounded-xl border space-y-2.5 text-xs u-bgp u-bcl" >
+                        <div class="flex justify-between items-center flex-wrap gap-2 pb-1 border-b u-bcl" >
+                            <div class="font-bold flex items-center gap-1.5 u-ink" >
                                 <span>🚀</span>
                                 <span id="lblPreflightTitle" data-i18n="lblPreflightTitle">รายการตรวจสอบก่อนยื่นแบบออนไลน์ (Pre-Flight Checklist)</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <span id="badgeEfPreflightStatus" class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:var(--panel-2); color:var(--ink-dim); border:1px solid var(--line);">
+                                <span id="badgeEfPreflightStatus" class="text-[10px] font-bold px-2 py-0.5 rounded-full u-bgp2 u-dim u-bl" >
                                     0/5 ยังไม่พร้อม
                                 </span>
                                 <button type="button" data-on-click="checkAllPreflight()" class="py-0.5 px-2 text-[10.5px] font-semibold rounded hover:bg-emerald-50 text-emerald-600 border border-emerald-300" id="btnCheckAllPreflight" data-i18n="btnCheckAllPreflight">
@@ -820,12 +821,12 @@
                         </div>
 
                         <!-- 5 Pre-Flight Checkbox Items -->
-                        <div class="space-y-1.5 text-[11.5px]" style="color:var(--ink);">
+                        <div class="space-y-1.5 text-[11.5px] u-ink" >
                             <label class="flex items-start gap-2 p-1.5 rounded cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
                                 <input type="checkbox" id="chk-ef-50tawi" data-on-change="togglePreflightItem('doc50Tawi', this.checked)" class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500">
                                 <div>
                                     <div class="font-semibold" id="lbl-chk-50tawi" data-i18n="lbl-chk-50tawi">1. ตรวจสอบหนังสือรับรองหัก ณ ที่จ่าย (ใบ 50 ทวิ) ครบทุกที่</div>
-                                    <div class="text-[10px]" style="color:var(--ink-dim);" id="sub-chk-50tawi" data-i18n="sub-chk-50tawi">รวมยอดเงินเดือน โบนัส และฟรีแลนซ์ตรงกับเอกสารจริงทุกบริษัท</div>
+                                    <div class="text-[10px] u-dim" id="sub-chk-50tawi" data-i18n="sub-chk-50tawi">รวมยอดเงินเดือน โบนัส และฟรีแลนซ์ตรงกับเอกสารจริงทุกบริษัท</div>
                                 </div>
                             </label>
 
@@ -833,7 +834,7 @@
                                 <input type="checkbox" id="chk-ef-pool500k" data-on-change="togglePreflightItem('pool500k', this.checked)" class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500">
                                 <div>
                                     <div class="font-semibold" id="lbl-chk-pool500k" data-i18n="lbl-chk-pool500k">2. ยอดกลุ่มกองทุนเกษียณ (PVD + SSF + RMF) ไม่เกินเพดาน 500,000 บาท</div>
-                                    <div class="text-[10px]" style="color:var(--ink-dim);" id="sub-chk-pool500k" data-i18n="sub-chk-pool500k">ผ่านเกณฑ์มาตรา 47 แห่งประมวลรัษฎากร ไม่มียอดส่วนเกินตกหล่น</div>
+                                    <div class="text-[10px] u-dim" id="sub-chk-pool500k" data-i18n="sub-chk-pool500k">ผ่านเกณฑ์มาตรา 47 แห่งประมวลรัษฎากร ไม่มียอดส่วนเกินตกหล่น</div>
                                 </div>
                             </label>
 
@@ -841,7 +842,7 @@
                                 <input type="checkbox" id="chk-ef-thaiesg" data-on-change="togglePreflightItem('thaiEsg', this.checked)" class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500">
                                 <div>
                                     <div class="font-semibold" id="lbl-chk-thaiesg" data-i18n="lbl-chk-thaiesg">3. กองทุนรวมไทยเพื่อความยั่งยืน (ThaiESG) ถูกต้องตามเกณฑ์</div>
-                                    <div class="text-[10px]" style="color:var(--ink-dim);" id="sub-chk-thaiesg" data-i18n="sub-chk-thaiesg">ไม่เกิน 300,000 บาท (และไม่เกิน 30% ของเงินได้) พร้อมถือครองครบ 5 ปีวันชนวัน</div>
+                                    <div class="text-[10px] u-dim" id="sub-chk-thaiesg" data-i18n="sub-chk-thaiesg">ไม่เกิน 300,000 บาท (และไม่เกิน 30% ของเงินได้) พร้อมถือครองครบ 5 ปีวันชนวัน</div>
                                 </div>
                             </label>
 
@@ -849,7 +850,7 @@
                                 <input type="checkbox" id="chk-ef-consent" data-on-change="togglePreflightItem('consentRd', this.checked)" class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500">
                                 <div>
                                     <div class="font-semibold" id="lbl-chk-consent" data-i18n="lbl-chk-consent">4. ยืนยันการให้ความยินยอม (Consent) ส่งข้อมูลลดหย่อนสู่สรรพากร</div>
-                                    <div class="text-[10px]" style="color:var(--ink-dim);" id="sub-chk-consent" data-i18n="sub-chk-consent">กดยินยอมในแอปพลิเคชัน บลจ. หรือบริษัทประกัน ให้ส่งข้อมูลภาษีออนไลน์อัตโนมัติ</div>
+                                    <div class="text-[10px] u-dim" id="sub-chk-consent" data-i18n="sub-chk-consent">กดยินยอมในแอปพลิเคชัน บลจ. หรือบริษัทประกัน ให้ส่งข้อมูลภาษีออนไลน์อัตโนมัติ</div>
                                 </div>
                             </label>
 
@@ -857,7 +858,7 @@
                                 <input type="checkbox" id="chk-ef-promptpay" data-on-change="togglePreflightItem('promptPayCitizen', this.checked)" class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500">
                                 <div>
                                     <div class="font-semibold" id="lbl-chk-promptpay" data-i18n="lbl-chk-promptpay">5. ผูกบัญชีพร้อมเพย์ด้วยเลขบัตรประชาชน 13 หลัก</div>
-                                    <div class="text-[10px]" style="color:var(--ink-dim);" id="sub-chk-promptpay" data-i18n="sub-chk-promptpay">สำหรับการรับเงินภาษีคืนเข้าบัญชีธนาคารโดยตรงจากกรมสรรพากรโดยไม่ต้องรอเช็ค</div>
+                                    <div class="text-[10px] u-dim" id="sub-chk-promptpay" data-i18n="sub-chk-promptpay">สำหรับการรับเงินภาษีคืนเข้าบัญชีธนาคารโดยตรงจากกรมสรรพากรโดยไม่ต้องรอเช็ค</div>
                                 </div>
                             </label>
                         </div>
@@ -866,8 +867,8 @@
                     <!-- 4 Step Boxes Grid -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                         <!-- Box 1: รายการเงินได้พึงประเมิน 40(1) - 40(8) -->
-                        <div class="p-3 rounded-xl border space-y-2.5" style="background:var(--panel-2); border-color:var(--line);">
-                            <div class="font-bold flex justify-between items-center pb-1.5 border-b" style="border-color:var(--line); color:var(--ink);">
+                        <div class="p-3 rounded-xl border space-y-2.5 u-bgp2 u-bcl" >
+                            <div class="font-bold flex justify-between items-center pb-1.5 border-b u-bcl u-ink" >
                                 <span id="lblEfStep1Title" data-i18n="lblEfStep1Title">ขั้นที่ 1: รายการเงินได้ (Assessable Income)</span>
                                 <span class="text-[10px] text-gray-500 font-normal">RD Step 2</span>
                             </div>
@@ -879,7 +880,7 @@
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="font-mono font-bold" id="valEf401">0.00</span>
-                                    <button type="button" data-on-click="copyEFilingField('valEf401', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px]" style="border-color:var(--line); color:var(--ink-dim);" title="คัดลอกค่านี้">📋</button>
+                                    <button type="button" data-on-click="copyEFilingField('valEf401', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px] u-bcl u-dim" title="คัดลอกค่านี้">📋</button>
                                 </div>
                             </div>
                             <!-- 40(2) -->
@@ -890,7 +891,7 @@
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="font-mono font-bold" id="valEf402">0.00</span>
-                                    <button type="button" data-on-click="copyEFilingField('valEf402', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px]" style="border-color:var(--line); color:var(--ink-dim);" title="คัดลอกค่านี้">📋</button>
+                                    <button type="button" data-on-click="copyEFilingField('valEf402', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px] u-bcl u-dim" title="คัดลอกค่านี้">📋</button>
                                 </div>
                             </div>
                             <!-- 40(4)(ข) -->
@@ -901,19 +902,19 @@
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="font-mono font-bold" id="valEf404b">0.00</span>
-                                    <button type="button" data-on-click="copyEFilingField('valEf404b', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px]" style="border-color:var(--line); color:var(--ink-dim);" title="คัดลอกค่านี้">📋</button>
+                                    <button type="button" data-on-click="copyEFilingField('valEf404b', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px] u-bcl u-dim" title="คัดลอกค่านี้">📋</button>
                                 </div>
                             </div>
                             <!-- ค่าใช้จ่าย 50% -->
-                            <div class="flex justify-between items-center pt-1 border-t" style="border-color:var(--line);">
+                            <div class="flex justify-between items-center pt-1 border-t u-bcl" >
                                 <div class="text-gray-600" id="lblEfExpense" data-i18n="lblEfExpense">หักค่าใช้จ่ายตามกฎหมาย (50% สูงสุด 1 แสน)</div>
                                 <span class="font-mono font-semibold text-red-500" id="valEfExpense">- 0.00</span>
                             </div>
                         </div>
 
                         <!-- Box 2: รายการหักลดหย่อนภาษี 4 กลุ่ม -->
-                        <div class="p-3 rounded-xl border space-y-2.5" style="background:var(--panel-2); border-color:var(--line);">
-                            <div class="font-bold flex justify-between items-center pb-1.5 border-b" style="border-color:var(--line); color:var(--ink);">
+                        <div class="p-3 rounded-xl border space-y-2.5 u-bgp2 u-bcl" >
+                            <div class="font-bold flex justify-between items-center pb-1.5 border-b u-bcl u-ink" >
                                 <span id="lblEfStep2Title" data-i18n="lblEfStep2Title">ขั้นที่ 2: ค่าลดหย่อน (Deductions)</span>
                                 <span class="text-[10px] text-gray-500 font-normal">RD Step 3</span>
                             </div>
@@ -925,7 +926,7 @@
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="font-mono font-bold text-red-500" id="valEfGroupA">- 60,000.00</span>
-                                    <button type="button" data-on-click="copyEFilingField('valEfGroupA', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px]" style="border-color:var(--line); color:var(--ink-dim);" title="คัดลอกค่านี้">📋</button>
+                                    <button type="button" data-on-click="copyEFilingField('valEfGroupA', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px] u-bcl u-dim" title="คัดลอกค่านี้">📋</button>
                                 </div>
                             </div>
                             <!-- กลุ่ม B -->
@@ -936,7 +937,7 @@
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="font-mono font-bold text-red-500" id="valEfGroupB">- 0.00</span>
-                                    <button type="button" data-on-click="copyEFilingField('valEfGroupB', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px]" style="border-color:var(--line); color:var(--ink-dim);" title="คัดลอกค่านี้">📋</button>
+                                    <button type="button" data-on-click="copyEFilingField('valEfGroupB', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px] u-bcl u-dim" title="คัดลอกค่านี้">📋</button>
                                 </div>
                             </div>
                             <!-- กลุ่ม C -->
@@ -947,7 +948,7 @@
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="font-mono font-bold text-red-500" id="valEfGroupC">- 0.00</span>
-                                    <button type="button" data-on-click="copyEFilingField('valEfGroupC', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px]" style="border-color:var(--line); color:var(--ink-dim);" title="คัดลอกค่านี้">📋</button>
+                                    <button type="button" data-on-click="copyEFilingField('valEfGroupC', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px] u-bcl u-dim" title="คัดลอกค่านี้">📋</button>
                                 </div>
                             </div>
                             <!-- กลุ่ม D -->
@@ -958,17 +959,17 @@
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <span class="font-mono font-bold text-red-500" id="valEfGroupD">- 0.00</span>
-                                    <button type="button" data-on-click="copyEFilingField('valEfGroupD', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px]" style="border-color:var(--line); color:var(--ink-dim);" title="คัดลอกค่านี้">📋</button>
+                                    <button type="button" data-on-click="copyEFilingField('valEfGroupD', this)" class="p-1 px-1.5 rounded hover:bg-gray-200 border text-[10px] u-bcl u-dim" title="คัดลอกค่านี้">📋</button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Summary & Balance Strip -->
-                    <div class="p-3.5 rounded-xl border flex flex-col sm:flex-row justify-between items-center gap-3" style="background:var(--panel-2); border-color:var(--line);">
+                    <div class="p-3.5 rounded-xl border flex flex-col sm:flex-row justify-between items-center gap-3 u-bgp2 u-bcl" >
                         <div>
                             <div class="text-xs font-semibold text-gray-500" id="lblEfNetBalanceTitle" data-i18n="lblEfNetBalanceTitle">สรุปยอดภาษีสุทธิ (Net Tax Outcome):</div>
-                            <div class="text-xl font-extrabold" id="valEfNetBalance" style="color:var(--ok);">ภาษีพอดี (0.00 บาท)</div>
+                            <div class="text-xl font-extrabold u-ok" id="valEfNetBalance" >ภาษีพอดี (0.00 บาท)</div>
                             <div class="text-[11px] text-gray-500" id="descEfNetBalance" data-i18n="descEfNetBalance">คำนวณหักภาษี ณ ที่จ่าย 50 ทวิ และเครดิตภาษีเงินปันผลแล้ว</div>
                         </div>
                         <div class="flex items-center gap-2">
@@ -981,17 +982,17 @@
             </div>
 
             <!-- 6. Tax Scenario Comparator & Bracket Inflation Stress-Tester -->
-            <div id="panelTaxScenario" class="reorder-card mt-4 p-4 rounded-xl border text-xs space-y-3 no-print" style="background:var(--panel-2); border-color:var(--line);">
+            <div id="panelTaxScenario" class="reorder-card mt-4 p-4 rounded-xl border text-xs space-y-3 no-print u-bgp2 u-bcl" >
                 <div class="panel-header flex items-center justify-between mb-2">
                     <h3 class="panel-title text-xs font-bold text-gray-800" id="lbl-panel-scenario" data-i18n="lbl-panel-scenario">4. เปรียบเทียบ Scenario &amp; ทดสอบเงินเฟ้อ</h3>
                 </div>
                 <div id="panelTaxScenarioBody">
-                    <div id="taxScenarioComparePanel" class="p-4 rounded-xl shadow-md border text-xs space-y-3" style="background:var(--panel); border-color:var(--line);">
-                        <div class="flex justify-between items-center border-b pb-2" style="border-color:var(--line);">
-                            <span class="font-bold flex items-center gap-1.5" style="color:var(--ink);" id="lbl-compare-header">
+                    <div id="taxScenarioComparePanel" class="p-4 rounded-xl shadow-md border text-xs space-y-3 u-bgp u-bcl" >
+                        <div class="flex justify-between items-center border-b pb-2 u-bcl" >
+                            <span class="font-bold flex items-center gap-1.5 u-ink" id="lbl-compare-header">
                                 <span>📊</span> <span data-i18n="lbl-compare-header">เปรียบเทียบ Scenario A (ปัจจุบัน) vs Scenario B (เปรียบเทียบ)</span>
                             </span>
-                            <button type="button" data-on-click="copyCurrentToScenarioB()" class="py-1 px-2.5 font-medium rounded text-[11px] transition-all" style="background:var(--panel-2); color:var(--ink); border:1px solid var(--line); cursor:pointer;">
+                            <button type="button" data-on-click="copyCurrentToScenarioB()" class="py-1 px-2.5 font-medium rounded text-[11px] transition-all u-bgp2 u-ink u-bl u-ptr" >
                                 <span id="lbl-copy-curr-b" data-i18n="lbl-copy-curr-b">📋 คัดลอกค่าปัจจุบันไป B</span>
                             </button>
                         </div>
@@ -999,16 +1000,16 @@
                         <!-- Scenario B Inputs Grid -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
-                                <label class="block font-medium mb-1" style="color:var(--ink-dim);" id="lbl-scen-income" data-i18n="lbl-scen-income">รายได้รวม B (บาท/ปี):</label>
-                                <input type="number" id="scenIncome" class="w-full p-2 rounded-lg text-xs" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" placeholder="เช่น 600000" data-on-input="runTaxScenarioComparison()" inputmode="decimal" autocomplete="off">
+                                <label class="block font-medium mb-1 u-dim" id="lbl-scen-income" data-i18n="lbl-scen-income">รายได้รวม B (บาท/ปี):</label>
+                                <input type="number" id="scenIncome" class="w-full p-2 rounded-lg text-xs ms-inp-theme" placeholder="เช่น 600000" data-on-input="runTaxScenarioComparison()" inputmode="decimal" autocomplete="off">
                             </div>
                             <div>
-                                <label class="block font-medium mb-1" style="color:var(--ink-dim);" id="lbl-scen-ded" data-i18n="lbl-scen-ded">ลดหย่อนอื่นๆ B (บาท/ปี):</label>
-                                <input type="number" id="scenDeductions" class="w-full p-2 rounded-lg text-xs" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" placeholder="เช่น 100000" data-on-input="runTaxScenarioComparison()" inputmode="decimal" autocomplete="off">
+                                <label class="block font-medium mb-1 u-dim" id="lbl-scen-ded" data-i18n="lbl-scen-ded">ลดหย่อนอื่นๆ B (บาท/ปี):</label>
+                                <input type="number" id="scenDeductions" class="w-full p-2 rounded-lg text-xs ms-inp-theme" placeholder="เช่น 100000" data-on-input="runTaxScenarioComparison()" inputmode="decimal" autocomplete="off">
                             </div>
                             <div>
-                                <label class="block font-medium mb-1" style="color:var(--ink-dim);" id="lbl-scen-infl" data-i18n="lbl-scen-infl">อัตราเงินเฟ้อ / Inflation (%):</label>
-                                <input type="number" id="scenInflation" class="w-full p-2 rounded-lg text-xs" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" placeholder="เช่น 4" value="0" data-on-input="runTaxScenarioComparison()" inputmode="decimal" autocomplete="off">
+                                <label class="block font-medium mb-1 u-dim" id="lbl-scen-infl" data-i18n="lbl-scen-infl">อัตราเงินเฟ้อ / Inflation (%):</label>
+                                <input type="number" id="scenInflation" class="w-full p-2 rounded-lg text-xs ms-inp-theme" placeholder="เช่น 4" value="0" data-on-input="runTaxScenarioComparison()" inputmode="decimal" autocomplete="off">
                             </div>
                         </div>
 
@@ -1018,37 +1019,37 @@
                         </div>
 
                         <!-- Bracket Creep & Real Purchasing Power Callout -->
-                        <div id="scenBracketCreepCallout" class="p-2.5 rounded-lg border text-[11px] leading-relaxed" style="display:none; background:var(--panel-2); border-color:var(--line); color:var(--ink);"></div>
+                        <div id="scenBracketCreepCallout" class="p-2.5 rounded-lg border text-[11px] leading-relaxed u-bgp2 u-bcl u-ink" style="display:none"></div>
                     </div>
                 </div>
             </div>
 
             <!-- 7. Thai Tax Planning Calendar & Deadline Compliance Tracker (Roadmap Phase 52) -->
-            <div id="panelTaxCalendar" class="reorder-card mt-4 p-4 rounded-xl border text-xs space-y-3 no-print" style="background:var(--panel-2); border-color:var(--line);">
+            <div id="panelTaxCalendar" class="reorder-card mt-4 p-4 rounded-xl border text-xs space-y-3 no-print u-bgp2 u-bcl" >
                 <div class="panel-header flex items-center justify-between mb-2">
                     <h3 class="panel-title text-xs font-bold text-gray-800" id="lbl-panel-calendar" data-i18n="lbl-panel-calendar">5. ปฏิทินภาษี &amp; วันครบกำหนด (Tax Planning Calendar)</h3>
                 </div>
                 <div id="panelTaxCalendarBody">
-                    <div id="taxCalendarPanel" class="p-4 rounded-xl shadow-md border text-xs space-y-3" style="background:var(--panel); border-color:var(--line);">
-                        <div class="flex justify-between items-center border-b pb-2" style="border-color:var(--line);">
-                            <span class="font-bold flex items-center gap-1.5" style="color:var(--ink);" id="lbl-tax-calendar-header">
+                    <div id="taxCalendarPanel" class="p-4 rounded-xl shadow-md border text-xs space-y-3 u-bgp u-bcl" >
+                        <div class="flex justify-between items-center border-b pb-2 u-bcl" >
+                            <span class="font-bold flex items-center gap-1.5 u-ink" id="lbl-tax-calendar-header">
                                 <span>🗓️</span> <span data-i18n="lbl-tax-calendar-header">กำหนดการยื่นแบบและชำระภาษีสำคัญ (Statutory Tax Deadlines)</span>
                             </span>
-                            <button type="button" data-on-click="resetTaxCalendarChecklist()" class="py-1 px-2.5 font-medium rounded text-[11px] transition-all" style="background:var(--panel-2); color:var(--ink-faint); border:1px solid var(--line); cursor:pointer;">
+                            <button type="button" data-on-click="resetTaxCalendarChecklist()" class="py-1 px-2.5 font-medium rounded text-[11px] transition-all u-bgp2 u-faint u-bl u-ptr" >
                                 <span id="lbl-reset-tax-calendar" data-i18n="lbl-reset-tax-calendar">↺ รีเซ็ตเช็คลิสต์</span>
                             </button>
                         </div>
 
                         <!-- Next Deadline Urgency Banner -->
-                        <div id="taxCalendarNextBanner" class="p-3 rounded-lg border flex items-center justify-between flex-wrap gap-2" style="background:var(--panel-2); border-color:var(--core);">
+                        <div id="taxCalendarNextBanner" class="p-3 rounded-lg border flex items-center justify-between flex-wrap gap-2 u-bgp2" style="border-color:var(--core)">
                             <div class="flex items-center gap-2">
                                 <span style="font-size:20px;">⏳</span>
                                 <div>
-                                    <div class="font-semibold" style="color:var(--ink);" id="lbl-next-deadline-title" data-i18n="lbl-next-deadline-title">วันครบกำหนดที่ใกล้ที่สุด:</div>
-                                    <div class="text-[11px]" style="color:var(--ink-dim);" id="val-next-deadline-desc">-</div>
+                                    <div class="font-semibold u-ink" id="lbl-next-deadline-title" data-i18n="lbl-next-deadline-title">วันครบกำหนดที่ใกล้ที่สุด:</div>
+                                    <div class="text-[11px] u-dim" id="val-next-deadline-desc">-</div>
                                 </div>
                             </div>
-                            <span id="val-next-deadline-badge" class="px-3 py-1 rounded-full font-bold text-xs" style="background:var(--core); color:#fff;">- วัน</span>
+                            <span id="val-next-deadline-badge" class="px-3 py-1 rounded-full font-bold text-xs u-bgcore u-white" >- วัน</span>
                         </div>
 
                         <!-- Statutory Milestones Grid -->
@@ -1057,8 +1058,8 @@
                         </div>
 
                         <!-- Year-End Tax Deduction Checklist Callout -->
-                        <div class="p-3 rounded-lg border text-[11px] leading-relaxed" style="background:rgba(16, 185, 129, 0.08); border-color:var(--ok); color:var(--ink);">
-                            <div class="font-bold flex items-center gap-1.5 mb-1" style="color:var(--ok);">
+                        <div class="p-3 rounded-lg border text-[11px] leading-relaxed u-ink" style="background:rgba(16, 185, 129, 0.08); border-color:var(--ok)">
+                            <div class="font-bold flex items-center gap-1.5 mb-1 u-ok" >
                                 <span>💡</span> <span id="lbl-tax-calendar-tip-title" data-i18n="lbl-tax-calendar-tip-title">ข้อแนะนำการวางแผนลดหย่อนภาษี</span>
                             </div>
                             <div id="lbl-tax-calendar-tip-desc" data-i18n="lbl-tax-calendar-tip-desc">
@@ -1072,144 +1073,144 @@
 
         <div class="flex justify-between items-center mt-4 pt-3 border-t border-gray-200">
             <div class="flex items-center gap-2 flex-wrap">
-                <button type="button" data-on-click="undoTaxChange()" id="btn-undo-tax" class="py-1.5 px-3 md-btn-outlined text-xs font-semibold rounded-lg flex items-center gap-1.5 no-print" style="display:none; color:var(--core); border:1px solid var(--line); cursor:pointer;" title="เลิกทำ / Undo (Ctrl+Z)">
+                <button type="button" data-on-click="undoTaxChange()" id="btn-undo-tax" class="py-1.5 px-3 md-btn-outlined text-xs font-semibold rounded-lg flex items-center gap-1.5 no-print u-core u-bl u-ptr" style="display:none" title="เลิกทำ / Undo (Ctrl+Z)">
                     <span>↩</span> <span id="lbl-undo-tax" data-i18n="lbl-undo-tax">เลิกทำ (Undo)</span>
                 </button>
-                <button data-on-click="copyTaxSummary()" id="btn-copy-tax" class="py-1.5 px-3 md-btn-outlined text-xs font-medium rounded-lg flex items-center gap-1.5" style="color:var(--ink); border:1px solid var(--line);">
+                <button data-on-click="copyTaxSummary()" id="btn-copy-tax" class="py-1.5 px-3 md-btn-outlined text-xs font-medium rounded-lg flex items-center gap-1.5 u-ink u-bl" >
                     <span id="lbl-copy-tax" data-i18n="lbl-copy-tax">📋 คัดลอกสรุปภาษี</span>
                 </button>
-                <button data-on-click="printTaxReport()" id="btn-print-tax" class="py-1.5 px-3 md-btn-flat text-white text-xs font-medium rounded-lg flex items-center gap-1.5 no-print" style="background:var(--core);">
+                <button data-on-click="printTaxReport()" id="btn-print-tax" class="py-1.5 px-3 md-btn-flat text-white text-xs font-medium rounded-lg flex items-center gap-1.5 no-print u-bgcore" >
                     <span id="lbl-print-tax" data-i18n="lbl-print-tax">🖨️ พิมพ์ / PDF</span>
                 </button>
-                <button type="button" data-on-click="resetTaxForm()" id="btn-reset-tax" class="py-1.5 px-3 md-btn-outlined text-xs font-medium rounded-lg flex items-center gap-1.5 no-print" style="color:var(--ink-faint); border:1px solid var(--line); cursor:pointer;">
+                <button type="button" data-on-click="resetTaxForm()" id="btn-reset-tax" class="py-1.5 px-3 md-btn-outlined text-xs font-medium rounded-lg flex items-center gap-1.5 no-print u-faint u-bl u-ptr" >
                     <span id="lbl-reset-tax" data-i18n="lbl-reset-tax">ล้างข้อมูล</span>
                 </button>
             </div>
-            <p class="text-xs text-gray-400">v2.10.0</p>
+            <p class="text-xs text-gray-400">v2.10.1</p>
         </div>
     </div>
 
     <!-- Printable Annual Tax Return & Deduction Summary (Print-Only) -->
-    <div id="taxPrintReport" class="print-only" style="display:none; width:100%; max-width:800px; margin:0 auto; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Prompt', sans-serif; color:#0f172a;">
+    <div id="taxPrintReport" class="print-only u-w100" style="display:none; max-width:800px; margin:0 auto; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Prompt', sans-serif; color:#0f172a">
         <!-- Header -->
-        <div style="border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:flex-start;">
+        <div class="u-mb12 u-flex u-jb u-ais" style="border-bottom:2px solid #0f172a; padding-bottom:8px">
             <div>
-                <div style="font-size:18px; font-weight:800; color:#0f172a;" id="print-doc-title">รายงานสรุปภาษีเงินได้บุคคลธรรมดาประจำปี (แบบ ภ.ง.ด.91/90)</div>
-                <div style="font-size:11px; color:#475569;" id="print-doc-sub" data-i18n="print-doc-sub">เอกสารสรุปประมาณการคำนวณภาษีและรายการหักลดหย่อน เพื่อใช้ประกอบการยื่นแบบชำระภาษี</div>
+                <div class="u-fw8" style="font-size:18px; color:#0f172a" id="print-doc-title">รายงานสรุปภาษีเงินได้บุคคลธรรมดาประจำปี (แบบ ภ.ง.ด.91/90)</div>
+                <div class="u-t11" style="color:#475569" id="print-doc-sub" data-i18n="print-doc-sub">เอกสารสรุปประมาณการคำนวณภาษีและรายการหักลดหย่อน เพื่อใช้ประกอบการยื่นแบบชำระภาษี</div>
             </div>
-            <div style="text-align:right; font-size:11px; color:#475569; line-height:1.4;">
-                <div style="font-weight:700; color:#0f172a; font-size:12px;" id="print-tax-year">ปีภาษี 2569 (2026)</div>
+            <div class="u-tr u-t11 u-lh14" style="color:#475569">
+                <div class="u-fw7 u-t12" style="color:#0f172a" id="print-tax-year">ปีภาษี 2569 (2026)</div>
                 <div id="print-timestamp">วันที่จัดทำ: 17 ต.ค. 2569 10:45</div>
-                <div style="color:#059669; font-weight:600;">🔒 100% Private Client-Side Calculation</div>
+                <div class="u-fw6" style="color:#059669">🔒 100% Private Client-Side Calculation</div>
             </div>
         </div>
 
         <!-- Section 1: Assessable Income -->
-        <div style="margin-bottom:12px;">
-            <div style="font-size:12px; font-weight:700; background:#f1f5f9; padding:4px 8px; border-left:4px solid #2563eb; margin-bottom:4px;" id="print-lbl-sec1" data-i18n="print-lbl-sec1">ส่วนที่ 1: เงินได้พึงประเมิน (Assessable Income)</div>
-            <table style="width:100%; border-collapse:collapse; font-size:11.5px;">
+        <div class="u-mb12" >
+            <div class="u-t12 u-fw7 u-p48 u-mb4" style="background:#f1f5f9; border-left:4px solid #2563eb" id="print-lbl-sec1" data-i18n="print-lbl-sec1">ส่วนที่ 1: เงินได้พึงประเมิน (Assessable Income)</div>
+            <table class="u-w100 u-t115" style="border-collapse:collapse">
                 <tbody>
-                    <tr style="border-bottom:1px solid #e2e8f0;">
-                        <td style="padding:4px 8px;" id="print-lbl-income-main" data-i18n="print-lbl-income-main">เงินเดือน / ค่าจ้างประจำ (มาตรา 40(1))</td>
-                        <td style="padding:4px 8px; text-align:right; font-weight:600;" id="print-val-income-main">0 บาท</td>
+                    <tr class="u-bbe2" >
+                        <td class="u-p48" id="print-lbl-income-main" data-i18n="print-lbl-income-main">เงินเดือน / ค่าจ้างประจำ (มาตรา 40(1))</td>
+                        <td class="u-p48 u-tr u-fw6" id="print-val-income-main">0 บาท</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #e2e8f0;">
-                        <td style="padding:4px 8px;" id="print-lbl-income-bonus" data-i18n="print-lbl-income-bonus">โบนัสและเงินได้พิเศษอื่นๆ (มาตรา 40(2))</td>
-                        <td style="padding:4px 8px; text-align:right; font-weight:600;" id="print-val-income-bonus">0 บาท</td>
+                    <tr class="u-bbe2" >
+                        <td class="u-p48" id="print-lbl-income-bonus" data-i18n="print-lbl-income-bonus">โบนัสและเงินได้พิเศษอื่นๆ (มาตรา 40(2))</td>
+                        <td class="u-p48 u-tr u-fw6" id="print-val-income-bonus">0 บาท</td>
                     </tr>
-                    <tr style="border-bottom:2px solid #cbd5e1; background:#f8fafc; font-weight:700;">
+                    <tr class="u-fw7" style="border-bottom:2px solid #cbd5e1; background:#f8fafc">
                         <td style="padding:5px 8px;" id="print-lbl-income-total" data-i18n="print-lbl-income-total">รวมเงินได้พึงประเมินทั้งปี</td>
-                        <td style="padding:5px 8px; text-align:right; color:#2563eb;" id="print-val-income-total">0 บาท</td>
+                        <td class="u-tr" style="padding:5px 8px; color:#2563eb" id="print-val-income-total">0 บาท</td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
         <!-- Section 2: Deductions & Allowances -->
-        <div style="margin-bottom:12px;">
-            <div style="font-size:12px; font-weight:700; background:#f1f5f9; padding:4px 8px; border-left:4px solid #0d9488; margin-bottom:4px;" id="print-lbl-sec2" data-i18n="print-lbl-sec2">ส่วนที่ 2: รายการหักค่าใช้จ่ายและค่าลดหย่อน (Deductions & Allowances)</div>
-            <table style="width:100%; border-collapse:collapse; font-size:11.5px;">
+        <div class="u-mb12" >
+            <div class="u-t12 u-fw7 u-p48 u-mb4" style="background:#f1f5f9; border-left:4px solid #0d9488" id="print-lbl-sec2" data-i18n="print-lbl-sec2">ส่วนที่ 2: รายการหักค่าใช้จ่ายและค่าลดหย่อน (Deductions & Allowances)</div>
+            <table class="u-w100 u-t115" style="border-collapse:collapse">
                 <tbody>
-                    <tr style="border-bottom:1px solid #e2e8f0;">
-                        <td style="padding:4px 8px;" id="print-lbl-deduct-expense" data-i18n="print-lbl-deduct-expense">ค่าใช้จ่ายตามกฎหมาย (50% ของเงินได้ แต่ไม่เกิน 100,000 บาท)</td>
-                        <td style="padding:4px 8px; text-align:right; color:#dc2626;" id="print-val-deduct-expense">- 0 บาท</td>
+                    <tr class="u-bbe2" >
+                        <td class="u-p48" id="print-lbl-deduct-expense" data-i18n="print-lbl-deduct-expense">ค่าใช้จ่ายตามกฎหมาย (50% ของเงินได้ แต่ไม่เกิน 100,000 บาท)</td>
+                        <td class="u-p48 u-tr u-red6" id="print-val-deduct-expense">- 0 บาท</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #e2e8f0;">
-                        <td style="padding:4px 8px;" id="print-lbl-deduct-personal" data-i18n="print-lbl-deduct-personal">ค่าลดหย่อนส่วนตัวผู้มีเงินได้</td>
-                        <td style="padding:4px 8px; text-align:right; color:#dc2626;" id="print-val-deduct-personal">- 60,000 บาท</td>
+                    <tr class="u-bbe2" >
+                        <td class="u-p48" id="print-lbl-deduct-personal" data-i18n="print-lbl-deduct-personal">ค่าลดหย่อนส่วนตัวผู้มีเงินได้</td>
+                        <td class="u-p48 u-tr u-red6" id="print-val-deduct-personal">- 60,000 บาท</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #e2e8f0;">
-                        <td style="padding:4px 8px;" id="print-lbl-deduct-sso" data-i18n="print-lbl-deduct-sso">เงินสมทบกองทุนประกันสังคม (SSO)</td>
-                        <td style="padding:4px 8px; text-align:right; color:#dc2626;" id="print-val-deduct-sso">- 0 บาท</td>
+                    <tr class="u-bbe2" >
+                        <td class="u-p48" id="print-lbl-deduct-sso" data-i18n="print-lbl-deduct-sso">เงินสมทบกองทุนประกันสังคม (SSO)</td>
+                        <td class="u-p48 u-tr u-red6" id="print-val-deduct-sso">- 0 บาท</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #e2e8f0;">
-                        <td style="padding:4px 8px;" id="print-lbl-deduct-pvd" data-i18n="print-lbl-deduct-pvd">เงินสะสมกองทุนสำรองเลี้ยงชีพ (PVD)</td>
-                        <td style="padding:4px 8px; text-align:right; color:#dc2626;" id="print-val-deduct-pvd">- 0 บาท</td>
+                    <tr class="u-bbe2" >
+                        <td class="u-p48" id="print-lbl-deduct-pvd" data-i18n="print-lbl-deduct-pvd">เงินสะสมกองทุนสำรองเลี้ยงชีพ (PVD)</td>
+                        <td class="u-p48 u-tr u-red6" id="print-val-deduct-pvd">- 0 บาท</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #e2e8f0;" id="print-row-fund">
-                        <td style="padding:4px 8px;" id="print-lbl-deduct-fund" data-i18n="print-lbl-deduct-fund">กองทุนเพื่อการเกษียณ (SSF / RMF)</td>
-                        <td style="padding:4px 8px; text-align:right; color:#dc2626;" id="print-val-deduct-fund">- 0 บาท</td>
+                    <tr class="u-bbe2" id="print-row-fund">
+                        <td class="u-p48" id="print-lbl-deduct-fund" data-i18n="print-lbl-deduct-fund">กองทุนเพื่อการเกษียณ (SSF / RMF)</td>
+                        <td class="u-p48 u-tr u-red6" id="print-val-deduct-fund">- 0 บาท</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #e2e8f0;" id="print-row-thaiesg">
-                        <td style="padding:4px 8px;" id="print-lbl-deduct-thaiesg" data-i18n="print-lbl-deduct-thaiesg">กองทุนรวมไทยเพื่อความยั่งยืน (ThaiESG)</td>
-                        <td style="padding:4px 8px; text-align:right; color:#dc2626;" id="print-val-deduct-thaiesg">- 0 บาท</td>
+                    <tr class="u-bbe2" id="print-row-thaiesg">
+                        <td class="u-p48" id="print-lbl-deduct-thaiesg" data-i18n="print-lbl-deduct-thaiesg">กองทุนรวมไทยเพื่อความยั่งยืน (ThaiESG)</td>
+                        <td class="u-p48 u-tr u-red6" id="print-val-deduct-thaiesg">- 0 บาท</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #e2e8f0;" id="print-row-ins">
-                        <td style="padding:4px 8px;" id="print-lbl-deduct-ins" data-i18n="print-lbl-deduct-ins">เบี้ยประกันชีวิตและสุขภาพ</td>
-                        <td style="padding:4px 8px; text-align:right; color:#dc2626;" id="print-val-deduct-ins">- 0 บาท</td>
+                    <tr class="u-bbe2" id="print-row-ins">
+                        <td class="u-p48" id="print-lbl-deduct-ins" data-i18n="print-lbl-deduct-ins">เบี้ยประกันชีวิตและสุขภาพ</td>
+                        <td class="u-p48 u-tr u-red6" id="print-val-deduct-ins">- 0 บาท</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #e2e8f0;" id="print-row-mortgage">
-                        <td style="padding:4px 8px;" id="print-lbl-deduct-mortgage" data-i18n="print-lbl-deduct-mortgage">ดอกเบี้ยเงินกู้ยืมเพื่อซื้อที่อยู่อาศัย</td>
-                        <td style="padding:4px 8px; text-align:right; color:#dc2626;" id="print-val-deduct-mortgage">- 0 บาท</td>
+                    <tr class="u-bbe2" id="print-row-mortgage">
+                        <td class="u-p48" id="print-lbl-deduct-mortgage" data-i18n="print-lbl-deduct-mortgage">ดอกเบี้ยเงินกู้ยืมเพื่อซื้อที่อยู่อาศัย</td>
+                        <td class="u-p48 u-tr u-red6" id="print-val-deduct-mortgage">- 0 บาท</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #e2e8f0;" id="print-row-easyreceipt">
-                        <td style="padding:4px 8px;" id="print-lbl-deduct-easyreceipt" data-i18n="print-lbl-deduct-easyreceipt">โครงการ Easy E-Receipt</td>
-                        <td style="padding:4px 8px; text-align:right; color:#dc2626;" id="print-val-deduct-easyreceipt">- 0 บาท</td>
+                    <tr class="u-bbe2" id="print-row-easyreceipt">
+                        <td class="u-p48" id="print-lbl-deduct-easyreceipt" data-i18n="print-lbl-deduct-easyreceipt">โครงการ Easy E-Receipt</td>
+                        <td class="u-p48 u-tr u-red6" id="print-val-deduct-easyreceipt">- 0 บาท</td>
                     </tr>
-                    <tr style="border-bottom:1px solid #e2e8f0;" id="print-row-other">
-                        <td style="padding:4px 8px;" id="print-lbl-deduct-other" data-i18n="print-lbl-deduct-other">ค่าลดหย่อนอื่นๆ / เงินบริจาค</td>
-                        <td style="padding:4px 8px; text-align:right; color:#dc2626;" id="print-val-deduct-other">- 0 บาท</td>
+                    <tr class="u-bbe2" id="print-row-other">
+                        <td class="u-p48" id="print-lbl-deduct-other" data-i18n="print-lbl-deduct-other">ค่าลดหย่อนอื่นๆ / เงินบริจาค</td>
+                        <td class="u-p48 u-tr u-red6" id="print-val-deduct-other">- 0 บาท</td>
                     </tr>
-                    <tr style="border-bottom:2px solid #cbd5e1; background:#f8fafc; font-weight:700;">
+                    <tr class="u-fw7" style="border-bottom:2px solid #cbd5e1; background:#f8fafc">
                         <td style="padding:5px 8px;" id="print-lbl-deduct-total" data-i18n="print-lbl-deduct-total">รวมรายการหักค่าใช้จ่ายและค่าลดหย่อนทั้งสิ้น</td>
-                        <td style="padding:5px 8px; text-align:right; color:#dc2626;" id="print-val-deduct-total">- 0 บาท</td>
+                        <td class="u-tr u-red6" style="padding:5px 8px" id="print-val-deduct-total">- 0 บาท</td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
         <!-- Section 3: Progressive Tax Calculation Waterfall -->
-        <div style="margin-bottom:12px; page-break-inside:avoid;">
-            <div style="font-size:12px; font-weight:700; background:#f1f5f9; padding:4px 8px; border-left:4px solid #7c3aed; margin-bottom:4px;" id="print-lbl-sec3" data-i18n="print-lbl-sec3">ส่วนที่ 3: การคำนวณภาษีตามขั้นบันได (Tax Calculation Waterfall)</div>
-            <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:6px;">
+        <div class="u-mb12" style="page-break-inside:avoid">
+            <div class="u-t12 u-fw7 u-p48 u-mb4" style="background:#f1f5f9; border-left:4px solid #7c3aed" id="print-lbl-sec3" data-i18n="print-lbl-sec3">ส่วนที่ 3: การคำนวณภาษีตามขั้นบันได (Tax Calculation Waterfall)</div>
+            <table class="u-w100 u-t11 u-mb6" style="border-collapse:collapse">
                 <thead>
-                    <tr style="background:#e2e8f0; text-align:left;">
-                        <th style="padding:4px 8px;" id="print-th-tier" data-i18n="print-th-tier">ขั้นเงินได้สุทธิ</th>
-                        <th style="padding:4px 8px; text-align:right;" id="print-th-taxable" data-i18n="print-th-taxable">เงินได้ในขั้น</th>
-                        <th style="padding:4px 8px; text-align:center;" id="print-th-rate" data-i18n="print-th-rate">อัตราภาษี</th>
-                        <th style="padding:4px 8px; text-align:right;" id="print-th-tax" data-i18n="print-th-tax">ภาษีแต่ละขั้น</th>
+                    <tr class="u-tl" style="background:#e2e8f0">
+                        <th class="u-p48" id="print-th-tier" data-i18n="print-th-tier">ขั้นเงินได้สุทธิ</th>
+                        <th class="u-p48 u-tr" id="print-th-taxable" data-i18n="print-th-taxable">เงินได้ในขั้น</th>
+                        <th class="u-p48 u-tc" id="print-th-rate" data-i18n="print-th-rate">อัตราภาษี</th>
+                        <th class="u-p48 u-tr" id="print-th-tax" data-i18n="print-th-tax">ภาษีแต่ละขั้น</th>
                     </tr>
                 </thead>
                 <tbody id="print-tbody-waterfall"></tbody>
             </table>
 
-            <div style="display:flex; justify-content:space-between; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:6px 10px; font-size:11.5px;">
+            <div class="u-flex u-jb u-r6 u-p610 u-t115" style="background:#f8fafc; border:1px solid #cbd5e1">
                 <div><span id="print-lbl-netincome" data-i18n="print-lbl-netincome">เงินได้สุทธิ: </span><strong style="color:#0f172a;" id="print-val-netincome">0 บาท</strong></div>
                 <div><span id="print-lbl-toprate" data-i18n="print-lbl-toprate">ฐานภาษีสูงสุด: </span><strong style="color:#7c3aed;" id="print-val-toprate">0%</strong></div>
                 <div><span id="print-lbl-effrate" data-i18n="print-lbl-effrate">อัตราภาษีเฉลี่ย: </span><strong style="color:#0f172a;" id="print-val-effrate">0.0%</strong></div>
-                <div><span id="print-lbl-totaltax" data-i18n="print-lbl-totaltax">ภาษีที่ต้องชำระ: </span><strong style="color:#2563eb; font-size:13px;" id="print-val-totaltax">0 บาท</strong></div>
+                <div><span id="print-lbl-totaltax" data-i18n="print-lbl-totaltax">ภาษีที่ต้องชำระ: </span><strong class="u-t13" style="color:#2563eb" id="print-val-totaltax">0 บาท</strong></div>
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; background:#e0e7ff; border:1px solid #c7d2fe; border-radius:6px; padding:6px 10px; font-size:11.5px; margin-top:6px;">
+            <div class="ms-row-between u-r6 u-p610 u-t115 u-mt6" style="background:#e0e7ff; border:1px solid #c7d2fe">
                 <div><span id="print-lbl-withheld" data-i18n="print-lbl-withheld">ภาษีหัก ณ ที่จ่ายสะสม (50 ทวิ): </span><strong style="color:#3730a3;" id="print-val-withheld">0 บาท</strong></div>
-                <div><span id="print-lbl-netbalance" data-i18n="print-lbl-netbalance">ผลลัพธ์สุทธิ: </span><strong style="font-size:12.5px; color:#1d4ed8;" id="print-val-netbalance">ภาษีพอดี (0 บาท)</strong></div>
+                <div><span id="print-lbl-netbalance" data-i18n="print-lbl-netbalance">ผลลัพธ์สุทธิ: </span><strong class="u-t125" style="color:#1d4ed8" id="print-val-netbalance">ภาษีพอดี (0 บาท)</strong></div>
             </div>
         </div>
 
         <!-- Section 4: Filing Notes & Checklist -->
-        <div style="margin-top:8px; border-top:1px dashed #cbd5e1; padding-top:6px; font-size:9.5px; color:#64748b; line-height:1.45; page-break-inside:avoid;">
-            <div style="font-weight:700; color:#334155; margin-bottom:2px;" id="print-lbl-notes-title" data-i18n="print-lbl-notes-title">📌 หมายเหตุและข้อแนะนำในการยื่นแบบแสดงรายการภาษี (ภ.ง.ด.91/90):</div>
-            <ul style="margin:0; padding-left:14px; list-style-type:disc;" id="print-list-notes">
+        <div class="u-mt8 u-t95" style="border-top:1px dashed #cbd5e1; padding-top:6px; color:#64748b; line-height:1.45; page-break-inside:avoid">
+            <div class="u-fw7 u-mb2" style="color:#334155" id="print-lbl-notes-title" data-i18n="print-lbl-notes-title">📌 หมายเหตุและข้อแนะนำในการยื่นแบบแสดงรายการภาษี (ภ.ง.ด.91/90):</div>
+            <ul class="u-m0" style="padding-left:14px; list-style-type:disc" id="print-list-notes">
                 <li id="print-note-1" data-i18n="print-note-1">กำหนดยื่นแบบกระดาษภายใน 31 มีนาคม หรือยื่นแบบผ่านอินเทอร์เน็ต (E-Filing กรมสรรพากร) ภายใน 8 เมษายน ของทุกปี</li>
                 <li id="print-note-2" data-i18n="print-note-2">กรุณาจัดเตรียมเอกสารหลักฐาน: หนังสือรับรองการหักภาษี ณ ที่จ่าย (ใบ 50 ทวิ), หนังสือรับรองเบี้ยประกันชีวิต/สุขภาพ, เอกสารรับรองการซื้อหน่วยลงทุน SSF/RMF/ThaiESG, และหนังสือรับรองดอกเบี้ยเงินกู้ยืมเพื่อที่อยู่อาศัย</li>
                 <li id="print-note-3" data-i18n="print-note-3">คำนวณและประมวลผลด้วย Money Superapp ภายในเบราว์เซอร์ของผู้ใช้ 100% ไม่มีการส่งข้อมูลทางการเงินออกสู่เครือข่ายภายนอก</li>
@@ -1218,42 +1219,42 @@
     </div>
 
     <!-- Google Drive Export Modal -->
-    <div id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" data-on-backdrop-click="closeDriveModal()">
-        <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:500px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit; max-height:90vh; overflow-y:auto;">
+    <div class="u-aic u-jc" id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; backdrop-filter:blur(2px)" data-on-backdrop-click="closeDriveModal()">
+        <div class="u-bgp u-bl u-ink" style="border-radius:16px; width:92%; max-width:500px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); font-family:inherit; max-height:90vh; overflow-y:auto">
             <!-- Header -->
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; border-bottom:1px solid var(--line); padding-bottom:12px;">
+            <div class="ms-row-between u-mb12 u-bbl" style="padding-bottom:12px">
                 <div>
-                    <h3 id="driveModalTitle" data-i18n="driveModalTitle" style="margin:0; font-size:16px; font-weight:700;">บันทึกข้อมูลไปยัง Google Drive</h3>
-                    <div style="font-size:12px; color:var(--ink-dim); margin-top:2px;" id="driveModalSub" data-i18n="driveModalSub">ส่งออกข้อมูลไปยัง Google Drive เพื่อเปิดใน Google Sheets หรือเก็บบันทึกประวัติ</div>
+                    <h3 class="u-m0 u-t16 u-fw7" id="driveModalTitle" data-i18n="driveModalTitle" >บันทึกข้อมูลไปยัง Google Drive</h3>
+                    <div class="u-t12 u-dim u-mt2" id="driveModalSub" data-i18n="driveModalSub">ส่งออกข้อมูลไปยัง Google Drive เพื่อเปิดใน Google Sheets หรือเก็บบันทึกประวัติ</div>
                 </div>
-                <button type="button" data-on-click="closeDriveModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+                <button class="u-bgn u-bn u-faint u-ptr" type="button" data-on-click="closeDriveModal()" style="font-size:22px; line-height:1; padding:0 4px" aria-label="Close">&times;</button>
             </div>
 
             <!-- Format Selector -->
-            <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:16px;">
-                <div style="font-size:12px; font-weight:700; color:var(--ink); margin-bottom:10px;" id="lblDriveFormat" data-i18n="driveFormatLabel">เลือกรูปแบบไฟล์ที่ต้องการส่งออก:</div>
-                <div style="display:flex; flex-direction:column; gap:10px;">
-                    <div style="display:flex; align-items:flex-start; gap:8px;">
-                        <input type="radio" name="driveFormat" id="driveFormatCsv" value="csv" checked style="accent-color:var(--brand, #059669); margin-top:2px;">
-                        <label for="driveFormatCsv" data-i18n="driveFormatCsv" style="cursor:pointer; font-size:13px;">CSV (เหมาะสำหรับ Google Sheets / วิเคราะห์ข้อมูล)</label>
+            <div class="u-bgp2 u-bl u-r12 u-p14 u-mb16" >
+                <div class="u-t12 u-fw7 u-ink u-mb10" id="lblDriveFormat" data-i18n="driveFormatLabel">เลือกรูปแบบไฟล์ที่ต้องการส่งออก:</div>
+                <div class="u-flex u-col u-g10" >
+                    <div class="u-flex u-ais u-g8" >
+                        <input class="u-mt2" type="radio" name="driveFormat" id="driveFormatCsv" value="csv" checked style="accent-color:var(--brand, #059669)">
+                        <label class="u-ptr u-t13" for="driveFormatCsv" data-i18n="driveFormatCsv" >CSV (เหมาะสำหรับ Google Sheets / วิเคราะห์ข้อมูล)</label>
                     </div>
-                    <div style="display:flex; align-items:flex-start; gap:8px;">
-                        <input type="radio" name="driveFormat" id="driveFormatPdf" value="pdf" style="accent-color:var(--brand, #059669); margin-top:2px;">
-                        <label for="driveFormatPdf" data-i18n="driveFormatPdf" style="cursor:pointer; font-size:13px;">PDF (เหมาะสำหรับพิมพ์ / บันทึกเอกสารสรุป)</label>
+                    <div class="u-flex u-ais u-g8" >
+                        <input class="u-mt2" type="radio" name="driveFormat" id="driveFormatPdf" value="pdf" style="accent-color:var(--brand, #059669)">
+                        <label class="u-ptr u-t13" for="driveFormatPdf" data-i18n="driveFormatPdf" >PDF (เหมาะสำหรับพิมพ์ / บันทึกเอกสารสรุป)</label>
                     </div>
                 </div>
             </div>
 
             <!-- Quick Tip Box -->
-            <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:16px; font-size:12px; color:var(--ink-dim); line-height:1.5;">
+            <div class="u-bgp2 u-bl u-r12 u-p12 u-mb16 u-t12 u-dim u-lh15" >
                 <span id="lblDriveGuide" data-i18n="driveGuide">💡 เคล็ดลับ: เมื่อเลือก CSV ระบบจะเตรียมไฟล์ที่พร้อมเปิดด้วย Google Sheets ได้ทันที หากเปิดบนมือถือสามารถกดบันทึกลง Google Drive ได้โดยตรง</span>
             </div>
 
             <!-- Action Button Row -->
-            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;">
-                <button class="reset-btn" id="btnDriveShareOrSave" data-on-click="saveToGoogleDrive()" style="background:var(--brand, #059669); color:#fff; font-weight:700; padding:8px 16px; border-radius:8px; border:none; font-size:13px; cursor:pointer;">📤 <span id="lblDriveAction" data-i18n="btnDriveShareOrSave">แชร์ / บันทึกไฟล์</span></button>
-                <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="reset-btn" id="btnOpenDrive" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📂 <span data-i18n="btnOpenDrive">เปิด Google Drive</span></a>
-                <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="reset-btn" id="btnOpenSheets" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📊 <span data-i18n="btnOpenSheets">เปิด Google Sheets</span></a>
+            <div class="ms-row-center u-g10 u-wrap u-je" >
+                <button class="reset-btn u-white u-fw7 u-r8 u-bn u-t13 u-ptr" id="btnDriveShareOrSave" data-on-click="saveToGoogleDrive()" style="background:var(--brand, #059669); padding:8px 16px">📤 <span id="lblDriveAction" data-i18n="btnDriveShareOrSave">แชร์ / บันทึกไฟล์</span></button>
+                <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="reset-btn ms-pill-link" id="btnOpenDrive" >📂 <span data-i18n="btnOpenDrive">เปิด Google Drive</span></a>
+                <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="reset-btn ms-pill-link" id="btnOpenSheets" >📊 <span data-i18n="btnOpenSheets">เปิด Google Sheets</span></a>
             </div>
         </div>
     </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="2.10.0">
+<meta name="version" content="2.10.1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
 <script src="js/boot-theme.js"></script>
 <title>คำนวณการเติมเงินรายเดือน</title>
@@ -340,30 +340,31 @@
     #resultsPanel { display: block !important; }
   }
 </style>
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body>
 
   <div class="eyebrow" id="eyebrow" data-i18n="eyebrow">เครื่องมือ DCA</div>
-  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-    <h1 id="pageTitle" style="margin:0;" data-i18n="pageTitle">คำนวณการเติมเงินรายเดือน</h1>
+  <div class="ms-row-between u-wrap u-g8" >
+    <h1 class="u-m0" id="pageTitle" data-i18n="pageTitle">คำนวณการเติมเงินรายเดือน</h1>
     <button type="button" class="undo-btn no-print" id="btnUndoTop" data-on-click="undoRebalanceChange()" style="display:none;" title="เลิกทำ / Undo (Ctrl+Z)" aria-label="Undo last change">↩ <span id="lblUndo" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
   </div>
   <div class="sub" id="subtitle" data-i18n="subtitle">แบ่งงบเดือนนี้ตาม Core / Ballast / Satellite แล้วคำนวณว่าแต่ละสินทรัพย์ในแต่ละกลุ่มควรเติมเท่าไหร่ ให้สัดส่วนเข้าใกล้เป้าหมายที่สุด โดยไม่ต้องขายอะไรเลย</div>
 
   <!-- Live Price Control Bar -->
   <div class="price-bar-panel" id="priceBarPanel" role="region" aria-label="Live Market Price Bar">
-    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+    <div class="ms-row-center u-g10 u-wrap" >
       <button id="btnRefreshPrices" data-on-click="fetchAllPrices()" class="refresh-price-btn" title="ดึงราคาล่าสุดสำหรับทุกสินทรัพย์ที่มี Ticker" aria-label="ดึงราคาล่าสุด / Refresh live prices">
         <span class="refresh-icon">🔄</span>
         <span id="lblRefreshPrices" data-i18n="lblRefreshPrices">ดึงราคาล่าสุด</span>
       </button>
-      <div style="display:flex; flex-direction:column; gap:2px;">
-        <span id="priceFetchTimestamp" role="status" aria-live="polite" style="font-size:11px; font-weight:600; color:var(--ink-dim);">ยังไม่ได้ดึงราคาล่าสุด</span>
-        <span id="fxRateBadge" role="status" aria-live="polite" style="font-size:11px; color:var(--ink-faint);">USD/THB: —</span>
+      <div class="u-flex u-col" style="gap:2px">
+        <span class="u-t11 u-fw6 u-dim" id="priceFetchTimestamp" role="status" aria-live="polite" >ยังไม่ได้ดึงราคาล่าสุด</span>
+        <span class="u-t11 u-faint" id="fxRateBadge" role="status" aria-live="polite" >USD/THB: —</span>
       </div>
     </div>
-    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <label style="display:inline-flex; align-items:center; gap:6px; font-size:11px; color:var(--ink-dim); cursor:pointer;">
+    <div class="ms-row-center u-g10 u-wrap" >
+      <label class="u-iflex u-aic u-g6 u-t11 u-dim u-ptr" >
         <input type="checkbox" id="chkAutoRefresh" data-on-change="toggleAutoRefresh(this.checked)" checked style="accent-color:var(--core);" aria-label="Auto-refresh prices every 10 minutes">
         <span id="lblAutoRefresh" data-i18n="lblAutoRefresh">อัปเดตทุก 10 นาที</span>
       </label>
@@ -376,18 +377,18 @@
   <div id="cardLayoutToolbar" class="card-layout-toolbar no-print"></div>
 
   <div class="panel reorder-card" id="panelBudget" role="region" aria-labelledby="budgetPanelTitle">
-    <div id="pendingBudgetAlert" role="alert" aria-live="polite" style="display:none;background:var(--core-dim);border:1px solid var(--core);color:var(--core);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:14px;align-items:center;justify-content:space-between;">
+    <div class="u-core u-r10 u-t13 u-fw6 u-mb14 u-aic u-jb" id="pendingBudgetAlert" role="alert" aria-live="polite" style="display:none; background:var(--core-dim); border:1px solid var(--core); padding:10px 14px">
       <span id="pendingBudgetText"></span>
-      <button data-on-click="dismissPendingBudget()" style="background:none;border:none;cursor:pointer;font-size:16px;color:inherit;padding:0 4px;" aria-label="Dismiss budget alert">&times;</button>
+      <button class="u-bgn u-bn u-ptr u-t16" data-on-click="dismissPendingBudget()" style="color:inherit; padding:0 4px" aria-label="Dismiss budget alert">&times;</button>
     </div>
-    <div class="panel-title" id="budgetPanelTitle" style="display:flex; justify-content:space-between; align-items:center;">
+    <div class="panel-title ms-row-between" id="budgetPanelTitle" >
       <span id="lblBudgetHeading" data-i18n="lblBudgetHeading">งบที่จะลงทุนเดือนนี้</span>
     </div>
     <div id="panelBudgetBody">
-      <div class="budget-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <div class="budget-row ms-row-center u-g8 u-wrap" >
         <label id="budgetUnit" data-i18n="budgetUnit">บาท</label>
-        <input type="text" inputmode="decimal" id="totalBudget" value="200000" aria-labelledby="budgetPanelTitle" aria-describedby="budgetUnit" style="flex:1; min-width:120px;">
-        <button type="button" id="btnBridgeDcaToBudget" data-on-click="bridgeDcaToBudget('rebalance_budget')" class="action-btn" style="white-space:nowrap; padding:6px 12px; font-size:11.5px; font-weight:600; background:var(--ok-dim); border:1px solid var(--ok); color:var(--ok); border-radius:8px; cursor:pointer;" title="ส่งยอดลงทุน DCA รายเดือนนี้ไปบันทึกในงบประมาณ / Bridge to Monthly Budget">
+        <input class="u-f1" type="text" inputmode="decimal" id="totalBudget" value="200000" aria-labelledby="budgetPanelTitle" aria-describedby="budgetUnit" style="min-width:120px">
+        <button type="button" id="btnBridgeDcaToBudget" data-on-click="bridgeDcaToBudget('rebalance_budget')" class="action-btn u-nw u-p612 u-t115 u-fw6 u-ok u-r8 u-ptr" style="background:var(--ok-dim); border:1px solid var(--ok)" title="ส่งยอดลงทุน DCA รายเดือนนี้ไปบันทึกในงบประมาณ / Bridge to Monthly Budget">
           📤 <span id="lblBridgeDcaToBudget" data-i18n="lblBridgeDcaToBudget">ส่งงบ DCA ไปหน้างบประมาณ</span>
         </button>
       </div>
@@ -397,130 +398,130 @@
     <div class="split-warn" id="splitWarn" role="alert" aria-live="polite"></div>
 
     <!-- Donut Chart (Task 4.2) -->
-    <div id="donutChartContainer" role="img" aria-label="Portfolio Allocation Donut Chart" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-around; gap:16px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line);">
-      <div style="display:flex; align-items:center; gap:14px;">
-        <svg id="portfolioDonut" viewBox="0 0 100 100" width="90" height="90" style="transform: rotate(-90deg); flex-shrink:0;" role="presentation" aria-hidden="true">
+    <div class="ms-row-center u-wrap u-mt14 u-btl" id="donutChartContainer" role="img" aria-label="Portfolio Allocation Donut Chart" style="justify-content:space-around; gap:16px; padding-top:14px">
+      <div class="ms-row-center" style="gap:14px">
+        <svg class="u-fs0" id="portfolioDonut" viewBox="0 0 100 100" width="90" height="90" style="transform:rotate(-90deg)" role="presentation" aria-hidden="true">
           <circle cx="50" cy="50" r="38" fill="none" stroke="var(--panel-2)" stroke-width="14" />
           <circle id="donutCore" cx="50" cy="50" r="38" fill="none" stroke="var(--core)" stroke-width="14" stroke-dasharray="0 238.76" stroke-dashoffset="0" />
           <circle id="donutBallast" cx="50" cy="50" r="38" fill="none" stroke="var(--ballast)" stroke-width="14" stroke-dasharray="0 238.76" stroke-dashoffset="0" />
           <circle id="donutSatellite" cx="50" cy="50" r="38" fill="none" stroke="var(--satellite)" stroke-width="14" stroke-dasharray="0 238.76" stroke-dashoffset="0" />
         </svg>
         <div>
-          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); font-weight:700;" id="lblDonutTitle" data-i18n="lblDonutTitle">มูลค่าพอร์ตปัจจุบัน</div>
-          <div style="font-size:17px; font-weight:700; color:var(--ink);" id="donutTotalVal">0 บาท</div>
-          <div style="font-size:11px; color:var(--ink-dim); margin-top:2px;" id="donutAfterVal">หลังเติมเงิน: 0 บาท</div>
+          <div class="u-t11 u-faint u-fw7" style="text-transform:uppercase; letter-spacing:0.06em" id="lblDonutTitle" data-i18n="lblDonutTitle">มูลค่าพอร์ตปัจจุบัน</div>
+          <div class="u-fw7 u-ink" style="font-size:17px" id="donutTotalVal">0 บาท</div>
+          <div class="u-t11 u-dim u-mt2" id="donutAfterVal">หลังเติมเงิน: 0 บาท</div>
         </div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:4px; font-size:11px; color:var(--ink-dim);">
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span style="width:8px; height:8px; border-radius:50%; background:var(--core); display:inline-block;"></span>
+      <div class="u-flex u-col u-g4 u-t11 u-dim" >
+        <div class="ms-row-center u-g6" >
+          <span class="u-bgcore u-iblock" style="width:8px; height:8px; border-radius:50%"></span>
           <span id="donutCoreStat">Core: 0%</span>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span style="width:8px; height:8px; border-radius:50%; background:var(--ballast); display:inline-block;"></span>
+        <div class="ms-row-center u-g6" >
+          <span class="u-iblock" style="width:8px; height:8px; border-radius:50%; background:var(--ballast)"></span>
           <span id="donutBallastStat">Ballast: 0%</span>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span style="width:8px; height:8px; border-radius:50%; background:var(--satellite); display:inline-block;"></span>
+        <div class="ms-row-center u-g6" >
+          <span class="u-iblock" style="width:8px; height:8px; border-radius:50%; background:var(--satellite)"></span>
           <span id="donutSatelliteStat">Satellite: 0%</span>
         </div>
       </div>
     </div>
 
     <!-- Min Trade Cutoff (Task 4.1) -->
-    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); font-size:12px;">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <label for="minTradeThreshold" style="color:var(--ink-dim); font-weight:600;" id="lblMinTrade" data-i18n="lblMinTrade">ยอดซื้อขั้นต่ำ (Min Trade):</label>
-        <input type="number" id="minTradeThreshold" value="0" min="0" step="100" style="width:100px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--panel-2); color:var(--ink); font-size:12px; font-family:inherit;" data-on-input="compute()" placeholder="0" inputmode="decimal" autocomplete="off">
-        <span style="color:var(--ink-faint); font-size:11px;" id="lblMinTradeDesc" data-i18n="lblMinTradeDesc">บาท (เตือนหากคำนวณได้ต่ำกว่านี้)</span>
+    <div class="ms-row-between u-wrap u-g8 u-mt12 u-t12" style="padding-top:10px; border-top:1px dashed var(--line)">
+      <div class="ms-row-center u-g8" >
+        <label class="u-dim u-fw6" for="minTradeThreshold" id="lblMinTrade" data-i18n="lblMinTrade">ยอดซื้อขั้นต่ำ (Min Trade):</label>
+        <input class="u-p48 u-bl u-r6 u-bgp2 u-ink u-t12" type="number" id="minTradeThreshold" value="0" min="0" step="100" style="width:100px; font-family:inherit" data-on-input="compute()" placeholder="0" inputmode="decimal" autocomplete="off">
+        <span class="u-faint u-t11" id="lblMinTradeDesc" data-i18n="lblMinTradeDesc">บาท (เตือนหากคำนวณได้ต่ำกว่านี้)</span>
       </div>
     </div>
 
     <!-- Portfolio Drift & Convergence Tracker (Roadmap Item 3.2) -->
-    <div id="portfolioDriftContainer" role="region" aria-labelledby="lblDriftTitle" style="display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span style="font-size:12px; font-weight:700; color:var(--ink);" id="lblDriftTitle" data-i18n="lblDriftTitle">ความเบี่ยงเบนพอร์ต (Portfolio Drift)</span>
-          <span id="badgePortfolioHealth" role="status" aria-live="polite" style="background:var(--ok-dim); color:var(--ok); border-radius:9999px; padding:2px 8px; font-size:10px; font-weight:700;">✓ สมดุลดี</span>
+    <div class="u-mt12" id="portfolioDriftContainer" role="region" aria-labelledby="lblDriftTitle" style="display:none; padding-top:12px; border-top:1px dashed var(--line)">
+      <div class="ms-row-between u-mb8 u-wrap u-g6" >
+        <div class="ms-row-center u-g6" >
+          <span class="u-t12 u-fw7 u-ink" id="lblDriftTitle" data-i18n="lblDriftTitle">ความเบี่ยงเบนพอร์ต (Portfolio Drift)</span>
+          <span class="u-ok u-p28 u-t10 u-fw7" id="badgePortfolioHealth" role="status" aria-live="polite" style="background:var(--ok-dim); border-radius:9999px">✓ สมดุลดี</span>
         </div>
-        <div style="font-size:11px; color:var(--ink-dim);" id="txtDriftReduction">การเติมเงินช่วยลดความเบี่ยงเบนลง 0%</div>
+        <div class="u-t11 u-dim" id="txtDriftReduction">การเติมเงินช่วยลดความเบี่ยงเบนลง 0%</div>
       </div>
 
       <!-- Drift Progress Bar Comparison -->
-      <div style="display:flex; flex-direction:column; gap:6px; font-size:11px;">
+      <div class="u-flex u-col u-g6 u-t11" >
         <div>
-          <div style="display:flex; justify-content:space-between; color:var(--ink-dim); margin-bottom:2px;">
+          <div class="u-flex u-jb u-dim u-mb2" >
             <span id="lblPreDrift" data-i18n="lblPreDrift">ก่อนเติมเงิน (Pre-DCA Tracking Error)</span>
-            <strong id="valPreDrift" style="color:var(--ink);">0.0%</strong>
+            <strong class="u-ink" id="valPreDrift" >0.0%</strong>
           </div>
-          <div style="width:100%; height:6px; background:var(--panel-2); border-radius:3px; overflow:hidden;" role="progressbar" aria-label="Pre-DCA Tracking Error">
+          <div class="u-w100 u-bgp2 u-oh" style="height:6px; border-radius:3px" role="progressbar" aria-label="Pre-DCA Tracking Error">
             <div id="barPreDrift" style="width:0%; height:100%; background:var(--warn); transition:width 0.3s ease;"></div>
           </div>
         </div>
 
         <div>
-          <div style="display:flex; justify-content:space-between; color:var(--ink-dim); margin-bottom:2px;">
+          <div class="u-flex u-jb u-dim u-mb2" >
             <span id="lblPostDrift" data-i18n="lblPostDrift">หลังเติมเงินเดือนนี้ (Post-DCA Tracking Error)</span>
-            <strong id="valPostDrift" style="color:var(--ok);">0.0%</strong>
+            <strong class="u-ok" id="valPostDrift" >0.0%</strong>
           </div>
-          <div style="width:100%; height:6px; background:var(--panel-2); border-radius:3px; overflow:hidden;" role="progressbar" aria-label="Post-DCA Tracking Error">
+          <div class="u-w100 u-bgp2 u-oh" style="height:6px; border-radius:3px" role="progressbar" aria-label="Post-DCA Tracking Error">
             <div id="barPostDrift" style="width:0%; height:100%; background:var(--ok); transition:width 0.3s ease;"></div>
           </div>
         </div>
       </div>
 
       <!-- Max Drift Extremes Chips -->
-      <div id="driftExtremesContainer" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; font-size:11px;"></div>
+      <div class="u-flex u-wrap u-g6 u-mt8 u-t11" id="driftExtremesContainer" ></div>
 
       <!-- Currency Exposure & Allocation Intensity Heatmap (Roadmap Item 3.2) -->
-      <div id="portfolioHeatmapContainer" role="region" aria-labelledby="lblCurrencyExposureTitle" style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--line);">
+      <div class="u-mt12" id="portfolioHeatmapContainer" role="region" aria-labelledby="lblCurrencyExposureTitle" style="padding-top:10px; border-top:1px dashed var(--line)">
         <!-- Currency Exposure Bar -->
-        <div style="margin-bottom:12px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; font-size:11px;">
-            <span style="font-weight:700; color:var(--ink);" id="lblCurrencyExposureTitle" data-i18n="lblCurrencyExposureTitle">การกระจายความเสี่ยงสกุลเงิน (Currency Exposure)</span>
-            <span id="txtPrimaryCurrencyShare" style="color:var(--ink-dim); font-size:10px; font-weight:600;">THB 100%</span>
+        <div class="u-mb12" >
+          <div class="ms-row-between u-mb4 u-t11" >
+            <span class="u-fw7 u-ink" id="lblCurrencyExposureTitle" data-i18n="lblCurrencyExposureTitle">การกระจายความเสี่ยงสกุลเงิน (Currency Exposure)</span>
+            <span class="u-dim u-t10 u-fw6" id="txtPrimaryCurrencyShare" >THB 100%</span>
           </div>
-          <div id="barCurrencyExposure" role="progressbar" aria-label="Currency Exposure Bar" style="display:flex; width:100%; height:8px; background:var(--panel-2); border-radius:4px; overflow:hidden;"></div>
-          <div id="currencyChipsContainer" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; font-size:10.5px;"></div>
+          <div class="u-flex u-w100 u-bgp2 u-r4 u-oh" id="barCurrencyExposure" role="progressbar" aria-label="Currency Exposure Bar" style="height:8px"></div>
+          <div class="u-flex u-wrap u-g6 u-mt6 u-t105" id="currencyChipsContainer" ></div>
         </div>
 
         <!-- Allocation Intensity Heatmap -->
         <div>
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; font-size:11px; flex-wrap:wrap; gap:4px;">
-            <span style="font-weight:700; color:var(--ink);" id="lblHeatmapTitle" data-i18n="lblHeatmapTitle">แผนที่ความหนาแน่นสัดส่วน (Allocation Intensity Heatmap)</span>
-            <div style="display:flex; align-items:center; gap:8px; font-size:10px; color:var(--ink-dim);">
-              <span style="display:inline-flex; align-items:center; gap:3px;"><span style="width:8px; height:8px; border-radius:2px; background:#3b82f6;"></span> <span id="lblLegendUnder" data-i18n="lblLegendUnder">ตามหลังเป้า (ซื้อเพิ่ม)</span></span>
-              <span style="display:inline-flex; align-items:center; gap:3px;"><span style="width:8px; height:8px; border-radius:2px; background:#10b981;"></span> <span id="lblLegendAligned" data-i18n="lblLegendAligned">สมดุล (±1%)</span></span>
-              <span style="display:inline-flex; align-items:center; gap:3px;"><span style="width:8px; height:8px; border-radius:2px; background:#f59e0b;"></span> <span id="lblLegendOver" data-i18n="lblLegendOver">เกินเป้า (ชะลอ)</span></span>
+          <div class="ms-row-between u-mb6 u-t11 u-wrap u-g4" >
+            <span class="u-fw7 u-ink" id="lblHeatmapTitle" data-i18n="lblHeatmapTitle">แผนที่ความหนาแน่นสัดส่วน (Allocation Intensity Heatmap)</span>
+            <div class="ms-row-center u-g8 u-t10 u-dim" >
+              <span class="u-iflex u-aic" style="gap:3px"><span style="width:8px; height:8px; border-radius:2px; background:#3b82f6;"></span> <span id="lblLegendUnder" data-i18n="lblLegendUnder">ตามหลังเป้า (ซื้อเพิ่ม)</span></span>
+              <span class="u-iflex u-aic" style="gap:3px"><span style="width:8px; height:8px; border-radius:2px; background:#10b981;"></span> <span id="lblLegendAligned" data-i18n="lblLegendAligned">สมดุล (±1%)</span></span>
+              <span class="u-iflex u-aic" style="gap:3px"><span style="width:8px; height:8px; border-radius:2px; background:#f59e0b;"></span> <span id="lblLegendOver" data-i18n="lblLegendOver">เกินเป้า (ชะลอ)</span></span>
             </div>
           </div>
-          <div id="heatmapGridContainer" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(135px, 1fr)); gap:6px;"></div>
+          <div class="u-grid u-g6" id="heatmapGridContainer" style="grid-template-columns:repeat(auto-fill, minmax(135px, 1fr))"></div>
         </div>
 
         <!-- Cross-Portfolio Asset Class Correlation Matrix & Diversification Visualizer -->
-        <div id="diversificationContainer" role="region" aria-labelledby="lblDivTitle" style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); display:none;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-            <div style="font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink);" id="lblDivTitle" data-i18n="lblDivTitle">
+        <div class="u-mt12" id="diversificationContainer" role="region" aria-labelledby="lblDivTitle" style="padding-top:10px; border-top:1px dashed var(--line); display:none">
+          <div class="ms-row-between u-mb8 u-wrap u-g6" >
+            <div class="u-fw7 u-t11 u-ink" style="text-transform:uppercase; letter-spacing:0.04em" id="lblDivTitle" data-i18n="lblDivTitle">
               🌐 การกระจายความเสี่ยง & ความสัมพันธ์ของสินทรัพย์ (Risk Diversification)
             </div>
-            <span id="badgeDiversificationScore" role="status" aria-live="polite" style="font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px;"></span>
+            <span class="u-t10 u-fw7 u-p28 u-rpill" id="badgeDiversificationScore" role="status" aria-live="polite" ></span>
           </div>
           
-          <div id="diversificationMatrixGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:5px; font-size:10px;"></div>
-          <div id="diversificationAdvice" style="margin-top:8px; font-size:10.5px; color:var(--ink-dim); line-height:1.4;"></div>
+          <div class="u-grid u-t10" id="diversificationMatrixGrid" style="grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:5px"></div>
+          <div class="u-mt8 u-t105 u-dim u-lh14" id="diversificationAdvice" ></div>
         </div>
       </div>
     </div>
     </div>
   </div>
 
-  <div class="card reorder-card" id="panelBuckets" role="region" aria-label="Investment Buckets and Assets" style="margin-bottom:16px;">
-    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+  <div class="card reorder-card u-mb16" id="panelBuckets" role="region" aria-label="Investment Buckets and Assets" >
+    <div class="card-header ms-row-between u-mb12" >
       <div>
-        <div style="font-size:14px; font-weight:700; color:var(--ink);" id="lblBucketsTitle" data-i18n="lblBucketsTitle">
+        <div class="u-t14 u-fw7 u-ink" id="lblBucketsTitle" data-i18n="lblBucketsTitle">
           💼 กลุ่มสินทรัพย์และการจัดพอร์ต (Investment Buckets &amp; Portfolio Assets)
         </div>
-        <div style="font-size:11px; color:var(--ink-dim);" id="lblBucketsSubtitle" data-i18n="lblBucketsSubtitle">
+        <div class="u-t11 u-dim" id="lblBucketsSubtitle" data-i18n="lblBucketsSubtitle">
           Core (หลัก) / Ballast (พยุง) / Satellite (ดาวเทียม) พร้อมสัดส่วนและการเติมเงิน
         </div>
       </div>
@@ -531,8 +532,8 @@
   </div>
 
   <div class="howto reorder-card" id="howto">
-    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <div style="font-weight:700; color:var(--ink);" id="lblHowtoTitle" data-i18n="lblHowtoTitle">📖 วิธีทำงานและคำแนะนำ (Guide &amp; Tips)</div>
+    <div class="card-header ms-row-between u-mb8" >
+      <div class="u-fw7 u-ink" id="lblHowtoTitle" data-i18n="lblHowtoTitle">📖 วิธีทำงานและคำแนะนำ (Guide &amp; Tips)</div>
     </div>
     <div id="howtoBody">
       <b>วิธีทำงาน</b> — งบรวมถูกแบ่งตามสัดส่วน Core/Ballast/Satellite ก่อน จากนั้นในแต่ละกลุ่ม ระบบจะเติมเงินให้สินทรัพย์ที่ "ตามหลัง" สัดส่วนเป้าหมายมากที่สุดก่อน ถ้าตัวไหนมูลค่าเกินเป้าหมายอยู่แล้วจะไม่เติมเดือนนี้ (ค่า = 0) แล้วนำงบไปให้ตัวที่ตามหลังแทน — ไม่มีการขายสินทรัพย์ใดๆ ทั้งสิ้น<br><br>
@@ -542,40 +543,40 @@
   </div>
 
   <!-- Target Date Fund Glidepath Model (Roadmap Phase 64) -->
-  <div class="panel card reorder-card" id="panelTargetDateGlidepath" role="region" aria-label="Target Date Retirement Glidepath Calculator" style="margin-bottom:16px;">
-    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;" id="btnToggleGlidepath">
+  <div class="panel card reorder-card u-mb16" id="panelTargetDateGlidepath" role="region" aria-label="Target Date Retirement Glidepath Calculator" >
+    <div class="card-header ms-row-between" id="btnToggleGlidepath">
       <div>
-        <div style="font-size:14px; font-weight:700; color:var(--ink);" id="lblGlidepathTitle" data-i18n="lblGlidepathTitle">
+        <div class="u-t14 u-fw7 u-ink" id="lblGlidepathTitle" data-i18n="lblGlidepathTitle">
           🎯 วางแผนสัดส่วนพอร์ตตามเป้าหมายอายุเกษียณ (Target Date Glidepath)
         </div>
-        <div style="font-size:11px; color:var(--ink-dim);" id="lblGlidepathSubtitle" data-i18n="lblGlidepathSubtitle">
+        <div class="u-t11 u-dim" id="lblGlidepathSubtitle" data-i18n="lblGlidepathSubtitle">
           คำนวณสัดส่วน Core / Ballast / Satellite อัตโนมัติตามอายุและเป้าหมายเกษียณ (โมเดล กบข. / Vanguard Glide Path)
         </div>
       </div>
     </div>
 
-    <div id="glidepathPanelBody" style="margin-top:14px; border-top:1px solid var(--line); padding-top:12px;">
+    <div class="u-mt14 u-btl" id="glidepathPanelBody" style="padding-top:12px">
       <!-- Input Controls Grid -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-bottom:12px;">
+      <div class="u-grid u-g10 u-mb12" style="grid-template-columns:repeat(auto-fit, minmax(170px, 1fr))">
         <div>
-          <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpGlideCurrentAge" data-i18n="lblInpGlideCurrentAge">
+          <label class="u-block u-t11 u-fw6 u-dim u-mb4" id="lblInpGlideCurrentAge" data-i18n="lblInpGlideCurrentAge">
             อายุปัจจุบัน (ปี)
           </label>
-          <input type="number" id="inpGlideCurrentAge" value="30" min="18" max="90" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateGlidepathUI()" inputmode="numeric" autocomplete="off">
+          <input class="ms-field-inp" type="number" id="inpGlideCurrentAge" value="30" min="18" max="90" data-on-input="updateGlidepathUI()" inputmode="numeric" autocomplete="off">
         </div>
 
         <div>
-          <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpGlideRetireAge" data-i18n="lblInpGlideRetireAge">
+          <label class="u-block u-t11 u-fw6 u-dim u-mb4" id="lblInpGlideRetireAge" data-i18n="lblInpGlideRetireAge">
             อายุเป้าหมายเกษียณ (ปี)
           </label>
-          <input type="number" id="inpGlideRetireAge" value="60" min="40" max="90" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateGlidepathUI()" inputmode="numeric" autocomplete="off">
+          <input class="ms-field-inp" type="number" id="inpGlideRetireAge" value="60" min="40" max="90" data-on-input="updateGlidepathUI()" inputmode="numeric" autocomplete="off">
         </div>
 
         <div>
-          <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpGlideRisk" data-i18n="lblInpGlideRisk">
+          <label class="u-block u-t11 u-fw6 u-dim u-mb4" id="lblInpGlideRisk" data-i18n="lblInpGlideRisk">
             ระดับความเสี่ยงที่ยอมรับได้
           </label>
-          <select id="selGlideRisk" data-on-change="updateGlidepathUI()" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:12px; font-weight:600; color:var(--ink); outline:none;">
+          <select class="u-w100 u-bb u-bg u-bl u-r8 u-t12 u-fw6 u-ink u-no" id="selGlideRisk" data-on-change="updateGlidepathUI()" style="padding:7px 9px">
             <option value="moderate" id="optRiskModerate" data-i18n="optRiskModerate">ปานกลาง (สมดุลตามอายุ - แนะนำ)</option>
             <option value="aggressive" id="optRiskAggressive" data-i18n="optRiskAggressive">เชิงรุก (เน้นการเติบโตสูง)</option>
             <option value="conservative" id="optRiskConservative" data-i18n="optRiskConservative">อนุรักษนิยม (เน้นความมั่นคง)</option>
@@ -584,72 +585,72 @@
       </div>
 
       <!-- Cohort Year Preset Buttons -->
-      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:12px;">
-        <span style="font-size:11px; color:var(--ink-faint); font-weight:600;" id="lblCohortPresets" data-i18n="lblCohortPresets">🎯 เลือกรุ่นปีเกษียณ (Target Year Cohorts):</span>
-        <button type="button" class="tab" data-on-click="setGlidepathCohortPreset(2035)" style="font-size:10.5px; padding:3px 8px; width:auto;">2035 (พ.ศ. 2578)</button>
-        <button type="button" class="tab" data-on-click="setGlidepathCohortPreset(2040)" style="font-size:10.5px; padding:3px 8px; width:auto;">2040 (พ.ศ. 2583)</button>
-        <button type="button" class="tab" data-on-click="setGlidepathCohortPreset(2045)" style="font-size:10.5px; padding:3px 8px; width:auto;">2045 (พ.ศ. 2588)</button>
-        <button type="button" class="tab" data-on-click="setGlidepathCohortPreset(2050)" style="font-size:10.5px; padding:3px 8px; width:auto;">2050 (พ.ศ. 2593)</button>
-        <button type="button" class="tab" data-on-click="setGlidepathCohortPreset(2055)" style="font-size:10.5px; padding:3px 8px; width:auto;">2055 (พ.ศ. 2598)</button>
-        <button type="button" class="tab" data-on-click="setGlidepathCohortPreset(2060)" style="font-size:10.5px; padding:3px 8px; width:auto;">2060 (พ.ศ. 2603)</button>
+      <div class="ms-row-center u-wrap u-g6 u-mb12" >
+        <span class="u-t11 u-faint u-fw6" id="lblCohortPresets" data-i18n="lblCohortPresets">🎯 เลือกรุ่นปีเกษียณ (Target Year Cohorts):</span>
+        <button type="button" class="tab u-t105 u-p38 u-wa" data-on-click="setGlidepathCohortPreset(2035)" >2035 (พ.ศ. 2578)</button>
+        <button type="button" class="tab u-t105 u-p38 u-wa" data-on-click="setGlidepathCohortPreset(2040)" >2040 (พ.ศ. 2583)</button>
+        <button type="button" class="tab u-t105 u-p38 u-wa" data-on-click="setGlidepathCohortPreset(2045)" >2045 (พ.ศ. 2588)</button>
+        <button type="button" class="tab u-t105 u-p38 u-wa" data-on-click="setGlidepathCohortPreset(2050)" >2050 (พ.ศ. 2593)</button>
+        <button type="button" class="tab u-t105 u-p38 u-wa" data-on-click="setGlidepathCohortPreset(2055)" >2055 (พ.ศ. 2598)</button>
+        <button type="button" class="tab u-t105 u-p38 u-wa" data-on-click="setGlidepathCohortPreset(2060)" >2060 (พ.ศ. 2603)</button>
       </div>
 
       <!-- Dynamic Visual Glidepath Allocation Bar -->
-      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:11px;">
-          <span style="font-weight:700; color:var(--ink);" id="lblGlidepathBarTitle" data-i18n="lblGlidepathBarTitle">📊 สัดส่วนแนะนำตามเส้นทาง Glidepath:</span>
-          <span id="badgeGlidePhase" style="font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--core-dim); color:var(--core); border:1px solid var(--core);"></span>
+      <div class="u-bgp2 u-bl u-r10 u-p1012 u-mb12" >
+        <div class="ms-row-between u-mb6 u-t11" >
+          <span class="u-fw7 u-ink" id="lblGlidepathBarTitle" data-i18n="lblGlidepathBarTitle">📊 สัดส่วนแนะนำตามเส้นทาง Glidepath:</span>
+          <span class="u-t10 u-fw7 u-p28 u-rpill u-core" id="badgeGlidePhase" style="background:var(--core-dim); border:1px solid var(--core)"></span>
         </div>
-        <div style="height:14px; border-radius:7px; overflow:hidden; display:flex; margin-bottom:8px;" id="glidepathBar">
-          <div id="glideBarCore" style="background:var(--core); height:100%; transition:width 0.3s;" title="Core"></div>
+        <div class="u-oh u-flex u-mb8" style="height:14px; border-radius:7px" id="glidepathBar">
+          <div class="u-bgcore" id="glideBarCore" style="height:100%; transition:width 0.3s" title="Core"></div>
           <div id="glideBarBallast" style="background:var(--ballast); height:100%; transition:width 0.3s;" title="Ballast"></div>
           <div id="glideBarSat" style="background:var(--satellite); height:100%; transition:width 0.3s;" title="Satellite"></div>
         </div>
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:11px;">
-          <span style="color:var(--core); font-weight:700;" id="txtGlideCorePct">Core (หุ้นเติบโต): 80%</span>
-          <span style="color:var(--ballast); font-weight:700;" id="txtGlideBallastPct">Ballast (ตราสารหนี้/กันชน): 15%</span>
-          <span style="color:var(--satellite); font-weight:700;" id="txtGlideSatPct">Satellite (ทางเลือก/ทอง): 5%</span>
+        <div class="u-flex u-jb u-wrap u-g8 u-t11" >
+          <span class="u-core u-fw7" id="txtGlideCorePct">Core (หุ้นเติบโต): 80%</span>
+          <span class="u-fw7" style="color:var(--ballast)" id="txtGlideBallastPct">Ballast (ตราสารหนี้/กันชน): 15%</span>
+          <span class="u-fw7" style="color:var(--satellite)" id="txtGlideSatPct">Satellite (ทางเลือก/ทอง): 5%</span>
         </div>
       </div>
 
       <!-- Key Metrics Display Grid -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; margin-bottom:12px;">
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <span style="font-size:10px; color:var(--ink-faint); display:block; margin-bottom:2px;" id="lblCardGlideHorizon" data-i18n="lblCardGlideHorizon">ระยะเวลาลงทุน</span>
-          <span id="valGlideHorizonYears" style="font-size:13.5px; font-weight:800; color:var(--ink);">30 ปี</span>
-          <div style="font-size:9.5px; color:var(--ink-dim); margin-top:2px;" id="subGlideTargetYear">ปีเกษียณ ค.ศ. 2056</div>
+      <div class="u-grid u-g8 u-mb12" style="grid-template-columns:repeat(auto-fit, minmax(130px, 1fr))">
+        <div class="ms-card-p2" >
+          <span class="u-t10 u-faint u-block u-mb2" id="lblCardGlideHorizon" data-i18n="lblCardGlideHorizon">ระยะเวลาลงทุน</span>
+          <span class="u-fw8 u-ink" id="valGlideHorizonYears" style="font-size:13.5px">30 ปี</span>
+          <div class="u-t95 u-dim u-mt2" id="subGlideTargetYear">ปีเกษียณ ค.ศ. 2056</div>
         </div>
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <span style="font-size:10px; color:var(--ink-faint); display:block; margin-bottom:2px;" id="lblCardGlideCore" data-i18n="lblCardGlideCore">สัดส่วน Core แนะนำ</span>
-          <span id="valGlideCore" style="font-size:13.5px; font-weight:800; color:var(--core);">80%</span>
-          <div style="font-size:9.5px; color:var(--ink-dim); margin-top:2px;" id="subGlideCoreDesc" data-i18n="subGlideCoreDesc">หุ้นโลก / SET / อสังหาฯ</div>
+        <div class="ms-card-p2" >
+          <span class="u-t10 u-faint u-block u-mb2" id="lblCardGlideCore" data-i18n="lblCardGlideCore">สัดส่วน Core แนะนำ</span>
+          <span class="u-fw8 u-core" id="valGlideCore" style="font-size:13.5px">80%</span>
+          <div class="u-t95 u-dim u-mt2" id="subGlideCoreDesc" data-i18n="subGlideCoreDesc">หุ้นโลก / SET / อสังหาฯ</div>
         </div>
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <span style="font-size:10px; color:var(--ink-faint); display:block; margin-bottom:2px;" id="lblCardGlideBallast" data-i18n="lblCardGlideBallast">สัดส่วน Ballast แนะนำ</span>
-          <span id="valGlideBallast" style="font-size:13.5px; font-weight:800; color:var(--ballast);">15%</span>
-          <div style="font-size:9.5px; color:var(--ink-dim); margin-top:2px;" id="subGlideBallastDesc" data-i18n="subGlideBallastDesc">พันธบัตร / กองทุนตราสารหนี้</div>
+        <div class="ms-card-p2" >
+          <span class="u-t10 u-faint u-block u-mb2" id="lblCardGlideBallast" data-i18n="lblCardGlideBallast">สัดส่วน Ballast แนะนำ</span>
+          <span class="u-fw8" id="valGlideBallast" style="font-size:13.5px; color:var(--ballast)">15%</span>
+          <div class="u-t95 u-dim u-mt2" id="subGlideBallastDesc" data-i18n="subGlideBallastDesc">พันธบัตร / กองทุนตราสารหนี้</div>
         </div>
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <span style="font-size:10px; color:var(--ink-faint); display:block; margin-bottom:2px;" id="lblCardGlideSat" data-i18n="lblCardGlideSat">สัดส่วน Satellite แนะนำ</span>
-          <span id="valGlideSat" style="font-size:13.5px; font-weight:800; color:var(--satellite);">5%</span>
-          <div style="font-size:9.5px; color:var(--ink-dim); margin-top:2px;" id="subGlideSatDesc" data-i18n="subGlideSatDesc">ทองคำ / คริปโต / ธีมเฉพาะ</div>
+        <div class="ms-card-p2" >
+          <span class="u-t10 u-faint u-block u-mb2" id="lblCardGlideSat" data-i18n="lblCardGlideSat">สัดส่วน Satellite แนะนำ</span>
+          <span class="u-fw8" id="valGlideSat" style="font-size:13.5px; color:var(--satellite)">5%</span>
+          <div class="u-t95 u-dim u-mt2" id="subGlideSatDesc" data-i18n="subGlideSatDesc">ทองคำ / คริปโต / ธีมเฉพาะ</div>
         </div>
       </div>
 
       <!-- Strategic Glidepath Advice Banner -->
-      <div id="boxGlidepathAdvice" style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:12px; font-size:11px; line-height:1.5;"></div>
+      <div class="u-bgp2 u-bl u-r10 u-p1012 u-mb12 u-t11 u-lh15" id="boxGlidepathAdvice" ></div>
 
       <!-- Action Button: Apply to Portfolio Split -->
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="min-budget-apply-btn" data-on-click="applyGlidepathSplitToPortfolio()" style="padding:7px 14px; font-size:11.5px; font-weight:700;">
+      <div class="ms-row-between u-wrap u-g8" >
+        <div class="ms-row-center u-g8 u-wrap" >
+          <button type="button" class="min-budget-apply-btn u-t115 u-fw7" data-on-click="applyGlidepathSplitToPortfolio()" style="padding:7px 14px">
             📥 <span id="lblApplyGlidepath" data-i18n="lblApplyGlidepath">นำสัดส่วนนี้ไปใช้กับพอร์ต (Apply to Portfolio)</span>
           </button>
-          <button type="button" id="btnBridgeGlidepathToBudget" data-on-click="bridgeDcaToBudget('glidepath')" class="action-btn" style="padding:7px 14px; font-size:11.5px; font-weight:700; background:var(--ok-dim); border:1px solid var(--ok); color:var(--ok); border-radius:8px; cursor:pointer;" title="ส่งแผนเงินออมเกษียณไปหน้างบประมาณ / Bridge to Monthly Budget">
+          <button type="button" id="btnBridgeGlidepathToBudget" data-on-click="bridgeDcaToBudget('glidepath')" class="action-btn u-t115 u-fw7 u-ok u-r8 u-ptr" style="padding:7px 14px; background:var(--ok-dim); border:1px solid var(--ok)" title="ส่งแผนเงินออมเกษียณไปหน้างบประมาณ / Bridge to Monthly Budget">
             📤 <span id="lblBridgeGlidepathToBudget" data-i18n="lblBridgeGlidepathToBudget">ส่งงบ DCA เกษียณไปงบประมาณ</span>
           </button>
         </div>
-        <span style="font-size:10.5px; color:var(--ink-dim);" id="txtGlidepathSyncNote" data-i18n="txtGlidepathSyncNote">
+        <span class="u-t105 u-dim" id="txtGlidepathSyncNote" data-i18n="txtGlidepathSyncNote">
           💡 สัดส่วนที่เลือกจะอัปเดตช่องเป้าหมาย Core / Ballast / Satellite ด้านบนอัตโนมัติ
         </span>
       </div>
@@ -657,31 +658,31 @@
   </div>
 
   <!-- Thai Gold Bar & Jewelry DCA P/L & Baht Weight Calculator -->
-  <div class="panel card reorder-card" id="panelThaiGold" role="region" aria-label="Thai Gold DCA &amp; Baht Weight Calculator" style="margin-bottom:16px;">
-    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;" id="btnToggleThaiGold">
+  <div class="panel card reorder-card u-mb16" id="panelThaiGold" role="region" aria-label="Thai Gold DCA &amp; Baht Weight Calculator" >
+    <div class="card-header ms-row-between" id="btnToggleThaiGold">
       <div>
-        <div style="font-size:14px; font-weight:700; color:var(--ink);" id="lbl-gold-panel-title">
+        <div class="u-t14 u-fw7 u-ink" id="lbl-gold-panel-title">
           🟡 <span id="lblGoldTitle" data-i18n="lblGoldTitle">คำนวณกำไร/ขาดทุนทองคำ &amp; แปลงหน่วยน้ำหนักบาท (Thai Gold DCA)</span>
         </div>
-        <div style="font-size:11px; color:var(--ink-dim);" id="lblGoldSubtitle" data-i18n="lblGoldSubtitle">
+        <div class="u-t11 u-dim" id="lblGoldSubtitle" data-i18n="lblGoldSubtitle">
           คำนวณต้นทุนเฉลี่ย, จุดคุ้มทุนค่าบล็อก, ราคารับซื้อคืนสมาคมค้าทองคำ, และส่งมูลค่าทองไปยังพอร์ต Rebalance
         </div>
       </div>
-      <div style="display:flex; align-items:center; gap:8px;">
-        <span id="badgeGoldStatus" data-i18n="badgeGoldStatus" style="font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--ballast-dim); color:var(--ballast); border:1px solid var(--ballast);">96.5% ทองไทย</span>
+      <div class="ms-row-center u-g8" >
+        <span class="u-t10 u-fw7 u-p28 u-rpill" id="badgeGoldStatus" data-i18n="badgeGoldStatus" style="background:var(--ballast-dim); color:var(--ballast); border:1px solid var(--ballast)">96.5% ทองไทย</span>
       </div>
     </div>
 
-    <div id="goldPanelBody" style="margin-top:14px; border-top:1px solid var(--line); padding-top:12px;">
+    <div class="u-mt14 u-btl" id="goldPanelBody" style="padding-top:12px">
       <!-- Inputs & Configuration Container -->
-      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:12px;">
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; font-size:11px;">
+      <div class="u-bgp2 u-bl u-r12 u-p12 u-mb12" >
+        <div class="u-grid u-g10 u-t11" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr))">
           <!-- Gold Product Type -->
           <div>
-            <label for="selGoldType" style="display:block; font-weight:600; color:var(--ink); margin-bottom:4px;" id="lblGoldType" data-i18n="lblGoldType">
+            <label class="u-block u-fw6 u-ink u-mb4" for="selGoldType" id="lblGoldType" data-i18n="lblGoldType">
               ประเภททองคำ (Product Type):
             </label>
-            <select id="selGoldType" data-on-change="updateGoldCalculator()" style="width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); font-size:12px; font-weight:600; outline:none;">
+            <select class="u-w100 u-bl u-r8 u-bg u-ink u-t12 u-fw6 u-no" id="selGoldType" data-on-change="updateGoldCalculator()" style="padding:7px 9px">
               <option value="bar">ทองคำแท่ง 96.5% (15.244 กรัม/บาท)</option>
               <option value="jewelry">ทองคำรูปพรรณ 96.5% (15.16 กรัม/บาท)</option>
             </select>
@@ -689,18 +690,18 @@
 
           <!-- Weight Quantity & Unit -->
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <label for="inpGoldWeight" style="font-weight:600; color:var(--ink);" id="lblGoldWeight" data-i18n="lblGoldWeight">น้ำหนัก (Weight):</label>
-              <div style="display:flex; gap:4px;">
-                <select id="selGoldUnit" data-on-change="updateGoldCalculator()" style="padding:2px 6px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font-size:10px; font-weight:600; outline:none;">
+            <div class="ms-row-between u-mb4" >
+              <label class="u-fw6 u-ink" for="inpGoldWeight" id="lblGoldWeight" data-i18n="lblGoldWeight">น้ำหนัก (Weight):</label>
+              <div class="u-flex u-g4" >
+                <select class="u-p26 u-bl u-r6 u-bg u-ink u-t10 u-fw6 u-no" id="selGoldUnit" data-on-change="updateGoldCalculator()" >
                   <option value="baht">บาททองคำ (Baht)</option>
                   <option value="salung">สลึง (Salung)</option>
                   <option value="gram">กรัม (Grams)</option>
                 </select>
               </div>
             </div>
-            <input type="number" id="inpGoldWeight" min="0" step="0.25" value="1" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateGoldCalculator()" autocomplete="off">
-            <div style="display:flex; gap:4px; margin-top:6px; flex-wrap:wrap;">
+            <input class="ms-field-inp" type="number" id="inpGoldWeight" min="0" step="0.25" value="1" inputmode="decimal" data-on-input="updateGoldCalculator()" autocomplete="off">
+            <div class="u-flex u-g4 u-mt6 u-wrap" >
               <button type="button" class="gold-pill" data-on-click="setGoldWeightPreset(0.25, 'baht')" id="btnGoldSalung1">1 สลึง</button>
               <button type="button" class="gold-pill" data-on-click="setGoldWeightPreset(0.5, 'baht')" id="btnGoldSalung2">2 สลึง</button>
               <button type="button" class="gold-pill active" data-on-click="setGoldWeightPreset(1, 'baht')" id="btnGoldBaht1">1 บาท</button>
@@ -712,92 +713,92 @@
 
           <!-- Purchase Cost per Baht -->
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <label for="inpGoldCost" style="font-weight:600; color:var(--ink);" id="lblGoldCost" data-i18n="lblGoldCost">ราคาต้นทุนที่ซื้อ (Cost/Baht):</label>
-              <span style="font-size:9.5px; color:var(--ink-faint);" id="lblGoldCostSub" data-i18n="lblGoldCostSub">บาทละ</span>
+            <div class="ms-row-between u-mb4" >
+              <label class="u-fw6 u-ink" for="inpGoldCost" id="lblGoldCost" data-i18n="lblGoldCost">ราคาต้นทุนที่ซื้อ (Cost/Baht):</label>
+              <span class="u-t95 u-faint" id="lblGoldCostSub" data-i18n="lblGoldCostSub">บาทละ</span>
             </div>
-            <input type="number" id="inpGoldCost" min="0" step="100" placeholder="40000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateGoldCalculator()" autocomplete="off">
+            <input class="ms-field-inp" type="number" id="inpGoldCost" min="0" step="100" placeholder="40000" inputmode="decimal" data-on-input="updateGoldCalculator()" autocomplete="off">
           </div>
 
           <!-- Block Fee / Craft Fee -->
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <label for="inpGoldFee" style="font-weight:600; color:var(--ink);" id="lblGoldFee" data-i18n="lblGoldFee">ค่าบล็อก / ค่ากำเหน็จ (Fee):</label>
-              <span style="font-size:9.5px; color:var(--ink-faint);" id="lblGoldFeeSub" data-i18n="lblGoldFeeSub">ต่อชิ้น/รวม</span>
+            <div class="ms-row-between u-mb4" >
+              <label class="u-fw6 u-ink" for="inpGoldFee" id="lblGoldFee" data-i18n="lblGoldFee">ค่าบล็อก / ค่ากำเหน็จ (Fee):</label>
+              <span class="u-t95 u-faint" id="lblGoldFeeSub" data-i18n="lblGoldFeeSub">ต่อชิ้น/รวม</span>
             </div>
-            <input type="number" id="inpGoldFee" min="0" step="50" placeholder="150" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateGoldCalculator()" autocomplete="off">
+            <input class="ms-field-inp" type="number" id="inpGoldFee" min="0" step="50" placeholder="150" inputmode="decimal" data-on-input="updateGoldCalculator()" autocomplete="off">
           </div>
 
           <!-- Current Market Selling Price -->
           <div style="grid-column: 1 / -1;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <label for="inpGoldMarketPrice" style="font-weight:600; color:var(--ink);" id="lblGoldMarketPrice" data-i18n="lblGoldMarketPrice">ราคาขายออกสมาคมค้าทองคำปัจจุบัน (Market Sell):</label>
-              <button type="button" class="min-budget-apply-btn" data-on-click="syncGoldMarketPrice()" id="btnSyncGoldPrice" style="padding:2px 8px; font-size:10px;">
+            <div class="ms-row-between u-mb4" >
+              <label class="u-fw6 u-ink" for="inpGoldMarketPrice" id="lblGoldMarketPrice" data-i18n="lblGoldMarketPrice">ราคาขายออกสมาคมค้าทองคำปัจจุบัน (Market Sell):</label>
+              <button type="button" class="min-budget-apply-btn u-p28 u-t10" data-on-click="syncGoldMarketPrice()" id="btnSyncGoldPrice" >
                 🔄 <span id="lblSyncGoldPrice" data-i18n="lblSyncGoldPrice">ดึงราคาสดสมาคม</span>
               </button>
             </div>
-            <input type="number" id="inpGoldMarketPrice" min="0" step="50" placeholder="42000" inputmode="decimal" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateGoldCalculator()" autocomplete="off">
+            <input class="ms-field-inp" type="number" id="inpGoldMarketPrice" min="0" step="50" placeholder="42000" inputmode="decimal" data-on-input="updateGoldCalculator()" autocomplete="off">
           </div>
         </div>
       </div>
 
       <!-- Weight Conversions Breakdown Bar -->
-      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:8px 12px; margin-bottom:12px; font-size:11px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-        <span style="color:var(--ink-dim); font-weight:600;" id="lblEquivalentWeight" data-i18n="lblEquivalentWeight">⚖️ เทียบเท่าน้ำหนักมาตรฐาน:</span>
-        <span id="txtGoldWeightEquiv" style="font-weight:700; color:var(--ballast);">1 บาท = 15.24 กรัม = 4 สลึง = 0.490 ออนซ์</span>
+      <div class="ms-row-between u-bgp2 u-bl u-r10 u-p812 u-mb12 u-t11 u-wrap u-g6" >
+        <span class="u-dim u-fw6" id="lblEquivalentWeight" data-i18n="lblEquivalentWeight">⚖️ เทียบเท่าน้ำหนักมาตรฐาน:</span>
+        <span class="u-fw7" id="txtGoldWeightEquiv" style="color:var(--ballast)">1 บาท = 15.24 กรัม = 4 สลึง = 0.490 ออนซ์</span>
       </div>
 
       <!-- Key Metrics Cards Grid -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(115px, 1fr)); gap:8px; margin-bottom:12px; font-size:11px;">
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <span style="color:var(--ink-faint); display:block; margin-bottom:2px;" id="lblCardGoldCost" data-i18n="lblCardGoldCost">ต้นทุนรวม</span>
-          <span id="valGoldTotalCost" style="font-size:13.5px; font-weight:800; color:var(--ink);">0 บาท</span>
-          <div style="font-size:9.5px; color:var(--ink-dim); margin-top:2px;" id="subGoldAvgCost">เฉลี่ย 0 บาท/บาท</div>
+      <div class="u-grid u-g8 u-mb12 u-t11" style="grid-template-columns:repeat(auto-fit, minmax(115px, 1fr))">
+        <div class="ms-card-p2" >
+          <span class="u-faint u-block u-mb2" id="lblCardGoldCost" data-i18n="lblCardGoldCost">ต้นทุนรวม</span>
+          <span class="u-fw8 u-ink" id="valGoldTotalCost" style="font-size:13.5px">0 บาท</span>
+          <div class="u-t95 u-dim u-mt2" id="subGoldAvgCost">เฉลี่ย 0 บาท/บาท</div>
         </div>
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <span style="color:var(--ink-faint); display:block; margin-bottom:2px;" id="lblCardGoldVal" data-i18n="lblCardGoldVal">มูลค่าตลาดขายออก</span>
-          <span id="valGoldMarketVal" style="font-size:13.5px; font-weight:800; color:var(--ballast);">0 บาท</span>
-          <div style="font-size:9.5px; color:var(--ink-dim); margin-top:2px;" id="subGoldBreakEven">คุ้มทุน 0 บาท/บาท</div>
+        <div class="ms-card-p2" >
+          <span class="u-faint u-block u-mb2" id="lblCardGoldVal" data-i18n="lblCardGoldVal">มูลค่าตลาดขายออก</span>
+          <span class="u-fw8" id="valGoldMarketVal" style="font-size:13.5px; color:var(--ballast)">0 บาท</span>
+          <div class="u-t95 u-dim u-mt2" id="subGoldBreakEven">คุ้มทุน 0 บาท/บาท</div>
         </div>
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <span style="color:var(--ink-faint); display:block; margin-bottom:2px;" id="lblCardGoldPL" data-i18n="lblCardGoldPL">กำไร/ขาดทุน (P/L)</span>
-          <span id="valGoldPL" style="font-size:13.5px; font-weight:800; color:var(--ok);">+0 บาท</span>
-          <div style="font-size:9.5px; color:var(--ok); font-weight:700; margin-top:2px;" id="subGoldPLPct">+0.0%</div>
+        <div class="ms-card-p2" >
+          <span class="u-faint u-block u-mb2" id="lblCardGoldPL" data-i18n="lblCardGoldPL">กำไร/ขาดทุน (P/L)</span>
+          <span class="u-fw8 u-ok" id="valGoldPL" style="font-size:13.5px">+0 บาท</span>
+          <div class="u-t95 u-ok u-fw7 u-mt2" id="subGoldPLPct">+0.0%</div>
         </div>
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <span style="color:var(--ink-faint); display:block; margin-bottom:2px;" id="lblCardGoldLiq" data-i18n="lblCardGoldLiq">ราคารับซื้อคืนสุทธิ</span>
-          <span id="valGoldLiquidation" style="font-size:13.5px; font-weight:800; color:var(--ink);">0 บาท</span>
-          <div style="font-size:9.5px; color:var(--ink-dim); margin-top:2px;" id="subGoldLiqPL">ขายคืนวันนี้: 0 บาท</div>
+        <div class="ms-card-p2" >
+          <span class="u-faint u-block u-mb2" id="lblCardGoldLiq" data-i18n="lblCardGoldLiq">ราคารับซื้อคืนสุทธิ</span>
+          <span class="u-fw8 u-ink" id="valGoldLiquidation" style="font-size:13.5px">0 บาท</span>
+          <div class="u-t95 u-dim u-mt2" id="subGoldLiqPL">ขายคืนวันนี้: 0 บาท</div>
         </div>
       </div>
 
       <!-- Actions & Inter-Tool Bridges -->
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-        <button type="button" class="min-budget-apply-btn" data-on-click="addGoldLotToHistory()" style="padding:6px 12px; font-size:11px; font-weight:700;">
+      <div class="ms-row-between u-wrap u-g8 u-mb12" >
+        <button type="button" class="min-budget-apply-btn u-p612 u-t11 u-fw7" data-on-click="addGoldLotToHistory()" >
           + <span id="lblAddGoldLot" data-i18n="lblAddGoldLot">บันทึกเข้างวดสะสม (Add DCA Lot)</span>
         </button>
-        <button type="button" class="min-budget-apply-btn" data-on-click="exportGoldToPortfolio()" style="background:var(--core-dim); color:var(--core); border-color:var(--core); padding:6px 12px; font-size:11px; font-weight:700;">
+        <button type="button" class="min-budget-apply-btn u-core u-p612 u-t11 u-fw7" data-on-click="exportGoldToPortfolio()" style="background:var(--core-dim); border-color:var(--core)">
           📥 <span id="lblExportGoldToPortfolio" data-i18n="lblExportGoldToPortfolio">ส่งมูลค่าทองไปยังพอร์ต Rebalance</span>
         </button>
       </div>
 
       <!-- Multi-Tranche DCA Log Table Container -->
-      <div id="goldLotsContainer" style="display:none; background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px; margin-bottom:12px; overflow-x:auto;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:11px;">
-          <span style="font-weight:700; color:var(--ink);" id="lblGoldLotsTitle" data-i18n="lblGoldLotsTitle">📜 ประวัติการสะสมทองคำ (DCA Lot History)</span>
-          <button type="button" data-on-click="clearGoldLots()" style="background:none; border:none; color:var(--warn); font-size:10.5px; cursor:pointer; text-decoration:underline;">
+      <div class="ms-card-p2 u-mb12 u-oxa" id="goldLotsContainer" style="display:none">
+        <div class="ms-row-between u-mb8 u-t11" >
+          <span class="u-fw7 u-ink" id="lblGoldLotsTitle" data-i18n="lblGoldLotsTitle">📜 ประวัติการสะสมทองคำ (DCA Lot History)</span>
+          <button class="u-bgn u-bn u-warn u-t105 u-ptr" type="button" data-on-click="clearGoldLots()" style="text-decoration:underline">
             <span id="lblClearGoldLots" data-i18n="lblClearGoldLots">ล้างประวัติ</span>
           </button>
         </div>
-        <table style="width:100%; border-collapse:collapse; font-size:10.5px; text-align:left;">
+        <table class="u-w100 u-t105 u-tl" style="border-collapse:collapse">
           <thead>
-            <tr style="border-bottom:1px solid var(--line); color:var(--ink-faint);">
+            <tr class="u-bbl u-faint" >
               <th style="padding:4px 6px;" id="thGoldDate" data-i18n="thGoldDate">วันที่</th>
               <th style="padding:4px 6px;" id="thGoldType" data-i18n="thGoldType">ประเภท</th>
-              <th style="padding:4px 6px; text-align:right;" id="thGoldWeight" data-i18n="thGoldWeight">น้ำหนัก</th>
-              <th style="padding:4px 6px; text-align:right;" id="thGoldCost" data-i18n="thGoldCost">ต้นทุน</th>
-              <th style="padding:4px 6px; text-align:right;" id="thGoldFee" data-i18n="thGoldFee">ค่าบล็อก</th>
-              <th style="padding:4px 6px; text-align:right;" id="thGoldAction" data-i18n="thGoldAction">จัดการ</th>
+              <th class="u-tr" style="padding:4px 6px" id="thGoldWeight" data-i18n="thGoldWeight">น้ำหนัก</th>
+              <th class="u-tr" style="padding:4px 6px" id="thGoldCost" data-i18n="thGoldCost">ต้นทุน</th>
+              <th class="u-tr" style="padding:4px 6px" id="thGoldFee" data-i18n="thGoldFee">ค่าบล็อก</th>
+              <th class="u-tr" style="padding:4px 6px" id="thGoldAction" data-i18n="thGoldAction">จัดการ</th>
             </tr>
           </thead>
           <tbody id="goldLotsTableBody"></tbody>
@@ -805,7 +806,7 @@
       </div>
 
       <!-- Revenue Code Section 42(9) Exemption Guidance Banner -->
-      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:10.5px; color:var(--ink-dim); line-height:1.45;" id="boxGoldTaxExemption">
+      <div class="u-bgp2 u-bl u-r8 u-p812 u-t105 u-dim" style="line-height:1.45" id="boxGoldTaxExemption">
         ⚖️ <strong id="lblGoldTaxTitle" data-i18n="lblGoldTaxTitle">กฎหมายภาษีทองคำไทย:</strong>
         <span id="txtGoldTaxDesc" data-i18n="txtGoldTaxDesc">กำไรส่วนต่างราคา (Capital Gains) จากการซื้อขายทองคำแท่งและทองคำรูปพรรณของบุคคลธรรมดา ได้รับการยกเว้นภาษีเงินได้บุคคลธรรมดา ตามมาตรา 42(9) แห่งประมวลรัษฎากร (สังหาริมทรัพย์ที่ได้มาโดยมิได้มุ่งในทางการค้าหรือหากำไร)</span>
       </div>
@@ -813,104 +814,104 @@
   </div>
 
   <!-- Foreign Investment & Crypto Repatriation Tax Advisor (Roadmap Phase 63) -->
-  <div class="panel card reorder-card" id="panelForeignTaxAdvisor" role="region" aria-label="Foreign Investment &amp; Crypto Repatriation Tax Advisor" style="margin-bottom:16px;">
-    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;" id="btnToggleForeignTax">
+  <div class="panel card reorder-card u-mb16" id="panelForeignTaxAdvisor" role="region" aria-label="Foreign Investment &amp; Crypto Repatriation Tax Advisor" >
+    <div class="card-header ms-row-between" id="btnToggleForeignTax">
       <div>
-        <div style="font-size:14px; font-weight:700; color:var(--ink);" id="lblForeignTaxTitle" data-i18n="lblForeignTaxTitle">
+        <div class="u-t14 u-fw7 u-ink" id="lblForeignTaxTitle" data-i18n="lblForeignTaxTitle">
           🌐 วางแผนภาษีนำเงินลงทุนต่างประเทศ/คริปโตกลับไทย (ป.161/ป.162)
         </div>
-        <div style="font-size:11px; color:var(--ink-dim);" id="lblForeignTaxSubtitle" data-i18n="lblForeignTaxSubtitle">
+        <div class="u-t11 u-dim" id="lblForeignTaxSubtitle" data-i18n="lblForeignTaxSubtitle">
           คำสั่งกรมสรรพากรที่ ป.161/2566 &amp; ป.162/2566 (ประเมินสิทธิยกเว้นก่อน-หลังปี 2024, เกณฑ์ 180 วัน, และเครดิตภาษีซ้อน DTA)
         </div>
       </div>
     </div>
 
-    <div id="foreignTaxPanelBody" style="margin-top:14px; border-top:1px solid var(--line); padding-top:12px;">
+    <div class="u-mt14 u-btl" id="foreignTaxPanelBody" style="padding-top:12px">
       <!-- Input Controls Grid -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:12px;">
+      <div class="u-grid u-g10 u-mb12" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr))">
         <div>
-          <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpRemitAmt" data-i18n="lblInpRemitAmt">
+          <label class="u-block u-t11 u-fw6 u-dim u-mb4" id="lblInpRemitAmt" data-i18n="lblInpRemitAmt">
             ยอดเงินที่นำกลับเข้าไทยในปีภาษี (บาท)
           </label>
-          <input type="number" id="inpRemittanceAmount" value="500000" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
+          <input class="ms-field-inp" type="number" id="inpRemittanceAmount" value="500000" min="0" step="10000" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
 
         <div>
-          <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpPre2024Amt" data-i18n="lblInpPre2024Amt">
+          <label class="u-block u-t11 u-fw6 u-dim u-mb4" id="lblInpPre2024Amt" data-i18n="lblInpPre2024Amt">
             ส่วนที่เป็นเงินได้ก่อนปี 2567 (ป.162 ยกเว้น 100%)
           </label>
-          <input type="number" id="inpPre2024Amount" value="0" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
+          <input class="ms-field-inp" type="number" id="inpPre2024Amount" value="0" min="0" step="10000" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
 
         <div>
-          <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpPrincipalAmt" data-i18n="lblInpPrincipalAmt">
+          <label class="u-block u-t11 u-fw6 u-dim u-mb4" id="lblInpPrincipalAmt" data-i18n="lblInpPrincipalAmt">
             ส่วนที่เป็นเงินต้นลงทุนเดิม (ไม่ใช่กำไร - ไม่เสียภาษี)
           </label>
-          <input type="number" id="inpPrincipalAmount" value="0" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
+          <input class="ms-field-inp" type="number" id="inpPrincipalAmount" value="0" min="0" step="10000" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
 
         <div>
-          <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpDaysInThai" data-i18n="lblInpDaysInThai">
+          <label class="u-block u-t11 u-fw6 u-dim u-mb4" id="lblInpDaysInThai" data-i18n="lblInpDaysInThai">
             จำนวนวันพักอาศัยในไทยในปีภาษี (วัน)
           </label>
-          <input type="number" id="inpDaysInThailand" value="200" min="0" max="366" step="1" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateForeignTaxUI()" inputmode="numeric" autocomplete="off">
+          <input class="ms-field-inp" type="number" id="inpDaysInThailand" value="200" min="0" max="366" step="1" data-on-input="updateForeignTaxUI()" inputmode="numeric" autocomplete="off">
         </div>
 
         <div>
-          <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpForeignTaxPaid" data-i18n="lblInpForeignTaxPaid">
+          <label class="u-block u-t11 u-fw6 u-dim u-mb4" id="lblInpForeignTaxPaid" data-i18n="lblInpForeignTaxPaid">
             ภาษีที่ถูกหักไว้ ณ ต่างประเทศ (บาท) - เครดิต DTA
           </label>
-          <input type="number" id="inpForeignTaxPaid" value="0" min="0" step="1000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
+          <input class="ms-field-inp" type="number" id="inpForeignTaxPaid" value="0" min="0" step="1000" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
 
         <div>
-          <label style="display:block; font-size:11px; font-weight:600; color:var(--ink-dim); margin-bottom:4px;" id="lblInpOtherDomesticNet" data-i18n="lblInpOtherDomesticNet">
+          <label class="u-block u-t11 u-fw6 u-dim u-mb4" id="lblInpOtherDomesticNet" data-i18n="lblInpOtherDomesticNet">
             เงินได้สุทธิในไทยก่อนรวมเงินนอก (บาท)
           </label>
-          <input type="number" id="inpOtherDomesticNet" value="500000" min="0" step="10000" style="width:100%; box-sizing:border-box; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--ink); outline:none;" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
+          <input class="ms-field-inp" type="number" id="inpOtherDomesticNet" value="500000" min="0" step="10000" data-on-input="updateForeignTaxUI()" inputmode="decimal" autocomplete="off">
         </div>
       </div>
 
       <!-- Quick Preset Buttons -->
-      <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:12px;">
-        <button type="button" class="tab" data-on-click="setRemittancePreset(100000)" style="font-size:10.5px; padding:3px 8px; width:auto;">100k</button>
-        <button type="button" class="tab" data-on-click="setRemittancePreset(500000)" style="font-size:10.5px; padding:3px 8px; width:auto;">500k</button>
-        <button type="button" class="tab" data-on-click="setRemittancePreset(1000000)" style="font-size:10.5px; padding:3px 8px; width:auto;">1M</button>
-        <button type="button" class="tab" data-on-click="setRemittancePreset(3000000)" style="font-size:10.5px; padding:3px 8px; width:auto;">3M</button>
-        <button type="button" class="tab" data-on-click="setRemittancePre2024Full()" style="font-size:10.5px; padding:3px 8px; width:auto; border-color:var(--ok); color:var(--ok);" id="btnPre2024Preset" data-i18n="btnPre2024Preset">
+      <div class="u-flex u-wrap u-g4 u-mb12" >
+        <button type="button" class="tab u-t105 u-p38 u-wa" data-on-click="setRemittancePreset(100000)" >100k</button>
+        <button type="button" class="tab u-t105 u-p38 u-wa" data-on-click="setRemittancePreset(500000)" >500k</button>
+        <button type="button" class="tab u-t105 u-p38 u-wa" data-on-click="setRemittancePreset(1000000)" >1M</button>
+        <button type="button" class="tab u-t105 u-p38 u-wa" data-on-click="setRemittancePreset(3000000)" >3M</button>
+        <button type="button" class="tab u-t105 u-p38 u-wa u-ok" data-on-click="setRemittancePre2024Full()" style="border-color:var(--ok)" id="btnPre2024Preset" data-i18n="btnPre2024Preset">
           🛡️ ยกเว้นเงินได้ก่อนปี 2567 ทั้งหมด
         </button>
       </div>
 
       <!-- Key Metrics Display Grid -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; margin-bottom:12px;">
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <span style="font-size:10px; color:var(--ink-faint); display:block; margin-bottom:2px;" id="lblCardForeignTaxable" data-i18n="lblCardForeignTaxable">ยอดเงินที่เข้าเกณฑ์เสียภาษี</span>
-          <span id="valForeignTaxableRemit" style="font-size:13.5px; font-weight:800; color:var(--ink);">0 บาท</span>
-          <div style="font-size:9.5px; color:var(--ok); margin-top:2px;" id="subForeignExemptTotal">ได้รับยกเว้น: 0 บาท</div>
+      <div class="u-grid u-g8 u-mb12" style="grid-template-columns:repeat(auto-fit, minmax(130px, 1fr))">
+        <div class="ms-card-p2" >
+          <span class="u-t10 u-faint u-block u-mb2" id="lblCardForeignTaxable" data-i18n="lblCardForeignTaxable">ยอดเงินที่เข้าเกณฑ์เสียภาษี</span>
+          <span class="u-fw8 u-ink" id="valForeignTaxableRemit" style="font-size:13.5px">0 บาท</span>
+          <div class="u-t95 u-ok u-mt2" id="subForeignExemptTotal">ได้รับยกเว้น: 0 บาท</div>
         </div>
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <span style="font-size:10px; color:var(--ink-faint); display:block; margin-bottom:2px;" id="lblCardGrossThaiTax" data-i18n="lblCardGrossThaiTax">ภาษีไทยก่อนหักเครดิต</span>
-          <span id="valForeignGrossTax" style="font-size:13.5px; font-weight:800; color:var(--ink);">0 บาท</span>
-          <div style="font-size:9.5px; color:var(--ink-dim); margin-top:2px;" id="subForeignEffectiveRate">อัตราภาษีเฉลี่ย: 0.0%</div>
+        <div class="ms-card-p2" >
+          <span class="u-t10 u-faint u-block u-mb2" id="lblCardGrossThaiTax" data-i18n="lblCardGrossThaiTax">ภาษีไทยก่อนหักเครดิต</span>
+          <span class="u-fw8 u-ink" id="valForeignGrossTax" style="font-size:13.5px">0 บาท</span>
+          <div class="u-t95 u-dim u-mt2" id="subForeignEffectiveRate">อัตราภาษีเฉลี่ย: 0.0%</div>
         </div>
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <span style="font-size:10px; color:var(--ink-faint); display:block; margin-bottom:2px;" id="lblCardDtaCredit" data-i18n="lblCardDtaCredit">เครดิตภาษีซ้อน (DTA)</span>
-          <span id="valForeignDtaCredit" style="font-size:13.5px; font-weight:800; color:var(--ok);">0 บาท</span>
-          <div style="font-size:9.5px; color:var(--ok); margin-top:2px;" id="subForeignDtaStatus">ป้องกันการเสียภาษีซ้ำซ้อน</div>
+        <div class="ms-card-p2" >
+          <span class="u-t10 u-faint u-block u-mb2" id="lblCardDtaCredit" data-i18n="lblCardDtaCredit">เครดิตภาษีซ้อน (DTA)</span>
+          <span class="u-fw8 u-ok" id="valForeignDtaCredit" style="font-size:13.5px">0 บาท</span>
+          <div class="u-t95 u-ok u-mt2" id="subForeignDtaStatus">ป้องกันการเสียภาษีซ้ำซ้อน</div>
         </div>
-        <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px;">
-          <span style="font-size:10px; color:var(--ink-faint); display:block; margin-bottom:2px;" id="lblCardNetThaiTax" data-i18n="lblCardNetThaiTax">ภาษีไทยสุทธิที่ต้องชำระ</span>
-          <span id="valForeignNetTax" style="font-size:13.5px; font-weight:800; color:var(--core);">0 บาท</span>
-          <div style="font-size:9.5px; color:var(--core); margin-top:2px;" id="subForeignNetRetained">เงินเหลือเข้าไทยสุทธิ: 0 บาท</div>
+        <div class="ms-card-p2" >
+          <span class="u-t10 u-faint u-block u-mb2" id="lblCardNetThaiTax" data-i18n="lblCardNetThaiTax">ภาษีไทยสุทธิที่ต้องชำระ</span>
+          <span class="u-fw8 u-core" id="valForeignNetTax" style="font-size:13.5px">0 บาท</span>
+          <div class="u-t95 u-core u-mt2" id="subForeignNetRetained">เงินเหลือเข้าไทยสุทธิ: 0 บาท</div>
         </div>
       </div>
 
       <!-- Strategic Repatriation Guidance Banner -->
-      <div id="boxForeignTaxAdvice" style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:12px; font-size:11px; line-height:1.5;"></div>
+      <div class="u-bgp2 u-bl u-r10 u-p1012 u-mb12 u-t11 u-lh15" id="boxForeignTaxAdvice" ></div>
 
       <!-- Statutory Reference Note -->
-      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:10.5px; color:var(--ink-dim); line-height:1.45;" id="boxForeignLawRef">
+      <div class="u-bgp2 u-bl u-r8 u-p812 u-t105 u-dim" style="line-height:1.45" id="boxForeignLawRef">
         ⚖️ <strong id="lblForeignLawTitle" data-i18n="lblForeignLawTitle">กฎหมายอ้างอิง:</strong>
         <span id="txtForeignLawDesc" data-i18n="txtForeignLawDesc">ประมวลรัษฎากร มาตรา 41 วรรคสอง, คำสั่งกรมสรรพากรที่ ป.161/2566 (บังคับใช้ 1 ม.ค. 2567) และ ป.162/2566 (คุ้มครองเงินได้ก่อนปี 2567), และพระราชกฤษฎีกา ฉบับที่ 300 ว่าด้วยการยกเว้นภาษีตามอนุสัญญาภาษีซ้อน (DTA)</span>
       </div>
@@ -919,28 +920,28 @@
 
   <div class="save-status">
     <span id="saveStatus" role="status" aria-live="polite">&nbsp;</span>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <div class="u-flex u-g8 u-wrap" >
       <button class="reset-btn" id="copyPortfolioBtn" data-on-click="copyPortfolioSummary()">📋 <span id="lblCopyPortfolio" data-i18n="lblCopyPortfolio">คัดลอกสรุป</span></button>
       <button class="reset-btn" id="copyTradeBtn" data-on-click="copyTradeOrders()">📋 <span id="lblCopyTrade" data-i18n="lblCopyTrade">คัดลอกรายการสั่งซื้อ</span></button>
       <button class="reset-btn" id="exportCsvBtn" data-on-click="exportCSV()">📥 <span id="lblExportCsv" data-i18n="lblExportCsv">ดาวน์โหลด CSV</span></button>
-      <button class="reset-btn" id="btnSaveToDrive" data-on-click="openDriveModal()" style="color:var(--core, #059669); font-weight:700;">📁 <span id="lblSaveToDrive" data-i18n="btnSaveToDrive">บันทึกไปยัง Google Drive</span></button>
+      <button class="reset-btn u-fw7" id="btnSaveToDrive" data-on-click="openDriveModal()" style="color:var(--core, #059669)">📁 <span id="lblSaveToDrive" data-i18n="btnSaveToDrive">บันทึกไปยัง Google Drive</span></button>
       <button class="reset-btn" id="printRebalanceBtn" data-on-click="window.print()">🖨️ <span id="lblPrintRebalance" data-i18n="lblPrintRebalance">พิมพ์ / บันทึก PDF</span></button>
-      <button class="reset-btn" id="btnUndoBottom" data-on-click="undoRebalanceChange()" style="display:none; color:var(--core); font-weight:700;">↩ <span id="lblUndoBottom" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
+      <button class="reset-btn u-core u-fw7" id="btnUndoBottom" data-on-click="undoRebalanceChange()" style="display:none">↩ <span id="lblUndoBottom" data-i18n="lblUndo">เลิกทำ (Undo)</span></button>
       <button class="reset-btn" id="btnResetLayout" data-on-click="resetRebalanceLayout()" title="รีเซ็ตลำดับการแสดงผล / Reset Card Order">↺ <span id="lblResetLayout" data-i18n="lblResetLayout">รีเซ็ตลำดับ</span></button>
       <button class="reset-btn" id="resetBtn" data-i18n="resetBtn">ล้างข้อมูลที่บันทึกไว้</button>
     </div>
   </div>
-  <p class="version-tag">v2.10.0</p>
+  <p class="version-tag">v2.10.1</p>
 
   <!-- API Settings Modal -->
-  <div id="apiSettingsModal" role="dialog" aria-modal="true" aria-labelledby="lblModalTitle" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center; backdrop-filter:blur(2px);">
-    <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:480px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit;">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
-        <h3 style="margin:0; font-size:16px; font-weight:700;" id="lblModalTitle" data-i18n="lblModalTitle">ตั้งค่า API ดึงราคาหุ้น / ETF</h3>
-        <button data-on-click="closeApiSettingsModal()" style="background:none; border:none; color:var(--ink-dim); font-size:20px; cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+  <div class="u-aic u-jc" id="apiSettingsModal" role="dialog" aria-modal="true" aria-labelledby="lblModalTitle" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; backdrop-filter:blur(2px)">
+    <div class="u-bgp u-bl u-ink" style="border-radius:16px; width:92%; max-width:480px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); font-family:inherit">
+      <div class="ms-row-between u-mb14" >
+        <h3 class="u-m0 u-t16 u-fw7" id="lblModalTitle" data-i18n="lblModalTitle">ตั้งค่า API ดึงราคาหุ้น / ETF</h3>
+        <button class="u-bgn u-bn u-dim u-ptr" data-on-click="closeApiSettingsModal()" style="font-size:20px; padding:0 4px" aria-label="Close">&times;</button>
       </div>
       
-      <div style="font-size:12px; color:var(--ink-dim); line-height:1.5; margin-bottom:14px;" id="lblModalDesc">
+      <div class="u-t12 u-dim u-lh15 u-mb14" id="lblModalDesc">
         • <b>Crypto (BTC, ETH ฯลฯ):</b> ไม่ต้องใช้ API key — ดึงผ่าน Coinbase API ฟรีทันที (USD $)<br>
         • <b>ทองคำแท่งไทย (GOLD, GOLDBAR):</b> ดึงราคาขายออกสมาคมค้าทองคำสดฟรีอัตโนมัติ (THB ฿)<br>• <b>YLG-GOLD (กองทุน YLG Gold Fund):</b> ระบุ NAV ต่อหน่วย (฿) โดยตรง เนื่องจากราคากองทุน ≠ ราคาทองคำแท่ง<br>
         • <b>อัตราแลกเปลี่ยน USD/THB:</b> ดึงสดจาก Open Exchange Rates อัตโนมัติ<br>
@@ -948,34 +949,34 @@
         • <b>กองทุนรวมไทย (K-WORLDX, SCBCE ฯลฯ):</b> กองทุนเปิดของ บลจ. ไม่มี API สดสาธารณะบนเบราว์เซอร์ ผู้ใช้สามารถระบุราคา NAV ต่อหน่วย (฿) และจำนวนหน่วยได้โดยตรง ระบบจะจำราคาไว้และคำนวณสัดส่วน DCA ให้อัตโนมัติ
       </div>
 
-      <div style="display:flex; flex-direction:column; gap:12px; font-size:12px;">
+      <div class="u-flex u-col u-g12 u-t12" >
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <label style="font-weight:600;" id="lblFinnhubKey" data-i18n="lblFinnhubKey">Finnhub API Key (แนะนำ):</label>
-            <a href="https://finnhub.io/register" target="_blank" rel="noopener noreferrer" style="color:var(--core); font-size:11px; text-decoration:underline;" id="linkFinnhubFree" data-i18n="linkFinnhubFree">รับคีย์ฟรี (Finnhub.io)</a>
+          <div class="ms-row-between u-mb4" >
+            <label class="u-fw6" id="lblFinnhubKey" data-i18n="lblFinnhubKey">Finnhub API Key (แนะนำ):</label>
+            <a class="u-core u-t11" href="https://finnhub.io/register" target="_blank" rel="noopener noreferrer" style="text-decoration:underline" id="linkFinnhubFree" data-i18n="linkFinnhubFree">รับคีย์ฟรี (Finnhub.io)</a>
           </div>
-          <input type="password" id="inputFinnhubKey" placeholder="เช่น c1234abcd5678" style="width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--panel-2); color:var(--ink); font-size:12px; box-sizing:border-box;">
+          <input class="u-w100 u-p810 u-bl u-r8 u-bgp2 u-ink u-t12 u-bb" type="password" id="inputFinnhubKey" placeholder="เช่น c1234abcd5678" >
         </div>
 
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <label style="font-weight:600;" id="lblTwelveDataKey" data-i18n="lblTwelveDataKey">Twelve Data API Key (ทางเลือก):</label>
-            <a href="https://twelvedata.com/pricing" target="_blank" rel="noopener noreferrer" style="color:var(--core); font-size:11px; text-decoration:underline;" id="linkTwelveDataFree" data-i18n="linkTwelveDataFree">รับคีย์ฟรี (TwelveData)</a>
+          <div class="ms-row-between u-mb4" >
+            <label class="u-fw6" id="lblTwelveDataKey" data-i18n="lblTwelveDataKey">Twelve Data API Key (ทางเลือก):</label>
+            <a class="u-core u-t11" href="https://twelvedata.com/pricing" target="_blank" rel="noopener noreferrer" style="text-decoration:underline" id="linkTwelveDataFree" data-i18n="linkTwelveDataFree">รับคีย์ฟรี (TwelveData)</a>
           </div>
-          <input type="password" id="inputTwelveDataKey" placeholder="เช่น 1234567890abcdef" style="width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--panel-2); color:var(--ink); font-size:12px; box-sizing:border-box;">
+          <input class="u-w100 u-p810 u-bl u-r8 u-bgp2 u-ink u-t12 u-bb" type="password" id="inputTwelveDataKey" placeholder="เช่น 1234567890abcdef" >
         </div>
 
-        <div id="apiTestStatus" style="display:none; padding:8px 10px; border-radius:8px; font-size:11px; font-weight:600;"></div>
+        <div class="u-p810 u-r8 u-t11 u-fw6" id="apiTestStatus" style="display:none"></div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-          <button data-on-click="testApiKeys()" style="background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:6px 12px; border-radius:8px; font-size:12px; cursor:pointer; font-weight:600;" id="btnTestApi" data-i18n="btnTestApi">
+        <div class="ms-row-between u-mt8" >
+          <button class="u-bgp2 u-bl u-ink u-p612 u-r8 u-t12 u-ptr u-fw6" data-on-click="testApiKeys()" id="btnTestApi" data-i18n="btnTestApi">
             🧪 ทดสอบการเชื่อมต่อ
           </button>
-          <div style="display:flex; gap:8px;">
-            <button data-on-click="closeApiSettingsModal()" style="background:none; border:1px solid var(--line); color:var(--ink-dim); padding:6px 12px; border-radius:8px; font-size:12px; cursor:pointer;" id="btnCancelModal" data-i18n="btnCancelModal">
+          <div class="u-flex u-g8" >
+            <button class="u-bgn u-bl u-dim u-p612 u-r8 u-t12 u-ptr" data-on-click="closeApiSettingsModal()" id="btnCancelModal" data-i18n="btnCancelModal">
               ยกเลิก
             </button>
-            <button data-on-click="saveApiSettings()" style="background:var(--core); border:none; color:#fff; padding:6px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer;" id="btnSaveModal" data-i18n="btnSaveModal">
+            <button class="u-bgcore u-bn u-white u-r8 u-t12 u-fw6 u-ptr" data-on-click="saveApiSettings()" style="padding:6px 14px" id="btnSaveModal" data-i18n="btnSaveModal">
               บันทึก
             </button>
           </div>
@@ -985,42 +986,42 @@
   </div>
 
   <!-- Google Drive Export Modal -->
-  <div id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(2px);" data-on-backdrop-click="closeDriveModal()">
-    <div style="background:var(--panel); border:1px solid var(--line); border-radius:16px; width:92%; max-width:500px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); color:var(--ink); font-family:inherit; max-height:90vh; overflow-y:auto;">
+  <div class="u-aic u-jc" id="driveExportModal" role="dialog" aria-modal="true" aria-labelledby="driveModalTitle" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:999; display:none; backdrop-filter:blur(2px)" data-on-backdrop-click="closeDriveModal()">
+    <div class="u-bgp u-bl u-ink" style="border-radius:16px; width:92%; max-width:500px; padding:20px; box-shadow:0 12px 30px rgba(0,0,0,0.3); font-family:inherit; max-height:90vh; overflow-y:auto">
       <!-- Header -->
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; border-bottom:1px solid var(--line); padding-bottom:12px;">
+      <div class="ms-row-between u-mb12 u-bbl" style="padding-bottom:12px">
         <div>
-          <h3 id="driveModalTitle" data-i18n="driveModalTitle" style="margin:0; font-size:16px; font-weight:700;">บันทึกข้อมูลไปยัง Google Drive</h3>
-          <div style="font-size:12px; color:var(--ink-dim); margin-top:2px;" id="driveModalSub" data-i18n="driveModalSub">ส่งออกข้อมูลไปยัง Google Drive เพื่อเปิดใน Google Sheets หรือเก็บบันทึกประวัติ</div>
+          <h3 class="u-m0 u-t16 u-fw7" id="driveModalTitle" data-i18n="driveModalTitle" >บันทึกข้อมูลไปยัง Google Drive</h3>
+          <div class="u-t12 u-dim u-mt2" id="driveModalSub" data-i18n="driveModalSub">ส่งออกข้อมูลไปยัง Google Drive เพื่อเปิดใน Google Sheets หรือเก็บบันทึกประวัติ</div>
         </div>
-        <button type="button" data-on-click="closeDriveModal()" style="background:none; border:none; font-size:22px; line-height:1; color:var(--ink-faint); cursor:pointer; padding:0 4px;" aria-label="Close">&times;</button>
+        <button class="u-bgn u-bn u-faint u-ptr" type="button" data-on-click="closeDriveModal()" style="font-size:22px; line-height:1; padding:0 4px" aria-label="Close">&times;</button>
       </div>
 
       <!-- Format Selector -->
-      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:16px;">
-        <div style="font-size:12px; font-weight:700; color:var(--ink); margin-bottom:10px;" id="lblDriveFormat" data-i18n="driveFormatLabel">เลือกรูปแบบไฟล์ที่ต้องการส่งออก:</div>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <div style="display:flex; align-items:flex-start; gap:8px;">
-            <input type="radio" name="driveFormat" id="driveFormatCsv" value="csv" checked style="accent-color:var(--brand, #059669); margin-top:2px;">
-            <label for="driveFormatCsv" data-i18n="driveFormatCsv" style="cursor:pointer; font-size:13px;">CSV (เหมาะสำหรับ Google Sheets / วิเคราะห์ข้อมูล)</label>
+      <div class="u-bgp2 u-bl u-r12 u-p14 u-mb16" >
+        <div class="u-t12 u-fw7 u-ink u-mb10" id="lblDriveFormat" data-i18n="driveFormatLabel">เลือกรูปแบบไฟล์ที่ต้องการส่งออก:</div>
+        <div class="u-flex u-col u-g10" >
+          <div class="u-flex u-ais u-g8" >
+            <input class="u-mt2" type="radio" name="driveFormat" id="driveFormatCsv" value="csv" checked style="accent-color:var(--brand, #059669)">
+            <label class="u-ptr u-t13" for="driveFormatCsv" data-i18n="driveFormatCsv" >CSV (เหมาะสำหรับ Google Sheets / วิเคราะห์ข้อมูล)</label>
           </div>
-          <div style="display:flex; align-items:flex-start; gap:8px;">
-            <input type="radio" name="driveFormat" id="driveFormatPdf" value="pdf" style="accent-color:var(--brand, #059669); margin-top:2px;">
-            <label for="driveFormatPdf" data-i18n="driveFormatPdf" style="cursor:pointer; font-size:13px;">PDF (เหมาะสำหรับพิมพ์ / บันทึกเอกสารสรุป)</label>
+          <div class="u-flex u-ais u-g8" >
+            <input class="u-mt2" type="radio" name="driveFormat" id="driveFormatPdf" value="pdf" style="accent-color:var(--brand, #059669)">
+            <label class="u-ptr u-t13" for="driveFormatPdf" data-i18n="driveFormatPdf" >PDF (เหมาะสำหรับพิมพ์ / บันทึกเอกสารสรุป)</label>
           </div>
         </div>
       </div>
 
       <!-- Quick Tip Box -->
-      <div style="background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:16px; font-size:12px; color:var(--ink-dim); line-height:1.5;">
+      <div class="u-bgp2 u-bl u-r12 u-p12 u-mb16 u-t12 u-dim u-lh15" >
         <span id="lblDriveGuide" data-i18n="driveGuide">💡 เคล็ดลับ: เมื่อเลือก CSV ระบบจะเตรียมไฟล์ที่พร้อมเปิดด้วย Google Sheets ได้ทันที หากเปิดบนมือถือสามารถกดบันทึกลง Google Drive ได้โดยตรง</span>
       </div>
 
       <!-- Action Button Row -->
-      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;">
-        <button class="reset-btn" id="btnDriveShareOrSave" data-on-click="saveToGoogleDrive()" style="background:var(--brand, #059669); color:#fff; font-weight:700; padding:8px 16px; border-radius:8px; border:none; font-size:13px; cursor:pointer;">📤 <span id="lblDriveAction" data-i18n="btnDriveShareOrSave">แชร์ / บันทึกไฟล์</span></button>
-        <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="reset-btn" id="btnOpenDrive" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📂 <span data-i18n="btnOpenDrive">เปิด Google Drive</span></a>
-        <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="reset-btn" id="btnOpenSheets" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">📊 <span data-i18n="btnOpenSheets">เปิด Google Sheets</span></a>
+      <div class="ms-row-center u-g10 u-wrap u-je" >
+        <button class="reset-btn u-white u-fw7 u-r8 u-bn u-t13 u-ptr" id="btnDriveShareOrSave" data-on-click="saveToGoogleDrive()" style="background:var(--brand, #059669); padding:8px 16px">📤 <span id="lblDriveAction" data-i18n="btnDriveShareOrSave">แชร์ / บันทึกไฟล์</span></button>
+        <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="reset-btn ms-pill-link" id="btnOpenDrive" >📂 <span data-i18n="btnOpenDrive">เปิด Google Drive</span></a>
+        <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="reset-btn ms-pill-link" id="btnOpenSheets" >📊 <span data-i18n="btnOpenSheets">เปิด Google Sheets</span></a>
       </div>
     </div>
   </div>

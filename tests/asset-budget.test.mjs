@@ -161,4 +161,26 @@ describe('Pillar 6.2: Automated Asset Size & Zero-Dependency Budget Gate (Phase 
       }
     });
   });
+
+  describe('4. Track 2 (v2.10.1) — HTML Budget Headroom & Shared Utility CSS Invariants', () => {
+    it('keeps dashboard.html under 120KB and tax-calculator-base.html under 128KB raw HTML', () => {
+      const dashSize = fs.statSync(path.join(ROOT_DIR, 'dashboard.html')).size;
+      const taxSize = fs.statSync(path.join(ROOT_DIR, 'tax-calculator-base.html')).size;
+      assert.ok(dashSize < 120 * 1024, `dashboard.html (${(dashSize / 1024).toFixed(1)}KB) should stay under 120KB`);
+      assert.ok(
+        taxSize < 128 * 1024,
+        `tax-calculator-base.html (${(taxSize / 1024).toFixed(1)}KB) should stay under 128KB`,
+      );
+    });
+
+    it('links css/utilities.css across all 8 HTML pages and keeps total inline style="" under 900', () => {
+      let totalInline = 0;
+      for (const page of CORE_HTML_PAGES) {
+        const html = fs.readFileSync(path.join(ROOT_DIR, page), 'utf8');
+        assert.ok(html.includes('css/utilities.css'), `${page} must link css/utilities.css`);
+        totalInline += (html.match(/\bstyle="/g) || []).length;
+      }
+      assert.ok(totalInline < 900, `Total inline style="" attributes (${totalInline}) should stay under 900`);
+    });
+  });
 });

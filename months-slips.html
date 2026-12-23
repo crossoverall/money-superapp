@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="version" content="2.10.0">
+    <meta name="version" content="2.10.1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
     <script src="js/boot-theme.js"></script>
     <meta name="description" content="จำลองสลิปเงินเดือนรวมโบนัส — คำนวณรายได้ ภาษี เงินสมทบประกันสังคม และกองทุนสำรองเลี้ยงชีพ per เดือน">
@@ -114,14 +114,15 @@
             .w-full { max-width: 100% !important; }
         }
     </style>
+  <link rel="stylesheet" href="css/utilities.css">
 </head>
 <body class="min-h-screen flex flex-col items-center justify-start p-4 md:py-8">
 
     <div class="w-full max-w-4xl flex flex-col gap-6">
         <div class="flex items-start justify-between no-print px-1 flex-wrap gap-2">
             <div>
-                <h1 class="text-xl font-bold" style="color:var(--ink);" id="lbl-slips-page-title" data-i18n="lbl-slips-page-title">จำลองสลิปเงินเดือน</h1>
-                <span class="text-xs" style="color:var(--ink-dim);" id="lbl-slips-subtitle" data-i18n="lbl-slips-subtitle">สามารถจัดเรียงหรือพับย่อการ์ดแต่ละส่วนได้ตามต้องการ</span>
+                <h1 class="text-xl font-bold u-ink" id="lbl-slips-page-title" data-i18n="lbl-slips-page-title">จำลองสลิปเงินเดือน</h1>
+                <span class="text-xs u-dim" id="lbl-slips-subtitle" data-i18n="lbl-slips-subtitle">สามารถจัดเรียงหรือพับย่อการ์ดแต่ละส่วนได้ตามต้องการ</span>
             </div>
             <div id="cardLayoutToolbar" class="card-layout-toolbar no-print" style="margin-bottom:0;"></div>
         </div>
@@ -174,7 +175,7 @@
                     </select>
                 </div>
 
-                <div class="mt-6 p-4 rounded-lg text-sm" style="background:var(--panel-2); border:1px solid var(--line); color:var(--ink-dim);">
+                <div class="mt-6 p-4 rounded-lg text-sm u-bgp2 u-bl u-dim" >
                     <p id="lbl-taxnote" data-i18n="lbl-taxnote"><strong>หลักการคำนวณภาษี:</strong> ระบบจะนำ โบนัส ไปรวมกับรายได้ทั้งปี เพื่อหาฐานภาษีรวม จากนั้นจะหาร 12 เพื่อเฉลี่ยเป็นยอดหักภาษีต่อเดือน (วิธี Annualized)</p>
                 </div>
             </div>
@@ -232,36 +233,36 @@
                 </div>
 
                 <div class="flex justify-between items-center p-4 rounded-lg border mb-4" role="status" aria-live="polite" style="background:var(--ok-dim); border-color:var(--ok);">
-                    <span class="text-lg font-bold" style="color:var(--ok);" id="lbl-netPayment" data-i18n="lbl-netPayment">เงินได้สุทธิ (Net Payment)</span>
+                    <span class="text-lg font-bold u-ok" id="lbl-netPayment" data-i18n="lbl-netPayment">เงินได้สุทธิ (Net Payment)</span>
                     <div class="text-right">
-                        <span id="out-net" class="text-2xl font-black tracking-tight" style="color:var(--ok);">0.00</span>
+                        <span id="out-net" class="text-2xl font-black tracking-tight u-ok" >0.00</span>
                     </div>
                 </div>
 
                 <!-- YTD Summary (Year to Date) -->
-                <div class="border rounded-lg p-4 text-xs" style="background:var(--panel-2); border-color:var(--line); color:var(--ink-dim);" role="region" aria-labelledby="lbl-annual">
-                    <h4 class="font-bold mb-2 uppercase border-b pb-1" style="color:var(--ink); border-color:var(--line);" id="lbl-annual" data-i18n="lbl-annual">ประมาณการรวมทั้งปี (Annual Estimate)</h4>
+                <div class="border rounded-lg p-4 text-xs u-bgp2 u-bcl u-dim" role="region" aria-labelledby="lbl-annual">
+                    <h4 class="font-bold mb-2 uppercase border-b pb-1 u-ink u-bcl" id="lbl-annual" data-i18n="lbl-annual">ประมาณการรวมทั้งปี (Annual Estimate)</h4>
                     <div class="grid grid-cols-2 gap-4 mt-2">
-                        <div class="flex justify-between"><span id="lbl-ytd-income" data-i18n="lbl-ytd-income">รายได้รวมทั้งปี:</span><span id="ytd-income" class="font-medium" style="color:var(--ink);">0.00</span></div>
-                        <div class="flex justify-between"><span id="lbl-ytd-tax" data-i18n="lbl-ytd-tax">ภาษีรวมทั้งปี:</span><span id="ytd-tax" class="font-medium" style="color:var(--danger);">0.00</span></div>
-                        <div class="flex justify-between"><span id="lbl-ytd-pvd" data-i18n="lbl-ytd-pvd">หัก PVD ทั้งปี:</span><span id="ytd-pvd" class="font-medium" style="color:var(--ink);">0.00</span></div>
-                        <div class="flex justify-between"><span id="lbl-ytd-taxable" data-i18n="lbl-ytd-taxable">ฐานภาษีสุทธิ:</span><span id="ytd-taxable" class="font-medium" style="color:var(--ink);">0.00</span></div>
+                        <div class="flex justify-between"><span id="lbl-ytd-income" data-i18n="lbl-ytd-income">รายได้รวมทั้งปี:</span><span id="ytd-income" class="font-medium u-ink" >0.00</span></div>
+                        <div class="flex justify-between"><span id="lbl-ytd-tax" data-i18n="lbl-ytd-tax">ภาษีรวมทั้งปี:</span><span id="ytd-tax" class="font-medium u-danger" >0.00</span></div>
+                        <div class="flex justify-between"><span id="lbl-ytd-pvd" data-i18n="lbl-ytd-pvd">หัก PVD ทั้งปี:</span><span id="ytd-pvd" class="font-medium u-ink" >0.00</span></div>
+                        <div class="flex justify-between"><span id="lbl-ytd-taxable" data-i18n="lbl-ytd-taxable">ฐานภาษีสุทธิ:</span><span id="ytd-taxable" class="font-medium u-ink" >0.00</span></div>
                     </div>
-                    <div class="mt-3 pt-3 border-t" style="border-color:var(--line);">
-                        <p class="font-bold mb-2 uppercase" style="color:var(--ink);" id="lbl-breakdownTitle" data-i18n="lbl-breakdownTitle">รายละเอียดภาษีตามขั้นบันได (ทั้งปี)</p>
+                    <div class="mt-3 pt-3 border-t u-bcl" >
+                        <p class="font-bold mb-2 uppercase u-ink" id="lbl-breakdownTitle" data-i18n="lbl-breakdownTitle">รายละเอียดภาษีตามขั้นบันได (ทั้งปี)</p>
                         <div id="taxBreakdown" class="space-y-1"></div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2 mt-3 pt-2 border-t no-print" style="border-color:var(--line);">
-                        <button data-on-click="copySlipSummary()" id="btn-copy-slip" class="py-1.5 px-3 border text-xs font-medium rounded-lg transition-all flex items-center gap-1.5 cursor-pointer" style="background:var(--panel); border-color:var(--line); color:var(--ink);" aria-label="คัดลอกสรุปสลิป / Copy Payslip Summary">
+                    <div class="flex flex-wrap items-center gap-2 mt-3 pt-2 border-t no-print u-bcl" >
+                        <button data-on-click="copySlipSummary()" id="btn-copy-slip" class="py-1.5 px-3 border text-xs font-medium rounded-lg transition-all flex items-center gap-1.5 cursor-pointer u-bgp u-bcl u-ink" aria-label="คัดลอกสรุปสลิป / Copy Payslip Summary">
                             <span id="lbl-copy-text" data-i18n="lbl-copy-text">📋 คัดลอกสรุปสลิป</span>
                         </button>
-                        <button data-on-click="exportSlipToRemaining()" id="btn-export-slip" class="py-1.5 px-3 text-white text-xs font-medium rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-xs" style="background:var(--core);" aria-label="ส่งเงินเดือนไปยัง เงินคงเหลือ / Export to Remaining Money">
+                        <button data-on-click="exportSlipToRemaining()" id="btn-export-slip" class="py-1.5 px-3 text-white text-xs font-medium rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-xs u-bgcore" aria-label="ส่งเงินเดือนไปยัง เงินคงเหลือ / Export to Remaining Money">
                             <span id="lbl-export-slip" data-i18n="lbl-export-slip">📤 ส่งเงินเดือนไปยัง เงินคงเหลือ</span>
                         </button>
-                        <button data-on-click="window.print()" id="btn-print-slip" class="py-1.5 px-3 text-white text-xs font-medium rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-xs" style="background:var(--core);" aria-label="พิมพ์ / บันทึก PDF / Print or Save PDF">
+                        <button data-on-click="window.print()" id="btn-print-slip" class="py-1.5 px-3 text-white text-xs font-medium rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-xs u-bgcore" aria-label="พิมพ์ / บันทึก PDF / Print or Save PDF">
                             <span id="lbl-print-slip" data-i18n="lbl-print-slip">🖨️ พิมพ์ / บันทึก PDF</span>
                         </button>
-                        <p class="text-xs ml-auto" style="color:var(--ink-faint);">v2.10.0</p>
+                        <p class="text-xs ml-auto u-faint" >v2.10.1</p>
                     </div>
                 </div>
             </div>
@@ -287,11 +288,11 @@
 
             <div id="panelCashflowStreamBody">
                 <!-- SVG Column Stream Chart -->
-                <div style="position:relative; width:100%; overflow-x:auto;">
-                    <svg id="svgStreamChart" viewBox="0 0 600 180" style="width:100%; min-width:480px; height:180px;" role="img" aria-label="12-Month Net Pay Distribution Chart">
+                <div class="u-w100 u-oxa" style="position:relative">
+                    <svg class="u-w100" id="svgStreamChart" viewBox="0 0 600 180" style="min-width:480px; height:180px" role="img" aria-label="12-Month Net Pay Distribution Chart">
                         <title id="svgStreamTitle">12-Month Payroll Distribution</title>
                     </svg>
-                    <div id="streamTooltip" role="tooltip" aria-hidden="true" class="absolute pointer-events-none opacity-0 bg-gray-900 text-white text-xs rounded-lg py-1.5 px-3 transition-opacity shadow-lg z-10" style="white-space:nowrap; display:none;"></div>
+                    <div id="streamTooltip" role="tooltip" aria-hidden="true" class="absolute pointer-events-none opacity-0 bg-gray-900 text-white text-xs rounded-lg py-1.5 px-3 transition-opacity shadow-lg z-10 u-nw" style="display:none"></div>
                 </div>
 
                 <!-- Chart Legend -->
@@ -321,13 +322,13 @@
         </div>
 
         <!-- 4. Annual Cumulative Payslip Withholding vs PIT Reconciliation Bridge & Refund Direct Deposit Tracker -->
-        <div id="pitReconciliationCard" class="reorder-card w-full md:col-span-12 rounded-xl shadow-lg p-5 no-print" role="region" aria-labelledby="lbl-reconcile-title" style="background:var(--panel); border:1px solid var(--line);">
+        <div id="pitReconciliationCard" class="reorder-card w-full md:col-span-12 rounded-xl shadow-lg p-5 no-print u-bgp u-bl" role="region" aria-labelledby="lbl-reconcile-title" >
             <div class="panel-header flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
-                    <h3 class="text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 panel-title" style="color:var(--ink);" id="lbl-reconcile-title" data-i18n="lbl-reconcile-title">
+                    <h3 class="text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 panel-title u-ink" id="lbl-reconcile-title" data-i18n="lbl-reconcile-title">
                         🔄 การกระทบยอดภาษีสิ้นปี ภ.ง.ด.91 &amp; ขอคืนเงินภาษี (Year-End PIT Reconciliation &amp; Refund Tracker)
                     </h3>
-                    <p class="text-xs mt-0.5" style="color:var(--ink-dim);" id="lbl-reconcile-sub" data-i18n="lbl-reconcile-sub">
+                    <p class="text-xs mt-0.5 u-dim" id="lbl-reconcile-sub" data-i18n="lbl-reconcile-sub">
                         เปรียบเทียบภาษีหัก ณ ที่จ่ายสะสมทั้งปี (50 ทวิ) กับภาษีที่ต้องจ่ายจริงหลังหักลดหย่อนเพิ่มเติม พร้อมจำลองสิทธิ์ขอคืนภาษีผ่านพร้อมเพย์
                     </p>
                 </div>
@@ -338,83 +339,83 @@
 
             <div id="pitReconciliationCardBody">
                 <!-- Input controls grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-3.5 rounded-lg text-xs mb-4" style="background:var(--panel-2); border:1px solid var(--line);">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-3.5 rounded-lg text-xs mb-4 u-bgp2 u-bl" >
                     <div>
                         <div class="flex justify-between items-center mb-1">
-                            <label class="font-semibold" style="color:var(--ink);" id="lbl-recon-withheld" for="reconWithheldInput" data-i18n="lbl-recon-withheld">
+                            <label class="font-semibold u-ink" id="lbl-recon-withheld" for="reconWithheldInput" data-i18n="lbl-recon-withheld">
                                 ภาษีหัก ณ ที่จ่ายสะสมทั้งปี (50 ทวิ):
                             </label>
-                            <button type="button" data-on-click="syncWithholdingFromStream()" class="text-[11px] font-medium hover:underline" style="color:var(--core); background:none; border:none; cursor:pointer;" id="btn-recon-sync" data-i18n="btn-recon-sync">
+                            <button type="button" data-on-click="syncWithholdingFromStream()" class="text-[11px] font-medium hover:underline u-core u-bgn u-bn u-ptr" id="btn-recon-sync" data-i18n="btn-recon-sync">
                                 🔄 ใช้ยอดจากสลิป 12 เดือน
                             </button>
                         </div>
                         <div class="relative">
-                            <input type="number" id="reconWithheldInput" min="0" step="100" aria-labelledby="lbl-recon-withheld" aria-describedby="lbl-recon-withheld-hint" class="w-full px-3 py-2 rounded-lg text-sm font-semibold" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-input="onWithheldManualInput()" inputmode="decimal" autocomplete="off">
-                            <span class="absolute right-3 top-2.5 text-xs font-medium" style="color:var(--ink-faint);" id="lbl-recon-unit1" data-i18n="lbl-recon-unit1">บาท</span>
+                            <input type="number" id="reconWithheldInput" min="0" step="100" aria-labelledby="lbl-recon-withheld" aria-describedby="lbl-recon-withheld-hint" class="w-full px-3 py-2 rounded-lg text-sm font-semibold ms-inp-theme" data-on-input="onWithheldManualInput()" inputmode="decimal" autocomplete="off">
+                            <span class="absolute right-3 top-2.5 text-xs font-medium u-faint" id="lbl-recon-unit1" data-i18n="lbl-recon-unit1">บาท</span>
                         </div>
-                        <p class="text-[11px] mt-1" style="color:var(--ink-faint);" id="lbl-recon-withheld-hint" data-i18n="lbl-recon-withheld-hint">ยอดภาษีสะสมที่นายจ้างหักส่งกรมสรรพากรตลอดทั้งปี</p>
+                        <p class="text-[11px] mt-1 u-faint" id="lbl-recon-withheld-hint" data-i18n="lbl-recon-withheld-hint">ยอดภาษีสะสมที่นายจ้างหักส่งกรมสรรพากรตลอดทั้งปี</p>
                     </div>
 
                     <div>
                         <div class="flex justify-between items-center mb-1">
-                            <label class="font-semibold" style="color:var(--ink);" id="lbl-recon-extraded" for="reconExtraDeductionsInput" data-i18n="lbl-recon-extraded">
+                            <label class="font-semibold u-ink" id="lbl-recon-extraded" for="reconExtraDeductionsInput" data-i18n="lbl-recon-extraded">
                                 ค่าลดหย่อนภาษีเพิ่มเติมสิ้นปี (Extra Deductions):
                             </label>
-                            <span class="text-[11px] font-semibold" style="color:var(--ok);" id="lbl-recon-ded-save">ประหยัดภาษีได้: 0.00 บาท</span>
+                            <span class="text-[11px] font-semibold u-ok" id="lbl-recon-ded-save">ประหยัดภาษีได้: 0.00 บาท</span>
                         </div>
                         <div class="relative">
-                            <input type="number" id="reconExtraDeductionsInput" min="0" step="1000" value="0" placeholder="0" aria-labelledby="lbl-recon-extraded" aria-describedby="lbl-recon-extraded-hint" class="w-full px-3 py-2 rounded-lg text-sm font-semibold" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-input="runReconciliation()" inputmode="decimal" autocomplete="off">
-                            <span class="absolute right-3 top-2.5 text-xs font-medium" style="color:var(--ink-faint);" id="lbl-recon-unit2" data-i18n="lbl-recon-unit2">บาท</span>
+                            <input type="number" id="reconExtraDeductionsInput" min="0" step="1000" value="0" placeholder="0" aria-labelledby="lbl-recon-extraded" aria-describedby="lbl-recon-extraded-hint" class="w-full px-3 py-2 rounded-lg text-sm font-semibold ms-inp-theme" data-on-input="runReconciliation()" inputmode="decimal" autocomplete="off">
+                            <span class="absolute right-3 top-2.5 text-xs font-medium u-faint" id="lbl-recon-unit2" data-i18n="lbl-recon-unit2">บาท</span>
                         </div>
-                        <p class="text-[11px] mt-1" style="color:var(--ink-faint);" id="lbl-recon-extraded-hint" data-i18n="lbl-recon-extraded-hint">เช่น ประกันชีวิต/สุขภาพ, กองทุนลดหย่อน ThaiESG/SSF/RMF, ดอกเบี้ยบ้าน, บริจาค</p>
+                        <p class="text-[11px] mt-1 u-faint" id="lbl-recon-extraded-hint" data-i18n="lbl-recon-extraded-hint">เช่น ประกันชีวิต/สุขภาพ, กองทุนลดหย่อน ThaiESG/SSF/RMF, ดอกเบี้ยบ้าน, บริจาค</p>
                     </div>
                 </div>
 
                 <!-- Metric Cards Result -->
                 <div id="reconResultPanel" role="region" aria-label="Reconciliation Results" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-3">
-                    <div class="p-3 rounded-lg shadow-sm" style="background:var(--panel); border:1px solid var(--line);">
-                        <span class="block mb-0.5" style="color:var(--ink-faint);" id="lbl-recon-card-withheld" data-i18n="lbl-recon-card-withheld">ภาษีที่ถูกหักไว้แล้ว (50 ทวิ)</span>
-                        <span id="reconCardWithheld" class="text-sm font-bold" style="color:var(--ink);">0.00 บาท</span>
+                    <div class="p-3 rounded-lg shadow-sm u-bgp u-bl" >
+                        <span class="block mb-0.5 u-faint" id="lbl-recon-card-withheld" data-i18n="lbl-recon-card-withheld">ภาษีที่ถูกหักไว้แล้ว (50 ทวิ)</span>
+                        <span id="reconCardWithheld" class="text-sm font-bold u-ink" >0.00 บาท</span>
                     </div>
-                    <div class="p-3 rounded-lg shadow-sm" style="background:var(--panel); border:1px solid var(--line);">
-                        <span class="block mb-0.5" style="color:var(--ink-faint);" id="lbl-recon-card-liability" data-i18n="lbl-recon-card-liability">ภาษีที่ต้องจ่ายจริงสิ้นปี</span>
-                        <span id="reconCardLiability" class="text-sm font-bold" style="color:var(--ink);">0.00 บาท</span>
+                    <div class="p-3 rounded-lg shadow-sm u-bgp u-bl" >
+                        <span class="block mb-0.5 u-faint" id="lbl-recon-card-liability" data-i18n="lbl-recon-card-liability">ภาษีที่ต้องจ่ายจริงสิ้นปี</span>
+                        <span id="reconCardLiability" class="text-sm font-bold u-ink" >0.00 บาท</span>
                     </div>
-                    <div class="p-3 rounded-lg border shadow-sm transition-colors" id="reconCardSettlementBox" style="background:var(--panel-2); border-color:var(--line);">
-                        <span class="block mb-0.5" style="color:var(--ink-faint);" id="lbl-recon-card-settlement" data-i18n="lbl-recon-card-settlement">ผลลัพธ์การกระทบยอด</span>
-                        <span id="reconCardSettlement" class="text-sm font-black" style="color:var(--ink);">0.00 บาท</span>
+                    <div class="p-3 rounded-lg border shadow-sm transition-colors u-bgp2 u-bcl" id="reconCardSettlementBox" >
+                        <span class="block mb-0.5 u-faint" id="lbl-recon-card-settlement" data-i18n="lbl-recon-card-settlement">ผลลัพธ์การกระทบยอด</span>
+                        <span id="reconCardSettlement" class="text-sm font-black u-ink" >0.00 บาท</span>
                     </div>
                 </div>
 
                 <!-- PromptPay Direct Deposit / Settlement Detail Banner -->
-                <div id="reconSettlementBanner" role="status" aria-live="polite" class="p-3.5 rounded-lg border text-xs leading-relaxed transition-all" style="background:var(--panel-2); border-color:var(--line); color:var(--ink);">
+                <div id="reconSettlementBanner" role="status" aria-live="polite" class="p-3.5 rounded-lg border text-xs leading-relaxed transition-all u-bgp2 u-bcl u-ink" >
                     <!-- Dynamic promptpay or installment info -->
                 </div>
             </div>
         </div>
 
         <!-- 5. Job Scenario Comparison Panel (At Bottom) -->
-        <div id="panelJobCompare" class="reorder-card w-full md:col-span-12 no-print p-4 rounded-xl shadow-md border" style="background:var(--panel); border:1px solid var(--line);">
+        <div id="panelJobCompare" class="reorder-card w-full md:col-span-12 no-print p-4 rounded-xl shadow-md border u-bgp u-bl" >
             <div class="panel-header flex items-center justify-between mb-2 cursor-pointer" data-on-click="toggleCompare()" role="button" tabindex="0">
-                <h3 class="font-bold text-sm panel-title" style="color:var(--ink);" id="lblCompareTitle" data-i18n="lblCompareTitle">📊 เปรียบเทียบข้อเสนองาน (Scenario A vs B)</h3>
+                <h3 class="font-bold text-sm panel-title u-ink" id="lblCompareTitle" data-i18n="lblCompareTitle">📊 เปรียบเทียบข้อเสนองาน (Scenario A vs B)</h3>
             </div>
             <div id="panelJobCompareBody" class="panel-body">
-                <div id="comparePanel" role="region" aria-labelledby="lblCompareTitle" style="background:var(--panel-2); border:1px solid var(--line);" class="rounded-xl p-4">
+                <div id="comparePanel" role="region" aria-labelledby="lblCompareTitle" class="rounded-xl p-4 u-bgp2 u-bl">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                         <div>
-                            <label class="font-semibold block mb-1" style="color:var(--ink);" id="lblScenarioA" data-i18n="lblScenarioA">Scenario A</label>
-                            <input type="number" id="cmpSalaryA" placeholder="เงินเดือน" class="w-full px-3 py-2 rounded-lg text-sm mb-2 font-medium" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-input="runCompare()" inputmode="decimal" autocomplete="off">
-                            <input type="number" id="cmpBonusA" placeholder="โบนัส (เดือน)" value="0" class="w-full px-3 py-2 rounded-lg text-sm mb-2 font-medium" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-input="runCompare()" inputmode="decimal" autocomplete="off">
-                            <input type="number" id="cmpPvdA" placeholder="PVD %" value="0" class="w-full px-3 py-2 rounded-lg text-sm font-medium" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-input="runCompare()" inputmode="decimal" autocomplete="off">
+                            <label class="font-semibold block mb-1 u-ink" id="lblScenarioA" data-i18n="lblScenarioA">Scenario A</label>
+                            <input type="number" id="cmpSalaryA" placeholder="เงินเดือน" class="w-full px-3 py-2 rounded-lg text-sm mb-2 font-medium ms-inp-theme" data-on-input="runCompare()" inputmode="decimal" autocomplete="off">
+                            <input type="number" id="cmpBonusA" placeholder="โบนัส (เดือน)" value="0" class="w-full px-3 py-2 rounded-lg text-sm mb-2 font-medium ms-inp-theme" data-on-input="runCompare()" inputmode="decimal" autocomplete="off">
+                            <input type="number" id="cmpPvdA" placeholder="PVD %" value="0" class="w-full px-3 py-2 rounded-lg text-sm font-medium ms-inp-theme" data-on-input="runCompare()" inputmode="decimal" autocomplete="off">
                         </div>
                         <div>
-                            <label class="font-semibold block mb-1" style="color:var(--ink);" id="lblScenarioB" data-i18n="lblScenarioB">Scenario B</label>
-                            <input type="number" id="cmpSalaryB" placeholder="เงินเดือน" class="w-full px-3 py-2 rounded-lg text-sm mb-2 font-medium" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-input="runCompare()" inputmode="decimal" autocomplete="off">
-                            <input type="number" id="cmpBonusB" placeholder="โบนัส (เดือน)" value="0" class="w-full px-3 py-2 rounded-lg text-sm mb-2 font-medium" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-input="runCompare()" inputmode="decimal" autocomplete="off">
-                            <input type="number" id="cmpPvdB" placeholder="PVD %" value="0" class="w-full px-3 py-2 rounded-lg text-sm font-medium" style="background:var(--input-bg); color:var(--ink); border:1px solid var(--line);" data-on-input="runCompare()" inputmode="decimal" autocomplete="off">
+                            <label class="font-semibold block mb-1 u-ink" id="lblScenarioB" data-i18n="lblScenarioB">Scenario B</label>
+                            <input type="number" id="cmpSalaryB" placeholder="เงินเดือน" class="w-full px-3 py-2 rounded-lg text-sm mb-2 font-medium ms-inp-theme" data-on-input="runCompare()" inputmode="decimal" autocomplete="off">
+                            <input type="number" id="cmpBonusB" placeholder="โบนัส (เดือน)" value="0" class="w-full px-3 py-2 rounded-lg text-sm mb-2 font-medium ms-inp-theme" data-on-input="runCompare()" inputmode="decimal" autocomplete="off">
+                            <input type="number" id="cmpPvdB" placeholder="PVD %" value="0" class="w-full px-3 py-2 rounded-lg text-sm font-medium ms-inp-theme" data-on-input="runCompare()" inputmode="decimal" autocomplete="off">
                         </div>
                     </div>
-                    <div id="compareResult" class="mt-3 p-3 rounded-lg text-xs" style="display:none; background:var(--panel); border:1px solid var(--line); color:var(--ink);"></div>
+                    <div id="compareResult" class="mt-3 p-3 rounded-lg text-xs u-bgp u-bl u-ink" style="display:none"></div>
                 </div>
             </div>
         </div>

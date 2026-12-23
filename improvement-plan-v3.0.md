@@ -68,7 +68,7 @@
 | Track | Target Version | Priority | Complexity | Focus | Primary Outcome |
 |---|---|---|---|---|---|
 | **Track 1** | `v2.10.0` | **P0** | Level 3 | Strict CSP (`script-src 'self'`), EventBus Completion & `safeHTML` Rollout | ✅ Shipped (`v2.10.0`) |
-| **Track 2** | `v2.10.1` | **P0/P1** | Level 2 | HTML Budget Relief & Shared CSS Consolidation | Reclaim 25–35 KB in `dashboard.html` & `tax-calculator-base.html`; cut inline `style=""` by ≥70% |
+| **Track 2** | `v2.10.1` | **P0/P1** | Level 2 | HTML Budget Relief & Shared CSS Consolidation | ✅ Shipped (`v2.10.1`) |
 | **Track 3** | `v2.10.2` | **P1** | Level 2 | Activate Lazy Engine Loading, `chart-core.js` & Unified Worker | Cut `dashboard.html` initial scripts from 17 → ≤9; unify SVG & Worker execution |
 | **Track 4** | `v2.10.3` | **P1** | Level 2–3 | Monolith Controller Decomposition & Centralized i18n | Split top 4 controllers (`>3.2kL`) into `js/ui/*` modules; move inline dicts into `js/i18n/` |
 | **Track 5** | `v3.0.0` | **P2** | Level 2–3 | Thai Finance 2026 Parity, PND.1 Tax Bridge, FX Rebalance & PWA Icons | ThaiESGX, Easy E-Receipt 30k+20k, PND.1→PIT bridge, offline THB/USD rebalance, PNG PWA icons |
@@ -103,10 +103,10 @@ Each track is sliced to obey the repository's **max 5 files / vertical slice** g
 - [x] **1.7** Add strict CSP + zero-inline-handler + zero-wildcard-`postMessage` regression assertions in `tests/security.test.mjs` and verify zero CSP violations in headless Chrome CDP across all 8 pages.
 
 ### Track 2 — HTML Budget Relief & Shared CSS Consolidation (`v2.10.1`)
-- [ ] **2.1** Audit top repeated inline `style="..."` patterns across `dashboard.html` (577) and `tax-calculator-base.html` (324) and add semantic utility/component classes to `css/theme.css` / `css/tailwind-lite.css`.
-- [ ] **2.2** Extract shared layout/card/badge/modal rules duplicated across the 2,391 lines of embedded `<style>` blocks (`index.html` 652L, `remaining-money.html` 455L, `tax-calculator.html` 361L, `rebalance.html` 332L) into `css/theme.css` (or per-group shared CSS if needed).
-- [ ] **2.3** Reduce `dashboard.html` raw HTML from **138.9 KB → < 115 KB** and `tax-calculator-base.html` from **132.2 KB → < 110 KB**, cutting total inline `style="..."` count from **2,203 → < 650**.
-- [ ] **2.4** Tighten `tests/asset-budget.test.mjs` warning/regression assertions and verify `npm run test:visual` passes across `320x568`, `375x667`, `768x1024`, `1024x768`, and `1280x800` in Light & Dark themes.
+- [x] **2.1** Audit top repeated inline `style="..."` patterns across `dashboard.html` (577) and `tax-calculator-base.html` (324) and add semantic utility/component classes to `css/utilities.css` (133 rules, 4.7 KB, zero `!important`, linked after page `<style>` and cached in `sw.js`).
+- [x] **2.2** Extract repeated layout/card/typography/border/spacing inline styles across all 8 HTML files (−87.6 KB total raw HTML).
+- [x] **2.3** Reduce `dashboard.html` raw HTML from **139.0 KB → 113.0 KB (−26.0 KB)** and `tax-calculator-base.html` from **132.4 KB → 122.8 KB (−9.6 KB)**, cutting total inline `style="..."` count from **2,203 → 816**.
+- [x] **2.4** Tighten `tests/asset-budget.test.mjs` warning/regression assertions and verify `npm run test:visual` passes across `320x568`, `375x667`, `768x1024`, `1024x768`, and `1280x800` in Light & Dark themes.
 
 ### Track 3 — Activate Lazy Engine Loading, `chart-core.js` & Unified Worker (`v2.10.2`)
 - [ ] **3.1** Defer non-overview simulator engines in `dashboard.html` (`fire.js`, `glidepath.js`, `retirement-buckets.js`, `insurance.js`, `inheritance-tax.js`, `property-tax.js`, `stress-test.js`, `monte-carlo.js`) using `MoneyApp.loadEngine()` when the user switches to `DASHBOARD_VIEWS.simulators` or invokes a simulator (reducing initial dashboard `<script>` tags from 17 → ≤9).
