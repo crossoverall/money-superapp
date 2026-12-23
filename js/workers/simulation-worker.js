@@ -12,7 +12,7 @@ if (
 ) {
   try {
     importScripts('../engines/monte-carlo.js');
-  } catch (err) {
+  } catch (_err) {
     // If importScripts fails (e.g. offline fallback or path resolution), error will be surfaced on simulation invocation
   }
 }

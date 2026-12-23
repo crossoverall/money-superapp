@@ -106,10 +106,6 @@
       weightBaht = rawWeight;
     }
 
-    var weightGrams = weightBaht * gramsPerBaht;
-    var weightSalung = weightBaht * 4;
-    var weightTroyOz = weightGrams / 31.1034768;
-
     var tranches = Array.isArray(params.tranches) ? params.tranches : [];
     var totalTrancheBaht = 0;
     var totalTrancheCost = 0;

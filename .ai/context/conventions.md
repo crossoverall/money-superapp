@@ -118,19 +118,11 @@ Never mutate another calculator's primary state directly in the background. Foll
 2. Receiving tool checks for the key on initialization, processes the payload, and deletes the key (`localStorage.removeItem(...)`).
 3. For read-only tools like `debt-calculator.html`, provide an explicit button (e.g. "Import Savings") that pulls data only when clicked by the user.
 
-### 3.6 Cross-Frame Keyboard Shortcut Forwarding
-All child tools forward `Alt+1`..`Alt+7` to the parent window so global tab switching works regardless of iframe focus:
-
-```javascript
-// Verified in debt-calculator.html lines 827-833
-window.addEventListener('keydown', (e) => {
-    if (e.altKey && e.key >= '1' && e.key <= '7') {
-        try {
-            window.parent.postMessage({ action: 'shortcutKey', key: e.key }, '*');
-        } catch(err){}
-    }
-});
-```
+### 3.6 Strict CSP Declarative Events & Cross-Frame EventBus
+All HTML pages enforce strict `script-src 'self'` (zero `'unsafe-inline'` scripts or `on*` HTML attributes):
+- Pre-initialize theme/language synchronously via `<script src="js/boot-theme.js"></script>`.
+- Bind interactive controls declaratively via `data-on-click`, `data-on-backdrop-click`, `data-on-change`, `data-on-input`, and `data-on-keydown` (dispatched safely without `eval` by `MoneyApp.initDeclarativeEvents()` in `js/shared.js`).
+- Forward `Alt+1`..`Alt+7` shortcuts and tab switches via `MoneyApp.EventBus.postToParent(...)` / `MoneyApp.switchTab(...)` (origin-locked on `http(s):`, `'*'` fallback only on `file:`).
 
 ---
 

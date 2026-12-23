@@ -2043,7 +2043,7 @@ function checkPendingPnd1Bridge() {
   const applyPayload = (payload) => {
     if (!payload || typeof payload !== 'object') return;
     const prevSnapshot = typeof captureSnapshot === 'function' ? captureSnapshot() : null;
-    if (prevSnapshot && typeof undoMgr !== 'undefined' && undoMgr?.push) {
+    if (prevSnapshot && undoMgr?.push) {
       undoMgr.push(prevSnapshot);
     }
     if (typeof switchIncomeMode === 'function') switchIncomeMode('monthly');

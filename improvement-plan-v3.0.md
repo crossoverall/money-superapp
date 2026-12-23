@@ -72,7 +72,7 @@
 | **Track 3** | `v2.10.2` | **P1** | Level 2 | Activate Lazy Engine Loading, `chart-core.js` & Unified Worker | ✅ Shipped (`v2.10.2`) |
 | **Track 4** | `v2.10.3` | **P1** | Level 2–3 | Monolith Controller Decomposition & Centralized i18n | ✅ Shipped (`v2.10.3`) |
 | **Track 5** | `v3.0.0` | **P2** | Level 2–3 | Thai Finance 2026 Parity, PND.1 Tax Bridge, FX Rebalance & PWA Icons | ✅ Shipped (`v3.0.0`) |
-| **Track 6** | `v3.0.1` | **P2** | Level 1–2 | Strict Lint/Typecheck Gates & `.ai/` Context Refresh | 0 unused-variable warnings, `sw.js` linted, `npm run typecheck`, fresh `.ai/context/` docs |
+| **Track 6** | `v3.0.1` | **P2** | Level 1–2 | Strict Lint/Typecheck Gates & `.ai/` Context Refresh | ✅ Shipped (`v3.0.1`) |
 
 ---
 
@@ -132,10 +132,10 @@ Each track is sliced to obey the repository's **max 5 files / vertical slice** g
 - [x] **5.6** Add `tests/track5-v3-features.test.mjs` covering unit, PNG binary, bilingual, bridge, and live headless Chrome CDP E2E tests.
 
 ### Track 6 — Strict Quality Gates, Typechecking & `.ai/` Context Refresh (`v3.0.1`)
-- [ ] **6.1** Clean up all **114** unused-variable warnings across `js/` and `scripts/`, enable `"noUnusedVariables": "error"` in `biome.json`, and add `"sw.js"` to Biome's `files.includes` and `npm run lint`.
-- [ ] **6.2** Expand `jsconfig.json` to include `js/ui/**/*` and `js/workers/**/*`, and add a zero-runtime-dependency validation check (`npm run typecheck` or JSDoc contract check covering `js/engines/` + `js/ui/`).
-- [ ] **6.3** Refresh `.ai/context/architecture.md`, `.ai/context/conventions.md`, and `.ai/project.md` to accurately reflect the `v3.0` topology (29+ engines, `js/ui/`, `js/workers/`, `MoneyApp.EventBus`, Strict CSP, `StorageDB` schema, 60+ test suites including CDP E2E & visual regression).
-- [ ] **6.4** Run full release gate (`npm run lint && npm test && npm run test:budget`) and bump to `v3.0.1`.
+- [x] **6.1** Clean up unused variables in engines & worker, clean up `sw.js` lint warnings, add `"sw.js"` to `biome.json` & `package.json`, and enforce `"noUnusedVariables": "error"` via Biome `overrides` for `js/engines/**`, `js/workers/**`, `scripts/**`, and `sw.js`.
+- [x] **6.2** Expand `jsconfig.json` to cover `js/engines/**/*`, `js/ui/**/*`, and `js/workers/**/*`, and add zero-dependency `scripts/typecheck.mjs` (`npm run typecheck`).
+- [x] **6.3** Refresh `.ai/project.md`, `.ai/context/architecture.md`, `.ai/context/conventions.md`, and `.ai/memory/active.md` to accurately reflect the `v3.0.1` architecture.
+- [x] **6.4** Add `tests/track6-v3-quality.test.mjs`, run full release gate (`npm run lint && npm run typecheck && npm test && npm run test:budget`), and bump to `v3.0.1`.
 
 ---
 

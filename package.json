@@ -1,6 +1,6 @@
 {
   "name": "money-superapp",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Zero-build, offline-first personal finance toolkit for Thailand",
   "type": "module",
   "scripts": {
@@ -10,8 +10,9 @@
     "test:e2e": "node --test tests/e2e-browser-journeys.test.mjs",
     "test:visual": "node --test tests/visual-regression.test.mjs",
     "dev": "node scripts/dev.mjs",
-    "lint": "biome check js/ scripts/ tests/",
-    "format": "biome format --write js/ scripts/ tests/",
+    "lint": "biome check js/ scripts/ tests/ sw.js",
+    "format": "biome format --write js/ scripts/ tests/ sw.js",
+    "typecheck": "node scripts/typecheck.mjs",
     "bump": "node scripts/bump.mjs",
     "prepare": "git config core.hooksPath .githooks || true"
   },

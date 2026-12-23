@@ -1,4 +1,4 @@
-const CACHE_NAME = 'money-superapp-v3.0.0';
+const CACHE_NAME = 'money-superapp-v3.0.1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -78,26 +78,26 @@ const ASSETS_TO_CACHE = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './screenshots/desktop.svg',
-  './screenshots/mobile.svg'
+  './screenshots/mobile.svg',
 ];
 
-self.addEventListener('install', event => {
+self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
+    caches.open(CACHE_NAME).then((cache) => {
       return Promise.all(
-        ASSETS_TO_CACHE.map(url => {
-          return fetch(url, { cache: 'reload' }).then(response => {
+        ASSETS_TO_CACHE.map((url) => {
+          return fetch(url, { cache: 'reload' }).then((response) => {
             if (response.ok) return cache.put(url, response);
             return Promise.reject(new Error(`Failed to cache ${url}: ${response.status}`));
           });
-        })
+        }),
       );
-    })
+    }),
   );
 });
 
 // Phase 73 & Phase 112: Listen for messages from App Shell (SKIP_WAITING, GET_CACHE_STATUS, PURGE_STALE_CACHES, REFRESH_CACHE)
-self.addEventListener('message', event => {
+self.addEventListener('message', (event) => {
   if (!event.data) return;
 
   if (event.data.type === 'SKIP_WAITING') {
@@ -106,8 +106,8 @@ self.addEventListener('message', event => {
   }
 
   if (event.data.type === 'GET_CACHE_STATUS') {
-    const respond = payload => {
-      if (event.ports && event.ports[0]) {
+    const respond = (payload) => {
+      if (event.ports?.[0]) {
         event.ports[0].postMessage(payload);
       } else if (event.source && typeof event.source.postMessage === 'function') {
         event.source.postMessage(payload);
@@ -119,7 +119,7 @@ self.addEventListener('message', event => {
         const cache = await caches.open(CACHE_NAME);
         const keys = await cache.keys();
         const allCaches = await caches.keys();
-        const staleCaches = allCaches.filter(k => k !== CACHE_NAME && k !== 'money-superapp-shared-payload');
+        const staleCaches = allCaches.filter((k) => k !== CACHE_NAME && k !== 'money-superapp-shared-payload');
         const versionMatch = CACHE_NAME.match(/v(\d+\.\d+\.\d+)/);
         const version = versionMatch ? versionMatch[1] : CACHE_NAME;
 
@@ -130,14 +130,14 @@ self.addEventListener('message', event => {
           assetCount: keys.length,
           allCaches: allCaches,
           staleCaches: staleCaches,
-          timestamp: Date.now()
+          timestamp: Date.now(),
         });
       } catch (err) {
         respond({
           type: 'CACHE_STATUS_RESPONSE',
           error: err.message,
           cacheName: CACHE_NAME,
-          timestamp: Date.now()
+          timestamp: Date.now(),
         });
       }
     })();
@@ -149,8 +149,8 @@ self.addEventListener('message', event => {
   }
 
   if (event.data.type === 'PURGE_STALE_CACHES') {
-    const respond = payload => {
-      if (event.ports && event.ports[0]) {
+    const respond = (payload) => {
+      if (event.ports?.[0]) {
         event.ports[0].postMessage(payload);
       } else if (event.source && typeof event.source.postMessage === 'function') {
         event.source.postMessage(payload);
@@ -174,14 +174,14 @@ self.addEventListener('message', event => {
           type: 'PURGE_STALE_CACHES_RESPONSE',
           success: true,
           purgedCaches: purgedCaches,
-          activeCache: CACHE_NAME
+          activeCache: CACHE_NAME,
         });
       } catch (err) {
         respond({
           type: 'PURGE_STALE_CACHES_RESPONSE',
           success: false,
           error: err.message,
-          activeCache: CACHE_NAME
+          activeCache: CACHE_NAME,
         });
       }
     })();
@@ -193,8 +193,8 @@ self.addEventListener('message', event => {
   }
 
   if (event.data.type === 'REFRESH_CACHE') {
-    const respond = payload => {
-      if (event.ports && event.ports[0]) {
+    const respond = (payload) => {
+      if (event.ports?.[0]) {
         event.ports[0].postMessage(payload);
       } else if (event.source && typeof event.source.postMessage === 'function') {
         event.source.postMessage(payload);
@@ -206,28 +206,28 @@ self.addEventListener('message', event => {
         const cache = await caches.open(CACHE_NAME);
         let updatedCount = 0;
         await Promise.all(
-          ASSETS_TO_CACHE.map(async url => {
+          ASSETS_TO_CACHE.map(async (url) => {
             try {
               const response = await fetch(url, { cache: 'reload' });
-              if (response && response.ok) {
+              if (response?.ok) {
                 await cache.put(url, response);
                 updatedCount++;
               }
             } catch (_err) {}
-          })
+          }),
         );
 
         respond({
           type: 'REFRESH_CACHE_RESPONSE',
           success: true,
           updatedCount: updatedCount,
-          totalAssets: ASSETS_TO_CACHE.length
+          totalAssets: ASSETS_TO_CACHE.length,
         });
       } catch (err) {
         respond({
           type: 'REFRESH_CACHE_RESPONSE',
           success: false,
-          error: err.message
+          error: err.message,
         });
       }
     })();
@@ -239,73 +239,79 @@ self.addEventListener('message', event => {
   }
 });
 
-self.addEventListener('activate', event => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then(keys => {
-      return Promise.all(
-        keys.map(key => {
-          if (key !== CACHE_NAME && key !== 'money-superapp-shared-payload') {
-            return caches.delete(key).catch(() => false);
-          }
-          return Promise.resolve(false);
-        })
-      );
-    }).catch(() => {
-      // Graceful fallback for cache inspection error
-    }).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((keys) => {
+        return Promise.all(
+          keys.map((key) => {
+            if (key !== CACHE_NAME && key !== 'money-superapp-shared-payload') {
+              return caches.delete(key).catch(() => false);
+            }
+            return Promise.resolve(false);
+          }),
+        );
+      })
+      .catch(() => {
+        // Graceful fallback for cache inspection error
+      })
+      .then(() => self.clients.claim()),
   );
 });
 
-self.addEventListener('fetch', event => {
+self.addEventListener('fetch', (event) => {
   // Phase 80: Intercept Web Share Target POST requests
   if (event.request.method === 'POST') {
     const url = new URL(event.request.url);
     if (url.pathname.endsWith('/index.html') || url.pathname.endsWith('/')) {
-      event.respondWith((async () => {
-        try {
-          const formData = await event.request.formData();
-          const file = formData.get('statement_files') || formData.get('file');
-          const title = formData.get('title') || '';
-          const text = formData.get('text') || '';
-          const shareUrl = formData.get('url') || '';
+      event.respondWith(
+        (async () => {
+          try {
+            const formData = await event.request.formData();
+            const file = formData.get('statement_files') || formData.get('file');
+            const title = formData.get('title') || '';
+            const text = formData.get('text') || '';
+            const shareUrl = formData.get('url') || '';
 
-          let payload = null;
-          if (file && typeof file.text === 'function') {
-            const content = await file.text();
-            payload = {
-              name: file.name || 'shared_statement.csv',
-              type: file.type || 'text/plain',
-              size: file.size || content.length,
-              content: content,
-              title: title,
-              text: text,
-              timestamp: Date.now()
-            };
-          } else if (text || title || shareUrl) {
-            payload = {
-              name: 'shared_text.txt',
-              type: 'text/plain',
-              size: (text || shareUrl).length,
-              content: text || shareUrl || title,
-              title: title,
-              text: text,
-              url: shareUrl,
-              timestamp: Date.now()
-            };
-          }
+            let payload = null;
+            if (file && typeof file.text === 'function') {
+              const content = await file.text();
+              payload = {
+                name: file.name || 'shared_statement.csv',
+                type: file.type || 'text/plain',
+                size: file.size || content.length,
+                content: content,
+                title: title,
+                text: text,
+                timestamp: Date.now(),
+              };
+            } else if (text || title || shareUrl) {
+              payload = {
+                name: 'shared_text.txt',
+                type: 'text/plain',
+                size: (text || shareUrl).length,
+                content: text || shareUrl || title,
+                title: title,
+                text: text,
+                url: shareUrl,
+                timestamp: Date.now(),
+              };
+            }
 
-          if (payload) {
-            const shareCache = await caches.open('money-superapp-shared-payload');
-            const response = new Response(JSON.stringify(payload), {
-              headers: { 'Content-Type': 'application/json' }
-            });
-            await shareCache.put('./api/shared-target-payload', response);
+            if (payload) {
+              const shareCache = await caches.open('money-superapp-shared-payload');
+              const response = new Response(JSON.stringify(payload), {
+                headers: { 'Content-Type': 'application/json' },
+              });
+              await shareCache.put('./api/shared-target-payload', response);
+            }
+          } catch (_err) {
+            // Fall through to redirect
           }
-        } catch (_err) {
-          // Fall through to redirect
-        }
-        return Response.redirect('./index.html?incoming_share=1', 303);
-      })());
+          return Response.redirect('./index.html?incoming_share=1', 303);
+        })(),
+      );
       return;
     }
   }
@@ -313,33 +319,40 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then(cachedResponse => {
-      if (cachedResponse) {
-        // Fetch in background to keep cache fresh (stale-while-revalidate for local origin)
-        fetch(event.request).then(networkResponse => {
-          if (networkResponse && networkResponse.status === 200) {
-            caches.open(CACHE_NAME).then(cache => cache.put(event.request, networkResponse));
-          }
-        }).catch(() => {/* Offline fallback, cachedResponse handles it */});
+    caches
+      .match(event.request, { ignoreSearch: true })
+      .then((cachedResponse) => {
+        if (cachedResponse) {
+          // Fetch in background to keep cache fresh (stale-while-revalidate for local origin)
+          fetch(event.request)
+            .then((networkResponse) => {
+              if (networkResponse && networkResponse.status === 200) {
+                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse));
+              }
+            })
+            .catch(() => {
+              /* Offline fallback, cachedResponse handles it */
+            });
 
-        return cachedResponse;
-      }
-
-      return fetch(event.request).then(networkResponse => {
-        if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
-          return networkResponse;
+          return cachedResponse;
         }
-        const responseToCache = networkResponse.clone();
-        caches.open(CACHE_NAME).then(cache => {
-          cache.put(event.request, responseToCache);
+
+        return fetch(event.request).then((networkResponse) => {
+          if (networkResponse?.status !== 200 || networkResponse.type !== 'basic') {
+            return networkResponse;
+          }
+          const responseToCache = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseToCache);
+          });
+          return networkResponse;
         });
-        return networkResponse;
-      });
-    }).catch(() => {
-      // Fallback for HTML documents if offline and not in cache
-      if (event.request.headers.get('accept')?.includes('text/html')) {
-        return caches.match('./index.html');
-      }
-    })
+      })
+      .catch(() => {
+        // Fallback for HTML documents if offline and not in cache
+        if (event.request.headers.get('accept')?.includes('text/html')) {
+          return caches.match('./index.html');
+        }
+      }),
   );
 });

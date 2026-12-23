@@ -9,6 +9,8 @@
     "strict": false
   },
   "include": [
-    "js/engines/**/*"
+    "js/engines/**/*",
+    "js/ui/**/*",
+    "js/workers/**/*"
   ]
 }

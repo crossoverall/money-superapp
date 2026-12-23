@@ -79,32 +79,24 @@
     }
 
     var youngCore;
-    var youngBallast;
     var youngSat;
     var matureCore;
-    var matureBallast;
     var matureSat;
 
     if (riskTolerance === 'aggressive') {
       youngCore = 85;
-      youngBallast = 5;
       youngSat = 10;
       matureCore = 35;
-      matureBallast = 60;
       matureSat = 5;
     } else if (riskTolerance === 'conservative') {
       youngCore = 70;
-      youngBallast = 25;
       youngSat = 5;
       matureCore = 20;
-      matureBallast = 75;
       matureSat = 5;
     } else {
       youngCore = 80;
-      youngBallast = 15;
       youngSat = 5;
       matureCore = 25;
-      matureBallast = 70;
       matureSat = 5;
     }
 

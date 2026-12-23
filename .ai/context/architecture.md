@@ -27,7 +27,7 @@ Money Superapp uses a decoupled **Iframe Shell & Multi-Document Architecture**:
 |  - Service Worker Registration & URL Hash Sync                                 |
 +--------------------------------------------------------------------------------+
                                        |
-                   <iframe> embeds active tool (?v=1.3.15)
+                   <iframe> embeds active tool (?v=3.0.1)
                                        v
 +--------------------------------------------------------------------------------+
 |  1. Financial Dashboard             (dashboard.html)          [KPIs, Trend SVG] |
@@ -135,8 +135,10 @@ Money Superapp uses a decoupled **Iframe Shell & Multi-Document Architecture**:
   4. The shell sets `iframe.src = targetSrc + '?v=' + versionMeta` (query string cache-busting).
   5. URL hash updates dynamically to enable browser back/forward history navigation.
 - **Inter-Component Communication (Shell $\leftrightarrow$ Iframe):**
-  - **Child $\to$ Parent:** Tools communicate with the shell via `window.parent.postMessage({ action: 'switchToTab', target: ... }, '*')` or `{ action: 'shortcutKey', key: ... }`.
-  - **Keyboard Shortcuts:** Alt+1 through Alt+7 trigger tab switching globally; keydown events inside iframes are intercepted and forwarded to the parent shell.
+  - **Origin-Locked EventBus (`MoneyApp.EventBus`):** All cross-frame `postMessage` calls (`switchToTab`, `shortcutKey`, `THEME_CHANGE`, `LANG_CHANGE`) use `MoneyApp.EventBus.postToParent` / `postToFrame` with strict `window.location.origin` on `http(s):` (falling back to `'*'` only on `file:`) and origin validation via `isTrustedOrigin`.
+  - **Keyboard Shortcuts:** Alt+1 through Alt+7 trigger tab switching globally; keydown events inside iframes are intercepted and forwarded via `MoneyApp.EventBus`.
+  - **Lazy Engine Loader & Unified Worker:** Secondary engines (`insurance`, `retirement-buckets`, `stress-test`) load on demand via `MoneyApp.loadEngine(name)` while remaining 100% precached in `sw.js`. Compute-heavy simulations (`SIMULATE_MONTE_CARLO`, `SIMULATE_STRESS_TEST`) offload to `js/workers/simulation-worker.js` via `MoneyApp.runSimulationAsync` with automatic sync fallback under `file://`.
+  - **Modular Layering:** 29 pure engines in `js/engines/` (100% `@typedef` JSDoc), 18 UI sub-controllers in `js/ui/`, shared SVG core in `js/engines/chart-core.js`, and shared utility stylesheet `css/utilities.css`.
 - **Service Worker Lifecycle:**
   - Registered on page load.
   - Updates triggered on navigation; `skipWaiting()` and `clients.claim()` activate new versions immediately.
@@ -249,18 +251,18 @@ Renders KPI Cards & SVG Historical Growth Trends
 
 - **Authentication / Authorization:** `N/A - Standalone / No Auth Required`. Optional user-initiated Google Drive appdata vault sync in `index.html`.
 - **Privacy Boundary:** 100% Client-Side. No telemetry, tracking beacons, analytics scripts, or remote logging. All calculations execute locally.
-- **Content Security Policy (CSP) Architecture (Phase 93):**
+- **Content Security Policy (CSP) Architecture (Strict CSP v2.10+):**
   - **Standalone Sub-Pages** (`dashboard.html`, `rebalance.html`, `months-slips.html`, `tax-calculator-base.html`, `tax-calculator.html`, `remaining-money.html`, `debt-calculator.html`):
-    - Policy: `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';`
-    - Guarantees: Total network isolation (`connect-src 'self'`), clickjacking defense (`frame-src 'none'`), plugin disabling (`object-src 'none'`), and base URI injection blocking (`base-uri 'self'`).
+    - Policy: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';`
+    - Guarantees: Zero `'unsafe-inline'` scripts (all theme bootstrapping runs via `js/boot-theme.js` and all UI bindings use declarative `data-on-*` attributes handled by `MoneyApp.initDeclarativeEvents`), total network isolation (`connect-src 'self'`), clickjacking defense (`frame-src 'none'`), and plugin disabling (`object-src 'none'`).
   - **Application Shell** (`index.html`):
-    - Policy: `default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://accounts.google.com/ https://www.googleapis.com/; frame-src 'self' https://accounts.google.com/; object-src 'none'; base-uri 'self';`
-    - Guarantees: Permits local iframes for the 7 tools, while strictly scoping external network and script calls exclusively to optional, user-consented Google Drive appdata vault backups.
+    - Policy: `default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://accounts.google.com/ https://www.googleapis.com/; frame-src 'self' https://accounts.google.com/; object-src 'none'; base-uri 'self';`
+    - Guarantees: Zero `'unsafe-inline'` scripts; permits local iframes for the 7 tools and optional user-consented Google Drive appdata vault backups.
 - **Input Sanitization & XSS Mitigation:**
   - Input fields use `parseFloat(clean) || 0` after stripping commas.
-  - Dynamic user-supplied strings are sanitized using `MoneyApp.escapeHtml()` prior to insertion into innerHTML templates.
-  - Prohibition of dangerous execution primitives: zero `eval()`, zero `document.write()`, and zero `new Function()` in production JS.
-  - Automated continuous security regression enforcement via `tests/security.test.mjs`.
+  - Dynamic user-supplied strings are sanitized using `MoneyApp.safeHTML` / `MoneyApp.escapeHtml()` / `MoneyApp.escapeAttr()`.
+  - Prohibition of dangerous execution primitives: zero `eval()`, zero `document.write()`, zero `new Function()`, zero inline `on*` handlers, and zero wildcard `postMessage(..., '*')` in production JS/HTML.
+  - Automated continuous security regression enforcement via `tests/security.test.mjs` and `tests/track3-security-eventbus.test.mjs`.
 - **Confidence:** `HIGH` (Directly verified in all HTML and JS files)
 
 ---
@@ -335,9 +337,10 @@ Browser `localStorage` storing JSON-serialized string values.
 
 ---
 
-## 10. Known Unknowns
+## 10. Automated Verification & Quality Gates
 
-- **E2E / Browser Automation Tests:** `UNKNOWN`. While unit tests cover pure financial math and shared utilities, full browser automated UI tests (Playwright) are not yet integrated.
+- **62 Test Suites (`npm test`, 930+ tests):** Pure financial math, fuzz math, security/Strict CSP, asset size budgets (`npm run test:budget`), bilingual TH/EN live DOM parity, WCAG 2.1 AA accessibility, and zero-dependency Headless Chrome CDP E2E & visual regression suites across `320×568` to `1280×800`.
+- **Static Quality Gates:** `npm run lint` (Biome across `js/`, `scripts/`, `tests/`, `sw.js` with strict `noUnusedVariables` on engines, workers, scripts, and SW) and `npm run typecheck` (`scripts/typecheck.mjs` verifying syntax + 100% engine `@typedef` contracts).
 
 ---
 
