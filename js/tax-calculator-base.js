@@ -2039,8 +2039,59 @@ function onTaxYearChange() {
   calculateTax();
 }
 
+function checkPendingPnd1Bridge() {
+  const applyPayload = (payload) => {
+    if (!payload || typeof payload !== 'object') return;
+    const prevSnapshot = typeof captureSnapshot === 'function' ? captureSnapshot() : null;
+    if (prevSnapshot && typeof undoMgr !== 'undefined' && undoMgr?.push) {
+      undoMgr.push(prevSnapshot);
+    }
+    if (typeof switchIncomeMode === 'function') switchIncomeMode('monthly');
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val !== undefined && val !== null) el.value = String(val);
+    };
+    if (payload.salary > 0) setVal('salary', payload.salary);
+    if (payload.bonus >= 0) setVal('bonus', payload.bonus);
+    if (payload.pvd >= 0) setVal('pvd', payload.pvd);
+    if (payload.taxYear) setVal('taxYear', payload.taxYear);
+    if (payload.ssoCap) setVal('ssoCap', payload.ssoCap);
+    if (payload.annualWithheldTax >= 0) setVal('withheldTax', Math.round(payload.annualWithheldTax));
+    calculateTax();
+    if (typeof MoneyApp !== 'undefined' && typeof MoneyApp.showBridgeBanner === 'function') {
+      const isEn = LANG === 'en';
+      const withheldStr = formatMoney(Math.round(payload.annualWithheldTax || 0));
+      MoneyApp.showBridgeBanner({
+        id: 'pnd1BridgeBanner',
+        message: isEn
+          ? `Imported PND.1 payslip withholding (${withheldStr} THB) & income settings`
+          : `นำเข้าข้อมูลสลิปและภาษีหัก ณ ที่จ่าย ภ.ง.ด.1 (${withheldStr} บาท) เรียบร้อยแล้ว`,
+        onUndo:
+          prevSnapshot && typeof restoreSnapshot === 'function'
+            ? () => {
+                restoreSnapshot(prevSnapshot);
+                calculateTax();
+              }
+            : null,
+      });
+    }
+  };
+
+  if (window.MoneyApp?.Bridge?.receive) {
+    window.MoneyApp.Bridge.receive('pnd1_withholding', applyPayload);
+    return;
+  }
+  try {
+    const raw = localStorage.getItem('moneySuperapp.pendingPnd1Withholding');
+    if (!raw) return;
+    localStorage.removeItem('moneySuperapp.pendingPnd1Withholding');
+    applyPayload(JSON.parse(raw));
+  } catch (_e) {}
+}
+
 // Window exports
 window.onTaxYearChange = onTaxYearChange;
+window.checkPendingPnd1Bridge = checkPendingPnd1Bridge;
 window.handleEasyReceiptMainInput = handleEasyReceiptMainInput;
 window.handleEasyReceiptSubInput = handleEasyReceiptSubInput;
 

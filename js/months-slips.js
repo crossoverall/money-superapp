@@ -8,6 +8,10 @@ const translations = {
     'lbl-pvd': 'กองทุนสำรองเลี้ยงชีพ หักกี่ %',
     'lbl-pvd-note': '* หักจากฐานเงินเดือนพื้นฐานเท่านั้น',
     'lbl-sso-ceiling': 'เพดานประกันสังคม',
+    'lbl-slip-tax-year': 'ปีภาษี / เกณฑ์ประกันสังคม',
+    'opt-slip-ty-2026': '2569 / 2026 (เพดาน ปกส. 875 บาท/เดือน)',
+    'opt-slip-ty-2025': '2568 / 2025 (เพดาน ปกส. 750 บาท/เดือน)',
+    'lbl-export-slip-tax': '🧾 ส่งยอด ภ.ง.ด.1 ไปคำนวณภาษี',
     'opt-sso-750': '750 บาท (เพดานเดิม 15,000)',
     'opt-sso-875': '875 บาท (เพดานใหม่ 17,500)',
     'opt-sso-1000': '1,000 บาท (เพดานใหม่ 20,000)',
@@ -80,6 +84,10 @@ const translations = {
     'lbl-pvd': 'Provident Fund (PVD %)',
     'lbl-pvd-note': '* Deducted from base salary only',
     'lbl-sso-ceiling': 'Social Security (SSO) Cap',
+    'lbl-slip-tax-year': 'Tax Year / SSO Cap Preset',
+    'opt-slip-ty-2026': '2026 (SSO Cap 875 THB/mo)',
+    'opt-slip-ty-2025': '2025 (SSO Cap 750 THB/mo)',
+    'lbl-export-slip-tax': '🧾 Send PND.1 to Income Tax',
     'opt-sso-750': '750 THB (15k wage cap)',
     'opt-sso-875': '875 THB (17.5k new cap)',
     'opt-sso-1000': '1,000 THB (20k wage cap)',
@@ -192,6 +200,7 @@ function saveState() {
     bonus: document.getElementById('bonus').value,
     pvd: document.getElementById('pvd').value,
     ssoCap: document.getElementById('ssoCap').value,
+    taxYear: document.getElementById('slipTaxYear')?.value || '2026',
     bonusMonth: document.getElementById('bonusMonth') ? document.getElementById('bonusMonth').value : '12',
     reconWithheld: document.getElementById('reconWithheldInput')
       ? document.getElementById('reconWithheldInput').value
@@ -395,6 +404,48 @@ function exportSlipToRemaining() {
     window.MoneyApp.EventBus.postToParent({ action: 'switchToTab', target: 'remaining-money' });
   }
 }
+
+function onSlipTaxYearChange() {
+  const yearEl = document.getElementById('slipTaxYear');
+  const ssoEl = document.getElementById('ssoCap');
+  if (yearEl && ssoEl) {
+    ssoEl.value = yearEl.value === '2025' ? '750' : '875';
+  }
+  calculateSlip();
+}
+
+function exportSlipToTax() {
+  const salary = parseFloat(document.getElementById('salary').value) || 0;
+  const allowance = parseFloat(document.getElementById('allowance').value) || 0;
+  const bonus = parseFloat(document.getElementById('bonus').value) || 0;
+  const pvd = parseFloat(document.getElementById('pvd').value) || 0;
+  const ssoCap = parseFloat(document.getElementById('ssoCap').value) || 875;
+  const taxYear = document.getElementById('slipTaxYear')?.value || (ssoCap <= 750 ? '2025' : '2026');
+  const payload = {
+    salary: salary + allowance,
+    bonus,
+    pvd,
+    ssoCap: String(ssoCap),
+    taxYear,
+    annualWithheldTax: Math.round(lastAnnualTax),
+    annualIncome: Math.round(lastAnnualIncome),
+    timestamp: Date.now(),
+  };
+  try {
+    if (window.MoneyApp?.Bridge?.send) {
+      window.MoneyApp.Bridge.send('tax-calculator-base', 'pnd1_withholding', payload);
+    } else {
+      localStorage.setItem('moneySuperapp.pendingPnd1Withholding', JSON.stringify(payload));
+    }
+  } catch (_e) {}
+  if (window.parent && typeof window.parent.switchToTab === 'function') {
+    window.parent.switchToTab('tax-calculator-base');
+  } else if (window.MoneyApp?.switchTab) {
+    window.MoneyApp.switchTab('tax-calculator-base');
+  }
+}
+window.onSlipTaxYearChange = onSlipTaxYearChange;
+window.exportSlipToTax = exportSlipToTax;
 
 function renderStreamChart(streamData) {
   const svg = document.getElementById('svgStreamChart');
@@ -763,6 +814,9 @@ function loadState() {
     const bonus = data?.bonus || '';
     const pvd = data?.pvd || '';
     const ssoCap = data?.ssoCap || '875';
+    const taxYear = data?.taxYear || (String(ssoCap) === '750' ? '2025' : '2026');
+    const yearEl = document.getElementById('slipTaxYear');
+    if (yearEl) yearEl.value = taxYear;
     const bonusMonth = data?.bonusMonth ?? '12';
 
     if (salary !== '') document.getElementById('salary').value = salary;

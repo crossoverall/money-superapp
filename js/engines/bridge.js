@@ -22,6 +22,7 @@
     insurance_premium: { target: 'remaining-money', key: 'moneySuperapp.pendingInsurancePremium', isJson: true },
     dca_budget: { target: 'remaining-money', key: 'moneySuperapp.pendingDcaBudget', isJson: true },
     savings_goals_budget: { target: 'dashboard', key: 'moneySuperapp.pendingGoalsBudget', isJson: false },
+    pnd1_withholding: { target: 'tax-calculator-base', key: 'moneySuperapp.pendingPnd1Withholding', isJson: true },
   };
 
   function getCurrentToolName() {

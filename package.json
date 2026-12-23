@@ -1,6 +1,6 @@
 {
   "name": "money-superapp",
-  "version": "2.10.3",
+  "version": "3.0.0",
   "description": "Zero-build, offline-first personal finance toolkit for Thailand",
   "type": "module",
   "scripts": {

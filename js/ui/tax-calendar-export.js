@@ -143,6 +143,7 @@ window.renderTaxCalendar = renderTaxCalendar;
 
 loadPreflightState();
 loadState();
+if (typeof checkPendingPnd1Bridge === 'function') checkPendingPnd1Bridge();
 calculateTax();
 updateDividendTaxCreditUI();
 updateSpousalTaxOptimizerUI();

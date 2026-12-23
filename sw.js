@@ -1,4 +1,4 @@
-const CACHE_NAME = 'money-superapp-v2.10.3';
+const CACHE_NAME = 'money-superapp-v3.0.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -74,6 +74,9 @@ const ASSETS_TO_CACHE = [
   './css/utilities.css',
   './manifest.json',
   './icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/apple-touch-icon.png',
   './screenshots/desktop.svg',
   './screenshots/mobile.svg'
 ];

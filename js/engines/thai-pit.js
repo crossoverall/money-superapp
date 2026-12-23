@@ -272,6 +272,62 @@
   }
 
   /**
+   * @typedef {Object} ThaiEsgExtraParams
+   * @property {number|string} [newInvest=0] - New ThaiESGX investment amount (THB)
+   * @property {number|string} [ltfConversion=0] - LTF-to-ThaiESGX converted unit value (THB)
+   * @property {number|string} [totalIncome=0] - Total annual assessable income (THB)
+   */
+
+  /**
+   * @typedef {Object} ThaiEsgExtraDeductionResult
+   * @property {number} newInvestEffective - Allowable deduction from new ThaiESGX investment (max 30% income / 300,000 THB)
+   * @property {number} newInvestCap - Effective ceiling for new ThaiESGX investment
+   * @property {number} ltfYear1Effective - Year-1 allowable deduction from LTF conversion (max 300,000 THB)
+   * @property {number} ltfDeferredTotal - Remaining LTF conversion deduction spread over Years 2-5 (up to 500,000 THB total)
+   * @property {number} totalYear1Deduction - Combined Year-1 ThaiESGX deduction (new + LTF conversion Year 1)
+   * @property {number} holdingYears - Statutory holding period (5 years)
+   * @property {boolean} isNewInvestExceeded - True if new investment exceeds 30%/300,000 THB cap
+   * @property {boolean} isLtfCapExceeded - True if LTF conversion exceeds 500,000 THB 5-year statutory cap
+   */
+
+  /**
+   * Evaluates Thailand ESG Extra (ThaiESGX, 2025-2026) statutory tax deduction tiers:
+   * - Tier 1 (New ThaiESGX investment): up to 30% of assessable income, max 300,000 THB (separate from regular ThaiESG).
+   * - Tier 2 (LTF -> ThaiESGX conversion): up to 500,000 THB total over 5 tax years (max 300,000 THB in Year 1,
+   *   and up to 50,000 THB/yr in Years 2-5).
+   *
+   * @param {ThaiEsgExtraParams} [params]
+   * @returns {ThaiEsgExtraDeductionResult}
+   */
+  function evaluateThaiEsgExtraDeduction(params) {
+    var p = params || {};
+    var newInvest = Math.max(0, Number(p.newInvest) || 0);
+    var ltfConversion = Math.max(0, Number(p.ltfConversion) || 0);
+    var inc = Math.max(0, Number(p.totalIncome) || 0);
+
+    var NEW_STATUTORY_CAP = 300000;
+    var LTF_TOTAL_CAP = 500000;
+    var LTF_YEAR1_CAP = 300000;
+
+    var newInvestCap = Math.min(NEW_STATUTORY_CAP, inc > 0 ? inc * 0.3 : NEW_STATUTORY_CAP);
+    var newInvestEffective = Math.min(newInvest, newInvestCap);
+    var ltfCappedTotal = Math.min(ltfConversion, LTF_TOTAL_CAP);
+    var ltfYear1Effective = Math.min(ltfCappedTotal, LTF_YEAR1_CAP);
+    var ltfDeferredTotal = Math.max(0, ltfCappedTotal - ltfYear1Effective);
+
+    return {
+      newInvestEffective: newInvestEffective,
+      newInvestCap: newInvestCap,
+      ltfYear1Effective: ltfYear1Effective,
+      ltfDeferredTotal: ltfDeferredTotal,
+      totalYear1Deduction: newInvestEffective + ltfYear1Effective,
+      holdingYears: 5,
+      isNewInvestExceeded: newInvest > newInvestCap && inc > 0,
+      isLtfCapExceeded: ltfConversion > LTF_TOTAL_CAP,
+    };
+  }
+
+  /**
    * @typedef {Object} EasyEReceiptResult
    * @property {number} vatAmount - Spent on electronic tax invoice (VAT registered)
    * @property {number} nonVatAmount - Spent on electronic receipt (Non-VAT e.g. books, OTOP)
@@ -293,16 +349,19 @@
    * - Non-VAT store ceiling (books, e-books, OTOP e-receipts): 20,000 THB max.
    * - VAT store ceiling (e-Tax Invoice): up to remaining room within 50,000 THB.
    *
-   * @param {number|string|Object} input - Total amount, or { vatAmount, nonVatAmount }
+   * @param {number|string|Object} input - Total amount, or { vatAmount, nonVatAmount, taxYear? }
+   * @param {number|string} [taxYear] - Optional tax year; >= 2025 applies Easy E-Receipt 2.0 (30k general + 20k OTOP split)
    * @returns {EasyEReceiptResult}
    */
-  function evaluateEasyEReceiptDeduction(input) {
+  function evaluateEasyEReceiptDeduction(input, taxYear) {
     var vat = 0;
     var nonVat = 0;
+    var year = Number(taxYear) || 0;
 
     if (input != null && typeof input === 'object') {
       vat = Math.max(0, Number(input.vatAmount || input.eTaxInvoice || 0) || 0);
       nonVat = Math.max(0, Number(input.nonVatAmount || input.eReceipt || 0) || 0);
+      if (!year && input.taxYear != null) year = Number(input.taxYear) || 0;
     } else {
       vat = Math.max(0, Number(input) || 0);
       nonVat = 0;
@@ -310,14 +369,18 @@
 
     var maxTotalCap = 50000;
     var maxNonVatCap = 20000;
+    var isSplitRule = year >= 2025;
+    var maxGeneralCap = isSplitRule ? 30000 : maxTotalCap;
 
     var effectiveNonVat = Math.min(nonVat, maxNonVatCap);
-    var remainingCapForVat = maxTotalCap - effectiveNonVat;
+    var remainingCapForVat = isSplitRule
+      ? Math.min(maxGeneralCap, maxTotalCap - effectiveNonVat)
+      : maxTotalCap - effectiveNonVat;
     var effectiveVat = Math.min(vat, remainingCapForVat);
     var totalEffective = effectiveVat + effectiveNonVat;
     var remainingRoom = Math.max(0, maxTotalCap - totalEffective);
     var utilizationPct = parseFloat(((totalEffective / maxTotalCap) * 100).toFixed(1));
-    var isCapped = vat + nonVat > maxTotalCap || nonVat > maxNonVatCap;
+    var isCapped = vat + nonVat > maxTotalCap || nonVat > maxNonVatCap || (isSplitRule && vat > maxGeneralCap);
     var excessAmount = Math.max(0, vat + nonVat - totalEffective);
 
     return {
@@ -328,6 +391,7 @@
       totalEffective: totalEffective,
       maxTotalCap: maxTotalCap,
       maxNonVatCap: maxNonVatCap,
+      maxGeneralCap: maxGeneralCap,
       remainingRoom: remainingRoom,
       utilizationPct: utilizationPct,
       isCapped: isCapped,
@@ -957,6 +1021,7 @@
   MoneyApp.calculateTaxBracketStepDown = calculateTaxBracketStepDown;
   MoneyApp.calculateRetirementCeilingPool = calculateRetirementCeilingPool;
   MoneyApp.evaluateThaiEsgDeduction = evaluateThaiEsgDeduction;
+  MoneyApp.evaluateThaiEsgExtraDeduction = evaluateThaiEsgExtraDeduction;
   MoneyApp.evaluateEasyEReceiptDeduction = evaluateEasyEReceiptDeduction;
   MoneyApp.evaluateEFilingPreFlightChecklist = evaluateEFilingPreFlightChecklist;
   MoneyApp.calculateThaiEFilingWorksheet = calculateThaiEFilingWorksheet;
@@ -981,6 +1046,9 @@
     }
     if (typeof global.evaluateThaiEsgDeduction === 'undefined') {
       global.evaluateThaiEsgDeduction = evaluateThaiEsgDeduction;
+    }
+    if (typeof global.evaluateThaiEsgExtraDeduction === 'undefined') {
+      global.evaluateThaiEsgExtraDeduction = evaluateThaiEsgExtraDeduction;
     }
     if (typeof global.evaluateEasyEReceiptDeduction === 'undefined') {
       global.evaluateEasyEReceiptDeduction = evaluateEasyEReceiptDeduction;

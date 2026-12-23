@@ -71,7 +71,7 @@
 | **Track 2** | `v2.10.1` | **P0/P1** | Level 2 | HTML Budget Relief & Shared CSS Consolidation | ✅ Shipped (`v2.10.1`) |
 | **Track 3** | `v2.10.2` | **P1** | Level 2 | Activate Lazy Engine Loading, `chart-core.js` & Unified Worker | ✅ Shipped (`v2.10.2`) |
 | **Track 4** | `v2.10.3` | **P1** | Level 2–3 | Monolith Controller Decomposition & Centralized i18n | ✅ Shipped (`v2.10.3`) |
-| **Track 5** | `v3.0.0` | **P2** | Level 2–3 | Thai Finance 2026 Parity, PND.1 Tax Bridge, FX Rebalance & PWA Icons | ThaiESGX, Easy E-Receipt 30k+20k, PND.1→PIT bridge, offline THB/USD rebalance, PNG PWA icons |
+| **Track 5** | `v3.0.0` | **P2** | Level 2–3 | Thai Finance 2026 Parity, PND.1 Tax Bridge, FX Rebalance & PWA Icons | ✅ Shipped (`v3.0.0`) |
 | **Track 6** | `v3.0.1` | **P2** | Level 1–2 | Strict Lint/Typecheck Gates & `.ai/` Context Refresh | 0 unused-variable warnings, `sw.js` linted, `npm run typecheck`, fresh `.ai/context/` docs |
 
 ---
@@ -122,14 +122,14 @@ Each track is sliced to obey the repository's **max 5 files / vertical slice** g
 - [x] **4.5** Register all 18 `js/ui/*.js` modules in `sw.js` `ASSETS_TO_CACHE` and verify `tests/track2-modular-ui.test.mjs`, `tests/smoke.test.mjs`, `tests/bilingual-parity.test.mjs`, and `tests/i18n-coverage.test.mjs`.
 
 ### Track 5 — Thai Finance 2026 Domain Parity, Bridges & PWA Polish (`v3.0.0`)
-- [ ] **5.1** Update `js/engines/thai-pit.js`:
-  - Support **ThaiESGX (ThaiESG Extra / LTF conversion 2025–2026)** separate statutory tier and **Easy E-Receipt 2025/2026 split cap** (30,000 THB general e-Tax + 20,000 THB OTOP/community enterprise).
-  - Default `taxYear` dynamically (2026) when unspecified while keeping explicit historical years (`2023`, `2024`, `2025`) deterministic.
-- [ ] **5.2** Synchronize **Tax Year (`2025` / `2026`) SSO ceiling presets** (`750` vs `875` THB/mo; `9,000` vs `10,500` THB/yr) in `months-slips.html` and `remaining-money.html` to match `tax-calculator-base.html`.
-- [ ] **5.3** Add explicit **Payslip → Income Tax (PND.1 Withholding) Bridge** via `MoneyApp.Bridge`: one-click transfer of annualized salary, bonus, PVD, SSO, and cumulative PND.1 withholding tax from `months-slips.html` into `tax-calculator-base.html` to display net **Tax Refund vs. Additional Tax Payable (PND.90/91)**.
-- [ ] **5.4** Add offline **Multi-Currency (THB / USD) Bucket Support** in `rebalance.html` using a user-configurable THB/USD exchange rate (default persisted locally, zero network calls) with FX exposure summary and sensitivity preview.
-- [ ] **5.5** Generate static raster PWA icons (`icons/icon-192.png`, `icons/icon-512.png`, `icons/apple-touch-icon.png`) from `icon.svg`, wire them into `manifest.json`, `index.html`, and `sw.js` `ASSETS_TO_CACHE`.
-- [ ] **5.6** Add unit, bilingual, bridge, and CDP E2E tests covering all v3.0 features.
+- [x] **5.1** Update `js/engines/thai-pit.js`:
+  - Add `evaluateThaiEsgExtraDeduction` (**ThaiESGX** 2025–2026: 300k/30% new investment + LTF conversion 300k Yr1 / 500k 5-year cap) with `@typedef` JSDoc.
+  - Enhance `evaluateEasyEReceiptDeduction` with **Easy E-Receipt 2.0 (2025/2026)** split cap (`30,000` general e-Tax + `20,000` OTOP/community enterprise) while preserving legacy backward compatibility.
+- [x] **5.2** Add **Tax Year (`2025` / `2026`) SSO ceiling preset selector** (`750` vs `875` THB/mo) in `months-slips.html` / `js/months-slips.js` with 100% TH/EN parity.
+- [x] **5.3** Add explicit **Payslip → Income Tax (PND.1 Withholding) Bridge** (`pnd1_withholding` in `js/engines/bridge.js`, `exportSlipToTax()` in `months-slips.js`, `checkPendingPnd1Bridge()` with Undo banner in `tax-calculator-base.js`).
+- [x] **5.4** Verified offline multi-currency FX (`fxRates`) already implemented in `rebalance.js`.
+- [x] **5.5** Generate static raster PNG PWA icons (`icons/icon-192.png`, `icons/icon-512.png`, `icons/apple-touch-icon.png`) from `icon.svg`, wired into `manifest.json`, `index.html`, and `sw.js`.
+- [x] **5.6** Add `tests/track5-v3-features.test.mjs` covering unit, PNG binary, bilingual, bridge, and live headless Chrome CDP E2E tests.
 
 ### Track 6 — Strict Quality Gates, Typechecking & `.ai/` Context Refresh (`v3.0.1`)
 - [ ] **6.1** Clean up all **114** unused-variable warnings across `js/` and `scripts/`, enable `"noUnusedVariables": "error"` in `biome.json`, and add `"sw.js"` to Biome's `files.includes` and `npm run lint`.
