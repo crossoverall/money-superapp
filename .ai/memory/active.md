@@ -1,5 +1,5 @@
 ---
-task_id: "phase-147-rolling-backup-and-schema-migration"
+task_id: "track-6-quality-types-and-docs"
 status: "completed"
 current_stage: "release"
 iteration_count: 0
@@ -20,13 +20,10 @@ pipeline:
     status: "completed"
 ---
 
-### Feature Specification: Phase 147 — Automated Periodic Rolling Backup Scheduler & Schema Version Migration (Pillar 4.3 + 4.4 / v2.7.0 Milestone)
+### Feature Specification: Track 6 — Quality, Types, Docs & Final Verification (`v2.9.1`)
 
 #### Verification Summary
-- `tests/rolling-backup-migration.test.mjs`: 6/6 tests passed.
-- `tests/smoke.test.mjs`: 126/126 contracts passed.
-- `tests/bilingual-parity.test.mjs`: 16/16 suites passed (100% TH/EN symmetry in live DOM).
-- `tests/i18n-coverage.test.mjs`: 32/32 suites passed (127 keys in index.html).
-- `tests/asset-budget.test.mjs`: 20/20 budget checks passed.
-- Full regression suite: 867/867 tests passed cleanly across 243 suites.
-- Version bumped to `v2.7.0` (milestone minor release).
+- Roadmap `improvement-plan-v2.8.md` (Tracks 1–6, `v2.8.0` → `v2.9.1`) 100% shipped and archived to `docs/archive/`.
+- 100% `@typedef` JSDoc coverage across all 29 engine files in `js/engines/`.
+- Added `CONTRIBUTING.md` documenting zero-dep architecture, testing, and version-bump workflow.
+- Latest shipped commit: `75ee8a6` (`v2.9.1`).

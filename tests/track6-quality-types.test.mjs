@@ -41,7 +41,7 @@ describe('Track 6 — 100% Engine @typedef Coverage, CONTRIBUTING.md & Plan Comp
   });
 
   it('marks all 6 tracks as Shipped in improvement-plan-v2.8.md', () => {
-    const plan = fs.readFileSync(path.join(ROOT_DIR, 'improvement-plan-v2.8.md'), 'utf8');
+    const plan = fs.readFileSync(path.join(ROOT_DIR, 'docs/archive/improvement-plan-v2.8.md'), 'utf8');
     for (let i = 1; i <= 6; i++) {
       const re = new RegExp(`\\*\\*Track ${i}\\*\\*.*✅ Shipped`);
       assert.ok(re.test(plan), `improvement-plan-v2.8.md must mark Track ${i} as ✅ Shipped`);
