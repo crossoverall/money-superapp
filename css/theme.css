@@ -561,6 +561,8 @@ td.num {
   justify-content: center;
   padding: 16px;
   backdrop-filter: blur(3px);
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
 .ms-modal-dialog {
@@ -572,9 +574,16 @@ td.num {
   max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 20px;
   box-shadow: var(--shadow-modal);
   -webkit-overflow-scrolling: touch;
+  cursor: default;
+}
+
+.ms-modal-dialog button,
+.ms-view-tab {
+  touch-action: manipulation;
 }
 
 .ms-modal-header {
@@ -593,9 +602,15 @@ td.num {
   color: var(--ink-dim);
   font-size: 20px;
   cursor: pointer;
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 4px 8px;
   border-radius: 6px;
   line-height: 1;
+  touch-action: manipulation;
   transition: background 0.15s ease, color 0.15s ease;
 }
 

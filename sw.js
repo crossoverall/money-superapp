@@ -1,4 +1,4 @@
-const CACHE_NAME = 'money-superapp-v3.0.1';
+const CACHE_NAME = 'money-superapp-v3.0.2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -318,41 +318,42 @@ self.addEventListener('fetch', (event) => {
 
   if (event.request.method !== 'GET') return;
 
+  const reqUrl = new URL(event.request.url);
+  const isSameOrigin = reqUrl.origin === self.location.origin;
+
+  if (isSameOrigin) {
+    // Network-First for same-origin app assets (prevents version mismatch between HTML & JS on mobile PWA updates),
+    // falling back strictly to the current CACHE_NAME when offline.
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse?.status === 200 && networkResponse.type === 'basic') {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseToCache);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() =>
+          caches
+            .open(CACHE_NAME)
+            .then((cache) => cache.match(event.request, { ignoreSearch: true }))
+            .then((cached) => {
+              if (cached) return cached;
+              if (event.request.headers.get('accept')?.includes('text/html')) {
+                return caches.open(CACHE_NAME).then((cache) => cache.match('./index.html'));
+              }
+              return undefined;
+            }),
+        ),
+    );
+    return;
+  }
+
   event.respondWith(
     caches
       .match(event.request, { ignoreSearch: true })
-      .then((cachedResponse) => {
-        if (cachedResponse) {
-          // Fetch in background to keep cache fresh (stale-while-revalidate for local origin)
-          fetch(event.request)
-            .then((networkResponse) => {
-              if (networkResponse && networkResponse.status === 200) {
-                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse));
-              }
-            })
-            .catch(() => {
-              /* Offline fallback, cachedResponse handles it */
-            });
-
-          return cachedResponse;
-        }
-
-        return fetch(event.request).then((networkResponse) => {
-          if (networkResponse?.status !== 200 || networkResponse.type !== 'basic') {
-            return networkResponse;
-          }
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-          return networkResponse;
-        });
-      })
-      .catch(() => {
-        // Fallback for HTML documents if offline and not in cache
-        if (event.request.headers.get('accept')?.includes('text/html')) {
-          return caches.match('./index.html');
-        }
-      }),
+      .then((cachedResponse) => cachedResponse || fetch(event.request)),
   );
 });

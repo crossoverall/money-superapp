@@ -2833,6 +2833,12 @@
     if (typeof global.print === 'function') global.print();
   }
 
+  function normalizeEventElement(target) {
+    if (!target) return null;
+    if (target.nodeType === 1) return target;
+    return target.parentElement || null;
+  }
+
   let _declarativeEventsBound = false;
   function initDeclarativeEvents() {
     if (_declarativeEventsBound) return;
@@ -2840,14 +2846,25 @@
     _declarativeEventsBound = true;
 
     document.addEventListener('click', (event) => {
-      const t = event.target;
-      if (t && typeof t.hasAttribute === 'function' && t.hasAttribute('data-on-backdrop-click')) {
-        invokeDeclarativeExpr(t.getAttribute('data-on-backdrop-click'), t, event);
+      const t = normalizeEventElement(event.target);
+      if (!t) return;
+      if (typeof t.hasAttribute === 'function' && t.hasAttribute('data-on-backdrop-click')) {
+        event._msDeclarativeHandled = true;
+        try {
+          invokeDeclarativeExpr(t.getAttribute('data-on-backdrop-click'), t, event);
+        } catch (err) {
+          console.error('[MoneyApp] Declarative backdrop handler error:', err);
+        }
         return;
       }
-      const el = t && typeof t.closest === 'function' ? t.closest('[data-on-click]') : null;
+      const el = typeof t.closest === 'function' ? t.closest('[data-on-click]') : null;
       if (el) {
-        invokeDeclarativeExpr(el.getAttribute('data-on-click'), el, event);
+        event._msDeclarativeHandled = true;
+        try {
+          invokeDeclarativeExpr(el.getAttribute('data-on-click'), el, event);
+        } catch (err) {
+          console.error('[MoneyApp] Declarative click handler error:', err);
+        }
       }
     });
 
@@ -2858,10 +2875,15 @@
       ['submit', 'data-on-submit'],
     ]) {
       document.addEventListener(evtName, (event) => {
-        const t = event.target;
+        const t = normalizeEventElement(event.target);
         const el = t && typeof t.closest === 'function' ? t.closest(`[${attrName}]`) : null;
         if (el) {
-          invokeDeclarativeExpr(el.getAttribute(attrName), el, event);
+          event._msDeclarativeHandled = true;
+          try {
+            invokeDeclarativeExpr(el.getAttribute(attrName), el, event);
+          } catch (err) {
+            console.error(`[MoneyApp] Declarative ${evtName} handler error:`, err);
+          }
         }
       });
     }

@@ -980,18 +980,50 @@ function selectSettingsTab(category) {
 }
 window.selectSettingsTab = selectSettingsTab;
 
+function _safeRunSettingsTask(fn) {
+  try {
+    if (typeof fn === 'function') fn();
+  } catch (err) {
+    console.warn('[Settings] Sub-panel refresh failed:', err);
+  }
+}
+
 function openSettingsModal() {
-  selectSettingsTab('all');
-  updateGoogleUI();
-  if (typeof updateAppLockSettingsUI === 'function') updateAppLockSettingsUI();
-  if (typeof updateProfileSettingsUI === 'function') updateProfileSettingsUI();
-  if (typeof renderRollingSnapshotsUI === 'function') renderRollingSnapshotsUI();
-  runStorageHealthCheck(false);
-  if (typeof updateStorageQuotaDisplay === 'function') updateStorageQuotaDisplay();
-  document.getElementById('settingsModal').style.display = 'flex';
+  const modal = document.getElementById('settingsModal');
+  if (modal) modal.style.display = 'flex';
+  _safeRunSettingsTask(() => selectSettingsTab('all'));
+  _safeRunSettingsTask(() => typeof updateGoogleUI === 'function' && updateGoogleUI());
+  _safeRunSettingsTask(() => typeof updateAppLockSettingsUI === 'function' && updateAppLockSettingsUI());
+  _safeRunSettingsTask(() => typeof updateProfileSettingsUI === 'function' && updateProfileSettingsUI());
+  _safeRunSettingsTask(() => typeof renderRollingSnapshotsUI === 'function' && renderRollingSnapshotsUI());
+  _safeRunSettingsTask(() => typeof runStorageHealthCheck === 'function' && runStorageHealthCheck(false));
+  _safeRunSettingsTask(() => typeof updateStorageQuotaDisplay === 'function' && updateStorageQuotaDisplay());
 }
 function closeSettingsModal() {
-  document.getElementById('settingsModal').style.display = 'none';
+  const modal = document.getElementById('settingsModal');
+  if (modal) modal.style.display = 'none';
+}
+window.openSettingsModal = openSettingsModal;
+window.closeSettingsModal = closeSettingsModal;
+
+// Resilient direct click fallbacks for critical shell buttons (protects against stale SW script cache transitions)
+const _btnSettingsFallback = document.getElementById('btn-settings-modal');
+if (_btnSettingsFallback) {
+  _btnSettingsFallback.addEventListener('click', (e) => {
+    if (!e._msDeclarativeHandled) openSettingsModal();
+  });
+}
+const _btnHelpFallback = document.getElementById('btn-help-modal');
+if (_btnHelpFallback) {
+  _btnHelpFallback.addEventListener('click', (e) => {
+    if (!e._msDeclarativeHandled && typeof openOnboardingModal === 'function') openOnboardingModal();
+  });
+}
+const _btnCmdFallback = document.getElementById('btn-cmd-palette');
+if (_btnCmdFallback) {
+  _btnCmdFallback.addEventListener('click', (e) => {
+    if (!e._msDeclarativeHandled && typeof openCommandPalette === 'function') openCommandPalette();
+  });
 }
 
 let currentOnboardingArchetype = 'salaried';
@@ -1860,8 +1892,9 @@ checkIncomingShareTarget();
 // Register Service Worker for PWA and offline access
 if ('serviceWorker' in navigator) {
   let refreshing = false;
+  const hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
+    if (!hadController || refreshing) return;
     refreshing = true;
     window.location.reload();
   });
