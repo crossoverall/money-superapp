@@ -270,23 +270,32 @@ describe('Bilingual Parity & Localization Regression Suite', () => {
           expression: `
             (() => {
               const thaiRegex = /[\\u0E01-\\u0E3A\\u0E40-\\u0E4E\\u0E50-\\u0E59]/;
+              const htmlLeakRegex = /<\\/?(span|div|strong|b|i|em|br|p|button|a|ul|li|table|tr|td|h[1-6])\\b/i;
               const found = [];
 
-              // 1. Text nodes in visible body
+              // 1. Text nodes in visible body (check untranslated Thai AND leaked literal HTML tags)
               const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
               let node;
               while ((node = walker.nextNode())) {
                 const text = (node.nodeValue || '').trim();
-                if (text && thaiRegex.test(text)) {
-                  const el = node.parentElement;
-                  if (el && !el.closest('script') && !el.closest('style')) {
-                    found.push({
-                      type: 'text',
-                      id: el.id || '',
-                      tag: el.tagName,
-                      snippet: text.slice(0, 60),
-                    });
-                  }
+                if (!text) continue;
+                const el = node.parentElement;
+                if (!el || el.closest('script, style, noscript, template, textarea, code, pre')) continue;
+                if (thaiRegex.test(text)) {
+                  found.push({
+                    type: 'text',
+                    id: el.id || '',
+                    tag: el.tagName,
+                    snippet: text.slice(0, 60),
+                  });
+                }
+                if (htmlLeakRegex.test(text)) {
+                  found.push({
+                    type: 'html-leak',
+                    id: el.id || '',
+                    tag: el.tagName,
+                    snippet: text.slice(0, 80),
+                  });
                 }
               }
 
@@ -311,8 +320,43 @@ describe('Bilingual Parity & Localization Regression Suite', () => {
         assert.deepEqual(
           violations,
           [],
-          `Found ${violations.length} untranslated Thai elements in ${page} (EN mode): ` +
+          `Found ${violations.length} untranslated Thai / leaked HTML elements in ${page} (EN mode): ` +
             JSON.stringify(violations, null, 2),
+        );
+
+        // Also audit Thai mode for zero leaked literal HTML tags in visible DOM text
+        await sendCdp('Runtime.evaluate', { expression: `localStorage.setItem('moneySuperapp.lang', 'th');` });
+        await sendCdp('Page.navigate', { url: `http://127.0.0.1:${serverPort}/${page}` });
+        await new Promise((r) => setTimeout(r, 450));
+        const thLeakResult = await sendCdp('Runtime.evaluate', {
+          returnByValue: true,
+          expression: `
+            (() => {
+              const htmlLeakRegex = /<\\/?(span|div|strong|b|i|em|br|p|button|a|ul|li|table|tr|td|h[1-6])\\b/i;
+              const leaks = [];
+              const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+              let node;
+              while ((node = walker.nextNode())) {
+                const text = (node.nodeValue || '').trim();
+                if (!text) continue;
+                const el = node.parentElement;
+                if (!el || el.closest('script, style, noscript, template, textarea, code, pre')) continue;
+                if (htmlLeakRegex.test(text)) {
+                  leaks.push({ id: el.id || '', tag: el.tagName, snippet: text.slice(0, 80) });
+                }
+              }
+              return leaks;
+            })()
+          `,
+        });
+        const thLeaks = thLeakResult?.result?.value || [];
+        await sendCdp('Runtime.evaluate', {
+          expression: `localStorage.clear(); localStorage.setItem('moneySuperapp.lang', 'en');`,
+        });
+        assert.deepEqual(
+          thLeaks,
+          [],
+          `Found ${thLeaks.length} leaked HTML tags in ${page} (TH mode): ${JSON.stringify(thLeaks, null, 2)}`,
         );
       });
     }

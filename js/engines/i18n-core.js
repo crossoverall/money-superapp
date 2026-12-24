@@ -224,8 +224,22 @@
   }
 
   /**
+   * Returns true only when a static dictionary value contains safe inline formatting markup
+   * (<br>, <strong>, <b>, <em>, <i>, <span>, or HTML entities) and zero executable/dangerous constructs.
+   * @param {string} str
+   * @returns {boolean}
+   */
+  function isSafeInlineMarkup(str) {
+    if (typeof str !== 'string') return false;
+    if (!/(<\/?(?:br|strong|b|em|i|span)\b|&(?:lt|gt|amp);)/i.test(str)) return false;
+    if (/<(?:script|iframe|object|embed|style|img|svg|link|meta|form|input)\b/i.test(str)) return false;
+    if (/\bon[a-z]+\s*=|javascript:/i.test(str)) return false;
+    return true;
+  }
+
+  /**
    * Declaratively applies translations across a DOM subtree by querying:
-   * 1. [data-i18n]: sets element textContent
+   * 1. [data-i18n]: sets element textContent (or innerHTML for vetted safe inline markup)
    * 2. [data-i18n-placeholder]: sets input/textarea placeholder
    * 3. [data-i18n-title]: sets element title
    * 4. [data-i18n-aria-label]: sets aria-label attribute
@@ -239,13 +253,18 @@
 
     const activeLang = lang || getLanguage();
 
-    // 1. Text content
+    // 1. Text content (or vetted safe inline markup from static i18n dictionaries)
     const textEls = doc.querySelectorAll('[data-i18n]');
     for (let i = 0; i < textEls.length; i++) {
       const el = textEls[i];
       const key = el.getAttribute('data-i18n');
       if (key) {
-        el.textContent = t(key, el.textContent, null, activeLang);
+        const translated = t(key, el.textContent, null, activeLang);
+        if (isSafeInlineMarkup(translated) && 'innerHTML' in el) {
+          el.innerHTML = translated;
+        } else {
+          el.textContent = translated;
+        }
       }
     }
 

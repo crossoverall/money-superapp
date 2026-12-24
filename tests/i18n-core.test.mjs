@@ -137,3 +137,34 @@ test('applyLocalization translates elements declaratively across all supported d
   assert.equal(btnEl.title, 'Backup (JSON)');
   assert.equal(ariaEl.attrs['aria-label'], '▼ Fold All');
 });
+
+test('applyLocalization renders vetted inline formatting tags while blocking dangerous XSS payloads', () => {
+  const code = readFileSync(resolve('js/engines/i18n-core.js'), 'utf8');
+  const safeEl = {
+    textContent: '',
+    innerHTML: '',
+    getAttribute: (k) => (k === 'data-i18n' ? 'safeNote' : null),
+  };
+  const unsafeEl = {
+    textContent: '',
+    innerHTML: '',
+    getAttribute: (k) => (k === 'data-i18n' ? 'unsafeNote' : null),
+  };
+  const fakeDocument = {
+    querySelectorAll: (sel) => (sel === '[data-i18n]' ? [safeEl, unsafeEl] : []),
+  };
+  const sandbox = { console, document: fakeDocument, Math, Number, String, window: {} };
+  sandbox.global = sandbox;
+  sandbox.window = sandbox;
+  new Script(code).runInContext(createContext(sandbox));
+
+  const i18n = sandbox.MoneyApp.I18n;
+  i18n.register('en', {
+    safeNote: '<strong>Tip:</strong> Line 1<br>Line 2',
+    unsafeNote: '<img src=x onerror=alert(1)>',
+  });
+  i18n.applyLocalization(fakeDocument, 'en');
+  assert.equal(safeEl.innerHTML, '<strong>Tip:</strong> Line 1<br>Line 2');
+  assert.equal(unsafeEl.innerHTML, '');
+  assert.equal(unsafeEl.textContent, '<img src=x onerror=alert(1)>');
+});

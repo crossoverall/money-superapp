@@ -1041,9 +1041,12 @@ function updateMinBudgetBanner() {
     bannerEl.innerHTML = MoneyApp.safeHTML`<span>${t('minBudgetBalanced')}</span>`;
   } else {
     bannerEl.style.display = 'flex';
+    const suggestionHtml = MoneyApp.rawHTML(
+      t('minBudgetSuggestion', MoneyApp.escapeHtml(fmt(minBudget)), MoneyApp.escapeHtml(fmtUSD(usdMin))),
+    );
     bannerEl.innerHTML = MoneyApp.safeHTML`
       <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-        <span>${t('minBudgetSuggestion', fmt(minBudget), fmtUSD(usdMin))}</span>
+        <span>${suggestionHtml}</span>
       </div>
       <button class="min-budget-apply-btn" data-on-click="applyMinBudget(${minBudget})">${t('minBudgetApply')}</button>
     `;
